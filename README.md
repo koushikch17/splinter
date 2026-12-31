@@ -91,6 +91,26 @@ virtax starts a machine from a point (a snapshot with memory) on a copy of the p
 
 24 mixed machines started and ended in 7.6 seconds, 8 at once. Our server is itself a virtual machine inside another one, so these times are not a benchmark.
 
+### The runner for the search
+
+`mixed/virtax_runner.py` lets a search ask about mixed machines without knowing virtax. `pair` writes what differs between two points to a JSON file. `run` reads one question a line and answers `healthy`, `sick` or `void`:
+
+```bash
+sudo -E env PATH=$PATH python3 mixed/virtax_runner.py pair --healthy POINT --sick POINT --case NAME --out pair.json
+sudo -E env PATH=$PATH python3 mixed/virtax_runner.py run --healthy POINT --sick POINT --health mixed/health_planted.py
+{"ready": true, "parallel": 4, "values": true}
+{"id":7,"base":"sick","take":[[4104,8]]}                      <- asked: the sick machine with 8 bytes of the healthy one
+{"id": 7, "outcome": "healthy", "why": "", "ms": 1410}
+```
+
+- The health check is a Python file with `check(copy, limit)`. `mixed/health_planted.py` and `envoy/health_envoy.py` are examples.
+- It does not start unless a plain copy of the healthy point is healthy and one of the sick point is sick.
+- A late check, a kernel oops or a machine that stopped is `void`.
+- When it is stopped it removes its machines, disks and files. After a `kill -9` the next runner does it.
+- Both memories are kept in `/var/tmp/splinter-memory`, about 1 GB for a pair of 512 MiB machines, until you delete them.
+
+`mixed/test_virtax_runner.py` tests all this in about 90 seconds ([log](mixed/results/runner.txt)). Our server starts and judges 1.0 mixed machines a second at 2 at once and 1.3 at 6.
+
 Known limits:
 
 - Putting in every page that differs is not a safe check. With one pair of points the machine ran 4 of 4 times, with another it hung 4 of 4 times. The processors and devices still have the state of the other point, which may be why.
