@@ -1,0 +1,12 @@
+$ sudo -E env PATH=$PATH python3 mixed/test_mixed.py
+ok   a point read twice is the same
+ok   the planted word is found 725 pages and 76136 words differ
+ok   healthy, nothing put in: A, 8 of 8 {'A': 8}
+ok   sick, nothing put in: B, 8 of 8 {'B': 8}
+ok   sick with the healthy word: A, 8 of 8 {'A': 8}
+ok   healthy with the sick word: B, 8 of 8 {'B': 8}
+ok   sick with one other word: never cured {'B': 8}
+ok   an address outside the memory stops the start
+ok   an address that is no word stops the start
+ok   a file cut short stops the start
+all good in 55 s
