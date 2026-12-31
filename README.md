@@ -18,8 +18,9 @@ This repairs the machine's state. It does not fix the bug that caused it.
 | Mixed machines on virtax | Works, tested on a real virtax |
 | Compare-and-write in memory | Written, unit tests pass |
 | `vx machine heal`, from the command to the running machine | Works, tested on a real virtax |
+| Envoy issue 50320 on virtax | Found by a search, checked both ways, healed while it runs |
 | Envoy issue 50320 in QEMU | Found and checked both ways |
-| Search on virtax, practice run on a copy | Not done yet |
+| Practice run on a copy before the heal, one command for all steps | Not done yet |
 
 ## Files
 
@@ -29,6 +30,7 @@ This repairs the machine's state. It does not fix the bug that caused it.
 | `virtax/patches/` | Our changes to virtax, in order, each with its tests |
 | `setup/` | Builds virtax with the changes and installs it on one server |
 | `mixed/` | Starts mixed machines, and tests them |
+| `envoy/` | A real Envoy bug, found and healed on virtax |
 | `heal/` | Tests the `Heal` order on a running machine |
 | `qemu/` | The same questions answered with QEMU, and its results |
 
@@ -44,6 +46,34 @@ sudo -E env PATH=$PATH python3 mixed/test_mixed.py
 ```
 
 `setup/install.sh` changes the server: it installs virtax as system services and stops the machines that run on it. Use a server you can spare.
+
+## A real bug: Envoy issue 50320
+
+Envoy 1.40.0 stands in front of Redis and lets in at most 50 connections. A connection that comes while that limit is switched off is not counted, but is taken off the count when it closes. The count goes below zero, which reads as the largest number there is, and Envoy lets nobody in any more. Both programs still run.
+
+```bash
+sudo -E env PATH=$PATH python3 envoy/test_envoy.py     # about 7 minutes
+```
+
+The test captures one machine while it is healthy and again once it is sick. The search gets those two points and a health check, and is not told what the bug is. Result on our server ([log](envoy/results/found-and-healed.txt)):
+
+| Step | Result |
+|---|---|
+| Memory that differs | 1221 pages, 163295 words |
+| Search | 364 machines, one word found: `ffffffffffffffff` in the sick machine, `1` in the healthy one |
+| The healthy value in the sick machine | cured 8 of 8 |
+| The sick value in the healthy machine | broken 8 of 8 |
+| One other word in the sick machine | cured 0 of 8 |
+| `vx machine heal` on the running machine | serves again, held for 1.6 ms |
+| The client connected since before the bug | still connected, and `1` is right: it is the one client |
+| Redis | 20 of 20 values stored after the healthy point are there, no program was restarted |
+
+What this does not do:
+
+- It does not fix Envoy. The same steps break it again.
+- A restart of Envoy cures it too, but it drops the clients connected through it.
+- The search tried 4 pages at a time, and split first the groups that killed a program and not the machine. We added that order after a first run on this same bug, so other bugs may take longer.
+- A cure is only as good as the health check. Nobody looks at what the check does not ask.
 
 ## Mixed machines
 
