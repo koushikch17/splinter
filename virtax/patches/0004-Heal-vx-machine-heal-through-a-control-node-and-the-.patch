@@ -1,0 +1,1049 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Splinter <splinter@localhost>
+Date: Thu, 31 Dec 2026 16:45:20 -0500
+Subject: [PATCH 4/4] Heal: vx machine heal, through a control node and the
+ machine's worker
+
+The control API and the worker's Reach service take the order on to the
+monitor, over the way a machine's console goes. A machine under way to
+another worker is refused. vx reads the words from its arguments or a file,
+and writes the file that takes the heal back before it sends the order. An
+order asked twice says that the values are there already.
+---
+ cli/src/heal.rs                               | 302 ++++++++++++++++++
+ cli/src/machine.rs                            |   5 +
+ cli/src/main.rs                               |   1 +
+ cli/tests/heal.rs                             | 154 +++++++++
+ .../api/proto/virtax/control/machine.proto    |  33 ++
+ control/bin/src/channels_tests.rs             |  10 +-
+ control/bin/src/given.rs                      |  10 +
+ control/bin/src/machine.rs                    |  14 +-
+ control/bin/src/machine/back_tests.rs         |  10 +-
+ control/bin/src/reach.rs                      |  74 +++++
+ control/bin/tests/inside_ends.rs              |   7 +
+ control/bin/tests/not_given.rs                |   8 +
+ control/bin/tests/reach.rs                    |  86 +++++
+ worker/bin/proto/virtax/worker/reach.proto    |  33 ++
+ worker/bin/src/reach.rs                       |  31 +-
+ worker/vmm/src/orders/heal.rs                 |   2 +-
+ worker/vmm/src/orders/heal_tests.rs           |   2 +-
+ 17 files changed, 772 insertions(+), 10 deletions(-)
+ create mode 100755 cli/src/heal.rs
+ create mode 100755 cli/tests/heal.rs
+
+diff --git a/cli/src/heal.rs b/cli/src/heal.rs
+new file mode 100755
+index 000000000..321f89ff3
+--- /dev/null
++++ b/cli/src/heal.rs
+@@ -0,0 +1,302 @@
++//! `vx machine heal`: changes a few words of a running machine's memory, all
++//! of them or none, and keeps on this computer what takes the change back.
++
++use std::io::Write as _;
++use std::path::{Path, PathBuf};
++
++use clap::Args;
++use serde::{Deserialize, Serialize};
++use serde_json::json;
++use virtax_client::api::machine as api;
++
++use crate::Ran;
++use crate::completion::{self, Thing};
++use crate::cx::Cx;
++use crate::failure::{Class, Failure};
++use crate::json::Json;
++use crate::out::View;
++
++#[derive(Args)]
++pub struct Heal {
++    #[arg(help = "the machine", add = completion::thing(Thing::Machine))]
++    pub machine: String,
++    #[arg(
++        value_name = "AT:EXPECT:WRITE",
++        value_parser = word,
++        required_unless_present = "words",
++        conflicts_with = "words",
++        help = "an address in the machine's memory, the value it must hold and the value to write, each value as 16 hex digits"
++    )]
++    pub word: Vec<api::HealWord>,
++    #[arg(
++        long,
++        value_name = "FILE",
++        help = "read the words from a file, such as one --undo made"
++    )]
++    pub words: Option<PathBuf>,
++    #[arg(
++        long,
++        value_name = "FILE",
++        help = "make this file, with the words that take the heal back"
++    )]
++    pub undo: Option<PathBuf>,
++}
++
++/// The file of --words and --undo.
++#[derive(Debug, Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++struct Order {
++    /// The machine the words are for: a heal of another one is refused.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    machine: Option<String>,
++    words: Vec<Written>,
++}
++
++#[derive(Debug, Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++struct Written {
++    at: u64,
++    expect: String,
++    write: String,
++}
++
++fn address(text: &str) -> Option<u64> {
++    match text.strip_prefix("0x") {
++        Some(digits) => u64::from_str_radix(digits, 16).ok(),
++        None => text.parse().ok(),
++    }
++}
++
++/// All 16 digits are asked for, so that a value cut short is not taken for
++/// a small one.
++fn value(text: &str) -> Option<u64> {
++    let whole = text.len() == 16 && text.bytes().all(|digit| digit.is_ascii_hexdigit());
++    whole.then(|| u64::from_str_radix(text, 16).ok()).flatten()
++}
++
++fn hex(value: u64) -> String {
++    format!("{value:016x}")
++}
++
++fn word(text: &str) -> Result<api::HealWord, String> {
++    let wrong = || {
++        format!(
++            "'{text}' is not ADDRESS:EXPECT:WRITE, such as 0x1b8d2720:ffffffffffffffff:0000000000000000"
++        )
++    };
++    let mut parts = text.split(':');
++    let (Some(at), Some(expect), Some(write), None) =
++        (parts.next(), parts.next(), parts.next(), parts.next())
++    else {
++        return Err(wrong());
++    };
++    Ok(api::HealWord {
++        at: address(at).ok_or_else(wrong)?,
++        expect: value(expect).ok_or_else(wrong)?,
++        write: value(write).ok_or_else(wrong)?,
++    })
++}
++
++fn read(file: &Path, machine: &str) -> Result<Vec<api::HealWord>, Failure> {
++    let wrong = |why: String| Failure::invalid(format!("{}: {why}", file.display()));
++    let text = std::fs::read_to_string(file).map_err(|error| wrong(error.to_string()))?;
++    let order: Order = serde_json::from_str(&text).map_err(|error| wrong(error.to_string()))?;
++    if let Some(other) = order.machine.filter(|other| other != machine) {
++        return Err(wrong(format!("its words are for the machine {other}")));
++    }
++    order
++        .words
++        .into_iter()
++        .map(
++            |Written { at, expect, write }| match (value(&expect), value(&write)) {
++                (Some(expect), Some(write)) => Ok(api::HealWord { at, expect, write }),
++                _ => Err(wrong(format!(
++                    "a value of the word at {at} is not 16 hex digits"
++                ))),
++            },
++        )
++        .collect()
++}
++
++/// Makes the file that takes the heal back. It is made before the order is
++/// sent: a heal whose answer is lost on the way can be taken back too.
++fn keep_undo(file: &Path, machine: &str, words: &[api::HealWord]) -> Result<(), Failure> {
++    let order = Order {
++        machine: Some(machine.to_owned()),
++        words: words
++            .iter()
++            .map(|word| Written {
++                at: word.at,
++                expect: hex(word.write),
++                write: hex(word.expect),
++            })
++            .collect(),
++    };
++    let failed = |error: std::io::Error| Failure::invalid(format!("{}: {error}", file.display()));
++    let text = serde_json::to_string_pretty(&order).map_err(|error| failed(error.into()))?;
++    let mut made = std::fs::File::create_new(file).map_err(failed)?;
++    made.write_all(format!("{text}\n").as_bytes())
++        .and_then(|()| made.sync_all())
++        .map_err(|error| {
++            let _ = std::fs::remove_file(file);
++            failed(error)
++        })
++}
++
++fn several(count: usize) -> String {
++    match count {
++        1 => "1 word".to_owned(),
++        _ => format!("{count} words"),
++    }
++}
++
++impl Heal {
++    pub async fn run(self, cx: &mut Cx) -> Ran {
++        let words = match &self.words {
++            Some(file) => read(file, &self.machine)?,
++            None => self.word,
++        };
++        // Reached first, so that no undo is made for an order never sent.
++        let mut machines = cx.control().await?.machine.clone();
++        if let Some(file) = &self.undo {
++            keep_undo(file, &self.machine, &words)?;
++        }
++        let nothing_changed = || {
++            if let Some(file) = &self.undo {
++                let _ = std::fs::remove_file(file);
++            }
++        };
++        let request = api::HealRequest {
++            machine: self.machine.clone(),
++            words: words.clone(),
++        };
++        let answer = match machines.heal(request).await {
++            Ok(answer) => answer.into_inner(),
++            Err(status) => {
++                let failure = Failure::from(status);
++                if failure.class == Class::Unavailable {
++                    let mut said = failure;
++                    said.reason = format!(
++                        "{}; the heal may have been done or not: ask it again without --undo, which changes nothing twice",
++                        said.reason
++                    );
++                    return Err(said);
++                }
++                nothing_changed();
++                return Err(failure);
++            }
++        };
++        if !answer.healed {
++            // All of them hold what was to be written: an order asked twice.
++            let already = words.iter().all(|word| {
++                word.expect == word.write
++                    || answer
++                        .differing
++                        .iter()
++                        .any(|one| one.at == word.at && one.found == word.write)
++            });
++            if already {
++                cx.out.answer(
++                    Json::from(json!({"healed": false, "already": true})),
++                    View::Text(format!(
++                        "The machine {} already holds {}; nothing was changed.",
++                        self.machine,
++                        match words.len() {
++                            1 => "that value".to_owned(),
++                            count => format!("those {count} values"),
++                        }
++                    )),
++                );
++                return Ok(0);
++            }
++            nothing_changed();
++            let differing: Vec<_> = answer
++                .differing
++                .iter()
++                .map(
++                    |one| json!({"at": one.at, "expect": hex(one.expect), "found": hex(one.found)}),
++                )
++                .collect();
++            return Err(Failure::new(
++                Class::Conflict,
++                format!(
++                    "{} of the machine's memory did not hold what was expected; nothing was changed",
++                    several(differing.len())
++                ),
++            )
++            .detail("differing", differing));
++        }
++        let mut said = format!(
++            "Healed {} of the machine {}, which was held for {}.{:03} ms.",
++            several(words.len()),
++            self.machine,
++            answer.held_us / 1000,
++            answer.held_us % 1000
++        );
++        if !answer.lost.is_empty() {
++            said.push_str(&format!(
++                "\nIt stays paused: its disk {} cannot be reached.",
++                answer.lost.join(", ")
++            ));
++        }
++        if let Some(file) = &self.undo {
++            said.push_str(&format!(
++                "\nTo take it back: vx machine heal {} --words {}",
++                self.machine,
++                file.display()
++            ));
++        }
++        cx.out.answer(
++            Json::from(json!({
++                "healed": true,
++                "words": words.len(),
++                "held_us": answer.held_us,
++                "lost": answer.lost,
++            })),
++            View::Text(said),
++        );
++        Ok(0)
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn a_word_is_an_address_and_two_whole_values() {
++        let read = word("0x1000:ffffffffffffffff:0123456789abcdef").expect("a word");
++        assert_eq!(
++            (read.at, read.expect, read.write),
++            (4096, u64::MAX, 0x0123_4567_89ab_cdef)
++        );
++        assert_eq!(word("4096:ffffffffffffffff:0123456789abcdef"), Ok(read));
++        for wrong in [
++            "",
++            "4096",
++            "4096:0:1",
++            "4096:ffffffffffffffff",
++            "4096:ffffffffffffffff:0123456789abcdef:0",
++            "4096:ffffffffffffffff:+123456789abcdef",
++            "x:ffffffffffffffff:0123456789abcdef",
++        ] {
++            assert!(word(wrong).is_err(), "{wrong}");
++        }
++    }
++
++    #[test]
++    fn the_undo_file_holds_the_words_turned_round_and_is_never_written_over() {
++        let file = std::env::temp_dir().join(format!("vx-undo-{}.json", std::process::id()));
++        let words = [word("4096:ffffffffffffffff:0123456789abcdef").expect("a word")];
++        keep_undo(&file, "mch_1", &words).expect("the file is made");
++        let back = read(&file, "mch_1").expect("the file is read");
++        assert_eq!(
++            back,
++            [word("4096:0123456789abcdef:ffffffffffffffff").expect("a word")]
++        );
++        assert!(read(&file, "mch_2").is_err(), "it is for another machine");
++        assert!(keep_undo(&file, "mch_1", &words).is_err());
++        assert_eq!(read(&file, "mch_1").expect("it is as it was"), back);
++        std::fs::remove_file(&file).expect("the file is removed");
++    }
++}
+diff --git a/cli/src/machine.rs b/cli/src/machine.rs
+index f81a31ab6..7dc38177a 100644
+--- a/cli/src/machine.rs
++++ b/cli/src/machine.rs
+@@ -62,6 +62,10 @@ pub enum Machine {
+     Back(Back),
+     #[command(about = "Change how many processors and how much memory a running machine has")]
+     Resize(Resize),
++    #[command(
++        about = "Change a few words of a running machine's memory, all of them or none, without stopping it"
++    )]
++    Heal(crate::heal::Heal),
+     #[command(about = "Give a machine one more disk or net")]
+     Plug(Plug),
+     #[command(about = "Take a disk or a net away from a machine; the disk stays")]
+@@ -123,6 +127,7 @@ impl Machine {
+             Self::Move(command) => command.run(cx).await,
+             Self::Back(command) => command.run(cx).await,
+             Self::Resize(command) => command.run(cx).await,
++            Self::Heal(command) => command.run(cx).await,
+             Self::Plug(command) => command.run(cx).await,
+             Self::Unplug(command) => command.run(cx).await,
+             Self::Egress(command) => command.run(cx).await,
+diff --git a/cli/src/main.rs b/cli/src/main.rs
+index 2ba776832..7f30e620b 100644
+--- a/cli/src/main.rs
++++ b/cli/src/main.rs
+@@ -10,6 +10,7 @@ mod cx;
+ mod failure;
+ mod files;
+ mod gateways;
++mod heal;
+ mod inert;
+ mod inside;
+ mod json;
+diff --git a/cli/tests/heal.rs b/cli/tests/heal.rs
+new file mode 100755
+index 000000000..7cde69373
+--- /dev/null
++++ b/cli/tests/heal.rs
+@@ -0,0 +1,154 @@
++//! `vx machine heal` against a control API that holds two words of memory.
++
++use std::collections::BTreeMap;
++use std::net::{Ipv4Addr, SocketAddr};
++use std::path::PathBuf;
++use std::process::Output;
++use std::sync::{Arc, Mutex};
++
++use tokio::net::TcpListener;
++use tokio_stream::wrappers::TcpListenerStream;
++use tonic::{Request, Response, Status, async_trait};
++use virtax_control_api::machine as m;
++
++const API: Ipv4Addr = Ipv4Addr::new(127, 91, 0, 7);
++const SICK: &str = "0x100000:ffffffffffffffff:0000000000000000";
++
++#[derive(Clone)]
++struct Fake(Arc<Mutex<BTreeMap<u64, u64>>>);
++
++#[async_trait]
++impl m::machine_server::Machine for Fake {
++    async fn heal(
++        &self,
++        request: Request<m::HealRequest>,
++    ) -> Result<Response<m::HealAnswer>, Status> {
++        let asked = request.into_inner();
++        if asked.machine == "m-lost" {
++            return Err(Status::unavailable("the machine's worker does not answer"));
++        }
++        let mut memory = self.0.lock().expect("the memory");
++        let differing: Vec<_> = asked
++            .words
++            .iter()
++            .filter_map(|word| {
++                let found = memory.get(&word.at).copied().unwrap_or_default();
++                (found != word.expect).then_some(m::HealDiffering {
++                    at: word.at,
++                    expect: word.expect,
++                    found,
++                })
++            })
++            .collect();
++        if !differing.is_empty() {
++            return Ok(Response::new(m::HealAnswer {
++                differing,
++                ..Default::default()
++            }));
++        }
++        for word in &asked.words {
++            memory.insert(word.at, word.write);
++        }
++        Ok(Response::new(m::HealAnswer {
++            healed: true,
++            held_us: 1870,
++            ..Default::default()
++        }))
++    }
++}
++
++fn home() -> PathBuf {
++    std::env::temp_dir().join(format!("vx-heal-{}", std::process::id()))
++}
++
++async fn vx(words: &[&str]) -> Output {
++    tokio::process::Command::new(env!("CARGO_BIN_EXE_vx"))
++        .args(["machine", "heal"])
++        .args(words)
++        .env("VIRTAX_API", API.to_string())
++        .env("VIRTAX_API_KEY", "secret")
++        .env("HOME", home())
++        .env("LOCALAPPDATA", home())
++        .output()
++        .await
++        .expect("vx runs")
++}
++
++fn said(output: &Output) -> String {
++    format!(
++        "{}{}",
++        String::from_utf8_lossy(&output.stdout),
++        String::from_utf8_lossy(&output.stderr)
++    )
++}
++
++#[tokio::test(flavor = "multi_thread")]
++async fn heals_all_or_none_and_takes_it_back() {
++    let listener = TcpListener::bind(SocketAddr::from((API, 7400)))
++        .await
++        .expect("a loopback address to listen on");
++    let memory = Arc::new(Mutex::new(BTreeMap::from([(1 << 20, u64::MAX)])));
++    let holds = |value: u64| memory.lock().expect("the memory")[&(1 << 20)] == value;
++    tokio::spawn(
++        tonic::transport::Server::builder()
++            .add_service(m::machine_server::MachineServer::new(Fake(memory.clone())))
++            .serve_with_incoming(TcpListenerStream::new(listener)),
++    );
++    std::fs::create_dir_all(home()).expect("a home for vx");
++    let undo = home().join("undo.json");
++    let undo = undo.to_str().expect("a path");
++
++    // One of two words differs: nothing is changed, and no undo is left.
++    let wrong = "0x100008:0000000000000001:0000000000000002";
++    let output = vx(&["m-1", SICK, wrong, "--undo", undo]).await;
++    assert_eq!(output.status.code(), Some(4), "{}", said(&output));
++    assert!(
++        said(&output).contains("nothing was changed"),
++        "{}",
++        said(&output)
++    );
++    assert!(holds(u64::MAX));
++    assert!(!std::path::Path::new(undo).exists());
++
++    let output = vx(&["m-1", SICK, "--undo", undo]).await;
++    assert!(output.status.success(), "{}", said(&output));
++    assert!(
++        said(&output).contains("held for 1.870 ms"),
++        "{}",
++        said(&output)
++    );
++    assert!(holds(0));
++
++    // The same order again finds the values there.
++    let output = vx(&["m-1", SICK]).await;
++    assert!(output.status.success(), "{}", said(&output));
++    assert!(said(&output).contains("already holds"), "{}", said(&output));
++
++    // An undo that is there is never written over, and is for its machine.
++    let output = vx(&["m-1", SICK, "--undo", undo]).await;
++    assert_eq!(output.status.code(), Some(2), "{}", said(&output));
++    let output = vx(&["m-2", "--words", undo]).await;
++    assert_eq!(output.status.code(), Some(2), "{}", said(&output));
++    assert!(holds(0));
++
++    let output = vx(&["m-1", "--words", undo]).await;
++    assert!(output.status.success(), "{}", said(&output));
++    assert!(holds(u64::MAX));
++
++    // An answer lost on the way: it may have been done, so the undo stays.
++    let lost = home().join("lost.json");
++    let lost = lost.to_str().expect("a path");
++    let output = vx(&["m-lost", SICK, "--undo", lost]).await;
++    assert_eq!(output.status.code(), Some(7), "{}", said(&output));
++    assert!(
++        said(&output).contains("may have been done or not"),
++        "{}",
++        said(&output)
++    );
++    assert!(std::path::Path::new(lost).exists());
++
++    // A value cut short is refused before anything is asked.
++    let output = vx(&["m-1", "0x100000:ffff:0"]).await;
++    assert_eq!(output.status.code(), Some(2), "{}", said(&output));
++    let _ = std::fs::remove_dir_all(home());
++}
+diff --git a/control/api/proto/virtax/control/machine.proto b/control/api/proto/virtax/control/machine.proto
+index c4bcde05d..f4894c8d2 100644
+--- a/control/api/proto/virtax/control/machine.proto
++++ b/control/api/proto/virtax/control/machine.proto
+@@ -28,6 +28,7 @@ service Machine {
+   rpc Names(NamesRequest) returns (virtax.cluster.Placed);
+   rpc Console(stream ConsoleRequest) returns (stream Chunk);
+   rpc Moving(MovingRequest) returns (stream MoveProgress);
++  rpc Heal(HealRequest) returns (HealAnswer);
+ }
+ 
+ message Chunk {
+@@ -220,3 +221,35 @@ message MoveProgress {
+   // move that is called off.
+   optional string why = 8;
+ }
++
++// Changes a few words of a running machine's memory: all of them, or none
++// when one does not hold what is expected.
++message HealRequest {
++  string machine = 1;
++  repeated HealWord words = 2;
++}
++
++// Eight bytes of the machine's memory, as the number its processor reads.
++message HealWord {
++  uint64 at = 1;
++  uint64 expect = 2;
++  uint64 write = 3;
++}
++
++message HealDiffering {
++  uint64 at = 1;
++  uint64 expect = 2;
++  uint64 found = 3;
++}
++
++message HealAnswer {
++  bool healed = 1;
++  // Not healed: each word that did not hold what was expected.
++  repeated HealDiffering differing = 2;
++  // Healed: the words that take it back, asked as a heal of their own.
++  repeated HealWord undo = 3;
++  // How long the machine was held, in microseconds.
++  uint64 held_us = 4;
++  // The machine's disks that cannot be reached: it stays paused for them.
++  repeated string lost = 5;
++}
+diff --git a/control/bin/src/channels_tests.rs b/control/bin/src/channels_tests.rs
+index 7931933d1..3da4d9a76 100644
+--- a/control/bin/src/channels_tests.rs
++++ b/control/bin/src/channels_tests.rs
+@@ -32,7 +32,8 @@ mod gone {
+     use crate::reach::proto::reach_client::ReachClient;
+     use crate::reach::proto::reach_server::{Reach, ReachServer};
+     use crate::reach::proto::{
+-        CallRequest, Chunk, ConsoleRequest, MoveProgress, ProgressRequest, RunsAnswer, RunsRequest,
++        CallRequest, Chunk, ConsoleRequest, HealAnswer, HealRequest, MoveProgress, ProgressRequest,
++        RunsAnswer, RunsRequest,
+     };
+     use virtax_program::testing::Relay;
+ 
+@@ -65,6 +66,13 @@ mod gone {
+         type CallStream = Stream<Chunk>;
+         type ProgressStream = Stream<MoveProgress>;
+ 
++        async fn heal(
++            &self,
++            _: tonic::Request<HealRequest>,
++        ) -> Result<tonic::Response<HealAnswer>, tonic::Status> {
++            Err(tonic::Status::unimplemented("no heal is asked here"))
++        }
++
+         async fn console(
+             &self,
+             _: tonic::Request<tonic::Streaming<ConsoleRequest>>,
+diff --git a/control/bin/src/given.rs b/control/bin/src/given.rs
+index 3ff72de78..2ae704de7 100644
+--- a/control/bin/src/given.rs
++++ b/control/bin/src/given.rs
+@@ -318,6 +318,16 @@ impl Given for machine::ResizeRequest {
+     }
+ }
+ 
++impl Given for machine::HealRequest {
++    fn given(&self) -> Result<(), Status> {
++        filled(&self.machine, &of("machine"))?;
++        match self.words.is_empty() {
++            true => Err(not_given(&of("words"))),
++            false => Ok(()),
++        }
++    }
++}
++
+ impl Given for machine::PlugRequest {
+     fn given(&self) -> Result<(), Status> {
+         filled(&self.machine, &of("machine"))?;
+diff --git a/control/bin/src/machine.rs b/control/bin/src/machine.rs
+index f9c97af05..b85f22436 100644
+--- a/control/bin/src/machine.rs
++++ b/control/bin/src/machine.rs
+@@ -12,10 +12,10 @@ use virtax_cluster::proto::{
+ use virtax_control_api::machine::machine_server::Machine as Service;
+ use virtax_control_api::machine::{
+     BackRequest, CaptureRequest, Chunk, ConsoleRequest, CreateRequest, EgressRequest, GetRequest,
+-    HibernateRequest, ListAnswer, ListRequest, MoveRequest, MovingRequest, NamesRequest,
+-    NotArriving, NotHeard, NotSettled, PauseRequest, PlugRequest, RemoveAnswer, RemoveRequest,
+-    ResizeRequest, ResumeRequest, StartRequest, StopRequest, UnplugRequest, UpdateRequest,
+-    WakeRequest, console_request,
++    HealAnswer, HealRequest, HibernateRequest, ListAnswer, ListRequest, MoveRequest, MovingRequest,
++    NamesRequest, NotArriving, NotHeard, NotSettled, PauseRequest, PlugRequest, RemoveAnswer,
++    RemoveRequest, ResizeRequest, ResumeRequest, StartRequest, StopRequest, UnplugRequest,
++    UpdateRequest, WakeRequest, console_request,
+ };
+ use virtax_machine::proto::{
+     Device, NoSuchMachine, NotOfTheNetwork, Point, Size, Start, device, start,
+@@ -920,6 +920,12 @@ impl Service for Api {
+         Ok(Response::new(Box::pin(self.ending(progress))))
+     }
+ 
++    async fn heal(&self, request: Request<HealRequest>) -> Result<Response<HealAnswer>, Status> {
++        let request = request.into_inner();
++        crate::given::Given::given(&request)?;
++        Api::heal(self, request).await.map(Response::new)
++    }
++
+     async fn console(
+         &self,
+         request: Request<Streaming<ConsoleRequest>>,
+diff --git a/control/bin/src/machine/back_tests.rs b/control/bin/src/machine/back_tests.rs
+index 37326f908..2ac080b40 100644
+--- a/control/bin/src/machine/back_tests.rs
++++ b/control/bin/src/machine/back_tests.rs
+@@ -6,7 +6,8 @@ use super::{Back, judged};
+ use crate::reach::proto::reach_client::ReachClient;
+ use crate::reach::proto::reach_server::{Reach, ReachServer};
+ use crate::reach::proto::{
+-    CallRequest, Chunk, ConsoleRequest, MoveProgress, ProgressRequest, RunsAnswer, RunsRequest,
++    CallRequest, Chunk, ConsoleRequest, HealAnswer, HealRequest, MoveProgress, ProgressRequest,
++    RunsAnswer, RunsRequest,
+ };
+ use crate::reach::{Heard, RUNS_PATIENCE, ask_runs, heard};
+ 
+@@ -93,6 +94,13 @@ impl Reach for Recording {
+     type CallStream = Nothing<Chunk>;
+     type ProgressStream = Nothing<MoveProgress>;
+ 
++    async fn heal(
++        &self,
++        _: tonic::Request<HealRequest>,
++    ) -> Result<tonic::Response<HealAnswer>, tonic::Status> {
++        Err(tonic::Status::unimplemented("no heal is asked here"))
++    }
++
+     async fn console(
+         &self,
+         _: tonic::Request<tonic::Streaming<ConsoleRequest>>,
+diff --git a/control/bin/src/reach.rs b/control/bin/src/reach.rs
+index e3ee6cbd9..a970a6278 100644
+--- a/control/bin/src/reach.rs
++++ b/control/bin/src/reach.rs
+@@ -37,6 +37,10 @@ use proto::reach_client::ReachClient;
+ /// so that a worker that answers is never taken as silent.
+ pub(crate) const RUNS_PATIENCE: std::time::Duration = std::time::Duration::from_secs(5);
+ 
++/// How long a worker may take to answer a heal. A heal takes milliseconds:
++/// past this, nobody can say whether it was done.
++const HEAL_PATIENCE: std::time::Duration = std::time::Duration::from_secs(30);
++
+ /// What the worker a machine moved to said when asked whether it runs it.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub(crate) enum Heard {
+@@ -472,6 +476,76 @@ impl Api {
+         A::decode(answer.as_slice()).map_err(|error| Status::internal(error.to_string()))
+     }
+ 
++    /// Changes words of a running machine's memory, through its worker. A
++    /// machine under way to another worker is not healed: which of the two
++    /// memories it runs on next is not settled yet.
++    pub async fn heal(
++        &self,
++        asked: virtax_control_api::machine::HealRequest,
++    ) -> Result<virtax_control_api::machine::HealAnswer, Status> {
++        use virtax_control_api::machine::{HealAnswer, HealDiffering, HealWord};
++        let machine = asked.machine.as_str();
++        // Says no such machine, and wrong phase of one that does not run.
++        self.reach(machine, false)?;
++        let state = self.state();
++        let placed = state
++            .table::<virtax_cluster::state::Machines>()
++            .get(&asked.machine)
++            .ok_or_else(|| no_such_machine(machine))?;
++        if placed.moving.is_some() || placed.arriving.is_some() {
++            return Err(Status::failed_precondition(
++                "the machine is moving to another worker: heal it once it has settled",
++            ));
++        }
++        let (mut reach, at) = self.worker_of(machine, placed.on.as_ref())?;
++        let words = asked
++            .words
++            .iter()
++            .map(|word| proto::HealWord {
++                at: word.at,
++                expect: word.expect,
++                write: word.write,
++            })
++            .collect();
++        let request = proto::HealRequest {
++            machine: machine.to_owned(),
++            words,
++        };
++        let answer = tokio::time::timeout(HEAL_PATIENCE, reach.heal(request))
++            .await
++            .map_err(|_| unreachable(machine))?
++            .map_err(|status| {
++                if lost(&status) {
++                    self.workers.forget(&at);
++                }
++                translated(status, machine)
++            })?
++            .into_inner();
++        Ok(HealAnswer {
++            healed: answer.healed,
++            differing: answer
++                .differing
++                .into_iter()
++                .map(|one| HealDiffering {
++                    at: one.at,
++                    expect: one.expect,
++                    found: one.found,
++                })
++                .collect(),
++            undo: answer
++                .undo
++                .into_iter()
++                .map(|word| HealWord {
++                    at: word.at,
++                    expect: word.expect,
++                    write: word.write,
++                })
++                .collect(),
++            held_us: answer.held_us,
++            lost: answer.lost,
++        })
++    }
++
+     pub async fn serial(&self, machine: &str, typed: Pieces) -> Result<Pieces, Status> {
+         let (mut reach, at) = self.reach(machine, false)?;
+         let (send, receive) = mpsc::channel(16);
+diff --git a/control/bin/tests/inside_ends.rs b/control/bin/tests/inside_ends.rs
+index 40693189e..46788347b 100644
+--- a/control/bin/tests/inside_ends.rs
++++ b/control/bin/tests/inside_ends.rs
+@@ -71,6 +71,13 @@ impl Reach for FarEnd {
+     type CallStream = Pieces;
+     type ProgressStream = Pin<Box<dyn Stream<Item = Result<worker::MoveProgress, Status>> + Send>>;
+ 
++    async fn heal(
++        &self,
++        _: tonic::Request<worker::HealRequest>,
++    ) -> Result<tonic::Response<worker::HealAnswer>, tonic::Status> {
++        Err(tonic::Status::unimplemented("no heal is asked here"))
++    }
++
+     async fn runs(
+         &self,
+         _request: Request<worker::RunsRequest>,
+diff --git a/control/bin/tests/not_given.rs b/control/bin/tests/not_given.rs
+index cb2475719..b60005909 100644
+--- a/control/bin/tests/not_given.rs
++++ b/control/bin/tests/not_given.rs
+@@ -444,6 +444,14 @@ async fn machine_requests_name_what_they_leave_out() {
+     case!("machine", m.capture(machine::CaptureRequest::default()));
+     case!("machine", m.back(machine::BackRequest::default()));
+     case!("machine", m.moving(machine::MovingRequest::default()));
++    case!("machine", m.heal(machine::HealRequest::default()));
++    case!(
++        "words",
++        m.heal(machine::HealRequest {
++            machine: "m".into(),
++            ..Default::default()
++        })
++    );
+     case!("machine", m.r#move(machine::MoveRequest::default()));
+     case!(
+         "to",
+diff --git a/control/bin/tests/reach.rs b/control/bin/tests/reach.rs
+index 3dc2aac1a..36411277f 100644
+--- a/control/bin/tests/reach.rs
++++ b/control/bin/tests/reach.rs
+@@ -160,6 +160,47 @@ impl Reach for Fake {
+         ))
+     }
+ 
++    /// Holds 7 in the word at 1 MiB, whatever is asked.
++    async fn heal(
++        &self,
++        request: Request<worker::HealRequest>,
++    ) -> Result<Response<worker::HealAnswer>, Status> {
++        let asked = request.into_inner().words;
++        let differing: Vec<_> = asked
++            .iter()
++            .filter(|word| word.expect != 7)
++            .map(|word| worker::HealDiffering {
++                at: word.at,
++                expect: word.expect,
++                found: 7,
++            })
++            .collect();
++        if asked.iter().any(|word| word.at % 8 != 0) {
++            return Err(Status::invalid_argument("nothing was changed: misaligned"));
++        }
++        Ok(Response::new(if differing.is_empty() {
++            worker::HealAnswer {
++                healed: true,
++                undo: asked
++                    .iter()
++                    .map(|word| worker::HealWord {
++                        at: word.at,
++                        expect: word.write,
++                        write: word.expect,
++                    })
++                    .collect(),
++                held_us: 1900,
++                lost: vec!["boot".to_owned()],
++                ..Default::default()
++            }
++        } else {
++            worker::HealAnswer {
++                differing,
++                ..Default::default()
++            }
++        }))
++    }
++
+     async fn console(
+         &self,
+         request: Request<Streaming<ConsoleRequest>>,
+@@ -493,6 +534,51 @@ async fn files_and_the_console_reach_a_machine_through_its_worker() {
+         let echoed = written.next().await.unwrap().unwrap();
+         assert_eq!(echoed.bytes, b"echo");
+ 
++        let word = |at, expect, write| machine::HealWord { at, expect, write };
++        let heal = |machine: &str, word| machine::HealRequest {
++            machine: machine.to_owned(),
++            words: vec![word],
++        };
++        let healed = machines
++            .heal(heal(&placed.id, word(1 << 20, 7, u64::MAX)))
++            .await
++            .unwrap()
++            .into_inner();
++        assert_eq!(
++            healed,
++            machine::HealAnswer {
++                healed: true,
++                undo: vec![word(1 << 20, u64::MAX, 7)],
++                held_us: 1900,
++                lost: vec!["boot".to_owned()],
++                ..Default::default()
++            }
++        );
++        let other = machines
++            .heal(heal(&placed.id, word(1 << 20, 8, 9)))
++            .await
++            .unwrap()
++            .into_inner();
++        assert!(!other.healed);
++        assert_eq!(
++            other.differing,
++            [machine::HealDiffering {
++                at: 1 << 20,
++                expect: 8,
++                found: 7
++            }]
++        );
++        let misaligned = machines
++            .heal(heal(&placed.id, word(4, 7, 9)))
++            .await
++            .unwrap_err();
++        assert_eq!(misaligned.code(), Code::InvalidArgument, "{misaligned:?}");
++        let nobody = machines
++            .heal(heal("mch_nobody", word(1 << 20, 7, 9)))
++            .await
++            .unwrap_err();
++        assert_eq!(nobody.code(), Code::NotFound, "{nobody:?}");
++
+         let still = machines
+             .moving(machine::MovingRequest {
+                 machine: placed.id.clone(),
+diff --git a/worker/bin/proto/virtax/worker/reach.proto b/worker/bin/proto/virtax/worker/reach.proto
+index 3cd8c21ae..5828cd327 100644
+--- a/worker/bin/proto/virtax/worker/reach.proto
++++ b/worker/bin/proto/virtax/worker/reach.proto
+@@ -9,6 +9,7 @@ service Reach {
+   // Whether this worker runs a machine: asked by a control node before it
+   // brings back a machine moved here.
+   rpc Runs(RunsRequest) returns (RunsAnswer);
++  rpc Heal(HealRequest) returns (HealAnswer);
+ }
+ 
+ message Chunk {
+@@ -90,3 +91,35 @@ message RunsAnswer {
+   // The position of the view the answer came from.
+   optional uint64 view = 2;
+ }
++
++// Changes a few words of a running machine's memory: all of them, or none
++// when one does not hold what is expected.
++message HealRequest {
++  string machine = 1;
++  repeated HealWord words = 2;
++}
++
++// Eight bytes of the machine's memory, as the number its processor reads.
++message HealWord {
++  uint64 at = 1;
++  uint64 expect = 2;
++  uint64 write = 3;
++}
++
++message HealDiffering {
++  uint64 at = 1;
++  uint64 expect = 2;
++  uint64 found = 3;
++}
++
++message HealAnswer {
++  bool healed = 1;
++  // Not healed: each word that did not hold what was expected.
++  repeated HealDiffering differing = 2;
++  // Healed: the words that take it back, asked as a heal of their own.
++  repeated HealWord undo = 3;
++  // How long the machine was held, in microseconds.
++  uint64 held_us = 4;
++  // The machine's disks that cannot be reached: it stays paused for them.
++  repeated string lost = 5;
++}
+diff --git a/worker/bin/src/reach.rs b/worker/bin/src/reach.rs
+index dc8d8423f..bc8f48a12 100644
+--- a/worker/bin/src/reach.rs
++++ b/worker/bin/src/reach.rs
+@@ -9,8 +9,8 @@ use virtax_vmm as vmm;
+ use crate::names::MachineId;
+ use crate::proto::reach_server::{Reach, ReachServer};
+ use crate::proto::{
+-    CallRequest, CallStart, Chunk, ConsoleRequest, ConsoleStart, MoveProgress, NotMoving,
+-    ProgressRequest, call_request, console_request,
++    CallRequest, CallStart, Chunk, ConsoleRequest, ConsoleStart, HealAnswer, HealDiffering,
++    HealRequest, HealWord, MoveProgress, NotMoving, ProgressRequest, call_request, console_request,
+ };
+ use crate::work::Sockets;
+ 
+@@ -219,6 +219,33 @@ impl Reach for Reached {
+         )))
+     }
+ 
++    async fn heal(&self, request: Request<HealRequest>) -> Result<Response<HealAnswer>, Status> {
++        let HealRequest { machine, words } = request.into_inner();
++        let asked = vmm::HealRequest {
++            words: words
++                .into_iter()
++                .map(|HealWord { at, expect, write }| vmm::HealWord { at, expect, write })
++                .collect(),
++        };
++        let mut orders = crate::vmm::orders(&self.socket(&machine).await?);
++        let answer = orders.heal(asked).await?.into_inner();
++        Ok(Response::new(HealAnswer {
++            healed: answer.healed,
++            differing: answer
++                .differing
++                .into_iter()
++                .map(|vmm::HealDiffering { at, expect, found }| HealDiffering { at, expect, found })
++                .collect(),
++            undo: answer
++                .undo
++                .into_iter()
++                .map(|vmm::HealWord { at, expect, write }| HealWord { at, expect, write })
++                .collect(),
++            held_us: answer.held_us,
++            lost: answer.lost,
++        }))
++    }
++
+     async fn console(
+         &self,
+         request: Request<Streaming<ConsoleRequest>>,
+diff --git a/worker/vmm/src/orders/heal.rs b/worker/vmm/src/orders/heal.rs
+index 9501fdd26..4c9ab173e 100755
+--- a/worker/vmm/src/orders/heal.rs
++++ b/worker/vmm/src/orders/heal.rs
+@@ -106,7 +106,7 @@ fn answered(
+     words: &[Word],
+ ) -> Result<proto::HealAnswer, Status> {
+     let changed =
+-        changed.map_err(|error| Status::unavailable(format!("nothing was changed: {error:#}")))?;
++        changed.map_err(|error| Status::internal(format!("nothing was changed: {error:#}")))?;
+     match changed {
+         Ok(()) => Ok(proto::HealAnswer {
+             healed: true,
+diff --git a/worker/vmm/src/orders/heal_tests.rs b/worker/vmm/src/orders/heal_tests.rs
+index df91a9777..6275c2982 100644
+--- a/worker/vmm/src/orders/heal_tests.rs
++++ b/worker/vmm/src/orders/heal_tests.rs
+@@ -150,7 +150,7 @@ fn what_could_not_be_tried_is_a_failure_that_says_nothing_changed() {
+     let outside = answered(Ok(Err(Refused::Outside(AT))), &words()).expect_err("refused");
+     assert_eq!(outside.code(), Code::InvalidArgument);
+     let unquiet = answered(Err(anyhow::anyhow!("no quiet")), &words()).expect_err("refused");
+-    assert_eq!(unquiet.code(), Code::Unavailable);
++    assert_eq!(unquiet.code(), Code::Internal);
+     for status in [outside, unquiet] {
+         assert!(
+             status.message().starts_with("nothing was changed"),
