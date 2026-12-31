@@ -1,0 +1,358 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Splinter <splinter@localhost>
+Date: Thu, 31 Dec 2026 01:33:18 -0500
+Subject: [PATCH 2/3] Heal: change a few words of a machine's memory, all or
+ none
+
+Compares every word with the value it is expected to hold, then writes
+them all; any difference or unsound address leaves the memory as it was.
+---
+ worker/vmm/src/vm/heal.rs       | 118 +++++++++++++++++++
+ worker/vmm/src/vm/heal_tests.rs | 200 ++++++++++++++++++++++++++++++++
+ worker/vmm/src/vm/mod.rs        |   1 +
+ 3 files changed, 319 insertions(+)
+ create mode 100755 worker/vmm/src/vm/heal.rs
+ create mode 100755 worker/vmm/src/vm/heal_tests.rs
+
+diff --git a/worker/vmm/src/vm/heal.rs b/worker/vmm/src/vm/heal.rs
+new file mode 100755
+index 000000000..b6e9d817d
+--- /dev/null
++++ b/worker/vmm/src/vm/heal.rs
+@@ -0,0 +1,118 @@
++//! Changes a few words of a machine's memory, all of them or none: each word
++//! is changed only from the value it is said to have now. It reads and writes
++//! the memory and nothing else. The caller holds the machine paused, so that
++//! no processor changes a word between the look and the write.
++
++use std::collections::BTreeSet;
++use std::sync::atomic::Ordering;
++
++use vm_memory::{Bytes, GuestAddress, GuestMemoryMmap};
++
++/// The most words one heal changes: a heal is a few words, not a restore.
++pub const MOST: usize = 64;
++
++/// Nothing below this is changed: a machine's first MiB holds what it was
++/// booted with and what the monitor itself tells it.
++pub const LOWEST: u64 = 1 << 20;
++
++const WORD: u64 = size_of::<u64>() as u64;
++
++/// One word to change. The values are numbers, as the machine's own
++/// processor reads them from its memory.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct Word {
++    pub at: u64,
++    pub expect: u64,
++    pub write: u64,
++}
++
++/// A word that does not hold what it was said to.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct Differing {
++    pub at: u64,
++    pub expect: u64,
++    pub found: u64,
++}
++
++/// Why nothing was changed.
++#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
++pub enum Refused {
++    #[error("no word is given")]
++    Empty,
++    #[error("{0} words are given, and one heal changes at most {MOST}")]
++    TooMany(usize),
++    #[error("the address {0:#x} is not a multiple of {WORD}")]
++    Misaligned(u64),
++    #[error("the address {0:#x} is in the machine's first MiB")]
++    TooLow(u64),
++    #[error("the address {0:#x} is given twice")]
++    Twice(u64),
++    #[error("the address {0:#x} is not in the machine's memory")]
++    Outside(u64),
++    #[error("{} of the words do not hold what was expected", .0.len())]
++    Differ(Vec<Differing>),
++}
++
++/// Writes every word, if every one holds what it is expected to. A refusal
++/// leaves the memory as it was.
++pub fn heal(memory: &GuestMemoryMmap, words: &[Word]) -> Result<(), Refused> {
++    sound(words)?;
++    let mut differing = Vec::new();
++    for word in words {
++        let found: u64 = memory
++            .load(GuestAddress(word.at), Ordering::Acquire)
++            .map_err(|_| Refused::Outside(word.at))?;
++        if found != word.expect {
++            differing.push(Differing {
++                at: word.at,
++                expect: word.expect,
++                found,
++            });
++        }
++    }
++    if !differing.is_empty() {
++        return Err(Refused::Differ(differing));
++    }
++    for (done, word) in words.iter().enumerate() {
++        if store(memory, word.at, word.write).is_err() {
++            // Each address was read just now, so this is not expected. The
++            // words already written are put back all the same.
++            for before in &words[..done] {
++                let _ = store(memory, before.at, before.expect);
++            }
++            return Err(Refused::Outside(word.at));
++        }
++    }
++    Ok(())
++}
++
++fn store(memory: &GuestMemoryMmap, at: u64, value: u64) -> Result<(), vm_memory::GuestMemoryError> {
++    memory.store(value, GuestAddress(at), Ordering::Release)
++}
++
++/// What can be said of the words without a look at the memory.
++fn sound(words: &[Word]) -> Result<(), Refused> {
++    if words.is_empty() {
++        return Err(Refused::Empty);
++    }
++    if words.len() > MOST {
++        return Err(Refused::TooMany(words.len()));
++    }
++    let mut seen = BTreeSet::new();
++    for word in words {
++        if !word.at.is_multiple_of(WORD) {
++            return Err(Refused::Misaligned(word.at));
++        }
++        if word.at < LOWEST {
++            return Err(Refused::TooLow(word.at));
++        }
++        if !seen.insert(word.at) {
++            return Err(Refused::Twice(word.at));
++        }
++    }
++    Ok(())
++}
++
++#[cfg(test)]
++#[path = "heal_tests.rs"]
++mod tests;
+diff --git a/worker/vmm/src/vm/heal_tests.rs b/worker/vmm/src/vm/heal_tests.rs
+new file mode 100755
+index 000000000..57b53ac23
+--- /dev/null
++++ b/worker/vmm/src/vm/heal_tests.rs
+@@ -0,0 +1,200 @@
++use super::*;
++
++const MIB: u64 = 1 << 20;
++const SIZE: u64 = 4 * MIB;
++/// A second piece of memory, after a hole.
++const HIGH: u64 = 16 * MIB;
++const STUCK: u64 = u64::MAX;
++
++/// Two pieces of memory in which every word holds its own address, so that a
++/// write to a wrong place shows.
++fn memory() -> GuestMemoryMmap {
++    let memory = GuestMemoryMmap::from_ranges(&[
++        (GuestAddress(0), SIZE as usize),
++        (GuestAddress(HIGH), MIB as usize),
++    ])
++    .unwrap();
++    for (from, size) in [(0, SIZE), (HIGH, MIB)] {
++        let bytes: Vec<u8> = (from..from + size)
++            .step_by(8)
++            .flat_map(u64::to_le_bytes)
++            .collect();
++        memory.write_slice(&bytes, GuestAddress(from)).unwrap();
++    }
++    memory
++}
++
++fn all(memory: &GuestMemoryMmap) -> Vec<u8> {
++    let mut low = vec![0; SIZE as usize];
++    let mut high = vec![0; MIB as usize];
++    memory.read_slice(&mut low, GuestAddress(0)).unwrap();
++    memory.read_slice(&mut high, GuestAddress(HIGH)).unwrap();
++    low.extend(high);
++    low
++}
++
++fn word(at: u64) -> Word {
++    Word {
++        at,
++        expect: at,
++        write: !at,
++    }
++}
++
++/// The words are refused as `why`, and no byte of the memory changed.
++fn refused(words: &[Word], why: Refused) {
++    let memory = memory();
++    let before = all(&memory);
++    assert_eq!(heal(&memory, words), Err(why));
++    assert!(all(&memory) == before, "a refusal changed the memory");
++}
++
++#[test]
++fn a_stuck_counter_is_put_right_and_nothing_else_changes() {
++    let memory = memory();
++    let at = 2 * MIB + 0x720;
++    memory
++        .write_slice(&STUCK.to_le_bytes(), GuestAddress(at))
++        .unwrap();
++    let mut wanted = all(&memory);
++    wanted[at as usize..at as usize + 8].fill(0);
++    let words = [Word {
++        at,
++        expect: STUCK,
++        write: 0,
++    }];
++    assert_eq!(heal(&memory, &words), Ok(()));
++    assert!(all(&memory) == wanted);
++}
++
++#[test]
++fn a_value_is_a_number_with_its_lowest_byte_first_in_memory() {
++    let memory = memory();
++    let words = [Word {
++        at: MIB,
++        expect: MIB,
++        write: 0x0123_4567_89ab_cdef,
++    }];
++    heal(&memory, &words).unwrap();
++    let mut bytes = [0; 8];
++    memory.read_slice(&mut bytes, GuestAddress(MIB)).unwrap();
++    assert_eq!(bytes, [0xef, 0xcd, 0xab, 0x89, 0x67, 0x45, 0x23, 0x01]);
++}
++
++#[test]
++fn several_words_in_both_pieces_change_together() {
++    let memory = memory();
++    // The first and last words that may change, two neighbours, and the
++    // first and last of the second piece.
++    let places = [LOWEST, 2 * MIB, 2 * MIB + 8, SIZE - 8, HIGH, HIGH + MIB - 8];
++    let mut wanted = all(&memory);
++    for at in places {
++        let place = if at < HIGH { at } else { at - HIGH + SIZE } as usize;
++        wanted[place..place + 8].copy_from_slice(&(!at).to_le_bytes());
++    }
++    assert_eq!(heal(&memory, &places.map(word)), Ok(()));
++    assert!(all(&memory) == wanted);
++}
++
++#[test]
++fn one_word_that_differs_stops_them_all_wherever_it_stands() {
++    for wrong in 0..3 {
++        let mut words = [MIB, 2 * MIB, HIGH].map(word);
++        words[wrong].expect ^= 1;
++        let Word { at, expect, .. } = words[wrong];
++        refused(
++            &words,
++            Refused::Differ(vec![Differing {
++                at,
++                expect,
++                found: at,
++            }]),
++        );
++    }
++}
++
++#[test]
++fn every_word_that_differs_is_named() {
++    let mut words = [MIB, 2 * MIB, HIGH].map(word);
++    words[0].expect = 7;
++    words[2].expect = 9;
++    let differing = [(MIB, 7), (HIGH, 9)].map(|(at, expect)| Differing {
++        at,
++        expect,
++        found: at,
++    });
++    refused(&words, Refused::Differ(differing.to_vec()));
++}
++
++#[test]
++fn the_same_heal_a_second_time_is_refused() {
++    let memory = memory();
++    let words = [word(MIB)];
++    assert_eq!(heal(&memory, &words), Ok(()));
++    let healed = all(&memory);
++    assert!(matches!(heal(&memory, &words), Err(Refused::Differ(_))));
++    assert!(all(&memory) == healed);
++}
++
++#[test]
++fn the_values_swapped_take_a_heal_back() {
++    let memory = memory();
++    let before = all(&memory);
++    let words = [MIB, HIGH].map(word);
++    heal(&memory, &words).unwrap();
++    assert!(all(&memory) != before);
++    let back = words.map(|Word { at, expect, write }| Word {
++        at,
++        expect: write,
++        write: expect,
++    });
++    assert_eq!(heal(&memory, &back), Ok(()));
++    assert!(all(&memory) == before);
++}
++
++#[test]
++fn no_words_are_refused() {
++    refused(&[], Refused::Empty);
++}
++
++#[test]
++fn as_many_words_as_allowed_change_and_one_more_is_refused() {
++    let words: Vec<Word> = (0..=MOST as u64).map(|n| word(MIB + 8 * n)).collect();
++    assert_eq!(heal(&memory(), &words[..MOST]), Ok(()));
++    refused(&words, Refused::TooMany(MOST + 1));
++}
++
++#[test]
++fn an_address_between_words_is_refused() {
++    for off in 1..8 {
++        refused(
++            &[word(MIB), word(2 * MIB + off)],
++            Refused::Misaligned(2 * MIB + off),
++        );
++    }
++}
++
++#[test]
++fn the_first_mib_is_left_alone() {
++    for at in [0, 8, LOWEST - 8] {
++        refused(&[word(MIB), word(at)], Refused::TooLow(at));
++    }
++}
++
++#[test]
++fn an_address_outside_the_memory_is_refused() {
++    // The end, the hole on both its sides, past the second piece, and the
++    // last word there can be.
++    for at in [SIZE, HIGH - 8, HIGH + MIB, u64::MAX - 7] {
++        refused(&[word(MIB), word(at)], Refused::Outside(at));
++    }
++}
++
++#[test]
++fn an_address_given_twice_is_refused() {
++    let again = Word {
++        write: 1,
++        ..word(MIB)
++    };
++    refused(&[word(MIB), word(HIGH), again], Refused::Twice(MIB));
++}
+diff --git a/worker/vmm/src/vm/mod.rs b/worker/vmm/src/vm/mod.rs
+index f79310af9..56d4bac9b 100644
+--- a/worker/vmm/src/vm/mod.rs
++++ b/worker/vmm/src/vm/mod.rs
+@@ -1,6 +1,7 @@
+ pub mod arch;
+ pub mod bus;
+ pub mod comeback;
++pub mod heal;
+ pub mod hotplug;
+ pub mod interrupts;
+ pub mod memory;
