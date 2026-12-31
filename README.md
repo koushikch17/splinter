@@ -20,7 +20,8 @@ This repairs the machine's state. It does not fix the bug that caused it.
 | `vx machine heal`, from the command to the running machine | Works, tested on a real virtax |
 | Envoy issue 50320 on virtax | Found by a search, checked both ways, healed while it runs |
 | Envoy issue 50320 in QEMU | Found and checked both ways |
-| Practice run on a copy before the heal, one command for all steps | Not done yet |
+| Practice on a fresh copy before the heal, and a new try when the machine changed | Works |
+| One command for all steps | Not done yet |
 
 ## Files
 
@@ -52,19 +53,19 @@ sudo -E env PATH=$PATH python3 mixed/test_mixed.py
 Envoy 1.40.0 stands in front of Redis and lets in at most 50 connections. A connection that comes while that limit is switched off is not counted, but is taken off the count when it closes. The count goes below zero, which reads as the largest number there is, and Envoy lets nobody in any more. Both programs still run.
 
 ```bash
-sudo -E env PATH=$PATH python3 envoy/test_envoy.py     # about 7 minutes
+sudo -E env PATH=$PATH python3 envoy/test_envoy.py     # about 8 minutes
 ```
 
 The test captures one machine while it is healthy and again once it is sick. The search gets those two points and a health check, and is not told what the bug is. Result on our server ([log](envoy/results/found-and-healed.txt)):
 
 | Step | Result |
 |---|---|
-| Memory that differs | 1221 pages, 163295 words |
-| Search | 364 machines, one word found: `ffffffffffffffff` in the sick machine, `1` in the healthy one |
+| Memory that differs | 1226 pages, 169157 words |
+| Search | 361 machines, one word found: `ffffffffffffffff` in the sick machine, `1` in the healthy one |
 | The healthy value in the sick machine | cured 8 of 8 |
 | The sick value in the healthy machine | broken 8 of 8 |
 | One other word in the sick machine | cured 0 of 8 |
-| `vx machine heal` on the running machine | serves again, held for 1.6 ms |
+| [Safe heal](#practise-first) of the running machine | the bug came again during the first practice and moved the count from -1 to -3, so nothing was written. The second try healed it, held for 1.2 ms |
 | The client connected since before the bug | still connected, and `1` is right: it is the one client |
 | Redis | 20 of 20 values stored after the healthy point are there, no program was restarted |
 
@@ -141,6 +142,28 @@ Result on our server ([log](heal/results/running-machine.txt)):
 - An order with one wrong value, a bad address or more than 64 words changed nothing.
 - A point captured after the heal holds the healed value, and a machine started from it runs healed.
 - With the storage server stopped, the heal was done, the lost disk was named and the machine stayed paused. When storage came back, virtax let it run again.
+
+### Practise first
+
+`heal/safe_heal.py` heals a machine only after the same heal has cured a fresh copy of it:
+
+```bash
+sudo -E env PATH=$PATH python3 heal/safe_heal.py MACHINE --words order.json --health envoy/health_envoy.py
+```
+
+1. It captures the machine as it is now and starts a copy. The copy must be sick.
+2. It heals the copy with `vx machine heal`. The copy must become healthy, and still be healthy 3 seconds later.
+3. It heals the machine. If a word has changed since step 1, nothing is written, and it begins again with a new copy, 3 times at most.
+4. If the machine is not healthy then, the heal is taken back.
+
+`heal/test_safe_heal.py` tests this in about a minute ([log](heal/results/safe-heal.txt)): a wrong cure never reaches the machine, a word that changes once is healed on the second try, and one that always changes is left alone.
+
+Known limits:
+
+- The copy has no network unless you give it one with `--net`, so that it cannot reach anybody. A bug that needs the network may not show in it.
+- When a word has changed since the search, the value written is still the one the search found. The practice shows that it cures. It does not show that it is the exact value the program would have had.
+- If the program was restarted since the search, its memory is elsewhere. The practice then fails and the machine is left alone: search again.
+- The copy is watched for seconds, not for hours.
 
 A machine that is moving to another server is refused. That case, and clusters of more than one server, are not tested.
 
