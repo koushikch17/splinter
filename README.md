@@ -17,7 +17,7 @@ This repairs the machine's state. It does not fix the bug that caused it.
 |---|---|
 | Mixed machines on virtax | Works, tested on a real virtax |
 | Compare-and-write in memory | Written, unit tests pass |
-| `Heal` order in the virtax monitor | Written, unit tests pass. **Not tested on a running machine yet** |
+| `Heal` order in the virtax monitor | Works, tested on a running machine |
 | Envoy issue 50320 in QEMU | Found and checked both ways |
 | Search on virtax, healing from a command | Not done yet |
 
@@ -29,6 +29,7 @@ This repairs the machine's state. It does not fix the bug that caused it.
 | `virtax/patches/` | Our changes to virtax, in order, each with its tests |
 | `setup/` | Builds virtax with the changes and installs it on one server |
 | `mixed/` | Starts mixed machines, and tests them |
+| `heal/` | Tests the `Heal` order on a running machine |
 | `qemu/` | The same questions answered with QEMU, and its results |
 
 ## Run it
@@ -64,6 +65,24 @@ Known limits:
 
 - Putting in every page that differs is not a safe check. With one pair of points the machine ran 4 of 4 times, with another it hung 4 of 4 times. The processors and devices still have the state of the other point, which may be why.
 - A single wrong word can leave a machine that never answers. Such a machine counts as void, not as sick.
+
+## Heal
+
+`Heal` is a new order of the virtax monitor. It takes up to 64 words, each with the value it should hold now and the value to write. The monitor pauses the machine, compares every word, and writes all of them or none. Then the machine goes on. The answer names the words that differed, or gives the words that undo the heal.
+
+`heal/test_heal.py` sends it to a running machine that writes to its disk all the time. It needs `protobuf-compiler`, `python3-protobuf` and `python3-grpcio`:
+
+```bash
+sudo -E env PATH=$PATH python3 heal/test_heal.py
+```
+
+Result on our server ([log](heal/results/running-machine.txt)):
+
+- The sick machine was healed while it ran, made sick again with the undo, and healed again.
+- 200 heals in a row held the machine for 1.9 ms each at the median and 3.9 ms at the longest.
+- No restart, no missed count, and every check of the disk was good.
+- An order with one wrong value, a bad address or more than 64 words changed nothing.
+- With the storage server stopped, the heal was done, the lost disk was named and the machine stayed paused. When storage came back, virtax let it run again.
 
 ## Licenses
 
