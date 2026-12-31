@@ -1,0 +1,7 @@
+SPLIT 5 pages, 363 words: 83 trials, 41.2s, {'CRASH:app': 46, 'CURED': 1, 'SICK': 36}; curing words ['0x1b8d2720']; words that crash alone 7
+  FOUND physical 0x1b8d2720 class anon sick ffffffffffffffff healthy 0000000000000000
+every one of 363 words alone: {'CRASH:app': 9, 'CURED': 1, 'SICK': 353}, 158.7s, curing ['0x1b8d2720']
+  FOUND physical 0x1b8d2720 class anon sick ffffffffffffffff healthy 0000000000000000
+cure x8 {'CURED': 8} | reverse (sick word into healthy) x8 {'SICK': 8}
+random other words into sick x8 {'SICK': 8} | same words into healthy x8 {'CURED': 8}
+all 30 OTHER differing words of the same page into sick x4 {'CRASH:app': 4}

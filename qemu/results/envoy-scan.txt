@@ -1,0 +1,17 @@
+('SICK', 'x=$(px chk 11001 3); echo ALIVE $(pidof envoy redis-server | wc -w) $x\r\nALIVE 2 RESULT 0/3')
+SINGLES: 382 trials, 259.9s, {'CRASH:app': 5, 'CRASH:hang': 1, 'CRASH:kernel': 33, 'SICK': 343}; curing pages []
+    anon {'SICK': 152, 'CRASH:kernel': 1, 'CRASH:app': 5}
+    slab {'SICK': 88, 'CRASH:kernel': 8}
+    other {'CRASH:kernel': 20, 'SICK': 49, 'CRASH:hang': 1}
+    kernel-image {'SICK': 21}
+    free-pcp? {'SICK': 17}
+    free {'SICK': 11}
+    free-pcp?->slab {'SICK': 2}
+    free->anon {'SICK': 2}
+    pagetable {'CRASH:kernel': 1}
+    slab->free-pcp? {'CRASH:kernel': 1}
+    free->slab {'SICK': 1}
+    anon->free {'CRASH:kernel': 1}
+    anon->free-pcp? {'CRASH:kernel': 1}
+crash pages 39 words in them 3593 app-death pages [('0x1b8b5000', 44), ('0x1b8bc000', 151), ('0x1b8d1000', 93), ('0x1b8d2000', 31), ('0x1b8f1000', 44)]
+INFECT singles {'CRASH:app': 22, 'CRASH:hang': 1, 'CRASH:kernel': 38, 'CURED': 319, 'CURED+oops': 1, 'SICK': 1} 308.7 s; sickening [('0x4258000', 'anon', 12), ('0x4285000', 'anon', 9), ('0x1b880000', 'anon', 19), ('0x1b881000', 'anon', 1), ('0x1b88e000', 'anon', 131), ('0x1b893000', 'anon', 142), ('0x1b894000', 'anon', 10), ('0x1b8a5000', 'anon', 300), ('0x1b8b4000', 'anon', 20), ('0x1b8b5000', 'anon', 44), ('0x1b8bb000', 'anon', 75), ('0x1b8bc000', 'anon', 151), ('0x1b8cf000', 'anon', 38), ('0x1b8d1000', 'anon', 93), ('0x1b8d2000', 'anon', 31), ('0x1b8d9000', 'anon', 4), ('0x1b8e3000', 'anon', 20), ('0x1b8f7000', 'anon', 38), ('0x1b8f8000', 'anon', 28), ('0x1b901000', 'anon', 12), ('0x1b993000', 'anon', 46), ('0x1bedd000', 'anon', 10), ('0x1bfd1000', 'anon', 8)]
