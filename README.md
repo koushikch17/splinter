@@ -11,3 +11,60 @@ Splinter finds the few bytes in memory that keep a machine broken, checks them b
 
 This repairs the machine's state. It does not fix the bug that caused it.
 
+## What works now
+
+| Part | State |
+|---|---|
+| Mixed machines on virtax | Works, tested on a real virtax |
+| Compare-and-write in memory | Written, unit tests pass |
+| `Heal` order in the virtax monitor | Written, unit tests pass. **Not tested on a running machine yet** |
+| Envoy issue 50320 in QEMU | Found and checked both ways |
+| Search on virtax, healing from a command | Not done yet |
+
+## Files
+
+| Path | What |
+|---|---|
+| `virtax/COMMIT` | The virtax commit our changes go on |
+| `virtax/patches/` | Our changes to virtax, in order, each with its tests |
+| `setup/` | Builds virtax with the changes and installs it on one server |
+| `mixed/` | Starts mixed machines, and tests them |
+| `qemu/` | The same questions answered with QEMU, and its results |
+
+## Run it
+
+You need an x86-64 server with Ubuntu 24.04, `/dev/kvm`, a kernel of 6.17 or later (`linux-generic-hwe-24.04`), 16 GB of memory, 60 GB of free disk and passwordless sudo. The first build took 13 minutes on 8 processors.
+
+```bash
+setup/build.sh
+setup/install.sh
+. ~/splinter.env
+sudo -E env PATH=$PATH python3 mixed/test_mixed.py
+```
+
+`setup/install.sh` changes the server: it installs virtax as system services and stops the machines that run on it. Use a server you can spare.
+
+## Mixed machines
+
+virtax starts a machine from a point (a snapshot with memory) on a copy of the point's disk. Before the machine is made, `mixed/splinter_mix.py` writes a file named by that disk to `/run/virtax/mix`. The monitor reads it and puts the bytes in before any processor runs. A file that cannot be followed whole stops the start.
+
+`mixed/test_mixed.py` plants one value, saves the machine with it and without it, and swaps it. Result on our server ([log](mixed/results/planted-value.txt)):
+
+| Machine | Result |
+|---|---|
+| Healthy, nothing put in | healthy 8 of 8 |
+| Sick, nothing put in | sick 8 of 8 |
+| Sick with the healthy word | healthy 8 of 8 |
+| Healthy with the sick word | sick 8 of 8 |
+| Sick with one other word | never cured, 0 of 8 |
+
+24 mixed machines started and ended in 7.6 seconds, 8 at once. Our server is itself a virtual machine inside another one, so these times are not a benchmark.
+
+Known limits:
+
+- Putting in every page that differs is not a safe check. With one pair of points the machine ran 4 of 4 times, with another it hung 4 of 4 times. The processors and devices still have the state of the other point, which may be why.
+- A single wrong word can leave a machine that never answers. Such a machine counts as void, not as sick.
+
+## Licenses
+
+The files in `virtax/patches` change virtax and stay under virtax's own licenses.
