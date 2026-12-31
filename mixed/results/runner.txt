@@ -1,0 +1,34 @@
+$ sudo -E env PATH=$PATH python3 mixed/test_virtax_runner.py
+reading the memory of pnt_51392979b73835be7236
+reading the memory of pnt_80a2fab38cbb9bbd0a71
+661 pages and 85633 words differ: /var/tmp/splinter-gfp3y3yb/pair.json
+ok     16 s  pair.json is as the contract says 661 pages and 85633 words differ
+ok     16 s  the planted word is in the pair
+ok     18 s  ready line first {'ready': True, 'parallel': 6, 'values': True}
+ok     24 s  sick with one other word: never cured {'sick': 8}
+ok     24 s  enough of them are harmless 8 of 8
+ok     51 s  every question is answered once
+ok     51 s  sick, nothing taken: sick, 8 of 8 {'sick': 8}
+ok     51 s  healthy, nothing taken: healthy, 8 of 8 {'healthy': 8}
+ok     51 s  sick with the healthy word: healthy, 8 of 8 {'healthy': 8}
+ok     51 s  healthy with the sick word: sick, 8 of 8 {'sick': 8}
+ok     51 s  sick with the half that has the word: healthy, 3 of 3 {'healthy': 3}
+ok     51 s  sick with the other half: sick, 3 of 3 {'sick': 3}
+ok     51 s  wrong questions are void and say why 15 asked
+ok     52 s  the runner goes on after wrong questions {'id': 20, 'outcome': 'healthy', 'why': '', 'ms': 1335}
+ok     52 s  the planted number is in the pair 1 times
+ok     52 s  values of the planted word {'at': 534802456, 'sick': '4242424242424242', 'healthy': '4141414141414141'}
+ok     52 s  a value is written biggest digit first {'at': 493064200, 'sick': '0123456789abcdef', 'healthy': '3030303030303030'}
+ok     52 s  it ends by itself when the questions end
+ok     53 s  a health check that is late, fails or talks nonsense is void ('no answer from the health check within 0.2 s', "the health check failed: ZeroDivisionError('division by zero')", "the health check gave no outcome: 'dead'")
+ok     58 s  a wrecked machine is void it prints nothing new
+ok     65 s  2 at a time: all cured 1.0 mixed machines a second
+ok     67 s  SIGINT in the middle of work leaves nothing 2 were running
+ok     75 s  4 at a time: all cured 1.3 mixed machines a second
+ok     78 s  SIGTERM in the middle of work leaves nothing 4 were running
+ok     89 s  6 at a time: all cured 1.3 mixed machines a second
+ok     93 s  SIGKILL: the next runner cleans up 12 machines and disks were left
+ok     93 s  points the wrong way round: no ready line, a clear message virtax_runner: the plain healthy copy should be healthy but is sick (): not starting
+ok     93 s  no mix file of ours is left 12 disks looked at
+ok     93 s  nothing is left: no machine, disk or point of ours []
+all good in 93 s
