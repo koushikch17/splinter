@@ -18,8 +18,8 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'mixed'))
-from splinter_mix import WORD, Copy, Failed, capture, vx
-from virtax_runner import clean, judge, load_check, log, stop, trouble, Stopped
+from splinter_mix import WORD, Failed, capture, vx
+from virtax_runner import TidyCopy, clean_all, judge, load_check, log, stop, trouble, Stopped
 
 CONFLICT = 4      # how vx ends when a word did not hold what was expected
 MOST_WORDS = 64
@@ -86,7 +86,7 @@ def practise(machine, words, check, options, name):
     """Heals a fresh copy. Gives the words with the values that the machine held just now."""
     point = capture(machine, name)
     try:
-        with Copy(point, name, keep=True, net=options.net) as copy:
+        with TidyCopy(point, name, keep=True, net=options.net) as copy:
             if not copy.running:
                 raise Refused(f'the copy did not start: {copy.why}')
             with open(copy._file('mem'), 'rb') as memory:
@@ -147,7 +147,7 @@ def read_order(path, machine):
 
 def tidy(name):
     """Removes the copies and points of this run."""
-    good = clean(name)
+    good = clean_all(name)
     for point in vx('point', 'list')['points']:
         if (point.get('name') or '').startswith(name):
             vx('point', 'remove', point['id'])

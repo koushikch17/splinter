@@ -14,7 +14,7 @@ import tempfile
 import time
 
 from safe_heal import Live, Refused, options_of, safe_heal, tidy
-from splinter_mix import WORD, capture, differing, end, memory_of, vx, waited
+from splinter_mix import DIRECTORY, WORD, capture, differing, end, memory_of, vx, waited
 from virtax_runner import ours
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -74,6 +74,14 @@ def main():
         tidy(NAME)
     print(f'{len(failures)} failed: {failures}' if failures else 'all good', f'in {time.monotonic() - started:.0f} s')
     return bool(failures)
+
+
+def lost_files():
+    """The files of mixed machines whose disk is gone."""
+    time.sleep(1)
+    files = os.listdir(DIRECTORY)
+    disks = {disk['id'] for disk in vx('disk', 'list')['disks']}
+    return [name for name in files if name.split('.')[0] not in disks]
 
 
 def put(machine, letter):
@@ -148,14 +156,17 @@ def test(machine, healthy, sick, folder):
         file.write(HEALTH.format(here=HERE))
     command = [sys.executable, f'{HERE}/safe_heal.py', machine, '--words', order, '--health', health, '--undo', undo]
     # Stopped in the middle of the practice: nothing done, nothing left.
-    running = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-    begins = f'splinter-heal-{running.pid}-'
-    there = waited(lambda: ours('machine', [begins]), 20)
-    running.send_signal(signal.SIGTERM)
-    code = running.wait(60)
-    points = [point for point in vx('point', 'list')['points'] if (point.get('name') or '').startswith(begins)]
-    report('stopped while it practises: nothing is done and nothing is left', bool(there) and code == 130 and letters(live) == 'B' * 8
-           and not points and not ours('machine', [begins]) and not ours('disk', [begins]) and not os.path.exists(undo), f'it ended with {code}')
+    for later in (0, 0.3, 1):
+        running = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        begins = f'splinter-heal-{running.pid}-'
+        there = waited(lambda: ours('machine', [begins]), 20)
+        time.sleep(later)
+        running.send_signal(signal.SIGTERM)
+        code = running.wait(60)
+        points = [point for point in vx('point', 'list')['points'] if (point.get('name') or '').startswith(begins)]
+        left = [*points, *ours('machine', [begins]), *ours('disk', [begins]), *lost_files()]
+        report(f'stopped {later} s after the copy was made: nothing is done and nothing is left',
+               bool(there) and code == 130 and letters(live) == 'B' * 8 and not left and not os.path.exists(undo), f'it ended with {code} {left or ""}')
     before = time.monotonic()
     ran = subprocess.run(command, capture_output=True, text=True, timeout=90)
     done = json.loads(ran.stdout or '{}')

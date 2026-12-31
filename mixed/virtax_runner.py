@@ -80,6 +80,21 @@ def remove_files(disk):
             pass
 
 
+def remove_lost_files():
+    """Removes the files whose disk is gone. A machine that was stopped while it started may write one
+    after everything else was removed. A disk is always made before its files."""
+    if not os.path.isdir(DIRECTORY):
+        return
+    files = os.listdir(DIRECTORY)
+    disks = {disk['id'] for disk in vx('disk', 'list')['disks']}
+    for name in files:
+        if name.split('.')[0] not in disks:
+            try:
+                os.remove(f'{DIRECTORY}/{name}')
+            except FileNotFoundError:
+                pass
+
+
 class TidyCopy(Copy):
     """A copy whose files go before its disk: a file without a disk could not be found by name any more."""
 
@@ -120,6 +135,14 @@ def clean(*begins):
     return False
 
 
+def clean_all(*begins):
+    """clean, and the files that a machine wrote while it was removed."""
+    good = clean(*begins)
+    time.sleep(1.5)
+    remove_lost_files()
+    return good
+
+
 def clean_after_the_dead(name):
     """Removes what runners that were killed outright left. Their process number is in the names."""
     listed = vx('machine', 'list')['machines'] + vx('disk', 'list')['disks']
@@ -128,6 +151,7 @@ def clean_after_the_dead(name):
     if dead:
         log('cleaning up after a runner that was killed')
         clean(*dead)
+    remove_lost_files()
 
 
 # ---- one mixed machine ----
@@ -377,7 +401,7 @@ def main():
         log('virtax_runner: stopped')
         code = 130
     finally:
-        cleaned = clean(begins)
+        cleaned = clean_all(begins)
     return code if cleaned else code or 1
 
 
