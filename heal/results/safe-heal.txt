@@ -1,0 +1,28 @@
+$ sudo -E env PATH=$PATH python3 heal/test_safe_heal.py
+ok     11 s  the planted word is found 83874 words differ
+ok     14 s  a value that does not cure the copy is not given to the machine the heal did not cure the copy: it is sick
+ok     17 s  a value that makes the copy unclear is not given to the machine the heal did not cure the copy: it is void it prints nothing
+ok     18 s  a check that cannot tell: nothing is done the machine is void, not sick cannot tell
+try 1: the heal cured a fresh copy
+ok     22 s  a machine that stays sick after the heal gets its old value back the machine was sick after the heal, so the heal was taken back
+try 1: the heal cured a fresh copy
+try 1: the machine changed a word since its copy was made. Nothing was written
+since the search these words changed: ['0x7437018']. The value to write is still the one the search found
+try 2: the heal cured a fresh copy
+try 2: the machine changed a word since its copy was made. Nothing was written
+since the search these words changed: ['0x7437018']. The value to write is still the one the search found
+try 3: the heal cured a fresh copy
+try 3: the machine changed a word since its copy was made. Nothing was written
+ok     35 s  a word that changes before every heal: it gives up and writes nothing a word changed before each of 3 heals; it prints HHHHHHHH
+since the search these words changed: ['0x7437018']. The value to write is still the one the search found
+try 1: the heal cured a fresh copy
+try 1: the machine changed a word since its copy was made. Nothing was written
+since the search these words changed: ['0x7437018']. The value to write is still the one the search found
+try 2: the heal cured a fresh copy
+ok     45 s  a word that changes once: the second try heals 2 tries
+ok     46 s  a healthy machine is left alone the machine is healthy, not sick
+ok     48 s  stopped while it practises: nothing is done and nothing is left it ended with 130
+ok     59 s  the command heals 11.5 s in all, the machine was held for 4.1 ms try 1: the heal cured a fresh copy
+ok     60 s  its undo file takes it back
+ok     60 s  an undo file that is there already is not written over
+all good in 60 s
