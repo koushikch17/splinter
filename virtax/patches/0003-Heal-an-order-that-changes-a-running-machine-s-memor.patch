@@ -1,0 +1,560 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Splinter <splinter@localhost>
+Date: Thu, 31 Dec 2026 01:47:55 -0500
+Subject: [PATCH 3/3] Heal: an order that changes a running machine's memory
+
+Holds the machine, quiets its devices, compares and writes, and lets it
+run again whatever came of the change. The answer says which words
+differed, or carries the words that take the heal back.
+---
+ worker/vmm/proto/virtax/vmm/vmm.proto |  34 ++++++
+ worker/vmm/src/orders.rs              |  11 ++
+ worker/vmm/src/orders/heal.rs         | 148 ++++++++++++++++++++++++
+ worker/vmm/src/orders/heal_tests.rs   | 160 ++++++++++++++++++++++++++
+ worker/vmm/src/orders/tests.rs        |  60 ++++++++++
+ worker/vmm/src/vm/heal.rs             |  14 ++-
+ worker/vmm/src/vm/heal_tests.rs       |   6 +-
+ worker/vmm/src/vm/mod.rs              |  10 ++
+ 8 files changed, 437 insertions(+), 6 deletions(-)
+ create mode 100755 worker/vmm/src/orders/heal.rs
+ create mode 100644 worker/vmm/src/orders/heal_tests.rs
+
+diff --git a/worker/vmm/proto/virtax/vmm/vmm.proto b/worker/vmm/proto/virtax/vmm/vmm.proto
+index 8839f07e4..d31a92f21 100644
+--- a/worker/vmm/proto/virtax/vmm/vmm.proto
++++ b/worker/vmm/proto/virtax/vmm/vmm.proto
+@@ -17,6 +17,7 @@ service Vmm {
+   rpc Pause(PauseRequest) returns (Busy);
+   rpc Resume(ResumeRequest) returns (Busy);
+   rpc Save(SaveRequest) returns (Saved);
++  rpc Heal(HealRequest) returns (HealAnswer);
+   rpc Resize(ResizeRequest) returns (Busy);
+   rpc Plug(PlugRequest) returns (Busy);
+   rpc Unplug(UnplugRequest) returns (Busy);
+@@ -202,6 +203,39 @@ message ResumeRequest {}
+ 
+ message SaveRequest {}
+ 
++// Changes a few words of a running machine's memory while it is held still for
++// a moment: all of them, or none if one does not hold what is expected.
++message HealRequest {
++  repeated HealWord words = 1;
++}
++
++// Eight bytes of the machine's memory, as the number its processor reads.
++message HealWord {
++  uint64 at = 1;
++  uint64 expect = 2;
++  uint64 write = 3;
++}
++
++message HealDiffering {
++  uint64 at = 1;
++  uint64 expect = 2;
++  uint64 found = 3;
++}
++
++message HealAnswer {
++  bool healed = 1;
++  // Not healed: each word that did not hold what was expected.
++  repeated HealDiffering differing = 2;
++  // Healed: the words that take it back, asked as a heal of their own.
++  repeated HealWord undo = 3;
++  // How long the machine was held, in microseconds.
++  uint64 held_us = 4;
++  // The blocks that cannot be had back: the machine stays paused for them,
++  // healed or not.
++  repeated string lost = 5;
++  Busy busy = 6;
++}
++
+ message Saved {
+   bytes bytes = 1;
+ }
+diff --git a/worker/vmm/src/orders.rs b/worker/vmm/src/orders.rs
+index 66298ded3..7e8fc7b3e 100644
+--- a/worker/vmm/src/orders.rs
++++ b/worker/vmm/src/orders.rs
+@@ -1610,6 +1610,15 @@ impl vmm_server::Vmm for Orders {
+         .await
+     }
+ 
++    async fn heal(
++        &self,
++        request: Request<proto::HealRequest>,
++    ) -> Result<Response<proto::HealAnswer>, Status> {
++        let request = request.into_inner();
++        self.blocking(move |shared| heal::heal(shared, request).map(Response::new))
++            .await
++    }
++
+     async fn save(
+         &self,
+         _request: Request<proto::SaveRequest>,
+@@ -2139,6 +2148,8 @@ fn no_such_device(name: &str) -> Status {
+     )
+ }
+ 
++mod heal;
++
+ #[cfg(test)]
+ mod tests;
+ 
+diff --git a/worker/vmm/src/orders/heal.rs b/worker/vmm/src/orders/heal.rs
+new file mode 100755
+index 000000000..9501fdd26
+--- /dev/null
++++ b/worker/vmm/src/orders/heal.rs
+@@ -0,0 +1,148 @@
++//! The order Heal: changes a few words of a running machine's memory while
++//! the machine is held still for a moment, all of them or none.
++
++use std::time::Instant;
++
++use super::*;
++use crate::vm::heal::{self, Differing, Refused, Word};
++use crate::vm::vcpu::Paused;
++
++/// What a heal asks of a machine.
++trait Holds {
++    fn pause(&self) -> Paused;
++    fn change(&self, words: &[Word]) -> anyhow::Result<Result<(), Refused>>;
++    fn resume(&self) -> Result<(), Vec<String>>;
++}
++
++impl Holds for Vm {
++    fn pause(&self) -> Paused {
++        Self::pause(self)
++    }
++
++    fn change(&self, words: &[Word]) -> anyhow::Result<Result<(), Refused>> {
++        self.heal(words)
++    }
++
++    fn resume(&self) -> Result<(), Vec<String>> {
++        Self::resume(self)
++    }
++}
++
++/// How a heal went.
++#[derive(Debug)]
++struct Went {
++    /// None when one of the machine's processors had ended: its memory was
++    /// not looked at.
++    changed: Option<anyhow::Result<Result<(), Refused>>>,
++    /// From the ask to pause until the machine ran again, or could not.
++    held: Duration,
++    /// The blocks that cannot be had back: the machine stays paused for them.
++    lost: Vec<String>,
++}
++
++/// Holds the machine, changes the words and lets it run again, whatever came
++/// of the change.
++fn went(machine: &impl Holds, words: &[Word]) -> Went {
++    let started = Instant::now();
++    let changed = match machine.pause() {
++        Paused::Whole => Some(machine.change(words)),
++        Paused::Ended => None,
++    };
++    let lost = machine.resume().err().unwrap_or_default();
++    Went {
++        changed,
++        held: started.elapsed(),
++        lost,
++    }
++}
++
++pub(super) fn heal(
++    shared: &Shared,
++    request: proto::HealRequest,
++) -> Result<proto::HealAnswer, Status> {
++    let words: Vec<Word> = request.words.into_iter().map(Word::from).collect();
++    // What can be refused without a look at the memory costs no pause.
++    heal::sound(&words).map_err(|refused| unsound(&refused))?;
++    let mut holding = lock(&shared.holding);
++    let Holding::Busy(held) = &mut *holding else {
++        return Err(unoccupied());
++    };
++    if held.ending {
++        return Err(ending());
++    }
++    let (Phase::Running, Some(vm)) = (held.phase, &held.vm) else {
++        return Err(wrong_phase(held.phase));
++    };
++    let went = went(vm, &words);
++    let Some(changed) = went.changed else {
++        return Err(ending());
++    };
++    if !went.lost.is_empty() {
++        held.phase = Phase::Paused;
++    }
++    let answered = answered(changed, &words);
++    tracing::info!(
++        machine = %held.machine.id,
++        words = words.len(),
++        healed = answered.as_ref().is_ok_and(|answer| answer.healed),
++        held_us = went.held.as_micros(),
++        lost = went.lost.join(", "),
++        "a heal of the machine's memory was asked"
++    );
++    let answer = answered.map(|answer| proto::HealAnswer {
++        held_us: u64::try_from(went.held.as_micros()).unwrap_or(u64::MAX),
++        lost: went.lost.clone(),
++        busy: Some(busy(held)),
++        ..answer
++    });
++    if !went.lost.is_empty() {
++        shared.publish(&holding);
++    }
++    answer
++}
++
++fn answered(
++    changed: anyhow::Result<Result<(), Refused>>,
++    words: &[Word],
++) -> Result<proto::HealAnswer, Status> {
++    let changed =
++        changed.map_err(|error| Status::unavailable(format!("nothing was changed: {error:#}")))?;
++    match changed {
++        Ok(()) => Ok(proto::HealAnswer {
++            healed: true,
++            undo: words.iter().map(|word| word.back().into()).collect(),
++            ..Default::default()
++        }),
++        Err(Refused::Differ(differing)) => Ok(proto::HealAnswer {
++            differing: differing.into_iter().map(Into::into).collect(),
++            ..Default::default()
++        }),
++        Err(refused) => Err(unsound(&refused)),
++    }
++}
++
++fn unsound(refused: &Refused) -> Status {
++    Status::invalid_argument(format!("nothing was changed: {refused}"))
++}
++
++impl From<proto::HealWord> for Word {
++    fn from(proto::HealWord { at, expect, write }: proto::HealWord) -> Self {
++        Self { at, expect, write }
++    }
++}
++
++impl From<Word> for proto::HealWord {
++    fn from(Word { at, expect, write }: Word) -> Self {
++        Self { at, expect, write }
++    }
++}
++
++impl From<Differing> for proto::HealDiffering {
++    fn from(Differing { at, expect, found }: Differing) -> Self {
++        Self { at, expect, found }
++    }
++}
++
++#[cfg(test)]
++#[path = "heal_tests.rs"]
++mod tests;
+diff --git a/worker/vmm/src/orders/heal_tests.rs b/worker/vmm/src/orders/heal_tests.rs
+new file mode 100644
+index 000000000..df91a9777
+--- /dev/null
++++ b/worker/vmm/src/orders/heal_tests.rs
+@@ -0,0 +1,160 @@
++use std::cell::{Cell, RefCell};
++
++use super::*;
++
++const AT: u64 = 0x1b8_d3720;
++const STUCK: u64 = u64::MAX;
++
++fn words() -> Vec<Word> {
++    vec![Word {
++        at: AT,
++        expect: STUCK,
++        write: 0,
++    }]
++}
++
++/// A machine that writes down what it was asked, in order.
++struct Machine {
++    asked: RefCell<Vec<&'static str>>,
++    ended: bool,
++    change: RefCell<Option<anyhow::Result<Result<(), Refused>>>>,
++    lost: Vec<String>,
++    takes: Cell<Duration>,
++}
++
++impl Machine {
++    fn answering(change: anyhow::Result<Result<(), Refused>>) -> Self {
++        Self {
++            asked: RefCell::default(),
++            ended: false,
++            change: RefCell::new(Some(change)),
++            lost: Vec::new(),
++            takes: Cell::default(),
++        }
++    }
++}
++
++impl Holds for Machine {
++    fn pause(&self) -> Paused {
++        self.asked.borrow_mut().push("pause");
++        if self.ended {
++            Paused::Ended
++        } else {
++            Paused::Whole
++        }
++    }
++
++    fn change(&self, asked: &[Word]) -> anyhow::Result<Result<(), Refused>> {
++        assert_eq!(asked, words());
++        self.asked.borrow_mut().push("change");
++        std::thread::sleep(self.takes.get());
++        self.change.take().expect("the memory is changed once")
++    }
++
++    fn resume(&self) -> Result<(), Vec<String>> {
++        self.asked.borrow_mut().push("resume");
++        if self.lost.is_empty() {
++            Ok(())
++        } else {
++            Err(self.lost.clone())
++        }
++    }
++}
++
++fn differ() -> Refused {
++    Refused::Differ(vec![Differing {
++        at: AT,
++        expect: STUCK,
++        found: 3,
++    }])
++}
++
++#[test]
++fn the_machine_runs_again_whatever_came_of_the_change() {
++    for change in [
++        Ok(Ok(())),
++        Ok(Err(differ())),
++        Ok(Err(Refused::Outside(AT))),
++        Err(anyhow::anyhow!("a device cannot be quieted")),
++    ] {
++        let said = format!("{change:?}");
++        let machine = Machine::answering(change);
++        let went = went(&machine, &words());
++        assert_eq!(*machine.asked.borrow(), ["pause", "change", "resume"]);
++        assert_eq!(format!("{:?}", went.changed.expect("changed")), said);
++        assert!(went.lost.is_empty());
++    }
++}
++
++#[test]
++fn the_memory_of_a_machine_that_is_ending_is_not_touched() {
++    let machine = Machine {
++        ended: true,
++        ..Machine::answering(Ok(Ok(())))
++    };
++    let went = went(&machine, &words());
++    assert_eq!(*machine.asked.borrow(), ["pause", "resume"]);
++    assert!(went.changed.is_none());
++}
++
++#[test]
++fn a_block_that_cannot_be_had_back_is_named_and_the_heal_still_told() {
++    let machine = Machine {
++        lost: vec!["boot".into()],
++        ..Machine::answering(Ok(Ok(())))
++    };
++    let went = went(&machine, &words());
++    assert_eq!(went.lost, ["boot"]);
++    assert!(matches!(went.changed, Some(Ok(Ok(())))));
++}
++
++#[test]
++fn the_time_held_covers_the_change() {
++    let machine = Machine::answering(Ok(Ok(())));
++    machine.takes.set(Duration::from_millis(20));
++    assert!(went(&machine, &words()).held >= Duration::from_millis(20));
++}
++
++#[test]
++fn a_heal_answers_with_the_words_that_take_it_back() {
++    let answer = answered(Ok(Ok(())), &words()).expect("healed");
++    assert!(answer.healed);
++    assert!(answer.differing.is_empty());
++    assert_eq!(
++        answer.undo,
++        [proto::HealWord {
++            at: AT,
++            expect: 0,
++            write: STUCK,
++        }]
++    );
++}
++
++#[test]
++fn a_word_that_differs_is_answered_with_what_was_found() {
++    let answer = answered(Ok(Err(differ())), &words()).expect("an answer, not a failure");
++    assert!(!answer.healed);
++    assert!(answer.undo.is_empty(), "there is nothing to take back");
++    assert_eq!(
++        answer.differing,
++        [proto::HealDiffering {
++            at: AT,
++            expect: STUCK,
++            found: 3,
++        }]
++    );
++}
++
++#[test]
++fn what_could_not_be_tried_is_a_failure_that_says_nothing_changed() {
++    let outside = answered(Ok(Err(Refused::Outside(AT))), &words()).expect_err("refused");
++    assert_eq!(outside.code(), Code::InvalidArgument);
++    let unquiet = answered(Err(anyhow::anyhow!("no quiet")), &words()).expect_err("refused");
++    assert_eq!(unquiet.code(), Code::Unavailable);
++    for status in [outside, unquiet] {
++        assert!(
++            status.message().starts_with("nothing was changed"),
++            "{status:?}"
++        );
++    }
++}
+diff --git a/worker/vmm/src/orders/tests.rs b/worker/vmm/src/orders/tests.rs
+index fbadc0c7a..f8f9bde53 100644
+--- a/worker/vmm/src/orders/tests.rs
++++ b/worker/vmm/src/orders/tests.rs
+@@ -1223,3 +1223,63 @@ fn a_register_this_host_does_not_take_is_said_as_such_and_any_other_failure_cann
+         .is_some()
+     );
+ }
++
++fn healing(at: u64) -> Request<proto::HealRequest> {
++    Request::new(proto::HealRequest {
++        words: vec![proto::HealWord {
++            at,
++            expect: 1,
++            write: 0,
++        }],
++    })
++}
++
++#[tokio::test]
++async fn a_heal_that_cannot_be_right_is_refused_before_the_machine_is_looked_at() {
++    let cache = tempfile::tempdir().expect("a directory");
++    let orders = orders_in(cache.path());
++    // This vmm has no machine: an answer about the words shows that they
++    // were judged first.
++    for request in [
++        Request::new(proto::HealRequest::default()),
++        healing((2 << 20) + 4),
++        healing(8),
++    ] {
++        let refused = orders.heal(request).await.expect_err("refused");
++        assert_eq!(refused.code(), Code::InvalidArgument, "{refused:?}");
++    }
++    let none = orders.heal(healing(2 << 20)).await.expect_err("no machine");
++    assert_eq!(none.message(), unoccupied().message());
++}
++
++#[tokio::test]
++async fn only_a_running_machine_is_healed() {
++    let two = two();
++    let cache = tempfile::tempdir().expect("a directory");
++    let orders = orders_in(cache.path());
++    orders
++        .take(Request::new(taking(&two.first, None, None)))
++        .await
++        .expect("taken");
++    for phase in [Phase::Stopped, Phase::Paused] {
++        {
++            let mut holding = lock(&orders.shared.holding);
++            let Holding::Busy(held) = &mut *holding else {
++                panic!("the machine is taken");
++            };
++            held.phase = phase;
++        }
++        let refused = orders.heal(healing(2 << 20)).await.expect_err("refused");
++        assert_eq!(refused.message(), wrong_phase(phase).message());
++    }
++    {
++        let mut holding = lock(&orders.shared.holding);
++        let Holding::Busy(held) = &mut *holding else {
++            panic!("the machine is taken");
++        };
++        held.phase = Phase::Running;
++        held.ending = true;
++    }
++    let refused = orders.heal(healing(2 << 20)).await.expect_err("refused");
++    assert_eq!(refused.message(), ending().message());
++}
+diff --git a/worker/vmm/src/vm/heal.rs b/worker/vmm/src/vm/heal.rs
+index b6e9d817d..c62383b01 100755
+--- a/worker/vmm/src/vm/heal.rs
++++ b/worker/vmm/src/vm/heal.rs
+@@ -26,6 +26,18 @@ pub struct Word {
+     pub write: u64,
+ }
+ 
++impl Word {
++    /// The change that takes this one back.
++    #[must_use]
++    pub const fn back(self) -> Self {
++        Self {
++            at: self.at,
++            expect: self.write,
++            write: self.expect,
++        }
++    }
++}
++
+ /// A word that does not hold what it was said to.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub struct Differing {
+@@ -91,7 +103,7 @@ fn store(memory: &GuestMemoryMmap, at: u64, value: u64) -> Result<(), vm_memory:
+ }
+ 
+ /// What can be said of the words without a look at the memory.
+-fn sound(words: &[Word]) -> Result<(), Refused> {
++pub fn sound(words: &[Word]) -> Result<(), Refused> {
+     if words.is_empty() {
+         return Err(Refused::Empty);
+     }
+diff --git a/worker/vmm/src/vm/heal_tests.rs b/worker/vmm/src/vm/heal_tests.rs
+index 57b53ac23..308fbd442 100755
+--- a/worker/vmm/src/vm/heal_tests.rs
++++ b/worker/vmm/src/vm/heal_tests.rs
+@@ -143,11 +143,7 @@ fn the_values_swapped_take_a_heal_back() {
+     let words = [MIB, HIGH].map(word);
+     heal(&memory, &words).unwrap();
+     assert!(all(&memory) != before);
+-    let back = words.map(|Word { at, expect, write }| Word {
+-        at,
+-        expect: write,
+-        write: expect,
+-    });
++    let back = words.map(Word::back);
+     assert_eq!(heal(&memory, &back), Ok(()));
+     assert!(all(&memory) == before);
+ }
+diff --git a/worker/vmm/src/vm/mod.rs b/worker/vmm/src/vm/mod.rs
+index 56d4bac9b..8bab70529 100644
+--- a/worker/vmm/src/vm/mod.rs
++++ b/worker/vmm/src/vm/mod.rs
+@@ -2079,6 +2079,16 @@ impl Vm {
+         Ok(())
+     }
+ 
++    /// Changes words of a paused machine's memory, all or none. Its devices
++    /// are quieted first, as for a save, so that none of them writes to the
++    /// memory between the look and the write; the resume sets them going.
++    pub fn heal(&self, words: &[heal::Word]) -> anyhow::Result<Result<(), heal::Refused>> {
++        let mut root = lock(&self.root);
++        root.quiesce()
++            .context("the machine's devices cannot be quieted")?;
++        Ok(heal::heal(&self.maker.guest, words))
++    }
++
+     /// Runs `with` on the machine, its processors and the helper of its
+     /// refill if it has one, held. Only while they are parked, as at a pause.
+     fn with_clocks<T>(
