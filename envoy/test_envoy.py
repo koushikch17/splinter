@@ -6,18 +6,21 @@ usage: sudo -E env PATH=$PATH python3 envoy/test_envoy.py [--at-once 6]     (aft
 The search is given the two points and the health check. It does not know what the bug is."""
 import argparse
 import itertools
-import json
 import os
 import random
-import subprocess
 import sys
+import tempfile
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from envoy_machine import health, make, pair, tool
+import health_envoy
+from envoy_machine import health, make, pair, tool, trigger
 from search import pieces, search
 from splinter_mix import WORD, Copy, Failed, differing, end, memory_of, vx, waited
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'heal'))
+from safe_heal import Refused, options_of, safe_heal
 
 TIMES = 8
 failures = []
@@ -101,11 +104,25 @@ def run(machine, healthy, sick, programs, at_once):
     check('the running machine is still sick', health(machine)[0] == 'sick')
     for n in range(20):
         tool(machine, 'set', f'later{n}', f'new{n}')
-    order = [f'{at}:{number(s, at)}:{number(h, at)}' for at in found]
-    ran = subprocess.run(['vx', '--json', 'machine', 'heal', machine, *order], capture_output=True, text=True, timeout=40)
-    answer = json.loads(ran.stdout) if ran.returncode == 0 else {}
-    check('vx machine heal heals it while it runs', answer.get('healed') is True,
-          f'held {answer.get("held_us", 0) / 1000:.1f} ms' if answer else ran.stderr.strip())
+    # The bug comes once more while the first copy is practised on, so the count moves and the first try must fail.
+    again = [True]
+
+    def moving(one, limit):
+        answer = health_envoy.check(one, limit)
+        if one.id != machine and answer[0] == 'healthy' and again:
+            again.clear()
+            trigger(machine)
+        return answer
+    undo = tempfile.mkdtemp() + '/undo.json'
+    options = options_of([machine, '--words', '-', '--health', '-', '--undo', undo])
+    try:
+        done = safe_heal(machine, [(at, number(s, at), number(h, at)) for at in found], moving, options, 'envoy-heal-')
+    except (Refused, Failed) as wrong:
+        done = {'why': str(wrong)}
+    check('it is healed while it runs, after the same heal cured a fresh copy', done.get('healed') is True, done.get('why', ''))
+    check('the count moved during the first try, so nothing was written and it tried again', done.get('tries') == 2 and done.get('changed') == found,
+          [f'{word["was"]} -> {word["now"]}' for word in done.get('words', [])])
+    say(f'     held for {done.get("held_us", 0) / 1000:.1f} ms')
     check('it serves again', waited(lambda: health(machine)[0] == 'healthy', 5) and all(health(machine)[0] == 'healthy' for _ in range(10)))
     check('the client connected since before the bug still is', tool(machine, 'held', 'PING') == '+PONG')
     kept = sum(tool(machine, 'get', f'later{n}') == f'new{n}' for n in range(20))

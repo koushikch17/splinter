@@ -1,22 +1,27 @@
 $ sudo -E env PATH=$PATH python3 envoy/test_envoy.py
-  58 s captured healthy, then sick: pnt_b898763219e7e74e3783 pnt_96db28fca5727deb4933
-  65 s 1221 pages and 163295 words differ
-  77 s ok   plain copies of the healthy machine serve, 8 of 8 {'healthy': 8}
-  89 s ok   plain copies of the sick machine do not, 8 of 8 {'sick': 8}
- 350 s 1221 pages, 4 together: {'sick': 198, 'void': 99, 'died': 9}
- 374 s 18 parts of those that killed a program: {'sick': 206, 'void': 100, 'died': 18} so far
- 389 s 18 parts of those that killed a program: {'sick': 212, 'void': 100, 'died': 30} so far
- 399 s 24 parts of those that killed a program: {'sick': 215, 'void': 100, 'died': 38, 'healthy': 1} so far
- 408 s 364 machines tried in all: {'sick': 220, 'void': 100, 'died': 38, 'healthy': 6}
- 408 s ok   the search finds a cure
- 408 s      word 0x13ca0720: sick ffffffffffffffff, healthy 0000000000000001
- 415 s ok   the healthy value cures the sick machine, 8 of 8 {'healthy': 8}
- 421 s ok   the sick value breaks the healthy machine, 8 of 8 {'sick': 8}
- 428 s ok   other words cure nothing {'sick': 8}
- 428 s ok   the running machine is still sick
- 428 s ok   vx machine heal heals it while it runs held 1.6 ms
- 429 s ok   it serves again
- 429 s ok   the client connected since before the bug still is
- 429 s ok   what was stored after the healthy point is there 20 of 20
- 429 s ok   no program was restarted envoy 63 redis-server 62
- 430 s all good
+  34 s captured healthy, then sick: pnt_6795fa9c160f1f1fe261 pnt_5f136250c60d63a2156a
+  39 s 1226 pages and 169157 words differ
+  46 s ok   plain copies of the healthy machine serve, 8 of 8 {'healthy': 8}
+  52 s ok   plain copies of the sick machine do not, 8 of 8 {'sick': 8}
+ 362 s 1226 pages, 4 together: {'sick': 200, 'void': 95, 'died': 12}
+ 385 s 24 parts of those that killed a program: {'sick': 207, 'void': 95, 'died': 29} so far
+ 401 s 34 parts of those that killed a program: {'sick': 211, 'void': 95, 'died': 40, 'healthy': 1} so far
+ 415 s 361 machines tried in all: {'sick': 218, 'void': 95, 'died': 40, 'healthy': 8}
+ 415 s ok   the search finds a cure
+ 415 s      word 0x5d86720: sick ffffffffffffffff, healthy 0000000000000001
+ 422 s ok   the healthy value cures the sick machine, 8 of 8 {'healthy': 8}
+ 430 s ok   the sick value breaks the healthy machine, 8 of 8 {'sick': 8}
+ 438 s ok   other words cure nothing {'sick': 7, 'void': 1}
+ 439 s ok   the running machine is still sick
+try 1: the heal cured a fresh copy
+try 1: the machine changed a word since its copy was made. Nothing was written
+since the search these words changed: ['0x5d86720']. The value to write is still the one the search found
+try 2: the heal cured a fresh copy
+ 459 s ok   it is healed while it runs, after the same heal cured a fresh copy
+ 459 s ok   the count moved during the first try, so nothing was written and it tried again ['fffffffffffffffd -> 0000000000000001']
+ 459 s      held for 1.2 ms
+ 459 s ok   it serves again
+ 459 s ok   the client connected since before the bug still is
+ 460 s ok   what was stored after the healthy point is there 20 of 20
+ 460 s ok   no program was restarted envoy 34 redis-server 33
+ 460 s all good

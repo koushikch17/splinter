@@ -6,7 +6,7 @@ other words, so it is split as well."""
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
-from splinter_mix import PAGE, WORD
+from splinter_mix import WORD
 
 
 def pieces(words, memory):
