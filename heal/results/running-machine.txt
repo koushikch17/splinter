@@ -1,25 +1,44 @@
 $ sudo -E env PATH=$PATH python3 heal/test_heal.py --storage
-ok   the planted word is found 1311075 words differ
+ok   the planted word is found 1450480 words differ
 ok   the running machine is sick
 ok   a word that holds another value is refused, with the value found
 ok   two words, one of them wrong: neither is written
 ok   an address outside the memory is refused B
 ok   an address that is no word is refused B
 ok   still sick after every wrong order
-ok   healed while it runs held 2050 us
+ok   healed while it runs held 2584 us
 ok   the undo it gave makes it sick again
 ok   healed a second time
 ok   200 heals in a row all done
-     held, microseconds: median 1868, 99 of 100 under 3077, longest 3925; whole order as asked: median 2775, longest 7283
-ok   64 words in one heal held 1544 us
+     held, microseconds: median 1586, 99 of 100 under 4248, longest 6899; whole order as asked: median 2636, longest 7952
+ok   64 words in one heal held 1630 us
 ok   65 words are refused
 ok   four heals at the same moment: one is done, three find it changed
-ok   it never restarted and missed no count 435 counts
-ok   its disk stayed sound under writes 355 checks
+ok   it never restarted and missed no count 474 counts
+ok   its disk stayed sound under writes 371 checks
+ok   vx machine heal writes the word {
+  "healed": true,
+  "held_us": 1898,
+  "lost": [],
+  "words": 1
+}
+ok   vx: the same order again says it is there already
+ok   vx: a wrong value is refused and changes nothing
+ok   vx: the undo file takes it back {
+  "healed": true,
+  "held_us": 1585,
+  "lost": [],
+  "words": 1
+}
+ok   vx: no such machine is said
+ok   vx: a wrong key is refused exit 6
+ok   a point captured after the heal holds the new value
+ok   a machine carried on from that point runs with it
+ok   and is healed again
 ok   a paused machine is refused FAILED_PRECONDITION
 ok   and goes on, unchanged, when resumed
-ok   storage away: healed, the lost disk is named, the machine stays paused PHASE_PAUSED, held 3128 us
-ok   storage back: virtax lets it run again PHASE_RUNNING after 0.2 s
+ok   storage away: healed, the lost disk is named, the machine stays paused PHASE_PAUSED, held 2427 us
+ok   storage back: virtax lets it run again PHASE_RUNNING after 0.4 s
 ok   with the word it was given
 ok   and its disk is sound
 all good

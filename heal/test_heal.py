@@ -19,7 +19,7 @@ import grpc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'mixed'))
-from splinter_mix import WORD, capture, differing, end, memory_of, vx, waited
+from splinter_mix import WORD, Copy, capture, differing, end, memory_of, vx, waited
 
 SOURCE = os.environ.get('VIRTAX_DIR', os.path.expanduser('~/virtax'))
 IMAGE = 'docker.io/library/busybox:1.37'
@@ -186,12 +186,47 @@ def test(machine, healthy, sick):
     disk = [line for line in last if line.startswith('DISK')]
     check('its disk stayed sound under writes', len(disk) > 5 and all('good' in line for line in disk), f'{len(disk)} checks')
 
+    command(machine, at, A, B)
+
     stub.Pause(pb.PauseRequest(), timeout=10)
     check('a paused machine is refused', refused(stub, (at, A, B)) is not None, refused(stub, (at, A, B)))
     stub.Resume(pb.ResumeRequest(), timeout=10)
     check('and goes on, unchanged, when resumed', now(machine) == 'A')
     if '--storage' in sys.argv:
         storage(machine, stub, at, A, B)
+
+
+def command(machine, at, A, B):
+    """The same through virtax: vx, a control node, the worker, the monitor."""
+    def ask(*words, machine=machine):
+        ran = subprocess.run(['vx', '--json', 'machine', 'heal', machine, *words], capture_output=True, text=True, timeout=40)
+        return ran.returncode, (ran.stdout + ran.stderr).strip()
+
+    sick, cure = f'{at}:{A:016x}:{B:016x}', f'{at}:{B:016x}:{A:016x}'
+    undo = os.path.join(tempfile.mkdtemp(), 'undo.json')
+    code, said = ask(sick, '--undo', undo)
+    check('vx machine heal writes the word', code == 0 and now(machine, 'B') == 'B', said)
+    code, said = ask(sick)
+    check('vx: the same order again says it is there already', code == 0 and 'already' in said)
+    code, said = ask(f'{at}:{A:016x}:{0:016x}')
+    check('vx: a wrong value is refused and changes nothing', code == 4 and f'{B:016x}' in said and now(machine) == 'B')
+    code, said = ask('--words', undo)
+    check('vx: the undo file takes it back', code == 0 and now(machine, 'A') == 'A', said)
+    check('vx: no such machine is said', ask(cure, machine='mch_none')[0] == 3)
+    environment = {**os.environ, 'VIRTAX_API_KEY': 'wrong'}
+    ran = subprocess.run(['vx', 'machine', 'heal', machine, sick], capture_output=True, text=True, timeout=40, env=environment)
+    check('vx: a wrong key is refused', ran.returncode == 6 and now(machine) == 'A', f'exit {ran.returncode}')
+
+    # A save after a heal must hold what the heal wrote, not what was saved before it.
+    ask(sick)
+    point = capture(machine, 'heal-after')
+    try:
+        check('a point captured after the heal holds the new value', memory_of(point, 'heal-memory')[at:at + WORD] == B.to_bytes(WORD, 'little'))
+        with Copy(point, 'heal-copy') as copy:
+            check('a machine carried on from that point runs with it', copy.running and now(copy.id, 'B') == 'B')
+    finally:
+        vx('point', 'remove', point)
+    check('and is healed again', ask(cure)[0] == 0 and now(machine, 'A') == 'A')
 
 
 def storage(machine, stub, at, A, B):
