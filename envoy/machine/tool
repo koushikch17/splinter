@@ -1,0 +1,32 @@
+#!/bin/bash
+# What is asked inside the machine:
+#   tool check        three new connections through Envoy, and whether both programs run
+#   tool limit true   Envoy's connection limit on (or off, with false)
+#   tool visit        one connection: open, PING, close
+#   tool set K V      straight into Redis, past Envoy
+#   tool get K        through Envoy
+#   tool held WORDS   on the connection that was open all along
+#   tool ids          the programs' process ids
+ask() { # PORT WORDS: sends one line of Redis's protocol, prints the first line back
+    exec 3<>"/dev/tcp/127.0.0.1/$1" || return 1
+    printf '%s\r\n' "$2" >&3
+    IFS= read -r -t 2 line <&3
+    exec 3>&-
+    printf '%s\n' "${line%$'\r'}"
+}
+alive() { for p in /proc/[0-9]*; do IFS= read -r name 2>/dev/null <"$p/comm" && echo "$name"; done | grep -cxE 'envoy|redis-server'; }
+case $1 in
+check)
+    good=0
+    for _ in 1 2 3; do [ "$(ask 11001 PING 2>/dev/null)" = +PONG ] && good=$((good + 1)); done
+    echo "answers $good/3 programs $(alive)/2" ;;
+limit)
+    exec 3<>/dev/tcp/127.0.0.1/19901
+    printf 'POST /runtime_modify?limit=%s HTTP/1.1\r\nHost: a\r\nContent-Length: 0\r\nConnection: close\r\n\r\n' "$2" >&3
+    IFS= read -r -t 2 line <&3; echo "limit $2: ${line%$'\r'}" ;;
+visit) ask 11001 PING ;;
+set) ask 6379 "SET $2 $3" ;;
+get) exec 3<>/dev/tcp/127.0.0.1/11001; printf 'GET %s\r\n' "$2" >&3; read -r -t 2 _ <&3; IFS= read -r -t 2 line <&3; echo "${line%$'\r'}" ;;
+held) shift; echo "$*" >/srv/ask; IFS= read -r -t 5 line </srv/answer; echo "$line" ;;
+ids) for p in /proc/[0-9]*; do IFS= read -r name 2>/dev/null <"$p/comm" && case $name in envoy | redis-server) echo "$name ${p#/proc/}" ;; esac; done | sort | tr '\n' ' ' ;;
+esac

@@ -1,0 +1,22 @@
+$ sudo -E env PATH=$PATH python3 envoy/test_envoy.py
+  58 s captured healthy, then sick: pnt_b898763219e7e74e3783 pnt_96db28fca5727deb4933
+  65 s 1221 pages and 163295 words differ
+  77 s ok   plain copies of the healthy machine serve, 8 of 8 {'healthy': 8}
+  89 s ok   plain copies of the sick machine do not, 8 of 8 {'sick': 8}
+ 350 s 1221 pages, 4 together: {'sick': 198, 'void': 99, 'died': 9}
+ 374 s 18 parts of those that killed a program: {'sick': 206, 'void': 100, 'died': 18} so far
+ 389 s 18 parts of those that killed a program: {'sick': 212, 'void': 100, 'died': 30} so far
+ 399 s 24 parts of those that killed a program: {'sick': 215, 'void': 100, 'died': 38, 'healthy': 1} so far
+ 408 s 364 machines tried in all: {'sick': 220, 'void': 100, 'died': 38, 'healthy': 6}
+ 408 s ok   the search finds a cure
+ 408 s      word 0x13ca0720: sick ffffffffffffffff, healthy 0000000000000001
+ 415 s ok   the healthy value cures the sick machine, 8 of 8 {'healthy': 8}
+ 421 s ok   the sick value breaks the healthy machine, 8 of 8 {'sick': 8}
+ 428 s ok   other words cure nothing {'sick': 8}
+ 428 s ok   the running machine is still sick
+ 428 s ok   vx machine heal heals it while it runs held 1.6 ms
+ 429 s ok   it serves again
+ 429 s ok   the client connected since before the bug still is
+ 429 s ok   what was stored after the healthy point is there 20 of 20
+ 429 s ok   no program was restarted envoy 63 redis-server 62
+ 430 s all good

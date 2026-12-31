@@ -1,0 +1,17 @@
+#!/bin/bash
+# The machine's main program: Redis, and Envoy in front of it.
+redis-server --save "" --loglevel warning &
+/srv/envoy -c /srv/envoy.yaml --concurrency 1 --disable-hot-restart -l error &
+until [ "$(/srv/tool visit 2>/dev/null)" = +PONG ]; do sleep 0.3; done
+# One client stays connected through Envoy, and says on it what `tool held` asks.
+mkfifo /srv/ask /srv/answer
+(
+    exec 3<>/dev/tcp/127.0.0.1/11001
+    while read -r words </srv/ask; do
+        line=DEAD
+        printf '%s\r\n' "$words" >&3 && IFS= read -r -t 3 line <&3
+        echo "${line%$'\r'}" >/srv/answer
+    done
+) &
+echo READY
+wait
