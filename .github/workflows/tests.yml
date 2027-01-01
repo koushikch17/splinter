@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [mixed/test_mixed.py, mixed/test_virtax_runner.py, heal/test_safe_heal.py, envoy/test_envoy.py --at-once 4, splinter demo,
+        test: [mixed/test_mixed.py, mixed/test_virtax_runner.py, mixed/test_names.py, heal/test_safe_heal.py, envoy/test_envoy.py --at-once 4, splinter demo,
                faults/try_fault.py --plant-only, speaker/test_speaker.py --at-once 4]
     steps:
       - uses: actions/checkout@v7

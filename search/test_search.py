@@ -38,11 +38,27 @@ def found(seed, hiding=0, cure_is_address=False, known=True):
     return search(pages, attempt, 4, say=lambda *_: None, values=values.get if known else None) == [cure]
 
 
+def beside(seed):
+    """How many machines it takes when words in the pages before and behind the cure kill a program."""
+    chance, tried = random.Random(seed), []
+    pages = {page * 4096: [page * 4096 + 8 * n for n in range(20)] for page in range(400)}
+    cure = chance.randrange(1, 399) * 4096
+    kills = {cure - 4096, cure + 4096}
+
+    def attempt(group):
+        tried.append(group)
+        return 'died' if kills & set(group) else 'healthy' if cure in group else 'sick'
+    right = search(pages, attempt, 4, say=lambda *_: None, values=lambda _: (5, 9)) == [cure]
+    return len(tried) if right else 4000
+
+
 def main():
     for what, asked in (('a word that holds no address', {}), ('a word that holds an address', {'cure_is_address': True}),
                         ('without the values', {'known': False}), ('two words near it hide the cure', {'hiding': 2})):
         right = sum(found(seed, **asked) for seed in range(CASES))
         check(f'{what}: found {CASES} of {CASES}', right == CASES, right)
+    most = max(beside(seed) for seed in range(CASES))
+    check('words close by that kill a program: other neighbours from far away find it soon', most < 200, f'{most} machines at most')
     numbers = (0, 1, 0xffffffffffffffff, 0x271000000000, 0x100000000, 0x0001010100000008)
     check('numbers are no addresses', not any(map(address, numbers)))
     check('addresses are', all(map(address, (0x7fef6209d481, 0x5581c0de1000, 0xc000123000, 0xffff888012345678, 0xffffffff81000000))))
