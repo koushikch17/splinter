@@ -22,18 +22,18 @@ const TELL = {
     lead: c => `Envoy is a program that stands in front of others and lets people in. Ours stopped: it let nobody in any more, though every program still ran. We had saved the machine while it was well, and again when it was sick. Between the two, ${count(c.words)} words of its memory had changed (a word is 8 bytes). One of them keeps it sick.`,
     bug: 'It is a real bug, <a href="https://github.com/envoyproxy/envoy/issues/50320">Envoy issue 50320</a>.',
     sick: 'still lets nobody in', well: 'lets people in again', well_base: 'still lets people in', sick_base: 'now lets nobody in',
-    meaning: 'It is the number of open connections. In the sick machine it fell below zero. Read as a number without a sign, that is the largest there is, far over the limit of 50, so nobody may come in. The healthy value is 1, and one client is connected.',
+    meaning: c => `It is the number of open connections. In the sick machine it fell below zero. Read as a number without a sign, that is the largest there is, far over the limit of 50, so nobody may come in. The healthy value is ${parseInt(c.healthy, 16)}, and one client is connected.`,
     second: 'The search was given one question: do three new connections get an answer? The checker asks another one: does the limit still hold? Exactly 50 connections may be in, the next must be refused, and a place that becomes free can be used again. Five values made up at that moment must go in and come out.',
-    fooled: 'The last row is why this matters. A count of 0 instead of 1 is a wrong cure. The first question is content with it. The second one sees that 51 connections get in where 50 may.',
+    fooled: c => `The last row is why this matters. A count of 0 instead of ${parseInt(c.healthy, 16)} is a wrong cure. The first question is content with it. The second one sees that ${/in (\d+) of/.exec(c.again.copies.at(-1).said)[1]} connections get in where 50 may.`,
   },
   speaker: {
     button: 'virtax ignores a switch',
     lead: c => `virtax runs virtual machines, and one of its programs learns from a network switch where to send things. The switch went silent and came back, and since then the program took no new route from it, though every program still ran. Between the healthy and the sick machine, ${count(c.words)} words of memory had changed (a word is 8 bytes). One of them keeps it sick.`,
     bug: 'It is a real bug in virtax itself, <a href="https://github.com/boxd-sh/virtax/issues/3139">virtax issue 3139</a>, reported by LSUDOKO.',
     sick: 'still takes no new route', well: 'takes new routes again', well_base: 'still takes new routes', sick_base: 'now takes no new route',
-    meaning: 'One byte of it differs, 00 and 01. From reading the code it fits the mark that says whether the check of the switch succeeded. We did not confirm that with the program\'s own symbols.',
+    meaning: () => 'One byte of it differs, 00 and 01. From reading the code it fits the mark that says whether the check of the switch succeeded. We did not confirm that with the program\'s own symbols.',
     second: 'The search was given one question: is one new route taken? The checker tells three routes made up at that moment, takes one back, which must go here too, and then pulls the cable: none may stay.',
-    fooled: '',
+    fooled: () => '',
   },
 };
 
@@ -57,7 +57,7 @@ function choose(next) {
 
 function top_part() {
   const tell = TELL[name];
-  buttons($('cases'), Object.keys(TELL).map(one => [one, TELL[one].button]), name, choose);
+  buttons($('cases'), Object.keys(TELL).filter(one => DATA.cases[one]).map(one => [one, TELL[one].button]), name, choose);
   $('title').textContent = `One of these ${count(bug.words)} words is wrong. Which one?`;
   $('lead').innerHTML = `${tell.lead(bug)} ${tell.bug}`;
   $('recorded').textContent = `This is a recording. Nothing runs now, and nothing is made up: each answer below came from a real copy of the machine, started on a GitHub server on ${bug.run.day}. What was never tried is called "not tried".`;
@@ -263,7 +263,7 @@ function reveal() {
     make('div', {class: 'values'},
       make('div', {class: 'value s'}, 'In the sick machine', differing(bug.sick, bug.healthy)),
       make('div', {class: 'value h'}, 'In the healthy machine', differing(bug.healthy, bug.sick))),
-    make('p', {}, tell.meaning),
+    make('p', {}, tell.meaning(bug)),
     make('h3', {}, 'Both directions'),
     make('p', {}, 'That it cures is half of a proof. The same word must also break a machine that is well, and other words must not help.'),
     make('div', {class: 'rows'},
@@ -276,7 +276,7 @@ function reveal() {
     make('h3', {}, 'A second question, asked by the checker'),
     make('p', {}, `${tell.second} It is asked with virtax's own command, without Splinter.`),
     make('div', {class: 'scroll'}, make('table', {}, make('thead', {}, make('tr', {}, ...['Copies', 'First question', 'Second question', 'What the first of them said'].map(one => make('th', {}, one)))), make('tbody', {}, ...rows))),
-    make('p', {}, tell.fooled));
+    make('p', {}, tell.fooled(bug)));
   $('word').hidden = false;
   $('reveal').hidden = true;
 }
@@ -291,6 +291,7 @@ let victim = 'worker';
 
 function cut_part() {
   const there = Object.entries(VICTIMS).filter(([one, [kind]]) => DATA.cuts[kind][one]);
+  if (!there.some(([one]) => one === victim)) victim = there[0][0];
   buttons($('victims'), there.map(([one, [, text]]) => [one, text]), victim, next => { victim = next; $('step').value = 0; cut_part(); });
   const list = DATA.cuts[VICTIMS[victim][0]][victim];
   $('step').max = list.length - 1;

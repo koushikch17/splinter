@@ -84,8 +84,9 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--ink); }
 .cells i { aspect-ratio: 1; border-radius: 2px; border: 1px solid var(--line); }
 .cells i.o { background: var(--sick); border-color: var(--sick); border-radius: 50%; } .cells i.n { background: var(--well); border-color: var(--well); }
 .facts { margin: 0; padding-left: 20px; }
-.scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--card); }
+.scroll { overflow-x: auto; margin-bottom: 14px; }
+#cut { margin-bottom: 16px; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; background: var(--card); }
 th, td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: 7px 10px; }
 
 form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px 22px; align-items: end; margin-bottom: 6px; }

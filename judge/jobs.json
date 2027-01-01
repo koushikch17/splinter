@@ -1,6 +1,12 @@
 [
- {"name": "order-control", "run": "judge/cut/cut.py order control --out out/order-control.json"},
- {"name": "order-worker", "run": "judge/cut/cut.py order worker --out out/order-worker.json"},
- {"name": "order-monitor", "run": "judge/cut/cut.py order monitor --out out/order-monitor.json"}
+ {"name": "chain-worker", "run": "judge/cut/cut.py chain worker --out out/chain-worker.json"},
+ {"name": "chain-control", "run": "judge/cut/cut.py chain control --out out/chain-control.json"},
+ {"name": "chain-safe_heal", "run": "judge/cut/cut.py chain safe_heal --out out/chain-safe_heal.json"},
+ {"name": "chain-splinter", "run": "judge/cut/cut.py chain splinter --out out/chain-splinter.json"},
+ {"name": "chain-vx-after", "run": "judge/cut/cut.py chain vx-after --out out/chain-vx-after.json"},
+ {"name": "chain-vx-before", "run": "judge/cut/cut.py chain vx-before --out out/chain-vx-before.json"},
+ {"name": "chain-monitor", "run": "judge/cut/cut.py chain monitor --out out/chain-monitor.json"},
+ {"name": "test-safe-heal", "run": "heal/test_safe_heal.py"},
+ {"name": "test-runner", "run": "mixed/test_virtax_runner.py"},
+ {"name": "test-envoy", "run": "envoy/test_envoy.py --at-once 4"}
 ]
- 

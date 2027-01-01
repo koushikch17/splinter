@@ -26,6 +26,7 @@ from virtax_runner import TidyCopy, clean_all, judge, load_check, log, stop, tro
 CONFLICT = 4      # how vx ends when a word did not hold what was expected
 MOST_WORDS = 64
 TIDY_TIMES = 5
+LOOKS = 4           # how often a healed machine is asked that gives no clear answer
 
 
 class Refused(Exception):
@@ -141,7 +142,11 @@ def safe_heal(machine, words, check, options, name):
         if held is None:
             log(f'try {attempt}: the machine changed a word since its copy was made. Nothing was written')
             continue
-        outcome, why = stays(check, live, options.limit, began, options.watch)
+        for _ in range(LOOKS):         # virtax may be away for a moment: that is no reason to take a good heal back
+            outcome, why = stays(check, live, options.limit, began, options.watch)
+            if outcome != 'void':
+                break
+            time.sleep(3)
         if outcome != 'healthy':
             back = heal(machine, [(at, write, expect) for at, expect, write in now])
             if back is None:
