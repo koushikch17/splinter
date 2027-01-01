@@ -8,7 +8,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'mixed'))
-from splinter_mix import Failed, capture, vx, waited
+from splinter_mix import Failed, capture, disk_from, vx, waited
 
 IMAGE = 'docker.io/library/redis:7.4.2'
 FIRST = 'until [ -e /srv/go ]; do sleep 0.2; done; exec /srv/run'
@@ -53,8 +53,7 @@ def health(machine, wait=20):
 
 
 def make(name='fault'):
-    disk = vx('disk', 'from-image', IMAGE, '--name', name, wait=120)['id']
-    vx('disk', 'wait', disk, wait=120)
+    disk = disk_from(IMAGE, name)
     machine = vx('machine', 'create', disk, '--name', name, '--cpus', '1', '--memory', '256M', '--user', '0',
                  '--wait', '--command', 'sh', '--', '-c', FIRST, wait=60)['id']
     for part in ('run', 'tool'):

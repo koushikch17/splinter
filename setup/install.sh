@@ -25,7 +25,7 @@ address=$(sed -n 's/.* src \([^ ]*\).*/\1/p' <<<"$route")
 if ! systemctl is-active --quiet virtax-worker; then
     mkdir -p "$one" ~/.ssh
     cd "$one"
-    curl -fsSL $site/install-virtax-install.sh | VIRTAX_VERSION=$release sh
+    curl -fsSL --retry 3 $site/install-virtax-install.sh | VIRTAX_VERSION=$release sh
     # virtax-install reaches its hosts over SSH, this one too.
     [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
     grep -qsf ~/.ssh/id_ed25519.pub ~/.ssh/authorized_keys || cat ~/.ssh/id_ed25519.pub >>~/.ssh/authorized_keys

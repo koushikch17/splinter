@@ -17,7 +17,7 @@ import time
 from collections import Counter
 from types import SimpleNamespace
 
-from splinter_mix import DIRECTORY, Failed, capture, end, start_id, vx, waited
+from splinter_mix import DIRECTORY, Failed, capture, disk_from, end, start_id, vx, waited
 from virtax_runner import Mixer, clean, judge, load_check, ours
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -84,8 +84,7 @@ def main():
     folder = tempfile.mkdtemp(prefix='splinter-', dir='/var/tmp')
     points, source = [], None
     try:
-        disk = vx('disk', 'from-image', IMAGE, '--name', SOURCE)['id']
-        vx('disk', 'wait', disk, wait=120)
+        disk = disk_from(IMAGE, SOURCE)
         source = vx('machine', 'create', disk, '--name', SOURCE, '--cpus', '1', '--memory', '512M', '--wait', '--', 'sh', '-c', PROGRAM)['id']
         time.sleep(1)
         points.append(capture(source, SOURCE + '-healthy'))

@@ -14,7 +14,7 @@ import tempfile
 import time
 
 from safe_heal import Live, Refused, options_of, safe_heal, tidy
-from splinter_mix import DIRECTORY, WORD, capture, differing, end, memory_of, vx, waited
+from splinter_mix import DIRECTORY, WORD, capture, differing, disk_from, end, memory_of, vx, waited
 from virtax_runner import ours
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,8 +55,7 @@ def hexed(letter):
 
 
 def main():
-    disk = vx('disk', 'from-image', IMAGE, '--name', NAME)['id']
-    vx('disk', 'wait', disk, wait=120)
+    disk = disk_from(IMAGE, NAME)
     machine = vx('machine', 'create', disk, '--name', NAME, '--cpus', '1', '--memory', '256M', '--wait', '--', 'sh', '-c', PROGRAM)['id']
     points = []
     try:

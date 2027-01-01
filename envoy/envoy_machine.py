@@ -13,7 +13,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'mixed'))
-from splinter_mix import Failed, capture, vx, waited
+from splinter_mix import Failed, capture, disk_from, vx, waited
 
 IMAGE = 'docker.io/library/redis:7.4.2'
 ENVOY = 'https://github.com/envoyproxy/envoy/releases/download/v1.40.0/envoy-1.40.0-linux-x86_64'
@@ -60,8 +60,7 @@ def health(machine, wait=20):
 def make(name='envoy'):
     """A machine that serves, ready to be captured."""
     release = envoy()
-    disk = vx('disk', 'from-image', IMAGE, '--name', name, wait=120)['id']
-    vx('disk', 'wait', disk, wait=120)
+    disk = disk_from(IMAGE, name)
     machine = vx('machine', 'create', disk, '--name', name, '--cpus', '1', '--memory', '512M', '--user', '0',
                  '--wait', '--command', 'sh', '--', '-c', FIRST, wait=60)['id']
     for source, mode in ((os.path.join(HERE, 'machine', 'envoy.yaml'), '644'), (os.path.join(HERE, 'machine', 'tool'), '755'),

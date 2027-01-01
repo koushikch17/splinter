@@ -30,6 +30,24 @@ def vx(*arguments, wait=30):
     return json.loads(ran.stdout) if ran.stdout.strip() else {}
 
 
+def disk_from(image, name, times=3, pause=5):
+    """A disk made from an image, ready to use. A download can break off, so it is tried a few times."""
+    for left in reversed(range(times)):
+        disk = vx('disk', 'from-image', image, '--name', name, wait=120)['id']
+        try:
+            vx('disk', 'wait', disk, wait=120)
+            return disk
+        except Failed as failed:
+            try:
+                vx('disk', 'remove', disk)
+            except Failed:
+                pass      # virtax may have put it away itself
+            if not left:
+                raise
+            print(f'{failed}\nthe image is fetched again', flush=True)
+            time.sleep(pause)
+
+
 def mix_file(parts, keep=False):
     """The file the monitor follows: `parts` is [(address, bytes)]; `keep` asks for the whole memory too."""
     parts = sorted(parts)

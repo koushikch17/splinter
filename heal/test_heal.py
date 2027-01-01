@@ -19,7 +19,7 @@ import grpc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'mixed'))
-from splinter_mix import WORD, Copy, capture, differing, end, memory_of, vx, waited
+from splinter_mix import WORD, Copy, capture, differing, disk_from, end, memory_of, vx, waited
 
 SOURCE = os.environ.get('VIRTAX_DIR', os.path.expanduser('~/virtax'))
 IMAGE = 'docker.io/library/busybox:1.37'
@@ -111,8 +111,7 @@ def now(machine, letter=None):
 
 
 def main():
-    disk = vx('disk', 'from-image', IMAGE, '--name', 'heal-test')['id']
-    vx('disk', 'wait', disk, wait=120)
+    disk = disk_from(IMAGE, 'heal-test')
     machine = vx('machine', 'create', disk, '--name', 'heal-test', '--cpus', '2', '--memory', '512M', '--wait', '--', 'sh', '-c', PROGRAM)['id']
     points = []
     try:

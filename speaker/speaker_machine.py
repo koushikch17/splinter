@@ -12,7 +12,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'mixed'))
-from splinter_mix import Failed, capture, vx, waited
+from splinter_mix import Failed, capture, disk_from, vx, waited
 
 IMAGE = 'quay.io/frrouting/frr:10.5.0'
 CACHE = os.environ.get('SPLINTER_CACHE', '/var/cache/splinter')
@@ -65,8 +65,7 @@ def health(machine, wait=20):
 def make(name='speaker'):
     """A machine whose speaker has a session to a switch without BFD, and the switch's route installed."""
     inside = files()
-    disk = vx('disk', 'from-image', IMAGE, '--name', name, wait=120)['id']
-    vx('disk', 'wait', disk, wait=120)
+    disk = disk_from(IMAGE, name)
     machine = vx('machine', 'create', disk, '--name', name, '--cpus', '1', '--memory', '512M', '--user', '0',
                  '--wait', '--command', 'sh', '--', '-c', FIRST, wait=60)['id']
     vx('machine', 'exec', machine, '--', 'mkdir', '-p', '/srv/glibc')

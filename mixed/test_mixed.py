@@ -12,7 +12,7 @@ import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from splinter_mix import Copy, Failed, WORD, capture, differing, end, memory_of, mix_file, start_id, vx, waited
+from splinter_mix import Copy, Failed, WORD, capture, differing, disk_from, end, memory_of, mix_file, start_id, vx, waited
 
 IMAGE = 'docker.io/library/busybox:1.37'
 TIMES = 8
@@ -43,8 +43,7 @@ def said(copy):
 
 def main():
     started = time.monotonic()
-    disk = vx('disk', 'from-image', IMAGE, '--name', 'mixed-test')['id']
-    vx('disk', 'wait', disk, wait=120)
+    disk = disk_from(IMAGE, 'mixed-test')
     source = vx('machine', 'create', disk, '--name', 'mixed-test', '--cpus', '1', '--memory', '512M', '--wait', '--', 'sh', '-c', PROGRAM)['id']
     points = []
     try:
