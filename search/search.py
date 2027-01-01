@@ -5,8 +5,11 @@ is split until one word is left. A group that kills a program or the machine may
 other words, so it is split as well.
 
 Most machines die of old addresses: a list whose next entry is somewhere else by now. So when the values
-are known, a first round tries only the words that hold no address, more pages at a time. That round only
-saves time. What it does not find is looked for among all words, as if it had not been."""
+are known, the first rounds try only the words that hold no address, more pages at a time. What they do not
+find is looked for among all words, as if they had not been.
+
+A group that stays sick may still hold the cure: another of its words can break the program in a way that
+looks just as sick. So the first rounds try every word three times, each time with other neighbours."""
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
@@ -57,14 +60,19 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
         cured = None
         if values:
             plain = [words for words in ([at for at in page if not any(map(address, values(at)))] for page in order) if words]
-            cured, split = try_all([sum(plain[n:n + first], []) for n in range(0, len(plain), first)])
-            say(f'{sum(map(len, plain))} words without an address, {first} pages together: {dict(seen)}')
-            for _ in range(rounds):
-                halves = [half for group in split['died'] + split['void'] for half in (group[:len(group) // 2], group[len(group) // 2:])]
-                if cured or not halves:
+            say(f'{sum(map(len, plain))} words without an address')
+            for size, shift in ((first, 0), (first, first // 2), (1, 0)):
+                starts = [0, *range(shift or size, len(plain), size)]
+                cured, split = try_all([sum(plain[at:end], []) for at, end in zip(starts, [*starts[1:], len(plain)])])
+                say(f'{size} pages together{", other neighbours" if shift else ""}: {dict(seen)}')
+                for _ in range(rounds if size > 1 else 0):
+                    halves = [half for group in split['died'] + split['void'] for half in (group[:len(group) // 2], group[len(group) // 2:])]
+                    if cured or not halves:
+                        break
+                    cured, split = try_all(halves)
+                    say(f'{len(halves)} parts of those that killed something: {dict(seen)} so far')
+                if cured:
                     break
-                cured, split = try_all(halves)
-                say(f'{len(halves)} parts of those that killed something: {dict(seen)} so far')
         if not cured:
             cured, split = try_all([sum(order[n:n + together], []) for n in range(0, len(order), together)])
             say(f'{len(order)} pages, {together} together: {dict(seen)}{" so far" if values else ""}')
