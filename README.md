@@ -130,10 +130,10 @@ What this does not do:
 
 ```bash
 sudo bash speaker/get-speaker.sh
-sudo -E env PATH=$PATH python3 speaker/test_speaker.py     # about 5 minutes
+sudo -E env PATH=$PATH python3 speaker/test_speaker.py     # mostly 4 to 12 minutes, sometimes 35
 ```
 
-One machine holds the speaker of the released 0.1.28, which we did not compile, and a switch (FRR 10.5.0) in a network namespace of its own. The health check makes the switch tell one new route and looks whether the host installs it. The search is the one used for Envoy, without a change ([log](speaker/results/found-and-healed.txt)):
+One machine holds the speaker of the released 0.1.28, which we did not compile, and a switch (FRR 10.5.0) in a network namespace of its own. The health check makes the switch tell one new route and looks whether the host installs it. The search is the one used for Envoy. This run was made with an earlier order of it ([log](speaker/results/found-and-healed.txt)):
 
 | Step | Result |
 |---|---|
@@ -154,26 +154,28 @@ Most copies die of old addresses, and a group that stays sick may still hide the
 
 1. Words that hold no address, 8 pages at a time. This found Envoy's word every time since we added it.
 2. Words whose healthy value is no address, 8 pages at a time.
-3. Words that hold no address again, with other neighbours from far away: 8 pages at a time, then 4.
+3. Words that hold no address again, 8 pages at a time, with other neighbours from far away.
 4. All words, 4 pages at a time.
-5. Then it splits the groups that killed something, and tries single pages. It gives up after 4000 machines.
+5. Words that hold no address, with other neighbours from far away, 4 pages at a time.
+6. Then it splits the groups that killed something, and tries single pages. It gives up after 4000 machines.
 
-The third step is there because of the second bug. One of its tests needed 2560 machines and 35 minutes instead of about 200 machines and 5 minutes. Nothing hung. A word close by, such as the size of the next piece of the heap, killed the program in every group that held the cure. The groups of step 3 were then made of neighbours too, so they held the same word again. `speaker/measure_groups.py` looks at this on new servers. On 16 pairs of points:
+"From far away" is there because of the second bug. One of its tests needed 2560 machines and 35 minutes for the search, where the others needed about 200 and 3 minutes. Nothing hung. We looked at such pairs of points on new servers (`speaker/measure_groups.py`): a word close by, such as the size of a piece of the heap next door, kills the program in every group that holds the cure. The groups of step 3 were made of neighbours too at that time, so they held the same word again.
 
-| Groups that hold the cure | Cured |
+| Groups that hold the cure, in pairs of points of the second bug | Cured |
 |---|---|
-| Step 1 | 8 of 16 |
-| At least one of steps 1 to 3, as step 3 was before | 9 of 16 |
-| Words that hold no address, 8 pages in a random order | 79 of 128 tries |
-| The same, 4 pages in a random order | 107 of 128 tries |
+| Step 1 | 19 of 34 pairs |
+| At least one of steps 1 to 3, as step 3 was before | 9 of 16 pairs |
+| The same, as step 3 is now | 15 of 18 pairs |
+| 8 pages in a random order, without addresses | 253 of 416 tries |
+| 4 pages in a random order, without addresses | 347 of 416 tries |
 
-@@RUNS@@
+Since then the test of the second bug was started 42 times on new servers. In 36 the word was found in steps 1 to 3, and the whole test took 12 minutes at most. The other six needed longer: the four of them that had ended when this was written took 18 to 35 minutes, and found and healed it too. So about one search in seven for this bug is still slow.
 
 `search/test_search.py` tests this without any machine.
 
 ## Proof on new servers
 
-Every round starts new GitHub servers that have never seen the bug. Ten of them each make their own machine, search on their own, try 100 other words and break and heal the running machine 100 times. Twelve more each get one planted fault, and the search is not told which. [Round 5](proof/results/round-5.md), with the search as it is now:
+Every round starts new GitHub servers that have never seen the bug. Ten of them each make their own machine, search on their own, try 100 other words and break and heal the running machine 100 times. Twelve more each get one planted fault, and the search is not told which. [Round 5](proof/results/round-5.md), before steps 3 and 5 of the search were changed:
 
 | | |
 |---|---|
@@ -184,6 +186,8 @@ Every round starts new GitHub servers that have never seen the bug. Ten of them 
 | Planted faults | 8 healed, 3 refused, 1 not solved |
 
 "Refused" means that words were found but the proof did not hold: they cured, but the sick value did not break a healthy machine, or they did not cure every time. Then the running machine is not touched.
+
+After step 3 was changed, each of the twelve faults was tried once more on a new server, with the same result: the same 8 healed, the same 3 refused, and the stopped Redis not solved.
 
 What the rounds before taught us:
 
@@ -217,13 +221,13 @@ The tests above use machines with one processor. `--cpus` gives them more, for `
 
 | Test | 2 processors | 4 processors |
 |---|---|---|
-| Envoy 50320: machines tried by the search | 150 | 168 |
-| The healthy value cures, the sick value breaks | 8 of 8, 8 of 8 | 8 of 8, 8 of 8 |
+| Envoy 50320, two runs: machines tried by the search | 150 and 111 | 168 and 150 |
+| The healthy value cures, the sick value breaks | 8 of 8 and 8 of 8, both times | 8 of 8 and 8 of 8, both times |
 | Broken and healed while it runs | 20 of 20, held for 0.7 ms at the median and 1.1 at most | 20 of 20, 0.9 ms and 1.5 ms |
 | Other words, each alone in a sick machine | cured 0 of 20 | cured 0 of 20 |
 | Redis: too few clients, no memory left, password asked | 3 of 3 found, proved and healed | 3 of 3 |
 
-This was one run of each, so it shows that it works and not how often. Envoy itself ran with one worker thread.
+These are two runs of Envoy and one of each fault, so they show that it works and not how often. Envoy itself ran with one worker thread.
 
 ## Mixed machines
 
