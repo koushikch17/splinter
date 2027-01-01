@@ -4,6 +4,7 @@
 usage: sudo -E env PATH=$PATH python3 judge/cut/cut.py order vx|control|worker|monitor --out FILE      one `vx machine heal`
        ... cut.py chain safe_heal|splinter|vx-before|vx-after|control|worker|monitor --out FILE        the whole of safe_heal
        ... cut.py broken --out FILE                                                                   heals made wrong on purpose
+       ... cut.py already --out FILE                                                                  what vx says to an order that changes nothing
 
 Needs gdb. The machine is the one of envoy/, sick with issue 50320, and 63 words more are made wrong in it, so the
 heal has 64 words, the most one may have. Each cut gets a fresh copy of it, and the question after each is the same:
@@ -598,9 +599,24 @@ def broken(case, _, options):
     return done
 
 
+def already(case, _, options):
+    """An order that would change nothing, with a value that the machine does not hold. vx should say so."""
+    patient = Patient(case, 'already')
+    try:
+        at, old, new = case.words[0]
+        done = []
+        for what, value in (('the value the machine holds', old), ('a value it does not hold', new)):
+            ran = subprocess.run([VX, '--json', 'machine', 'heal', patient.id, f'{at}:{value}:{value}'], capture_output=True, text=True, timeout=45)
+            done.append({'asked': what, 'code': ran.returncode, 'said': (ran.stdout + ran.stderr).strip()})
+            say(done[-1])
+        return done
+    finally:
+        patient.end()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('what', choices=['order', 'chain', 'broken'])
+    parser.add_argument('what', choices=['order', 'chain', 'broken', 'already'])
     parser.add_argument('victim', nargs='?', default='')
     parser.add_argument('--only', help='only the steps whose name matches this')
     parser.add_argument('--out', required=True)
@@ -608,7 +624,7 @@ def main():
     case = None
     try:
         case = Case()
-        done = {'order': order, 'chain': chain, 'broken': broken}[options.what](case, options.victim, options)
+        done = {'order': order, 'chain': chain, 'broken': broken, 'already': already}[options.what](case, options.victim, options)
         with open(options.out, 'w') as file:
             json.dump({'what': options.what, 'victim': options.victim, 'words': [{'at': at, 'old': old, 'new': new} for at, old, new in case.words],
                        'seconds': round(time.monotonic() - began), 'cases': done}, file, indent=1)

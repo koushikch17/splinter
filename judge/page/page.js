@@ -48,9 +48,13 @@ function choose(next) {
   marks = {};
   $('word').hidden = true;
   $('reveal').hidden = false;
+  no_answer();
+  top_part(); draw(); fool_form(); raw();
+}
+
+function no_answer() {
   $('answer').className = 'answer';
   $('answer').replaceChildren(make('p', {}, 'Choose a part of the memory above, then start a copy of the machine with it.'));
-  top_part(); draw(); fool_form(); raw();
 }
 
 // ---- the top ----
@@ -141,7 +145,7 @@ function cells() {
 function draw() {
   const tell = TELL[name], down = base === 's';
   $('how').textContent = `The ${count(bug.order.length)} pages that differ and hold more than addresses are cut into ${blocks()} blocks. Choose one or more, and start a copy of the ${down ? 'sick' : 'healthy'} machine in which these words have the ${down ? 'healthy' : 'sick'} values. ${down ? 'A copy that gets well had the wrong word among them.' : 'A copy that falls sick got the wrong word.'} Words that look like an address are left out, because most machines die of them.`;
-  buttons($('ways'), [['s', 'Healthy values into the sick machine'], ['h', 'Sick values into the healthy machine']], base, next => { base = next; chosen.clear(); draw(); });
+  buttons($('ways'), [['s', 'Healthy values into the sick machine'], ['h', 'Sick values into the healthy machine']], base, next => { base = next; chosen.clear(); no_answer(); draw(); });
   const many = [];
   for (let n = 1; n < blocks(); n *= 2) many.push([n, n === 1 ? '1 block at a time' : String(n)]);
   many.push([blocks(), 'all']);
@@ -157,8 +161,8 @@ function draw() {
   const list = cells();
   const stop = list.some(one => one.n === before) ? before : chosen.size ? Math.min(...chosen) : list[0].n;
   field.replaceChildren(...list.map(one => make('button', {
-    type: 'button', role: 'gridcell', class: `cell ${one.mark || ''} ${chosen.has(one.n) ? 'chosen' : ''} ${one.tried ? 'tried' : ''}`, 'data-n': one.n, tabindex: one.n === stop ? 0 : -1,
-    'aria-selected': String(chosen.has(one.n)), 'aria-label': `${one.label}${one.mark ? ', ' + {h: 'healthy', s: 'sick', v: 'said nothing'}[one.mark] : ''}`, onclick: () => pick(one.n)},
+    type: 'button', class: `cell ${one.mark || ''} ${chosen.has(one.n) ? 'chosen' : ''} ${one.tried ? 'tried' : ''}`, 'data-n': one.n, tabindex: one.n === stop ? 0 : -1,
+    'aria-pressed': String(chosen.has(one.n)), 'aria-label': `${one.label}${one.mark ? ', ' + {h: 'healthy', s: 'sick', v: 'said nothing'}[one.mark] : ''}`, onclick: () => pick(one.n)},
     one.mark && view.level === 'blocks' ? SIGN[one.mark] : one.face, ...(one.more ? [make('small', {}, one.more)] : []), ...(one.mark && view.level === 'pages' ? [SIGN[one.mark]] : []))));
   field.scrollTop = scrolled;
   if (before !== null) field.querySelector(`[data-n="${stop}"]`).focus({preventScroll: true});
@@ -177,6 +181,7 @@ function draw() {
 function go(next) {
   view = next;
   chosen.clear();
+  no_answer();
   draw();
 }
 
@@ -219,7 +224,7 @@ function start() {
   const lines = [make('p', {}, make('b', {}, outcome === 'v' ? 'This copy said nothing.' : `This copy ${end}.`)),
     make('p', {}, `A copy of the ${base === 's' ? 'sick' : 'healthy'} machine got the ${base === 's' ? 'healthy' : 'sick'} values of ${what}. It was started, asked and removed in ${(time / 1000).toFixed(1)} s. `,
       outcome === 'v' ? 'It crashed or never answered: some value did not fit to the rest of its memory. That tells nothing about the wrong word. Try fewer at once.'
-        : turned ? 'So the wrong word is among them.' : 'So the wrong word is not among them, or another of these words hides it.')];
+        : turned ? (words === 1 ? '' : 'So the wrong word is among them.') : words === 1 ? 'So it is not this one.' : 'So the wrong word is not among them, or another of these words hides it.')];
   if (view.level === 'blocks' && chosen.size === 1) lines.push(make('p', {}, make('button', {type: 'button', onclick: () => go({level: 'pages', block: [...chosen][0]})}, 'Look inside this block')));
   if (view.level === 'pages' && chosen.size === 1) {
     lines.push([...chosen][0] === bug.home ? make('p', {}, make('button', {type: 'button', onclick: () => go({level: 'words', page: bug.home})}, 'Look at the words of this page'))
@@ -283,30 +288,32 @@ function reveal() {
 
 // ---- the heal, cut off ----
 
+const KINDS = {order: 'The order itself: compare and write', chain: 'The whole way: practise on a copy first'};
 const VICTIMS = {
-  vx: ['order', 'vx, the command'], control: ['order', 'control node'], worker: ['order', 'worker'], monitor: ['order', 'monitor, which runs the machine'],
-  safe_heal: ['chain', 'safe_heal, which practises first'], splinter: ['chain', 'splinter itself'],
+  order: {vx: 'vx, the command', control: 'control node', worker: 'worker', monitor: 'monitor, which runs the machine'},
+  chain: {safe_heal: 'safe_heal, which practises first', splinter: 'splinter itself', 'vx-before': 'vx, before it asks', 'vx-after': 'vx, before it tells', control: 'control node', worker: 'worker', monitor: 'monitor of the machine'},
 };
-let victim = 'worker';
+let kind = 'order', victim = 'worker';
 
 function cut_part() {
-  const there = Object.entries(VICTIMS).filter(([one, [kind]]) => DATA.cuts[kind][one]);
+  const there = Object.entries(VICTIMS[kind]).filter(([one]) => DATA.cuts[kind][one]);
   if (!there.some(([one]) => one === victim)) victim = there[0][0];
-  buttons($('victims'), there.map(([one, [, text]]) => [one, text]), victim, next => { victim = next; $('step').value = 0; cut_part(); });
-  const list = DATA.cuts[VICTIMS[victim][0]][victim];
+  buttons($('kinds'), Object.entries(KINDS), kind, next => { kind = next; $('step').value = 0; cut_part(); });
+  buttons($('victims'), there, victim, next => { victim = next; cut_part(); });
+  const list = DATA.cuts[kind][victim];
   $('step').max = list.length - 1;
   $('step').oninput = () => cut_one(list);
   if (Number($('step').value) === 0) $('step').value = Math.max(0, list.findIndex(one => one.step.startsWith('33 of 64 written')));
   cut_one(list);
-  const kinds = {};
+  const ends = {};
   let all = 0;
-  for (const kind of ['order', 'chain']) for (const [who, some] of Object.entries(DATA.cuts[kind])) for (const one of some) {
+  for (const part of ['order', 'chain']) for (const [who, some] of Object.entries(DATA.cuts[part])) for (const one of some) {
     if (!one.reached) continue;
     all += 1;
     const end = who === 'monitor' ? 'monitor' : one.after.memory.startsWith('mixed') ? 'mixed' : one.after.memory;
-    kinds[end] = (kinds[end] || 0) + 1;
+    ends[end] = (ends[end] || 0) + 1;
   }
-  $('cut-sum').textContent = `In all ${count(all)} cuts: all old ${kinds.old || 0} times, all new ${kinds.new || 0} times, mixed ${kinds.mixed || 0} times. In ${kinds.monitor || 0} of them we killed the monitor. It is the program that runs the machine, so the machine ends with it: that is how virtax works, and not something a heal can save.`;
+  $('cut-sum').textContent = `In all ${count(all)} cuts: all old ${ends.old || 0} times, all new ${ends.new || 0} times, mixed ${ends.mixed || 0} times. In ${ends.monitor || 0} of them we killed the monitor. It is the program that runs the machine, so the machine ends with it: that is how virtax works, and not something a heal can save.`;
 }
 
 function cell_box(old, fresh, label) {
@@ -326,8 +333,7 @@ const HELD = {vx: 'vx', control: 'the control node', worker: 'the worker', monit
 
 function cut_one(list) {
   const n = Number($('step').value), one = list[n];
-  const kind = VICTIMS[victim][0];
-  $('step-name').textContent = `Step ${n + 1} of ${list.length}: ${kind === 'chain' ? 'just before ' + chain_words(one.step) : one.step}`;
+  $('step-name').textContent = `Step ${n + 1} of ${list.length}: ${kind === 'chain' ? (victim === 'vx-after' ? 'just after ' : 'just before ') + chain_words(one.step) : one.step}`;
   $('step').setAttribute('aria-valuetext', $('step-name').textContent);
   if (!one.reached) {
     $('cut').replaceChildren(make('div', {class: 'panel'}, make('p', {}, 'Not tried: this step could not be reached. ' + (one.why || ''))));
@@ -338,7 +344,7 @@ function cut_one(list) {
   if (kind === 'order') {
     left.append(cell_box(one.old, one.new, `${one.old} old words, ${one.new} new words`), make('p', {}, `${one.old} words old, ${one.new} new. ${HELD[one.held][0].toUpperCase() + HELD[one.held].slice(1)} was stopped exactly here, and then ${victim === one.held ? 'it' : HELD[victim]} was killed.`),
       make('p', {class: 'small-text'}, one.old && one.new ? 'The machine is held still at this moment, so no program in it can see the mix.' : ''));
-  } else left.append(make('p', {}, `The call is: `, make('span', {class: 'mono'}, `vx ${one.step}`)), make('p', {class: 'small-text'}, 'safe_heal does all its work by calling vx. Each call is one step, and the program was killed just before it.'));
+  } else left.append(make('p', {}, `The call is: `, make('span', {class: 'mono'}, `vx ${one.step}`)), make('p', {class: 'small-text'}, 'safe_heal does all its work by calling vx. Each call is one step. ' + (victim === 'vx-after' ? 'vx did what it was asked, and was killed before it could say so.' : 'The program was killed just before it.')));
   const right = make('div', {class: 'panel'}, make('h3', {}, 'The running machine after it'));
   if (after.memory === 'gone') {
     right.append(make('p', {}, 'The machine has ended with its monitor. Its memory is gone, and the heal cannot be asked again.'), make('p', {}, `virtax says about it: ${after.phase}.`));

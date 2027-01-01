@@ -32,7 +32,7 @@
     <div class="pick small" role="group" aria-label="How much at once" id="sizes"></div>
   </div>
   <nav class="crumbs" aria-label="Where you are" id="crumbs"></nav>
-  <div class="field" id="field" role="grid" aria-label="Memory that differs"></div>
+  <div class="field" id="field" role="group" aria-label="Memory that differs: move with the arrow keys"></div>
   <ul class="legend" id="legend"></ul>
   <div class="ask">
     <button id="start" class="main"></button>
@@ -54,6 +54,7 @@
   <h2 id="cut-title">3. Kill the heal in the middle</h2>
   <p>A heal writes up to 64 words into a machine that is running. The danger is a heal that is cut off halfway: some words new, some old, and a machine that is neither sick nor healthy. So we killed each program that takes part, at every step, on real machines. Here one heal of 64 words is cut off where you say.</p>
   <div class="tools">
+    <div class="pick" role="group" aria-label="Which part of the work" id="kinds"></div>
     <div class="pick" role="group" aria-label="Which program is killed" id="victims"></div>
   </div>
   <label class="slide" for="step"><span id="step-name"></span><input type="range" id="step" min="0" value="0"></label>
