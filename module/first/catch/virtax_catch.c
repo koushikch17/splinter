@@ -10,6 +10,9 @@ static ulong caught;
 module_param(caught, ulong, 0400);
 MODULE_PARM_DESC(caught, "how many failures it answered");
 
+/* In our virtax_host: rebuilds the page if it can. -ENOENT: it is not in the layer that has a spare. */
+int virtax_mend(unsigned long pfn);
+
 static int catch_failure(unsigned long pfn, int flags)
 {
 	int answer;
@@ -19,6 +22,9 @@ static int catch_failure(unsigned long pfn, int flags)
 		pr_info("virtax_catch: page frame %#lx failed (flags %#x), and is ours\n", pfn, flags);
 		return 0;
 	}
+	answer = virtax_mend(pfn);
+	if (answer != -ENOENT)
+		return answer;
 	answer = memory_failure(pfn, flags);
 	barrier();	/* a call and no jump, so that the hook sees that it comes from here */
 	return answer;

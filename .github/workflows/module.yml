@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [swap, catch]
+        test: [swap, catch, repair]
         number: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
