@@ -77,7 +77,8 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
             neither, new = without(lambda sick, healthy: address(sick) or address(healthy)), without(lambda sick, healthy: address(healthy))
             cheap = [('no address in them', in_groups(neither, first)), ('no address put in', in_groups(new, first, first // 2)),
                      ('no address in them, other neighbours', in_groups(mixed(neither, 1), first))]
-            fewer = [('no address in them, fewer and other neighbours', in_groups(mixed(neither, 2), first // 2))]
+            loose = mixed([[at] for page in neither for at in page], 2)
+            fewer = [('no address in them, each word by itself in another order', in_groups(loose, len(loose) * first // 2 // max(1, len(neither)) + 1))]
             single = [('no address put in, one page at a time', in_groups(new, 1))]
         split = {'died': [], 'void': []}
         for name, groups in [*cheap, ('all words', in_groups(order, together)), *fewer]:

@@ -63,6 +63,9 @@ def main():
             def times(words, count):
                 return dict(Counter(pool.map(trial, [words] * count)))
 
+            def show(what, groups):
+                say(f'{what}: {dict(Counter(answer.split(":")[0] for answer in pool.map(trial, groups)))}')
+
             cures = [at for at in known if (number(s, at), number(h, at)) == CURE]
             for at in cures:
                 say(f'{at:#x} alone: {times([at], 8)}')
@@ -79,8 +82,15 @@ def main():
                         for seed in range(SHUFFLES):
                             mixed = random.Random(seed).sample(left, len(left))
                             groups += [sum(mixed[n:n + size], []) for n in range(0, len(mixed), size) if any(at in page for page in mixed[n:n + size])]
-                        seen = Counter(answer.split(':')[0] for answer in pool.map(trial, groups))
-                        say(f'{kind}, {size} pages in another order, {len(left) // size + 1} groups: {dict(seen)}')
+                        show(f'{kind}, {size} pages in another order, {len(left) // size + 1} groups', groups)
+                    # Each word by itself in another order, in groups as large as those of 4 pages.
+                    words, groups = [word for page in left for word in page], []
+                    size = len(words) * 4 // len(left) + 1
+                    for seed in range(SHUFFLES):
+                        mixed = random.Random(seed).sample(words, len(words))
+                        place = mixed.index(at) // size * size
+                        groups.append(mixed[place:place + size])
+                    show(f'{kind}, {size} words in another order, {len(words) // size + 1} groups', groups)
     finally:
         for point in points:
             vx('point', 'remove', point)
