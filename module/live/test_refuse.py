@@ -81,6 +81,11 @@ def main():
                 check('and it cannot be ordered', False)
             except OSError as error:
                 check('and it cannot be ordered', isinstance(error, FileNotFoundError), str(error))
+    with tempfile.TemporaryDirectory() as to:      # a part that somebody added to virtax's module
+        subprocess.run(['cp', '-r', SOURCE, f'{to}/more'], check=True)
+        change(f'{to}/more/Kbuild', r' c/away\.o', ' c/away.o c/more.o')
+        ran = run(sys.executable, f'{HERE}/split.py', f'{to}/more', f'{to}/out', 'brain', 'virtax_brain_more')
+        check('source with a part that is not known here is not split, and nothing is left out without a word', ran.returncode != 0 and 'c/more.o' in ran.stderr, ran.stderr.strip()[-90:])
     check('the brain is the same and no swap was made', (swap.read('brain'), swap.read('swaps')) == before)
 
     brain = 'virtax_brain_a'

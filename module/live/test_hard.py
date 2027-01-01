@@ -242,7 +242,7 @@ def command(folder, to, machine, crowd, options):
         source = old if name_for(old) != before else new
         victim, heir = random.sample(list(crowd.all), 2)
         last_one = random.random() < 0.5
-        ran = start(folder, source, *quick, '--first', victim, *(() if last_one else (heir,)))
+        ran = start(folder, source, '--seconds', 6, '--pages', 5, '--most', 20, '--first', victim, *(() if last_one else (heir,)))
         try:
             got = waited(lambda: any(f'process {victim} first' in line for line in kernel_says()), 120)
             time.sleep(random.uniform(0, 1.5))
@@ -336,14 +336,6 @@ def press(folder, to, machine, crowd, options):
     wrong = crowd.wrong()
     check('no machine noticed', not wrong, wrong)
 
-    def let_go():
-        with contextlib.suppress(OSError):
-            control.put_away()
-            return True
-        return False
-    check('the file for memory can go', waited(let_go, 60))
-    os.remove(AWAY)
-
 
 def lost(folder, to, machine, crowd, body, what, only=False, how=None, seconds=60, says='crashed'):
     """New code that no undo can save the first machine from."""
@@ -432,6 +424,7 @@ def main():
         try:
             released(OLD_FROM, OLD_IS, f'{to}/old')
             machine = make('live-hard')
+            subprocess.run(['vx', 'machine', 'exec', machine, '--', 'sh', '-c', 'cp /m/a /m/cold; cp /m/want /m/cold.want'], check=True)
             point = capture(machine, 'live-hard-start')
             crowd, points = Crowd(point, 6), Points(machine)
             crowd.busy = [points]
@@ -458,6 +451,15 @@ def main():
                     end(machine)
                 if point:
                     vx('point', 'remove', point)
+                if options.part == 'press':
+                    def let_go():
+                        with contextlib.suppress(OSError):
+                            Control().put_away()
+                            return True
+                        return False
+                    check('the file for memory can go', waited(let_go, 60))
+                    with contextlib.suppress(FileNotFoundError):
+                        os.remove(AWAY)
     if not ruins:
         found = trouble(kernel_says()[lines:])
         check('Linux reports no trouble', not found, found[:5])

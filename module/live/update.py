@@ -32,6 +32,7 @@ import exam as exams  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOCK = '/run/virtax-update.lock'      # held by the one at work. It also keeps what an exam has made and not yet taken away
 EXAM = 60      # seconds
+LAST = 3       # the last look, in seconds. The module does not keep code in which a fault has been for more than one
 SLOW, SLOW_US = 10, 2000      # so many times the old code's time for a fault, and never less than this
 
 
@@ -106,7 +107,7 @@ def order(name, first, most):
     """Starts the trial. The module takes the time and the machine with the order, so neither stays behind for the next swap."""
     swap.write('check_trial', 'Y')
     try:
-        swap.write('trial_ms', (most + 10) * 1000)
+        swap.write('trial_ms', (most + 10 + LAST) * 1000)
         swap.write('first', first)
         swap.write('brain', name)
     finally:
@@ -235,6 +236,10 @@ def tried(name, options):
     for process in monitors():
         show(process)
     watch('trial', options)
+    # Code may begin to hang only after a while. So each machine asks for its pages once more, at the very end, and has time to hang.
+    for process in monitors():
+        show(process)
+    watch('trial', argparse.Namespace(**{**vars(options), 'seconds': LAST, 'pages': 0}))
     while True:
         try:
             swap.confirm()
