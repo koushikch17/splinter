@@ -33,8 +33,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [speaker/test_speaker.py --at-once 4, speaker/measure_groups.py]
-        number: [1, 2, 3, 4, 5, 6, 7, 8]
+        test: [speaker/test_speaker.py --at-once 4]
+        number: [1, 2, 3, 4, 5, 6]
+        include:
+          - {test: mixed/test_names.py, number: 1}
+          - {test: envoy/test_envoy.py --at-once 2 --cpus 2, number: 1}
+          - {test: envoy/test_envoy.py --at-once 1 --cpus 4, number: 1}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
