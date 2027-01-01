@@ -38,15 +38,20 @@ def look(healthy, sick, began):
     def value(memory, at):
         return int.from_bytes(memory[at:at + 8], 'little')
 
+    said = []
+
     def trial(words):
         try:
             with Copy(sick, f'words-look-{next(count)}', pieces(words, h)) as copy:
-                outcome, why = health(copy.id, 8) if copy.running else ('void', '')
-                if outcome != 'void' and start_id(copy.id) != began:
-                    return 'void'
-                return 'died' if 'programs run' in why else outcome
-        except Failed:
-            return 'void'
+                outcome, why = health(copy.id, 8) if copy.running else ('void', copy.why)
+                now = start_id(copy.id)
+                if now and now != began:
+                    return 'its Linux crashed and started again'
+                if outcome == 'void':
+                    said.append(copy.lines()[-12:])
+                return f'{outcome} {why}'.strip()
+        except Failed as failed:
+            return str(failed)
 
     def ask(groups):
         with ThreadPoolExecutor(AT_ONCE) as pool:
@@ -83,6 +88,7 @@ def look(healthy, sick, began):
             words = {*words, timer} if changed else words
             print(f'{what}{", and the timer on the stack switched off by hand" if changed else ""}: {len(words)} words: {ask([sorted(words)] * 4)}', flush=True)
     print(f'{next(count)} machines')
+    print(*said[:2], sep='\n')
 
 
 if __name__ == '__main__':
