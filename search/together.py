@@ -6,6 +6,7 @@ import random
 from itertools import chain
 
 DRAWS = 32     # how many large sets are drawn from the words that were harmless in small groups
+MORE = 96      # and how many when it is known of every page alone whether it kills
 
 
 class Cured(Exception):
@@ -80,12 +81,12 @@ def some_of(words, share, seed):
     return [at for at in words if chosen[at // size]]
 
 
-def draw(words, ask, at_once, times):
+def draw(words, ask, at_once, times, first=0):
     """Tries the words together, and then a large share of them, other words each time: another word may hide the
     cure or kill the machine. When most sets die, they get smaller."""
     large, seed = 1, 0
     while words and seed < times:
-        groups = [some_of(words, large * (0.5 + 0.1 * (n % 4)), seed + n) for n in range(2 * at_once)]
+        groups = [some_of(words, large * (0.5 + 0.1 * (n % 4)), first + seed + n) for n in range(2 * at_once)]
         seen = ask(groups if seed else [words, *groups[1:]])
         dead = sum(outcome != 'sick' for outcome in seen)
         large = max(large * 0.7, 0.1) if dead * 2 > len(seen) else min(large * 1.2, 1) if not dead else large
@@ -110,9 +111,9 @@ def until_cured(look, ask, at_once, say):
         shrink(words, ask, at_once)
 
 
-def draw_from(pages, ask, at_once, say):
-    """A quick look among words that were harmless so far."""
-    until_cured(lambda hunt: draw([*chain(*pages)], hunt, at_once, DRAWS), ask, at_once, say)
+def draw_from(pages, times, ask, at_once, say):
+    """A quick look among words that were harmless so far. Other sets are drawn for another number of `times`."""
+    until_cured(lambda hunt: draw([*chain(*pages)], hunt, at_once, times, first=1000 * times), ask, at_once, say)
 
 
 def larger_and_larger(stages, ask, at_once, say):

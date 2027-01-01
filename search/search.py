@@ -20,7 +20,7 @@ from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from splinter_mix import WORD
-from together import draw_from, larger_and_larger, shrink
+from together import DRAWS, MORE, draw_from, larger_and_larger, shrink
 
 
 class Limit(Exception):
@@ -58,6 +58,31 @@ def stages(pages, harmless, values):
         for at in page:
             found.setdefault(kind(at), {}).setdefault(at // 4096, []).append(at)
     return [(names[which], which[0] < 2, list(found[which].values())) for which in sorted(found)]
+
+
+def search_proved(pages, attempt, proves, at_once, say=print, most=4000, further=1500, **how):
+    """(words, whether their proof holds). `proves(words)` tries them both ways.
+
+    Words can look like a cure and be none: a limit that is switched off lets everybody in. Their proof does not hold
+    then, because the sick value does not break a healthy machine. So these words are left out and the search goes
+    on, with at most `further` machines. When nothing better is found, the first words are given, as not proved."""
+    tried = []
+
+    def counted(words):
+        tried.append(1)
+        return attempt(words)
+
+    first = found = search(pages, counted, at_once, say=say, most=most, **how)
+    left = min(further, most - len(tried))
+    while found and not proves(found):
+        pages = {page: kept for page, words in pages.items() if (kept := [at for at in words if at not in found])}
+        if left <= 0:
+            return first, False
+        say(f'the proof of {len(found)} {"word" if len(found) == 1 else "words"} does not hold: left out, and the search goes on')
+        tried.clear()
+        found = search(pages, counted, at_once, say=say, most=left, **how)
+        left -= len(tried)
+    return (found, True) if found else (first, False)
 
 
 def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, most=4000):
@@ -132,15 +157,21 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
             if cured:
                 break
         if not cured and harmless:
-            far_apart(draw_from, stages(order, harmless, values)[0][2])
+            far_apart(draw_from, stages(order, harmless, values)[0][2], DRAWS)
         while not cured and (split['died'] or split['void'] or single) and seen.total() < until:
             if not split['died'] and single:
                 name, groups = single.pop()
+                # A page that kills alone always does, but other words beside it can prevent that. So only what it does
+                # alone counts from here on: one such page among many harmless ones kills most large sets.
+                harmless.difference_update(*groups)
                 cured, _ = try_all(groups)
                 say(f'{len(groups)} groups, {name}: {dict(seen)}')
                 if not cured:
                     # By now it is known of nearly every page whether it kills. What is left takes the most machines.
                     until = min(until, seen.total() + most // 10)
+                    if harmless:
+                        far_apart(draw_from, stages(order, harmless, values)[0][2], MORE)
+                if not cured:
                     far_apart(larger_and_larger, stages(order, harmless, values)[:1])
                     until = most - most // 3
                 continue

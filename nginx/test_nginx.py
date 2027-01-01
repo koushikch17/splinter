@@ -20,7 +20,7 @@ for folder in ('search', 'heal'):
 import health_nginx
 from nginx_machine import health, make, pair, tool
 from safe_heal import Refused, options_of, safe_heal
-from search import pieces, search
+from search import pieces, search_proved
 from splinter_mix import WORD, Copy, Failed, capture, differing, end, memory_of, start_id, vx, waited
 
 TIMES = 8
@@ -87,8 +87,11 @@ def run(machine, healthy, sick, at_once):
     if failures:
         return
 
-    found = search(pages, lambda changed: trial(sick, h, changed), at_once, say=say,
-                   values=lambda at: [int.from_bytes(memory[at:at + WORD], 'little') for memory in (s, h)])
+    def proves(words):
+        return all_of([(sick, h, words)] * TIMES) == {'healthy': TIMES} and all_of([(healthy, s, words)] * TIMES) == {'sick': TIMES}
+
+    found, _ = search_proved(pages, lambda changed: trial(sick, h, changed), proves, at_once, say=say,
+                             values=lambda at: [int.from_bytes(memory[at:at + WORD], 'little') for memory in (s, h)])
     check('the search finds a cure', bool(found))
     if not found:
         return

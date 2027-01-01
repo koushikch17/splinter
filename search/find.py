@@ -9,7 +9,7 @@ import subprocess
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
-from search import search
+from search import search_proved
 
 TIMES = 8
 
@@ -94,25 +94,32 @@ def find(pair, runner, say=print, most=4000):
     if runner.ready.get('values'):
         for n in range(0, len(words), 5000):
             known.update((one['at'], (int(one['sick'], 16), int(one['healthy'], 16))) for one in runner.ask({'values': words[n:n + 5000]})['values'])
-    found = search(pages, trial, runner.ready['parallel'], say=say, values=known.get if known else None, most=most)
+
+    def count(asked, base, outcome, part):
+        with ThreadPoolExecutor(runner.ready['parallel']) as pool:
+            return [list(pool.map(lambda one: trial(one, base, part), asked)).count(outcome), len(asked)]
+
+    proofs = {}
+
+    def proves(found):
+        rest = [word for word in words if word not in found]
+        others = [random.Random(n).sample(rest, min(len(found), len(rest))) for n in range(TIMES)]
+        proof = {'cure': count([found] * TIMES, 'sick', 'healthy', 'cure'), 'reverse': count([found] * TIMES, 'healthy', 'sick', 'reverse'),
+                 'random': count(others, 'sick', 'healthy', 'random')}
+        proofs[tuple(found)] = proof
+        return proof['cure'][0] == proof['reverse'][0] == TIMES and proof['random'][0] == 0
+
+    found, holds = search_proved(pages, trial, proves, runner.ready['parallel'], say=say, values=known.get if known else None, most=most)
     certificate = {'version': 1, 'case': pair['case'], 'verdict': 'not-found', 'words': [], **tried,
                    'proof': {'cure': [0, 0], 'reverse': [0, 0], 'random': [0, 0]}, 'notes': []}
     if not found:
         certificate['notes'].append(f'no cure among the {certificate["trials"]} machines tried, neither in one place nor in words far apart. That does not show that there is none')
         return certificate
 
-    def count(asked, base, outcome, part):
-        with ThreadPoolExecutor(runner.ready['parallel']) as pool:
-            return [list(pool.map(lambda one: trial(one, base, part), asked)).count(outcome), len(asked)]
-    rest = [word for word in words if word not in found]
-    others = [random.Random(n).sample(rest, min(len(found), len(rest))) for n in range(TIMES)]
-    proof = {'cure': count([found] * TIMES, 'sick', 'healthy', 'cure'), 'reverse': count([found] * TIMES, 'healthy', 'sick', 'reverse'),
-             'random': count(others, 'sick', 'healthy', 'random')}
     values = {}
     if runner.ready.get('values'):
         values = {one['at']: one for one in runner.ask({'values': found})['values']}
-    holds = proof['cure'][0] == proof['reverse'][0] == TIMES and proof['random'][0] == 0
-    certificate.update(tried, verdict='found' if holds else 'refused', proof=proof, words=[
+    certificate.update(tried, verdict='found' if holds else 'refused', proof=proofs[tuple(found)], words=[
         {'at': at, 'sick': values.get(at, {}).get('sick', ''), 'healthy': values.get(at, {}).get('healthy', ''), 'name': ''} for at in found])
     if not holds:
         certificate['notes'].append('words that cure were found, but the proof does not hold every time')
