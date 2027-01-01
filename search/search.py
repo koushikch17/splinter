@@ -9,7 +9,7 @@ are known, the first rounds try only the words that hold no address, more pages 
 find is looked for among all words, as if they had not been.
 
 A group that stays sick may still hold the cure: another of its words can break the program in a way that
-looks just as sick. So the first rounds try every word three times, each time with other neighbours."""
+looks just as sick. So a word that holds no address is tried several times, each time with other neighbours."""
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
@@ -58,29 +58,40 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
 
     with ThreadPoolExecutor(at_once) as pool:
         order = list(pages.values())
-        cured = None
+        def halves_of(kinds):
+            return [half for kind in kinds for group in split[kind] for half in (group[:len(group) // 2], group[len(group) // 2:])]
+
+        def in_groups(pages, size, shift=0):
+            starts = [0, *range(shift or size, len(pages), size)]
+            return [sum(pages[at:end], []) for at, end in zip(starts, [*starts[1:], len(pages)])]
+
+        cured, plain = None, []
         if values:
             plain = [words for words in ([at for at in page if not any(map(address, values(at)))] for page in order) if words]
             say(f'{sum(map(len, plain))} words without an address')
-            for size, shift in ((first, 0), (first, first // 2), (1, 0)):
-                starts = [0, *range(shift or size, len(plain), size)]
-                cured, split = try_all([sum(plain[at:end], []) for at, end in zip(starts, [*starts[1:], len(plain)])])
-                say(f'{size} pages together{", other neighbours" if shift else ""}: {dict(seen)}')
-                for _ in range(rounds if size > 1 else 0):
-                    halves = [half for group in split['died'] + split['void'] for half in (group[:len(group) // 2], group[len(group) // 2:])]
-                    if cured or not halves:
-                        break
-                    cured, split = try_all(halves)
-                    say(f'{len(halves)} parts of those that killed something: {dict(seen)} so far')
-                if cured:
+        for shift in (0, first // 2) if plain else ():
+            cured, split = try_all(in_groups(plain, first, shift))
+            say(f'{first} pages together{", other neighbours" if shift else ""}: {dict(seen)}')
+            for _ in range(rounds):
+                halves = halves_of(('died', 'void'))
+                if cured or not halves:
                     break
+                cured, split = try_all(halves)
+                say(f'{len(halves)} parts of those that killed something: {dict(seen)} so far')
+            if cured:
+                break
         if not cured:
-            cured, split = try_all([sum(order[n:n + together], []) for n in range(0, len(order), together)])
-            say(f'{len(order)} pages, {together} together: {dict(seen)}{" so far" if values else ""}')
-        while not cured and (split['died'] or split['void']) and seen.total() < most:
+            cured, split = try_all(in_groups(order, together))
+            say(f'all words, {together} pages together: {dict(seen)} so far')
+        alone = not plain
+        while not cured and (split['died'] or split['void'] or not alone) and seen.total() < most:
+            if not split['died'] and not alone:
+                alone = True
+                cured, _ = try_all(in_groups(plain, 1))
+                say(f'words without an address, one page at a time: {dict(seen)} so far')
+                continue
             kind = 'died' if split['died'] else 'void'
-            halves = [half for group in split.pop(kind) for half in (group[:len(group) // 2], group[len(group) // 2:])]
-            split[kind] = []
+            halves, split[kind] = halves_of((kind,)), []
             cured, more = try_all(halves)
             for outcome, groups in more.items():
                 split[outcome] += groups
