@@ -1,0 +1,7229 @@
+{
+ "what": "order",
+ "victim": "worker",
+ "words": [
+  {
+   "at": 200179792,
+   "old": "be45edf1274f49de",
+   "new": "c73791d7d1c5554e"
+  },
+  {
+   "at": 200180360,
+   "old": "50ce8459116ac9b0",
+   "new": "e111e987d2b07466"
+  },
+  {
+   "at": 200181136,
+   "old": "12e96604329f7100",
+   "new": "2b1b4717b6ec46ad"
+  },
+  {
+   "at": 200181624,
+   "old": "bb6a4d6e006f796f",
+   "new": "0d2980f02de78985"
+  },
+  {
+   "at": 200181800,
+   "old": "bc33d0bd1f637e73",
+   "new": "e2ef1c7beceed960"
+  },
+  {
+   "at": 200182568,
+   "old": "1158e4d354747b5a",
+   "new": "ad4275b11f573f81"
+  },
+  {
+   "at": 200182904,
+   "old": "311b7486d4956d2d",
+   "new": "be44aa0a3d7c040c"
+  },
+  {
+   "at": 200183544,
+   "old": "7ba375e9ad365308",
+   "new": "346ae2f84d65f802"
+  },
+  {
+   "at": 199925864,
+   "old": "ac9ddd54ea3fc323",
+   "new": "0d38ae2a874864c7"
+  },
+  {
+   "at": 199926288,
+   "old": "e8c0d8ed3720c99a",
+   "new": "89161a33240bc3f7"
+  },
+  {
+   "at": 199926976,
+   "old": "9453dbca34519f92",
+   "new": "49d16f79d8f84ab5"
+  },
+  {
+   "at": 199927384,
+   "old": "1e4cb7de21005e55",
+   "new": "a5a87b2715bac79b"
+  },
+  {
+   "at": 199927968,
+   "old": "4322e14e026fc5e2",
+   "new": "b039002c6616f7f9"
+  },
+  {
+   "at": 199928512,
+   "old": "a3492fa3cdf015ab",
+   "new": "0516571d9efa553f"
+  },
+  {
+   "at": 199929088,
+   "old": "09ec83be4216bfa0",
+   "new": "db49fd5c105bd543"
+  },
+  {
+   "at": 199929368,
+   "old": "021e79a026d458f1",
+   "new": "5b288710701ab178"
+  },
+  {
+   "at": 200397168,
+   "old": "7c27537fdc726582",
+   "new": "f3d9259fa5ccb253"
+  },
+  {
+   "at": 200397720,
+   "old": "6730b06984b3e673",
+   "new": "4bac6dea2803e7d6"
+  },
+  {
+   "at": 200397976,
+   "old": "6474a2d7c50688b8",
+   "new": "acd02f23e65ec695"
+  },
+  {
+   "at": 200398808,
+   "old": "df4db08750ab7702",
+   "new": "9c74b995431b5ba9"
+  },
+  {
+   "at": 200398856,
+   "old": "906ffeb7e588634a",
+   "new": "ec9687988a666955"
+  },
+  {
+   "at": 200399456,
+   "old": "2d76370f5a6f01bc",
+   "new": "2eecfc7df5e7068f"
+  },
+  {
+   "at": 200400096,
+   "old": "da93a4999a1a255c",
+   "new": "f2e3afc6219e8d96"
+  },
+  {
+   "at": 200400760,
+   "old": "820eaa186d32d679",
+   "new": "79f9bb41a59817cd"
+  },
+  {
+   "at": 200417328,
+   "old": "5316bf7633dc6251",
+   "new": "0a8e42ca32c4c5ed"
+  },
+  {
+   "at": 200417952,
+   "old": "c7440abef34dc1fb",
+   "new": "f83d93e8902fcfaf"
+  },
+  {
+   "at": 200418584,
+   "old": "93444446460884b1",
+   "new": "1c78136f3a88a3bf"
+  },
+  {
+   "at": 200419000,
+   "old": "a957c543ea0ab8f5",
+   "new": "5eb452b0552af9ff"
+  },
+  {
+   "at": 200419648,
+   "old": "32ff47dc261adb9b",
+   "new": "273d5f0786ce8337"
+  },
+  {
+   "at": 200420288,
+   "old": "1cb9fc3e31f823ea",
+   "new": "93e18987412b97d8"
+  },
+  {
+   "at": 200420408,
+   "old": "14c5b16463e8f240",
+   "new": "aa286729e02863aa"
+  },
+  {
+   "at": 200421328,
+   "old": "65792b6e6b00c7af",
+   "new": "c7d5458fd3fd74d4"
+  },
+  {
+   "at": 200519848,
+   "old": "87ca1f0b14d45e39",
+   "new": "322ec43f1f06c0a6"
+  },
+  {
+   "at": 200520624,
+   "old": "debbd97d3a5938e1",
+   "new": "ebe16acfda286537"
+  },
+  {
+   "at": 200520744,
+   "old": "0c6be603c795ed10",
+   "new": "5f5779f6cc9e7b1e"
+  },
+  {
+   "at": 200521240,
+   "old": "8045e10785ed84cd",
+   "new": "5a97460d44dc0fdd"
+  },
+  {
+   "at": 200521856,
+   "old": "f16e6eee9ac108ae",
+   "new": "97066f1be68bd279"
+  },
+  {
+   "at": 200522568,
+   "old": "d12f059bacebd887",
+   "new": "7cd6d47048c0c8b2"
+  },
+  {
+   "at": 200522992,
+   "old": "1e7affc66c72f6e0",
+   "new": "58fa011dd03e84bc"
+  },
+  {
+   "at": 200523672,
+   "old": "fbdc98297fcbc446",
+   "new": "1c70bf40b1769326"
+  },
+  {
+   "at": 200515912,
+   "old": "6f3756e771974f6c",
+   "new": "d1d98fb1412e515e"
+  },
+  {
+   "at": 200516472,
+   "old": "4d5a400eb97515c3",
+   "new": "d769b8eb2fddc306"
+  },
+  {
+   "at": 200517088,
+   "old": "33c30048ebdede63",
+   "new": "0e59c90ffb8722a3"
+  },
+  {
+   "at": 200517360,
+   "old": "c6026821a92e39e5",
+   "new": "747072cf9369817c"
+  },
+  {
+   "at": 200517768,
+   "old": "ad05be2bbb2c7dc7",
+   "new": "a6b70651e48a46bc"
+  },
+  {
+   "at": 200518376,
+   "old": "4c30b07a18610ad0",
+   "new": "6fb2639b968cc589"
+  },
+  {
+   "at": 200519120,
+   "old": "d86ad334b9115e8f",
+   "new": "618b9ae98d6536df"
+  },
+  {
+   "at": 200519440,
+   "old": "7540374ac0e40d2c",
+   "new": "b0dfbd46bccc7ea9"
+  },
+  {
+   "at": 200511512,
+   "old": "688c41d940325ecc",
+   "new": "835488d1603427bb"
+  },
+  {
+   "at": 200512264,
+   "old": "9692b7a561f83e2d",
+   "new": "9516993fecb86aba"
+  },
+  {
+   "at": 200512888,
+   "old": "9f2e87b2a7ec7e80",
+   "new": "dd0ef2365ab85ed6"
+  },
+  {
+   "at": 200513272,
+   "old": "85d55e3f24817161",
+   "new": "ef9170708bd5d9b5"
+  },
+  {
+   "at": 200513992,
+   "old": "c6d8162efb19021a",
+   "new": "f2291b72df22548d"
+  },
+  {
+   "at": 200514248,
+   "old": "dda3365623b1cb1a",
+   "new": "badeae5f005dcd58"
+  },
+  {
+   "at": 200514800,
+   "old": "acd43b833c44a372",
+   "new": "7fddf6fb9738a77a"
+  },
+  {
+   "at": 200515440,
+   "old": "03f9debdef0098be",
+   "new": "f9482cbc23f1e276"
+  },
+  {
+   "at": 199905544,
+   "old": "c39cb94771e7ca51",
+   "new": "dfe410ce4e1773f0"
+  },
+  {
+   "at": 199905952,
+   "old": "66d95279521813f0",
+   "new": "a54322d09e859b52"
+  },
+  {
+   "at": 199906704,
+   "old": "418391118d676c28",
+   "new": "1b60d46ce543063d"
+  },
+  {
+   "at": 199906840,
+   "old": "a7a7a57a8113f6f0",
+   "new": "26fa5adcc7797c40"
+  },
+  {
+   "at": 199907712,
+   "old": "8ccc63cbc735c768",
+   "new": "35aa8b148cb7898b"
+  },
+  {
+   "at": 199907952,
+   "old": "1bb95f0e00c22ece",
+   "new": "4e44fb5d21239193"
+  },
+  {
+   "at": 199908624,
+   "old": "00bfaa97c5e890de",
+   "new": "901cb719e7c88d73"
+  },
+  {
+   "at": 199153440,
+   "old": "ffffffffffffffff",
+   "new": "0000000000000001"
+  }
+ ],
+ "seconds": 834,
+ "cases": [
+  {
+   "step": "vx has made the undo file",
+   "victim": "worker",
+   "held": "vx",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_dc41cd22e058e6db3e1b\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3187,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"healed\": true,\n  \"held_us\": 710,\n  \"lost\": [],\n  \"words\": 64\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3255,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "control has the order",
+   "victim": "worker",
+   "held": "control",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_27d1108b7c9de9bbbdd3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2846,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"healed\": true,\n  \"held_us\": 755,\n  \"lost\": [],\n  \"words\": 64\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2921,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "worker has the order",
+   "victim": "worker",
+   "held": "worker",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_c6be1648aa01cea72734\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2937,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"healed\": true,\n  \"held_us\": 737,\n  \"lost\": [],\n  \"words\": 64\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3003,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "monitor has the order, the machine runs",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_3868f2a5cf2e9d6a1ddf\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2820,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2882,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine held, nothing read",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_25b270c0c288da2d3d79\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2728,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "1 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_15c8cf76649ef0c6b9ff\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2724,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2789,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "2 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b01c6adae49f78fbb490\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2733,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "3 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_23810dd37d8ec2587c36\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2819,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2886,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "4 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_aed0969dfbcd603242cd\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2732,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "5 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_de88b6e8a8a94dd6828f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2722,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2787,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "6 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_9e07200c4e884b65f4d8\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2819,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2884,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "7 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_3288d4a76e398b271e6e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2722,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2789,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "8 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_fb7ec44ee7875b6a75d9\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2822,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2888,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "9 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_6ce471af7e3903fd0b93\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2722,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "10 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_392e2eebe7c802bc01bd\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2818,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2888,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "11 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_fed8f973d4f34083f151\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2721,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2785,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "12 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_540c6494709c80494f19\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2815,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2879,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "13 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_69d1f88b57a85a594668\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2815,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2880,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "14 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_961ea3f67aef34aeb262\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2720,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2786,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "15 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_090e152851485f1429d6\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2823,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2890,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "16 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_910d77f1aba9edab41b3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2725,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2790,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "17 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_bd5f32214bf6836b31b7\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2732,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2798,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "18 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_5f4ab62f857f606eb29d\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2823,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2887,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "19 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a1e7bd6d61a6393b1076\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2712,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2776,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "20 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_7b15d4be64ff711bdac3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2824,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "21 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_dd9dbc26a5aca36be284\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2819,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2885,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "22 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_01b6cb0cc64ce6bfbfa4\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2723,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "23 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_5960865e3d24d87557ff\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2822,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2885,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "24 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f4f47a5f06f49ccec05a\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2725,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "25 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_525d06f4b0c8b6742b8d\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2715,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2779,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "26 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_1bd7227c2f66ce2f0804\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2733,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "27 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_40cfabe7ad5be52fa882\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2815,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2880,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "28 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8474b7fd35b142e5fc3d\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2820,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2885,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "29 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a1144ebe6cc81a382d2f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2734,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2799,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "30 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8782ccfbe044d58ddc46\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2829,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2893,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "31 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_792355ef18147f3c12cc\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2826,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "32 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_7e6383b8d62956144e35\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2729,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "33 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8c5c3335d58aa671c388\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2735,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2802,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "34 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8dda2099e6b28f4abeb4\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2818,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2882,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "35 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_e8a7e79149ec264615f1\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2732,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "36 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f4f04c189cb59e1a5160\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2819,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2884,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "37 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d9d33367e19c6035b087\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2720,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2787,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "38 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d5fe857e79a6392fba48\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2728,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "39 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_809c78c745d149c22dc3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2732,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "40 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_fce292640dac42d2442d\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2815,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2880,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "41 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_087088050794bcaeac8c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2736,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2802,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "42 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_21582cc349098dc3ae8b\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2821,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2888,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "43 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a8935e6574e332820d5c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2825,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "44 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_6d0bb6573458ee84c09f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2728,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "45 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b0a51eed55349691c026\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2826,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "46 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_2aea8752c717093610fd\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2729,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "47 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_1dc3509ae6cd891c0af3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2822,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2887,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "48 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_0c1f61c4e438f21b5bad\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2820,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2887,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "49 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_4dbc8173efb510418ef3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2726,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "50 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_06e88d6d73b70eef5789\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2821,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2887,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "51 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d9e0ae44d09e30347f43\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2727,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "52 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_05a4b85cba8479532a5c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2820,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2886,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "53 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_7281739db723701774a8\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2728,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "54 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_9e6c1631b175bcab0965\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2829,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2893,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "55 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_82344a373b363c04ab15\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2729,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "56 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_9ba7cc331854941bb032\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2817,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2882,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "57 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_032cbdee2e0ef38d3b63\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2739,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2806,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "58 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_e8b9e629477cf9ae5da6\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2830,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2899,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "59 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_2613edbf0010110cb4b1\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2737,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2801,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "60 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_150435aba810d9cae913\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2827,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2896,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "61 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_945665e22eb7b2655013\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2730,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "62 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_5716ad9c61a3d0c5b258\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2833,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2900,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "63 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_ea94023cb2265fa4aefa\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2731,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2798,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "64 of 64 compared",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_afe32f0b278765398858\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2825,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2889,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "1 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 63,
+   "new_at_the_cut": 1,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_49dd63abb841ba308908\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2825,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2889,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "2 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 62,
+   "new_at_the_cut": 2,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_4e4def622efb931ee35f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2725,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "3 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 61,
+   "new_at_the_cut": 3,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_c1e8a4dddd4deaec92b9\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2817,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2887,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "4 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 60,
+   "new_at_the_cut": 4,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_2ddef25c8c2c618ccda3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2823,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2890,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "5 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 59,
+   "new_at_the_cut": 5,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b1b413cf26cd2810781c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2821,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2888,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "6 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 58,
+   "new_at_the_cut": 6,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_6cb57b424069d6da329a\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2728,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "7 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 57,
+   "new_at_the_cut": 7,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_36573dab6eac45863b10\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2825,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2890,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "8 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 56,
+   "new_at_the_cut": 8,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_920eebc2bfd77f4f39cb\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2824,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2889,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "9 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 55,
+   "new_at_the_cut": 9,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_9d4f82e0fa21879d71cf\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2732,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2798,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "10 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 54,
+   "new_at_the_cut": 10,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_cd2e086aed93e215c86e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2822,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "11 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 53,
+   "new_at_the_cut": 11,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_920248bee88f02f1d5bb\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2821,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2898,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "12 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 52,
+   "new_at_the_cut": 12,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_aae5dc15782ffe05f13f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2724,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2789,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "13 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 51,
+   "new_at_the_cut": 13,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f0f0ca2bb7d4c7075e62\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2721,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "14 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 50,
+   "new_at_the_cut": 14,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_df3712cb48232802617b\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2819,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "15 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 49,
+   "new_at_the_cut": 15,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f020723e52ba28d408c0\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2825,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2890,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "16 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 48,
+   "new_at_the_cut": 16,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_4aa72d4746e800647be3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2732,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2799,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "17 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 47,
+   "new_at_the_cut": 17,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_2fb5eb6e18739e54621e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2823,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "18 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 46,
+   "new_at_the_cut": 18,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b5b8863ad842cce3731e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2720,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2786,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "19 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 45,
+   "new_at_the_cut": 19,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_31a538d4b400125628f0\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2737,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2801,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "20 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 44,
+   "new_at_the_cut": 20,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_af06bca9b53dedbce633\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2818,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2885,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "21 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 43,
+   "new_at_the_cut": 21,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_bf6728966b9ba7fe4db8\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2824,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2888,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "22 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 42,
+   "new_at_the_cut": 22,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_78e2ab5e4ccff0790a3c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2737,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2804,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "23 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 41,
+   "new_at_the_cut": 23,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_3085a78543645fe44401\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2824,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2888,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "24 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 40,
+   "new_at_the_cut": 24,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_567c8d0835c3c29f2a7b\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2723,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2786,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "25 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 39,
+   "new_at_the_cut": 25,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_67b10162b1035c063929\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2816,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2881,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "26 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 38,
+   "new_at_the_cut": 26,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_37a0e16f7a27dad91f4f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2723,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "27 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 37,
+   "new_at_the_cut": 27,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f7e1fd893a2eec1f4b44\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2817,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2883,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "28 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 36,
+   "new_at_the_cut": 28,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_7fb446c181877f2b8998\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2722,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2787,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "29 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 35,
+   "new_at_the_cut": 29,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8bd99e2f98b96527bb87\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2817,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2881,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "30 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 34,
+   "new_at_the_cut": 30,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b430f48b84b3a4f333e7\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2729,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "31 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 33,
+   "new_at_the_cut": 31,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f96c1d850e9c6dd9f1b8\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2827,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2892,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "32 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 32,
+   "new_at_the_cut": 32,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_c5e5024514a96ed686a6\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2811,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2877,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "33 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 31,
+   "new_at_the_cut": 33,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_6d862aea7a826db0d3e3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2727,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2800,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "34 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 30,
+   "new_at_the_cut": 34,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_9cbb04077a00fd26e9b6\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2823,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2889,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "35 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 29,
+   "new_at_the_cut": 35,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_dfbd7696bebdd7b41206\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2717,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2786,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "36 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 28,
+   "new_at_the_cut": 36,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_1fa833ca7315e4b2b0c6\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2819,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2884,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "37 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 27,
+   "new_at_the_cut": 37,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_80468c82e44760dfac8f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2718,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2784,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "38 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 26,
+   "new_at_the_cut": 38,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a85ddc32375ec2a998a8\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2826,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "39 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 25,
+   "new_at_the_cut": 39,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_6598c2f5ee41ccdb32ca\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2821,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2887,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "40 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 24,
+   "new_at_the_cut": 40,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_0ca414352f831f2a9b28\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2822,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2886,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "41 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 23,
+   "new_at_the_cut": 41,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a1b85a373544dec13656\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2735,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2800,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "42 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 22,
+   "new_at_the_cut": 42,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_97552996bae76431a36a\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2824,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2892,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "43 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 21,
+   "new_at_the_cut": 43,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a871752bd45fe842c076\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2829,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2897,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "44 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 20,
+   "new_at_the_cut": 44,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d84ec429058a2f169d2e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2835,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2901,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "45 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 19,
+   "new_at_the_cut": 45,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_989710862e0c9b39609f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2832,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2900,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "46 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 18,
+   "new_at_the_cut": 46,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_19b26c8e77d197daf227\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2829,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2898,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "47 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 17,
+   "new_at_the_cut": 47,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_77d1f254f47008495183\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2722,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2786,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "48 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 16,
+   "new_at_the_cut": 48,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_5c53dbc8bbf75857cdf5\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2824,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2890,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "49 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 15,
+   "new_at_the_cut": 49,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_df4fce5f5323a050551d\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2735,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2809,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "50 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 14,
+   "new_at_the_cut": 50,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_aca140ca80254d8f0cc4\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2807,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2873,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "51 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 13,
+   "new_at_the_cut": 51,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_332df7834f5fdf4da0f9\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2830,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2898,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "52 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 12,
+   "new_at_the_cut": 52,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_32b657890c247a4b2cbc\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2832,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2897,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "53 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 11,
+   "new_at_the_cut": 53,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d9f47c5be9a0a0558c65\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2830,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2895,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "54 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 10,
+   "new_at_the_cut": 54,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_3336cf5dfb2b88358e21\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2829,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2897,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "55 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 9,
+   "new_at_the_cut": 55,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_3c6442537f98ec01e24c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2821,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "56 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 8,
+   "new_at_the_cut": 56,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_e8e45f591a13f66e9463\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2827,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2896,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "57 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 7,
+   "new_at_the_cut": 57,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_505eaaad06360b8f95b0\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2822,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2893,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "58 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 6,
+   "new_at_the_cut": 58,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_4797c3bc03002aeaa65c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2825,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2890,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "59 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 5,
+   "new_at_the_cut": 59,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_302d135211cefaeb770f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2822,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2888,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "60 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 4,
+   "new_at_the_cut": 60,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f4518435e96d91bb87d2\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2820,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2887,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "61 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 3,
+   "new_at_the_cut": 61,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_903156a49628a745c527\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2834,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2901,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "62 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 2,
+   "new_at_the_cut": 62,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_50d27ce8e7dbfd9fe3ec\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2834,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2900,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "63 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 1,
+   "new_at_the_cut": 63,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_5494da6789cebacdddfd\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2824,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2889,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "64 of 64 written",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_3c4df84d113bbeeb9a21\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2831,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2896,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "all written, machine still held",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8afc21612b34cc5688d7\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2828,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2897,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine runs again, nothing told",
+   "victim": "worker",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8ea6e3ec21be403e24a5\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2822,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2887,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "worker has the answer",
+   "victim": "worker",
+   "held": "worker",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_191bce824a1b0bb28f71\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.3,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2737,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2800,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "control has the answer",
+   "victim": "worker",
+   "held": "control",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\n  \"healed\": true,\n  \"held_us\": 779,\n  \"lost\": [],\n  \"words\": 64\n}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2840,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2907,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "vx has the answer",
+   "victim": "worker",
+   "held": "vx",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\n  \"healed\": true,\n  \"held_us\": 772,\n  \"lost\": [],\n  \"words\": 64\n}",
+   "seconds_until_it_answers": 4.5,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2821,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2886,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  }
+ ]
+}

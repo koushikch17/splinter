@@ -95,6 +95,8 @@ function buttons(where, list, now, act) {
   where.replaceChildren(...list.map(([value, text]) => make('button', {type: 'button', 'aria-pressed': String(value === now), onclick: () => act(value)}, text)));
 }
 
+const record = (to, text) => make('p', {class: 'small-text'}, 'Raw record: ', make('a', {href: to}, text || to.split('/').pop()));
+
 // ---- the search ----
 
 const blocks = () => Math.ceil(bug.order.length / TILE);
@@ -275,13 +277,16 @@ function reveal() {
       row(`The healthy value in a sick copy: healthy in ${of(cure, 'h')}`, cure),
       row(`The sick value in a healthy copy: sick in ${of(reverse, 's')}`, reverse),
       row(`Another word in a sick copy: healthy in ${of(random, 'h')}`, random)),
+    record(`../records/${name}/copies.jsonl.xz`),
     make('h3', {}, 'The machine itself, healed while it ran'),
     make('p', {}, `It was ${heal.before.health}, was held still for ${(heal.answer.held_us / 1000).toFixed(1)} ms while the word was compared and written, and was ${heal.after.health} after it. ${heal.before.programs === heal.after.programs ? 'No program was started again.' : 'A program was started again.'}`),
     make('ul', {class: 'facts'}, ...kept),
+    record(`../records/${name}/heal.json`),
     make('h3', {}, 'A second question, asked by the checker'),
     make('p', {}, `${tell.second} It is asked with virtax's own command, without Splinter.`),
     make('div', {class: 'scroll'}, make('table', {}, make('thead', {}, make('tr', {}, ...['Copies', 'First question', 'Second question', 'What the first of them said'].map(one => make('th', {}, one)))), make('tbody', {}, ...rows))),
-    make('p', {}, tell.fooled(bug)));
+    make('p', {}, tell.fooled(bug)),
+    record(`../records/${name}/again.json`));
   $('word').hidden = false;
   $('reveal').hidden = true;
 }
@@ -313,6 +318,7 @@ function cut_part() {
     const end = who === 'monitor' ? 'monitor' : one.after.memory.startsWith('mixed') ? 'mixed' : one.after.memory;
     ends[end] = (ends[end] || 0) + 1;
   }
+  $('cut-file').replaceChildren(record(`../cut/results/${kind}-${victim}.json`));
   $('cut-sum').textContent = `In all ${count(all)} cuts: all old ${ends.old || 0} times, all new ${ends.new || 0} times, mixed ${ends.mixed || 0} times. In ${ends.monitor || 0} of them we killed the monitor. It is the program that runs the machine, so the machine ends with it: that is how virtax works, and not something a heal can save.`;
 }
 
@@ -488,7 +494,7 @@ function raw() {
     make('li', {}, link(folder + 'certificate.json', 'certificate.json'), ': what Splinter claims'),
     make('li', {}, link(folder + 'heal.json', 'heal.json'), ': the running machine before and after its heal'),
     make('li', {}, link(folder + 'again.json', 'again.json'), ': the second question of the checker, copy by copy'),
-    make('li', {}, link('../cut/results/', 'cut/results'), ': every heal that was cut off'),
+    make('li', {}, 'The heals that were cut off: ', ...['order', 'chain'].flatMap(part => Object.keys(DATA.cuts[part]).flatMap(who => [link(`../cut/results/${part}-${who}.json`, `${part}-${who}`), ', '])), link('../cut/results/broken.json', 'the ones made wrong on purpose')),
     make('li', {}, link('../recount/recount.rs', 'recount.rs'), ': the checker, the same program that runs on this page'));
 }
 
