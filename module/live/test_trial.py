@@ -31,7 +31,7 @@ FAULTS = (
     ('does not mark a page it shows from below', 'host.c', SERVED + r'Region_markMappedBelow__\d+\(t2, a1\);)', r'\1', 'without its mark'),
     ('shows zeros where there is data', 'host.c', SERVED + r'(t\d+ = virtax_insert\(a2, )t\d+, false\))', r'\1\2virtax_zero_page(), false)', 'other bytes'),
     ('answers a fault with an error', 'c/fault.c', r'^(static vm_fault_t virtax_memory_fault\(struct vm_fault \*vmf\)\n\{\n)',
-     r'\1\tif (vmf->pgoff == 77)\n\t\treturn VM_FAULT_SIGBUS;\n', 'an error for an answer'),
+     r'\1\tif ((vmf->pgoff & 63) == 13)\n\t\treturn VM_FAULT_SIGBUS;\n', 'an error for an answer'),
     ('copies the page next door for a write', 'host.c', OWNED + r'(Chain_below__\d+\(t\d+, )a1,)', r'\1\2(a1 ^ 1),', 'a new page for writing with other bytes'),
     ('forgets to copy', 'host.c', OWNED + r'virtax_page_copy\(t\d+, t\d+\);)', r'\1', 'a new page for writing with other bytes'),
     ('locks another page than it maps', 'host.c', r'^(static uint32_t Region_bucketOf__\d+\(uint64_t const a0\) \{\n(?:(?!^\}).*\n)*? return )(t\d+);', r'\1\2 ^ 1;', RACE),
@@ -100,6 +100,10 @@ class Machine:
         answer(self.control, 5, struct.pack('<2I', 0, 0) + self.own + self.region + bytes(16 + 64 * 72), 0)
         return layer
 
+    def gone(self):
+        os.close(self.file)
+        answer(self.control, 9, self.region + bytes(8), 64)
+
 
 def use(first, second):
     """What two machines started from the same point do. Says what went wrong with their memory."""
@@ -137,13 +141,21 @@ def watched(first, second):
 
 
 def pair(control):
-    """Two machines on one layer with data in two of three pages."""
+    """Two machines on one layer with data in two of three pages. Gives back the layer too."""
     point = Machine(control, [], [bytes(PAGE)] * PAGES).map()
     for page in range(PAGES):
         if page % 3 != 2:
             point.pages[page] = point.view[page * PAGE:(page + 1) * PAGE] = os.urandom(16) * (PAGE // 16)
     layer = point.freeze()
-    return Machine(control, [layer], point.pages), Machine(control, [layer], point.pages)
+    for view in (point.view, point.other):
+        view.close()
+    point.gone()
+    return layer, Machine(control, [layer], point.pages), Machine(control, [layer], point.pages)
+
+
+def held(control):
+    """Bytes in memory, bytes put away, room, layers and regions, as the module counts them."""
+    return struct.unpack('<5Q', order(control, 12, bytes(40)))
 
 
 def counts():
@@ -152,10 +164,13 @@ def counts():
 
 def on_trial(brain, control):
     """Swaps to it for a trial while two machines use their memory. Gives back the harm, and how the trial went."""
-    first, second = pair(control)
+    layer, first, second = pair(control)
     before = counts()
     swap.to(brain)
     harm = watched(first, second)
+    first.gone()
+    second.gone()
+    answer(control, 10, layer + bytes(8), 64)
     return harm, {what: count - before[what] for what, count in counts().items()}
 
 
@@ -170,6 +185,7 @@ def good_brain(folder, control):
         mmap.mmap(hole.file, 2 * PAGES * PAGE)[PAGES * PAGE]
         os._exit(0)
     killed = os.waitpid(child, 0)[1]
+    hole.gone()
     check('it may say that there is no memory where there is none', os.WIFSIGNALED(killed) and swap.read('state') == 'trial', f'{killed} {swap.read("state")}')
     swap.confirm()
     check('and stays once it is confirmed', (swap.read('brain'), swap.read('last')) == (brain, 'done'))
@@ -208,6 +224,7 @@ def main():
     control = os.open('/dev/virtax-control', os.O_RDWR)
     if (swap.read('state'), swap.read('brain')) != ('idle', swap.BUILT_IN):
         sys.exit('trial: the built-in brain must be the current one')
+    before = held(control)
     swap.write('trial_ms', 120000)
     try:
         good_brain(folder, control)
@@ -220,6 +237,8 @@ def main():
         swap.write('trial_ms', 0)
         if swap.read('state') == 'trial':
             swap.undo()
+    after = held(control)
+    check('the module holds what it held before, so no bad brain left anything behind', after == before, f'{before} {after}')
     print(f'trial: {len(failures)} checks failed' if failures else 'trial: all right')
     return bool(failures)
 
