@@ -1,0 +1,77 @@
+name: proof
+# 1. The whole Envoy test on ten new servers. Each makes its own machine and searches on its own, then tries
+#    100 other words and breaks and heals the running machine 100 times.
+# 2. Twelve other faults, each on a new server. The search is not told which one it has. What it does not solve is listed.
+on:
+  push:
+    branches: [main, splinter-core]
+    paths: [proof/ROUND]     # a new number in this file starts it
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  programs:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: ~/programs
+          key: programs-${{ hashFiles('virtax/**', 'setup/build.sh') }}
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          setup/build.sh
+          mkdir -p ~/programs
+          cp ~/virtax/target/release/{vx,virtax-control,virtax-console,virtax-worker,virtax-vmm,virtax-ingress} ~/programs/
+      - run: tar -czf programs.tgz -C ~/programs .
+      - uses: actions/upload-artifact@v7
+        with: {name: programs, path: programs.tgz, retention-days: 7}
+  envoy:
+    needs: programs
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        number: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: proof/run.sh envoy/test_envoy.py --at-once 4 --more 100 --out envoy-${{ matrix.number }}.json
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "envoy-${{ matrix.number }}", path: "envoy-${{ matrix.number }}.json"}
+  fault:
+    needs: programs
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        fault: [too-few-clients, no-memory-left, waits-for-replicas, clients-paused, became-a-replica, password-asked,
+                user-switched-off, set-not-allowed, save-failed-once, no-open-files-left, no-ports-left, redis-stopped]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: proof/run.sh faults/try_fault.py ${{ matrix.fault }} --out fault-${{ matrix.fault }}.json
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "fault-${{ matrix.fault }}", path: "fault-${{ matrix.fault }}.json"}
+  sum:
+    needs: [envoy, fault]
+    if: always()
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {pattern: "envoy-*", path: envoy-results, merge-multiple: true}
+      - uses: actions/download-artifact@v8
+        with: {pattern: "fault-*", path: fault-results, merge-multiple: true}
+      - run: python3 proof/sum.py 10 envoy-results fault-results | tee -a "$GITHUB_STEP_SUMMARY"

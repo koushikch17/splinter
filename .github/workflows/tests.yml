@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-26.04     # virtax needs its kernel
@@ -34,7 +37,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [mixed/test_mixed.py, mixed/test_virtax_runner.py, heal/test_safe_heal.py, envoy/test_envoy.py --at-once 4]
+        test: [mixed/test_mixed.py, mixed/test_virtax_runner.py, heal/test_safe_heal.py, envoy/test_envoy.py --at-once 4, splinter demo,
+               faults/try_fault.py --plant-only]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
