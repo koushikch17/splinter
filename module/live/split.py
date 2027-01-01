@@ -125,6 +125,13 @@ def let_go(host):
 
 # The files.
 
+def known(makefile):
+    """Only parts that are known here are built. One that somebody added would be left out without a word, so it stops instead."""
+    parts = re.search(r'^virtax_host-y := ((?:.*\\\n)*.*)$', makefile, re.M)[1].replace('\\\n', ' ').split()
+    wanted = [f'c/{file}.o' for file in (*SHELL, *BRAIN)] + ['zig.o']
+    assert sorted(parts) == sorted(wanted), f'Kbuild: nobody has looked at {sorted(set(parts) ^ set(wanted))}'
+
+
 def split(source, out, kind, name):
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(source, out, ignore=shutil.ignore_patterns('*.o', '*.ko', '*.mod*', '.*.cmd', 'Module.symvers', 'modules.order'))
@@ -148,6 +155,7 @@ def split(source, out, kind, name):
         assert len(found) == 1, struct
         return [(f'struct {struct}', struct, found[0])]
 
+    known(read('Kbuild'))
     host, first = move_variables(read('host.c'))
     host = let_go(host)
     records, constants = state_records(host)

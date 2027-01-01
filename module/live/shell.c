@@ -15,6 +15,7 @@
  *
  * A brain on trial is watched, too: see the gate.
  */
+#include <linux/delay.h>
 #include <linux/file.h>
 #include <linux/hash.h>
 #include <linux/highmem.h>
@@ -165,8 +166,10 @@ struct look {
 	u64 began;
 	u32 bucket;
 	int own;
+	int reading;				/* of `inside` */
 };
 #define LOOKS 256
+#define CRASHED_NS (NSEC_PER_SEC / 2)	/* so that a fault which a program causes while it ends is not taken for a crash */
 static struct { spinlock_t lock; struct hlist_head list; } looks[LOOKS] = { [0 ... LOOKS - 1] = { .lock = __SPIN_LOCK_UNLOCKED(looks.lock) } };
 static atomic_t looking;
 static atomic64_t faults_timed, faults_ns;
@@ -191,7 +194,7 @@ static bool on_trial(const struct seat *seat)
 	return seat == READ_ONCE(tried) && READ_ONCE(check_trial);
 }
 
-static struct look *look_begin(struct vm_fault *vmf, const struct seat *seat, void *memory)
+static struct look *look_begin(struct vm_fault *vmf, const struct seat *seat, void *memory, int reading)
 {
 	u32 at = hash_ptr(current, ilog2(LOOKS));
 	struct look *look;
@@ -200,7 +203,7 @@ static struct look *look_begin(struct vm_fault *vmf, const struct seat *seat, vo
 		return NULL;
 	look = kmalloc(sizeof(*look), GFP_KERNEL | __GFP_NOFAIL);
 	*look = (struct look){ .task = get_task_struct(current), .seat = seat, .memory = memory, .offset = vmf->pgoff, .own = -1,
-			       .began = ktime_get_ns() };
+			       .began = ktime_get_ns(), .reading = reading };
 	spin_lock(&looks[at].lock);
 	hlist_add_head(&look->node, &looks[at].list);
 	spin_unlock(&looks[at].lock);
@@ -266,17 +269,67 @@ void virtax_gate_locked(struct mutex *table, u32 bucket)
 	look->passed = NULL;
 }
 
-void virtax_gate_unlocking(struct mutex *table, u32 bucket)
+static void look_last(struct look *look)
 {
-	struct look *look = look_of(current);
 	const char *why;
 
-	if (!look || look->table != table || look->bucket != bucket)
-		return;
 	why = look->memory ? virtax_gate_after(look->memory, look->offset, look->own, look->passed) : NULL;
 	if (why && stopped(look->seat, why))
 		virtax_gate_undo(look->memory, look->offset, look->own);
 	look->table = NULL;
+}
+
+void virtax_gate_unlocking(struct mutex *table, u32 bucket)
+{
+	struct look *look = look_of(current);
+
+	if (look && look->table == table && look->bucket == bucket)
+		look_last(look);
+}
+
+/*
+ * New code may crash in the middle of a fault. Linux ends the task there and
+ * then, so it never comes back from the brain. This gives back what it holds
+ * here: the page as it was, the lock of its bucket, and its place in the
+ * brain, which can then be taken out. Nothing is done about the module's one
+ * big lock: what it guards may be half changed, and standing still is better
+ * than wrong bytes. Says whether the brain on trial crashed.
+ */
+static bool bury(void)
+{
+	struct look *look, *dead;
+	bool crashed = false;
+	u32 at;
+
+	if (IS_ENABLED(CONFIG_PREEMPT_RT) || !test_taint(TAINT_DIE))	/* with RT only its owner can unlock a mutex */
+		return false;
+	for (at = 0; at < LOOKS; at++) {
+		do {
+			dead = NULL;
+			spin_lock(&looks[at].lock);
+			hlist_for_each_entry(look, &looks[at].list, node)
+				if (READ_ONCE(look->task->flags) & PF_EXITING && ktime_get_ns() - look->began > CRASHED_NS)
+					dead = look;
+			if (dead)
+				hlist_del(&dead->node);
+			spin_unlock(&looks[at].lock);
+			if (!dead)
+				break;
+			atomic_dec(&looking);
+			pr_err("virtax_host: brain %s crashed in a fault\n", dead->seat->brain->owner ? module_name(dead->seat->brain->owner) : "built-in");
+			crashed |= dead->seat == READ_ONCE(tried);
+			if (dead->table) {
+				struct mutex *lock = (struct mutex *)dead->table + dead->bucket;
+
+				look_last(dead);
+				mutex_unlock(lock);
+			}
+			__srcu_read_unlock(&inside, dead->reading);
+			put_task_struct(dead->task);
+			kfree(dead);
+		} while (true);
+	}
+	return crashed;
 }
 
 /* A brain is about to drop the lock that keeps the fault's memory there. */
@@ -349,7 +402,7 @@ static vm_fault_t fault_in(struct vm_fault *vmf, enum way way)
 	void *chosen = smp_load_acquire(&first_memory);
 	const struct seat *seat = unlikely(chosen) && chosen == memory ? READ_ONCE(first_seat) : srcu_dereference(now, &inside);
 	const struct vm_operations_struct *faults = seat->brain->faults;
-	struct look *look = look_begin(vmf, seat, memory);
+	struct look *look = look_begin(vmf, seat, memory, reading);
 	vm_fault_t answer;
 
 	this_cpu_inc(seat->calls[way]);
@@ -599,7 +652,11 @@ static void look_now(void)
 
 static void swap_step(struct work_struct *work)
 {
+	bool crashed = bury();
+
 	mutex_lock(&swapping);
+	if (crashed && (state == FIRST || state == DRAINING || state == TRIAL))
+		turn_back("crashed");
 	if (READ_ONCE(caught) && (state == FIRST || state == DRAINING || state == TRIAL)) {
 		pr_err("virtax_host: brain %s gave %s\n", name_of(state == FIRST ? other : current_seat()), caught);
 		turn_back("wrong");
@@ -652,6 +709,7 @@ static struct file *memory_of(int process, u64 *end)
 	struct vm_area_struct *vma;
 	struct mm_struct *mm;
 	struct pid *pid;
+	int tries;
 
 	pid = find_get_pid(process);
 	if (pid)
@@ -663,7 +721,13 @@ static struct file *memory_of(int process, u64 *end)
 	if (!mm)
 		return NULL;
 	*end = 0;
-	mmap_read_lock(mm);
+	for (tries = 0; !mmap_read_trylock(mm); tries++) {	/* when new code hangs or has crashed in it, its lock may never come back */
+		if (tries == 1000) {
+			mmput_async(mm);
+			return NULL;
+		}
+		usleep_range(500, 1000);
+	}
 	{
 		VMA_ITERATOR(at, mm, 0);
 
@@ -841,13 +905,15 @@ static const struct kernel_param_ops brain_ops = { .set = brain_set, .get = brai
 module_param_cb(brain, &brain_ops, NULL, 0644);
 MODULE_PARM_DESC(brain, "the current brain. Write the name of a loaded one, or built-in, to swap to it");
 
+/* A brain is not kept while a fault has been in it for so long: it may hang there. */
+#define KEEP_NS NSEC_PER_SEC
 static int confirm_set(const char *value, const struct kernel_param *param)
 {
 	int error = -EINVAL;
 
 	mutex_lock(&swapping);
 	if (state == TRIAL && sysfs_streq(value, "1")) {
-		error = READ_ONCE(caught) ? -EIO : 0;
+		error = READ_ONCE(caught) ? -EIO : stuck_in(READ_ONCE(tried), KEEP_NS) ? -EAGAIN : 0;
 		if (!error)
 			settle();
 	}
@@ -875,7 +941,7 @@ MODULE_PARM_DESC(all, "write 1 to give all machines to the brain that the first 
 
 static const struct kernel_param_ops confirm_ops = { .set = confirm_set };
 module_param_cb(confirm, &confirm_ops, NULL, 0200);
-MODULE_PARM_DESC(confirm, "write 1 to keep the brain that is on trial");
+MODULE_PARM_DESC(confirm, "write 1 to keep the brain that is on trial. Try again: a fault has been in it for more than a second");
 
 /*
  * A machine that runs for long asks for few pages, and then a trial shows
@@ -940,7 +1006,7 @@ static const struct kernel_param_ops text_ops = { .get = text_get };
 module_param_cb(state, &text_ops, NULL, 0444);
 MODULE_PARM_DESC(state, "idle, first, draining, trial or undoing");
 module_param_cb(last, &text_ops, &last, 0444);
-MODULE_PARM_DESC(last, "how the last swap ended: none, done, limit, undone, expired, wrong, stuck, or gone with the first machine");
+MODULE_PARM_DESC(last, "how the last swap ended: none, done, limit, undone, expired, wrong, stuck, crashed, or gone with the first machine");
 module_param_cb(wrong, &text_ops, &wrong, 0444);
 MODULE_PARM_DESC(wrong, "the last wrong thing a brain did that the gate saw");
 

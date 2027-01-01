@@ -17,6 +17,25 @@ from hold import PAGE, order  # noqa: E402
 
 PAGES = 256
 made = 0
+notes = None      # a file: what is made here is written into it, so that it can be taken away when this program is killed
+
+
+def note(kind, what):
+    if notes:
+        notes.write(f'{kind} {what.hex()}\n')
+        notes.flush()
+
+
+def sweep(file):
+    """Takes away what a killed program left in the module, from its notes. Says how much that was."""
+    found, control = 0, os.open('/dev/virtax-control', os.O_RDWR | os.O_CLOEXEC)
+    try:
+        for kind, what in sorted((line.split() for line in file if line.endswith('\n')), reverse=True):      # regions before the layers under them
+            order_is, at = {'region': (9, 64), 'layer': (10, 64)}[kind]
+            found += struct.unpack_from('<I', order(control, order_is, bytes.fromhex(what) + bytes(8)), at)[0] == 0
+    finally:
+        os.close(control)
+    return found
 
 
 def name(text):
@@ -39,6 +58,7 @@ class Machine:
         self.own, memory = name(f'own{made}'), name(f'memory{made}')
         over = b''.join(layers).ljust(4096, b'\0')
         self.region = answer(control, 2, struct.pack('<Q2I', PAGES * PAGE, len(layers), 0) + over + self.own + bytes(64 + 80 + 64 * 72), 12)[4240:4304]
+        note('region', self.region)
         for page in zeros:      # the page of zeros, as virtax lays it for a point's empty pages
             answer(control, 15, self.region + struct.pack('<4Q2I', page * PAGE, PAGE, 0, 0, 0, 0), 96)
             self.pages[page] = bytes(PAGE)
@@ -78,6 +98,7 @@ class Machine:
     def freeze(self):
         """Its pages become a layer that others can lie on. Gives back the layer's name."""
         layer, self.own = self.own, name(f'own{made}-after')
+        note('layer', layer)
         answer(self.control, 5, struct.pack('<2I', 0, 0) + self.own + self.region + bytes(16 + 64 * 72), 0)
         return layer
 
@@ -197,4 +218,6 @@ class Exam:
         self.machine.gone()
         answer(self.control, 10, self.layer + bytes(8), 64)
         os.close(self.control)
+        if notes:
+            notes.truncate(0)
         return True

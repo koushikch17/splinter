@@ -2,7 +2,7 @@
 """Brings new code of virtax's module to the machines that run, in one command: builds it,
 tries it on memory of no machine, then on one machine, then on all, and keeps it.
 
-usage: sudo python3 module/live/update.py FOLDER SOURCE [--seconds N] [--pages N] [--most N] [--first PROCESS]
+usage: sudo python3 module/live/update.py FOLDER SOURCE [--seconds N] [--pages N] [--most N] [--first PROCESS ...]
 FOLDER is the folder of build.sh, with its module loaded. SOURCE is the source of the new module, as virtax's installer lays it down.
 
 First comes an exam on memory that belongs to no machine. Only code that passes gets a machine.
@@ -27,10 +27,10 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import swap  # noqa: E402
-from exam import Exam  # noqa: E402
+import exam as exams  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOCK = '/run/virtax-update.lock'
+LOCK = '/run/virtax-update.lock'      # held by the one at work. It also keeps what an exam has made and not yet taken away
 EXAM = 60      # seconds
 SLOW, SLOW_US = 10, 2000      # so many times the old code's time for a fault, and never less than this
 
@@ -141,7 +141,7 @@ def too_slow(before, options):
 
 def examined(name):
     """The new code serves memory that belongs to no machine. Back when it fails."""
-    exam = Exam()
+    exam = exams.Exam()
     say('no machine has the new code yet. First it has to pass an exam, on memory that belongs to none')
     try:
         order(name, exam.id, EXAM)
@@ -166,7 +166,7 @@ def examined(name):
         if swap.read('state') == 'first':
             swap.write('undo', 1)
         if not exam.over():
-            say('the exam hangs in the new code')
+            say('the process of the exam does not come back from the new code')
 
 
 def show(process):
@@ -223,7 +223,7 @@ def one_machine(name, first, options):
 def tried(name, options):
     """The exam and both trials. Comes back when the new code is kept."""
     examined(name)
-    found = [options.first] if options.first else monitors()
+    found = options.first or monitors()
     if not any(one_machine(name, first, options) for first in found):
         if options.first or monitors():
             raise Refused('no machine stayed for as long as the trial takes')
@@ -235,10 +235,14 @@ def tried(name, options):
     for process in monitors():
         show(process)
     watch('trial', options)
-    try:
-        swap.confirm()
-    except OSError:
-        raise Back('the module went back') from None
+    while True:
+        try:
+            swap.confirm()
+            break
+        except BlockingIOError:      # a fault has been in the new code for more than a second. It ends, or the module goes back
+            time.sleep(0.1)
+        except OSError:
+            raise Back('the module went back') from None
     if (swap.read('brain'), swap.read('last')) != (name, 'done'):
         raise Back('the module went back')
 
@@ -260,7 +264,7 @@ def back(old):
         now = swap.read('brain')
     if now != old:
         raise swap.Stuck(f'the brain is {now}, not {old}')
-    return stuck or (f'the new code gave {swap.read("wrong")}' if last == 'wrong' else last)
+    return stuck or {'wrong': f'the new code gave {swap.read("wrong")}', 'crashed': 'the new code crashed in the kernel, and whoever made that call is lost'}.get(last, last)
 
 
 def stop(*_):
@@ -274,21 +278,25 @@ def main():
     options.add_argument('--seconds', type=int, default=20)
     options.add_argument('--pages', type=int, default=20)
     options.add_argument('--most', type=int, default=300)
-    options.add_argument('--first', type=int, default=0)
+    options.add_argument('--first', type=int, nargs='+', help='the monitors of the machines that may go first, the next when one has ended')
     options = options.parse_args()
     for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
         signal.signal(number, stop)
     folder, source = os.path.abspath(options.folder), os.path.abspath(options.source)
     name = loaded = None
-    alone = open(LOCK, 'w')      # noqa: SIM115  held until this process ends, however it ends
+    alone = open(LOCK, 'a+')      # noqa: SIM115  held until this process ends, however it ends
     try:
         fcntl.flock(alone, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         say('NOTHING CHANGED: another update is under way')
         return 2
+    exams.notes = alone
     try:
         if swap.read('state') != 'idle':
             raise Refused('another swap is under way')
+        alone.seek(0)
+        exams.sweep(alone)
+        alone.truncate(0)
         old, name = swap.read('brain'), name_for(source)
         if name == old:
             raise Refused('this code is in place already')

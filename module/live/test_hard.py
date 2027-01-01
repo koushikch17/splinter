@@ -11,8 +11,12 @@ hang      new code that never comes back from a fault. No machine may be lost
 crash     new code that crashes in the kernel, the same
 hang1     new code that passes the exam and then hangs on a real machine. That one is lost, the others must not be
 crash1    the same with a crash
+late      new code that begins to hang on a real machine a few seconds before it would be kept
+locked    new code that crashes while it holds a lock of the module. Then memory must still go to the disk
+rare      new code that is wrong once in 1,000, 10,000 and 100,000 faults. The last one may get through, and then the test says so
+press     right code, back and forth for 15 minutes, while memory is short, every processor is busy, and machines come and go. It must not be blamed
 
-the last four leave a server that must be started again. Use one that is thrown away."""
+hang, crash, hang1, crash1, late and locked leave a server that must be started again. Use one that is thrown away."""
 import argparse
 import contextlib
 import os
@@ -28,11 +32,12 @@ sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import swap
 from common import check, failures, kernel_says, make, monitors, trouble
 from splinter_mix import Copy, Failed, capture, end, vx, waited
-from test_fix import OLD_FROM, OLD_IS
+from test_fix import AWAY, OLD_FROM, OLD_IS, Copies
 from test_refuse import SOURCE
+from test_swap import MIB, Control, total
 from test_trial import counts
 from test_update import Points, changed, goes_on, released, start, update
-from update import name_for
+from update import name_for, show
 
 FAULT = r'^(static vm_fault_t virtax_memory_fault\(struct vm_fault \*vmf\)\n\{\n)'
 
@@ -131,6 +136,8 @@ def storm(folder, to, machine, crowd, options):
         swap.write('trial_ms', trial)
         swap.write('first', first)
         swap.write('brain', new)
+        for process in random.sample(list(crowd.all), random.choice((0, 0, 1, 3))):
+            show(process)
         time.sleep(pause)
         if 'kill' in act:
             killed.append(crowd.kill(first))
@@ -189,6 +196,31 @@ def command(folder, to, machine, crowd, options):
         check('two commands at once: what they say is true', all(ended in (0, 1, 2) for *_, ended in said) and 'Traceback' not in ''.join(text for _, text, _ in said)
               and (now in won if won else now == before), f'{before[-10:]} -> {now[-10:]}, {[ended for *_, ended in said]} {[text[-160:] for _, text, ended in said if ended]}')
         check('and the settings are as they were', [swap.read(each) for each in ('first', 'trial_ms')] == ['0', '0'])
+    print('== killed in the exam', flush=True)
+    control = Control()
+
+    def made():
+        held = control.held()
+        return held['regions'], held['layers']
+    for points in crowd.busy:      # or the numbers never stand still
+        points.ended()
+    waited(lambda: made() == (time.sleep(3), made())[1], 60)
+    start_with = made()
+    for number in range(8):
+        source = old if name_for(old) != swap.read('brain') else new
+        lines_now = len(kernel_says())
+        ran = start(folder, source, *quick)
+        if number % 2:      # in the middle of it. Else anywhere near it
+            waited(lambda: any(' first' in line for line in kernel_says()[lines_now:]), 120)
+        else:
+            ran.stdout.readline(), ran.stdout.readline()
+        time.sleep(random.uniform(0, 0.12))
+        ran.kill()
+        ran.communicate()
+        swap.settled(wait=90)
+    left = made()
+    ended, said = update(folder, old if name_for(old) != swap.read('brain') else new, *quick)
+    check('killed in the exam 8 times: the next update goes well and nothing of them is left in the module', ended == 0 and made() == start_with, f'{start_with} -> {left} -> {made()}')
     print('== killed at random', flush=True)
     for _ in range(12):
         before = swap.read('brain')
@@ -208,10 +240,11 @@ def command(folder, to, machine, crowd, options):
     for _ in range(4):
         before = swap.read('brain')
         source = old if name_for(old) != before else new
-        victim = sorted(crowd.all)[0]
-        ran = start(folder, source, *quick, *(('--first', victim) if random.random() < 0.3 else ()))
+        victim, heir = random.sample(list(crowd.all), 2)
+        last_one = random.random() < 0.5
+        ran = start(folder, source, *quick, '--first', victim, *(() if last_one else (heir,)))
         try:
-            swap.settled(('first',), 120)
+            got = waited(lambda: any(f'process {victim} first' in line for line in kernel_says()), 120)
             time.sleep(random.uniform(0, 1.5))
             copy = crowd.kill(victim)
             said = ran.communicate(timeout=300)[0]
@@ -219,7 +252,8 @@ def command(folder, to, machine, crowd, options):
         finally:
             ran.kill()
         now = swap.read('brain')
-        check('the first machine is killed: what the command says is true', now == (name_for(source) if ran.returncode == 0 else before) and 'Traceback' not in said, f'{ran.returncode} {said[-300:]}')
+        check('the first machine is killed: with no other to go first nothing changes, else the next one does', got and 'that machine has ended' in said and 'Traceback' not in said
+              and (ran.returncode, now) == ((2, before) if last_one else (0, name_for(source))), f'{ran.returncode} {said[-300:]}')
         crowd.fill()
     print('== and then an update like any other', flush=True)
     source = old if name_for(old) != swap.read('brain') else new
@@ -249,22 +283,84 @@ def bad(folder, to, machine, crowd, options):
         points.ended()
 
 
-def lost(folder, to, machine, crowd, body, what, only=False):
+def rare(folder, to, machine, crowd, options):
+    before = swap.read('brain')
+    for once_in, tries in ((1000, 3), (10000, 3), (100000, 2)):
+        source = changed(to, f'rare{once_in}', 'c/fault.c', FAULT, f'\\1\tif (get_random_u32_below({once_in}) == 7)\n\t\treturn VM_FAULT_SIGBUS;\n')
+        for _ in range(tries):
+            start_with = counts()
+            ended, said = update(folder, source, '--seconds', 10)
+            kept = swap.read('brain') != before
+            if kept:
+                swap.to(before)
+            seen = {what: count - start_with[what] for what, count in counts().items()}
+            what = f'code that is wrong once in {once_in} faults'
+            if once_in < 100000:
+                check(f'{what} is not kept', ended == 1 and 'an error for an answer' in said and not kept, seen)
+            else:
+                print(f'     {what} was {"KEPT" if kept else "stopped"}: {seen}', flush=True)
+            if not kept:
+                wrong = crowd.wrong()
+                check('no machine noticed', not wrong, wrong)
+
+
+def press(folder, to, machine, crowd, options):
+    control, old, new = Control(), f'{to}/old/usr/src/virtax-host-0.1.27', SOURCE
+    file = os.open(AWAY, os.O_RDWR | os.O_CREAT, 0o600)
+    os.posix_fallocate(file, 0, 2048 * MIB)
+    os.close(file)
+    busy = [subprocess.Popen(['sh', '-c', 'while :; do :; done']) for _ in range(2 * os.cpu_count())]
+    copies, before, done, most = Copies(crowd.point), counts(), [], 0
+    try:
+        until = time.monotonic() + 900
+        while time.monotonic() < until:
+            held = control.held()
+            control.put_away(AWAY, total(held) // random.choice((2, 2, 3)))
+            waited(lambda: control.held()['put_away'] > 0, 60)
+            most = max(most, control.held()['put_away'])
+            source = old if name_for(old) != swap.read('brain') else new
+            ended, said = update(folder, source, '--seconds', 10, '--most', 120)
+            done.append(ended)
+            check('right code is kept while memory is short', ended == 0 and swap.read('brain') == name_for(source), ended)
+            if random.random() < 0.5:
+                control.put_away(AWAY)
+    finally:
+        control.put_away(AWAY)
+        for each in busy:
+            each.kill()
+            each.wait()
+        hangs = copies.ended()
+    seen = {what: count - before[what] for what, count in counts().items()}
+    check('enough updates, and the gate blamed nobody', len(done) >= 8 and not seen['wrong'], f'{len(done)} updates, {seen}, up to {most // MIB} MiB on the disk')
+    check('every copy that started meanwhile had its memory right', not hangs and len(copies.said) > 2 and set(copies.said) == {'same'}, f'{len(copies.said)} {set(copies.said)} {hangs}')
+    wrong = crowd.wrong()
+    check('no machine noticed', not wrong, wrong)
+
+    def let_go():
+        with contextlib.suppress(OSError):
+            control.put_away()
+            return True
+        return False
+    check('the file for memory can go', waited(let_go, 60))
+    os.remove(AWAY)
+
+
+def lost(folder, to, machine, crowd, body, what, only=False, how=None, seconds=60, says='crashed'):
     """New code that no undo can save the first machine from."""
     before, victim = swap.read('brain'), sorted(crowd.all)[0]
     busy = Points(crowd.all[victim].id)
-    source = changed(to, 'lost', 'c/fault.c', FAULT, r'\1\tif ((vmf->pgoff & 63) == 13' + (f' && current->tgid == {victim}' if only else '') + ')\n' + body)
+    source = changed(to, 'lost', *(how(victim) if how else ('c/fault.c', FAULT, r'\1\tif ((vmf->pgoff & 63) == 13' + (f' && current->tgid == {victim}' if only else '') + ')\n' + body)))
     began = time.monotonic()
-    ran = start(folder, source, '--first', victim, '--seconds', 60, '--most', 120)
+    ran = start(folder, source, '--first', victim, '--seconds', seconds, '--most', 120)
     try:
         said = ran.communicate(timeout=300)[0]
     except subprocess.TimeoutExpired:
         ran.kill()
         said = 'it never ended\n' + ran.communicate()[0]
     print('    ' + said.strip().replace('\n', '\n    '), flush=True)
-    check(f'{what}: the command sees it, goes back and says that a call is stuck', ran.returncode == 1 and 'WENT BACK' in said and 'stuck' in said and 'Traceback' not in said,
+    check(f'{what}: the command sees it, goes back and says that it is {says}', ran.returncode == 1 and 'WENT BACK' in said and says in said and 'Traceback' not in said,
           f'{ran.returncode} after {time.monotonic() - began:.0f} s, {swap.read("state")}')
-    check('it was found in the exam, before any machine had it' if not only else 'it passed the exam, and one machine had it', only == ('one machine has' in said) and 'all machines have' not in said)
+    check('it was found in the exam, before any machine had it' if not only else 'it passed the exam, and was found where it began to go wrong', only == ('one machine has' in said) and (seconds < 60) == ('all machines have' in said))
     check('the machines are on the old code', swap.read('brain') == before)
     busy.stop.set()
     wrong = crowd.wrong(but=(victim,) if only else ())
@@ -272,10 +368,16 @@ def lost(folder, to, machine, crowd, body, what, only=False):
     with Copy(crowd.point, 'live-hard-after', wait=60) as copy:
         good, more = goes_on(copy.id) if copy.running else (False, copy.why)
     check('a new machine still starts', good, more)
+    if says == 'crashed':
+        source = f'{to}/old/usr/src/virtax-host-0.1.27'
+        ended, said = update(folder, source, '--seconds', 5)
+        check('and the next update goes well, with no new start of the server', ended == 0 and swap.read('brain') == name_for(source), ended)
+        wrong = crowd.wrong(but=(victim,) if only else ())
+        check('and no machine noticed', not wrong, wrong)
 
 
 def hang(folder, to, machine, crowd, options):
-    lost(folder, to, machine, crowd, HANG, 'code that hangs')
+    lost(folder, to, machine, crowd, HANG, 'code that hangs', says='stuck')
 
 
 def crash(folder, to, machine, crowd, options):
@@ -283,14 +385,35 @@ def crash(folder, to, machine, crowd, options):
 
 
 def hang1(folder, to, machine, crowd, options):
-    lost(folder, to, machine, crowd, HANG, 'code that hangs on one real machine', only=True)
+    lost(folder, to, machine, crowd, HANG, 'code that hangs on one real machine', only=True, says='stuck')
 
 
 def crash1(folder, to, machine, crowd, options):
     lost(folder, to, machine, crowd, CRASH, 'code that crashes on one real machine', only=True)
 
 
-PARTS = {part.__name__: part for part in (storm, command, bad, hang, crash, hang1, crash1)}
+def late(folder, to, machine, crowd, options):
+    wait = random.uniform(11, 16)      # of about 17 seconds
+    lost(folder, to, machine, crowd, HANG, f'code that hangs after {wait:.1f} s', only=True, seconds=8, says='stuck', how=lambda victim: ('c/fault.c', FAULT,
+         f'\\1\tstatic unsigned long since;\n\tif (current->tgid == {victim} && !since)\n\t\tsince = jiffies;\n'
+         f'\tif (current->tgid == {victim} && time_after(jiffies, since + {int(wait * 100)} * HZ / 100))\n{HANG}'))
+
+
+def locked(folder, to, machine, crowd, options):
+    lost(folder, to, machine, crowd, '', 'code that crashes with a lock held', how=lambda victim: (
+         'c/page.c', r'^(void virtax_page_copy\(struct page \*to, struct page \*from\)\n\{\n)', r'\1\tif (current->mm)\n\t\tBUG();\n'))
+    control = Control()
+    file = os.open(AWAY, os.O_RDWR | os.O_CREAT, 0o600)
+    os.posix_fallocate(file, 0, 1024 * MIB)
+    os.close(file)
+    print('== and memory goes to the disk', flush=True)
+    control.put_away(AWAY, total(control.held()) // 2)
+    check('memory of machines goes to the disk', waited(lambda: control.held()['put_away'] > 16 * MIB, 60), control.held())
+    wrong = crowd.wrong()
+    check('and the machines go on with their memory right', not wrong, wrong)
+
+
+PARTS = {part.__name__: part for part in (storm, command, bad, hang, crash, hang1, crash1, late, locked, rare, press)}
 
 
 def main():
@@ -303,7 +426,7 @@ def main():
     print(f'hard: {options.part}, --seed {options.seed}', flush=True)
     random.seed(options.seed)
     folder, machine, point, crowd, points = os.path.abspath(options.folder), None, None, None, None
-    ruins = options.part in ('hang', 'crash', 'hang1', 'crash1')
+    ruins = options.part in ('hang', 'crash', 'hang1', 'crash1', 'late', 'locked')
     lines = len(kernel_says())
     with tempfile.TemporaryDirectory() as to:
         try:
@@ -311,6 +434,7 @@ def main():
             machine = make('live-hard')
             point = capture(machine, 'live-hard-start')
             crowd, points = Crowd(point, 6), Points(machine)
+            crowd.busy = [points]
             PARTS[options.part](folder, to, machine, crowd, options)
             good, more = goes_on(machine)
             check('the machine they all come from goes on', good, more)
