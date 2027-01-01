@@ -90,7 +90,11 @@ def find(pair, runner, say=print):
         return outcome
 
     say(f'{len(pages)} pages and {len(words)} words differ')
-    found = search(pages, trial, runner.ready['parallel'], say=say)
+    known = {}
+    if runner.ready.get('values'):
+        for n in range(0, len(words), 5000):
+            known.update((one['at'], (int(one['sick'], 16), int(one['healthy'], 16))) for one in runner.ask({'values': words[n:n + 5000]})['values'])
+    found = search(pages, trial, runner.ready['parallel'], say=say, values=known.get if known else None)
     certificate = {'version': 1, 'case': pair['case'], 'verdict': 'not-found', 'words': [], **tried,
                    'proof': {'cure': [0, 0], 'reverse': [0, 0], 'random': [0, 0]}, 'notes': []}
     if not found:

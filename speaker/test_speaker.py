@@ -88,7 +88,8 @@ def run(machine, healthy, sick, programs, at_once):
     if failures:
         return
 
-    found = search(pages, lambda changed: trial(sick, h, changed), at_once, say=say)
+    found = search(pages, lambda changed: trial(sick, h, changed), at_once, say=say,
+                   values=lambda at: [int.from_bytes(memory[at:at + WORD], 'little') for memory in (s, h)])
     check('the search finds a cure', bool(found))
     if not found:
         return
