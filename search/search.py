@@ -10,11 +10,19 @@ looked for among all words, as if they had not been.
 
 A group that stays sick may still hold the cure: another of its words can break the program in a way that
 looks just as sick. So words are tried several times, each time with other neighbours. Splitting the groups
-that killed something takes the most machines, and comes last."""
+that killed something takes the most machines, and comes last.
+
+When no single place cures, together.py looks for words far apart that only cure together. A part of the
+machines is kept for that."""
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from splinter_mix import WORD
+from together import shrink, together as far_apart
+
+
+class Limit(Exception):
+    """No more machines may be tried."""
 
 
 def pieces(words, memory):
@@ -29,9 +37,25 @@ def pieces(words, memory):
 
 
 def address(value):
-    """Whether a value looks like an address: of a program, of Go's heap, or of the kernel. One with an empty lower
-    half is rather two numbers beside each other."""
-    return value & 0xffffffff != 0 and (1 << 44 <= value < 1 << 47 or value >> 32 == 0xc0 or 0xffff800000000000 <= value < 0xfffffffffffff000)
+    """Whether a value looks like an address: of a program, of Go's heap, or of the kernel, which
+    has more room on newer processors. One with an empty lower half is rather two numbers beside each other."""
+    return value & 0xffffffff != 0 and (1 << 44 <= value < 1 << 47 or value >> 32 == 0xc0 or 0xff10000000000000 <= value < 0xfffffffffffff000)
+
+
+def stages(pages, harmless, values):
+    """The words page by page, the most harmless first: those of groups that stayed sick before those that were
+    only in groups that killed something, and numbers before addresses."""
+    def kind(at):
+        sick, healthy = values(at) if values else (0, 0)
+        return at not in harmless, address(healthy), address(sick)
+
+    names = {(False, False, False): 'no address in them', (False, False, True): 'and no address put in', (False, True, False): 'and new addresses',
+             (False, True, True): 'and other addresses'}
+    found = {}
+    for page in pages:
+        for at in page:
+            found.setdefault(kind(at), {}).setdefault(at // 4096, []).append(at)
+    return [(names.get(which, 'and words that killed a smaller set'), list(found[which].values())) for which in sorted(found)]
 
 
 def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, most=4000):
@@ -40,13 +64,13 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
     what is wrong in a program is in the memory that the program uses. `values(word)` gives its sick and its
     healthy value; `first` is how many pages the first rounds take together.
     After `most` machines it gives up."""
-    seen = Counter()
+    seen, harmless, until = Counter(), set(), most - most // 3
 
     def try_all(groups):
         """Tries the groups, and stops at the first that cures. Gives it, and those to split."""
         cured, split, waiting, left = None, {'died': [], 'void': []}, {}, iter(groups)
         while True:
-            while not cured and seen.total() + len(waiting) < most and len(waiting) < at_once and (group := next(left, None)):
+            while not cured and seen.total() + len(waiting) < until and len(waiting) < at_once and (group := next(left, None)):
                 waiting[pool.submit(attempt, group)] = group
             if not waiting:
                 return cured, split
@@ -55,6 +79,8 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
                 seen[outcome] += 1
                 if outcome == 'healthy':
                     cured = cured or group
+                elif outcome == 'sick':
+                    harmless.update(group)
                 elif outcome in split and len(group) > 1:
                     split[outcome].append(group)
 
@@ -79,7 +105,7 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
             say(f'{len(groups)} groups, {name}: {dict(seen)}')
             if cured:
                 break
-        while not cured and (split['died'] or split['void'] or single) and seen.total() < most:
+        while not cured and (split['died'] or split['void'] or single) and seen.total() < until:
             if not split['died'] and single:
                 name, groups = single.pop()
                 cured, _ = try_all(groups)
@@ -92,14 +118,31 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
             for outcome, groups in more.items():
                 split[outcome] += groups
             say(f'{len(halves)} parts of those that {"killed a program" if kind == "died" else "killed the machine"}: {dict(seen)} so far')
-        # A half that cures is split again. When neither does alone, single words are taken out instead.
-        while cured and len(cured) > 1:
-            middle = len(cured) // 2
-            smaller, _ = try_all([cured[:middle], cured[middle:]])
-            if not smaller:
-                smaller, _ = try_all([cured[:n] + cured[n + 1:] for n in range(len(cured))])
-            if not smaller:
-                break
-            cured = smaller
+        until = most
+
+        def ask(groups):
+            nonlocal cured
+            if seen.total() + len(groups) > most:
+                raise Limit
+            outcomes = list(pool.map(attempt, groups))
+            seen.update(outcomes)
+            cured = min([group for group, outcome in zip(groups, outcomes) if outcome == 'healthy'] + [cured or []], key=lambda group: len(group) or 1 << 62)
+            return outcomes
+
+        try:
+            if not cured:
+                say(f'no single place cures: {dict(seen)}. Now words far apart, in one large set')
+                far_apart(stages(order, harmless, values), ask, at_once, say)
+            # A half that cures is split again. When neither does alone, the words that are needed are in both.
+            while len(cured) > 1:
+                middle = len(cured) // 2
+                smaller, _ = try_all([cured[:middle], cured[middle:]])
+                if not smaller:
+                    shrink(cured, ask, at_once)
+                    break
+                cured = smaller
+        except Limit:
+            pass
+    cured = sorted(cured) if cured else None
     say(f'{seen.total()} machines tried in all: {dict(seen)}{", and it gives up" if not cured and seen.total() >= most else ""}')
     return cured

@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 for folder in ('', '../mixed', '../faults'):
     sys.path.insert(0, os.path.join(HERE, folder))
-from fault_machine import health, inside, make, pair
+from fault_machine import health, make, pair
 from search import address, pieces
 from splinter_mix import Copy, Failed, differing, end, memory_of, start_id, vx
 from together import shrink
@@ -67,27 +67,36 @@ def look(healthy, sick, began):
     pointing = [at for page in pages.values() for at in page if low <= value(h, at) < low + 0x4000]
     stacks = [page for page in pages if goes_on(h, page, top) and goes_on(s, page, value(s, name + STACK)) and any(at // 4096 == page // 4096 for at in pointing)]
     print('pages that can be its stack:', [(hex(page), len(pages[page])) for page in stacks])
-    for page in stacks:
-        stack = pages[page]
-        outside = [at for at in pointing if at // 4096 != page // 4096 and at not in record]
-        print(f'words elsewhere that point into it: {len(outside)}', *(f'{at:#x}: {value(h, at):x} / {value(s, at):x}' for at in outside))
-        whole = sorted({*record, *stack, *outside})
-        sets = {'record, stack and the words that point into it': whole, 'without the record': [*stack, *outside],
-                'without the stack': [*record, *outside], 'without the words elsewhere': [*record, *stack],
-                'without addresses': [at for at in whole if not address(value(h, at))]}
-        good = False
-        for what, words in sets.items():
-            seen = ask([words] * 4)
-            good = good or (words is whole and seen.count('healthy') >= 3)
-            print(f'{what}, {len(words)} words: {seen}', flush=True)
-        if good:
-            few = shrink(whole, ask, AT_ONCE)
-            print(f'the fewest that cure: {len(few)} words on {len({at // 4096 for at in few})} pages, {sum(address(value(h, at)) for at in few)} of them addresses: {ask([few] * 8)}')
-            for at in few:
-                where = f'record {at - name:+d}' if at in record else 'stack' if at in stack else 'elsewhere'
-                print(f'  {at:#x} {where}: sick {value(s, at):016x}, healthy {value(h, at):016x}')
-            with Copy(sick, 'words-look-last', pieces(few, h)) as copy:
-                print(inside(copy.id, 'for t in /proc/$(/srv/tool redis)/task/*; do echo "$(<$t/comm) $(cut -d" " -f3 <$t/stat)"; done'))
+    stack = pages[stacks[0]]
+    outside = [at for at in pointing if at // 4096 != stacks[0] // 4096 and at not in record]
+    print('words elsewhere that point into it:', *(f'{at:#x}: healthy {value(h, at):x} sick {value(s, at):x},' for at in outside))
+    # Who waits for a client has a list head that points to it twice. The others are of Linux's tree of timers.
+    queue = [at for at in outside if any(value(h, at) == value(h, at + side) and at + side in outside for side in (8, -8))]
+    links = [at for at in outside if at not in queue and value(h, at) - top < 0xd0]
+    near = [at for page in pages.values() for at in page if any(-64 <= at - link <= 64 for link in links)]
+    timers = [at for page in pages.values() for at in page if any(at // 4096 == link // 4096 for link in links)]
+    core = [at for at in record if at - name in (STATE, STACK, -576)]
+    good = []
+    for what, words in {
+            'the 3 words of the record, and the stack': [*core, *stack],
+            'and the list of who waits for a client': [*core, *stack, *queue],
+            'the same with the whole record': [*record, *stack, *queue],
+            '3 words, stack, list, links of the timers': [*core, *stack, *queue, *links],
+            '3 words, stack, list, timers': [*core, *stack, *queue, *links, *near],
+            '3 words, stack, list, every word on the pages of the timers': [*core, *stack, *queue, *timers],
+            'the same without the list': [*core, *stack, *timers],
+            'the whole record, stack, list, every word on the pages of the timers': [*record, *stack, *queue, *timers],
+            'only the pages of the timers': timers, 'only the list': queue}.items():
+        words = sorted(set(words))
+        seen = ask([words] * 4)
+        print(f'{what}: {len(words)} words on {len({at // 4096 for at in words})} pages: {seen}', flush=True)
+        good += [words] * (seen.count('healthy') >= 3)
+    for whole in good[:1]:
+        few = shrink(whole, ask, AT_ONCE)
+        print(f'the fewest that cure: {len(few)} words on {len({at // 4096 for at in few})} pages, {sum(address(value(h, at)) for at in few)} of them addresses: {ask([few] * 8)}')
+        for at in few:
+            where = f'record {at - name:+d}' if at in record else 'stack' if at in stack else 'list' if at in queue else 'timers'
+            print(f'  {at:#x} {where}: sick {value(s, at):016x}, healthy {value(h, at):016x}')
     print(f'{next(count)} machines')
 
 

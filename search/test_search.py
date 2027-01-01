@@ -45,7 +45,7 @@ def main():
         check(f'{what}: found {CASES} of {CASES}', right == CASES, right)
     numbers = (0, 1, 0xffffffffffffffff, 0x271000000000, 0x100000000, 0x0001010100000008)
     check('numbers are no addresses', not any(map(address, numbers)))
-    check('addresses are', all(map(address, (0x7fef6209d481, 0x5581c0de1000, 0xc000123000, 0xffff888012345678, 0xffffffff81000000))))
+    check('addresses are', all(map(address, (0x7fef6209d481, 0x5581c0de1000, 0xc000123000, 0xffff888012345678, 0xffffffff81000000, 0xff4820ec4232c228))))
     check('no cure: none is found', search({0: [0, 8], 4096: [4096]}, lambda _: 'sick', 2, say=lambda *_: None, values=lambda _: (1, 2)) is None)
     tried = []
     many = {page * 4096: [page * 4096 + 8 * n for n in range(512)] for page in range(50)}
