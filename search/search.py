@@ -9,8 +9,10 @@ are known, the first rounds leave addresses out and take more pages at a time. W
 looked for among all words, as if they had not been.
 
 A group that stays sick may still hold the cure: another of its words can break the program in a way that
-looks just as sick. So words are tried several times, each time with other neighbours. Splitting the groups
-that killed something takes the most machines, and comes last."""
+looks just as sick. So words are tried several times, each time with other neighbours, taken from far away:
+words that break the same program are often close together. Splitting the groups that killed something takes
+the most machines, and comes last."""
+import random
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
@@ -67,11 +69,15 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
         def without(addresses):
             return [words for words in ([at for at in page if not addresses(*values(at))] for page in order) if words]
 
+        def mixed(pages, seed):
+            return random.Random(seed).sample(pages, len(pages))
+
         cheap, single = [], []
         if values:
             neither, new = without(lambda sick, healthy: address(sick) or address(healthy)), without(lambda sick, healthy: address(healthy))
             cheap = [('no address in them', in_groups(neither, first)), ('no address put in', in_groups(new, first, first // 2)),
-                     ('no address in them, other neighbours', in_groups(neither, first, first // 2))]
+                     ('no address in them, other neighbours', in_groups(mixed(neither, 1), first)),
+                     ('no address in them, fewer and other neighbours', in_groups(mixed(neither, 2), first // 2))]
             single = [('no address put in, one page at a time', in_groups(new, 1))]
         split = {'died': [], 'void': []}
         for name, groups in [*cheap, ('all words', in_groups(order, together))]:

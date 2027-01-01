@@ -33,8 +33,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [mixed/test_names.py, splinter demo, faults/try_fault.py no-ports-left, faults/try_fault.py password-asked,
-               faults/try_fault.py became-a-replica, faults/try_fault.py no-open-files-left]
+        test: [speaker/test_speaker.py --at-once 4]
+        number: [1, 2, 3, 4, 5, 6, 7, 8]
+        include:
+          - {test: envoy/test_envoy.py --at-once 4, number: 1}
+          - {test: envoy/test_envoy.py --at-once 4, number: 2}
+          - {test: faults/try_fault.py too-few-clients, number: 1}
+          - {test: faults/try_fault.py no-memory-left, number: 1}
+          - {test: faults/try_fault.py waits-for-replicas, number: 1}
+          - {test: faults/try_fault.py clients-paused, number: 1}
+          - {test: faults/try_fault.py became-a-replica, number: 1}
+          - {test: faults/try_fault.py password-asked, number: 1}
+          - {test: faults/try_fault.py user-switched-off, number: 1}
+          - {test: faults/try_fault.py set-not-allowed, number: 1}
+          - {test: faults/try_fault.py save-failed-once, number: 1}
+          - {test: faults/try_fault.py no-open-files-left, number: 1}
+          - {test: faults/try_fault.py no-ports-left, number: 1}
+          - {test: faults/try_fault.py redis-stopped, number: 1}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
