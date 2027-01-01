@@ -1,7 +1,8 @@
-# Which tests live.yml runs, one a line: the file, then its options. Each runs on 3 new servers.
+# Which tests live.yml runs, one a line: the file, then its options. Each runs on 6 new servers.
 # A line that starts with # is left out. A push that changes more than .md files starts them.
 module/live/test_fix.py
 module/live/test_trial.py
 module/live/test_swap.py --swaps 100
 module/live/test_refuse.py
 module/live/virtax_tests.sh
+module/live/virtax_tests.sh --own

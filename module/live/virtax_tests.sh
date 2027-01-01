@@ -1,6 +1,7 @@
 #!/bin/bash
 # Runs hold.py, then virtax's own tests of its module while brains a and b are swapped all the time.
 # Usage: module/live/virtax_tests.sh FOLDER, after load.sh FOLDER. It stops virtax and ends every machine: use a server you can spare.
+# With --own it runs the same tests on virtax's own module, without a swap: what fails there too is not ours.
 # The 29 tests that need the module built with virtax's test hooks are left out.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -41,11 +42,20 @@ fcntl.ioctl(control, 3 << 30 | 40 << 16 | ord('x') << 8 | 12, held)
 print('the module holds', dict(zip(('in_memory', 'put_away', 'room', 'layers', 'regions'), struct.unpack('<5Q', held))))
 P
 
-for brain in a b; do [ -d /sys/module/virtax_brain_$brain ] || sudo insmod "$to/../$brain/virtax_brain_$brain.ko"; done
-
 # Five of the tests make a mapping of the module's memory executable. Ubuntu forbids that for everything in /dev.
 findmnt -no OPTIONS /dev
 sudo mount -o remount,exec /dev
+
+if [ "${2:-}" = --own ]; then
+    sudo rmmod virtax_host
+    sudo modprobe virtax_host
+    [ ! -e $says/brain ] || { echo "virtax_tests: this is not virtax's own module" >&2; exit 1; }
+    echo "== $wanted tests on virtax's own module"
+    sudo env VIRTAX_TRY_QUIET=1 timeout -k 30 50m "$test" --ignored --nocapture --test-threads 1 "${skips[@]}"
+    exit
+fi
+
+for brain in a b; do [ -d /sys/module/virtax_brain_$brain ] || sudo insmod "$to/../$brain/virtax_brain_$brain.ko"; done
 
 bad=0
 since=$(date +%s)

@@ -12,6 +12,7 @@ import signal
 import struct
 import sys
 import tempfile
+import time
 import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -72,8 +73,13 @@ class Machine:
         over = b''.join(layers).ljust(4096, b'\0')
         self.region = answer(control, 2, struct.pack('<Q2I', PAGES * PAGE, len(layers), 0) + over + self.own + bytes(64 + 80 + 64 * 72), 12)[4240:4304]
         answer(control, 4, self.region + memory + bytes(16), 136)
-        self.file = os.open('/dev/virtax-memory', os.O_RDWR)
-        order(self.file, 1, memory + bytes(16))
+        self.memory = memory
+        self.file = self.take()
+
+    def take(self):
+        file = os.open('/dev/virtax-memory', os.O_RDWR)
+        order(file, 1, self.memory + bytes(16))
+        return file
 
     def map(self):
         """Twice. A child does not inherit these mappings, so each process makes its own."""
@@ -259,6 +265,9 @@ def one_first(folder, file, bad, control):
     swap.load(f'{folder}/a/{brain}.ko')
     swap.write('first', one.id)
     check('the new brain gets the first machine only', swap.to(brain) == 'first' and swap.read('brain') == swap.BUILT_IN, swap.read('state'))
+    os.close(first.take())
+    time.sleep(0.1)
+    check('it stays so when somebody else lets go of the same memory', swap.read('state') == 'first', swap.read('state'))
     harm = two.use()
     check('the second is not on it', harm == 'none' and faults(brain) == (0, 0), f'{harm} {faults(brain)}')
     harm = one.use()

@@ -306,11 +306,12 @@ E(virtax_insert_near);
 
 /*
  * One machine first. Until the new brain is let to all, only the faults of
- * the chosen memory go to it. Before that memory can go, its file is closed:
- * then it is not chosen any more, and no other can be taken for it.
+ * the chosen memory go to it. Before that memory can go, the monitor's file is
+ * closed: then it is not chosen any more, and no other can be taken for it.
  */
 static void *first_memory;
 static const struct seat *first_seat;
+static const struct file *first_file;	/* only compared */
 
 static vm_fault_t fault_in(struct vm_fault *vmf, enum way way)
 {
@@ -350,9 +351,7 @@ static int memory_open(struct inode *inode, struct file *file)
 
 static int memory_release(struct inode *inode, struct file *file)
 {
-	void *memory = virtax_taken_memory(file);
-
-	if (memory && cmpxchg(&first_memory, memory, NULL) == memory)
+	if (READ_ONCE(first_file) == file && xchg(&first_memory, NULL))
 		look_now();
 	return IN_BRAIN(int, MEMORY_RELEASE, brain->memory->release(inode, file));
 }
@@ -673,6 +672,7 @@ static int swap_to(const char *name)
 		other = to;
 		smp_store_release(to->brain->leaving, false);
 		WRITE_ONCE(first_seat, to);
+		WRITE_ONCE(first_file, file);
 		smp_store_release(&first_memory, virtax_taken_memory(file));
 		fput(file);
 		until = jiffies + msecs_to_jiffies(trial_wanted);
