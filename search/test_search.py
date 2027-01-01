@@ -57,8 +57,8 @@ def main():
                         ('without the values', {'known': False}), ('two words near it hide the cure', {'hiding': 2})):
         right = sum(found(seed, **asked) for seed in range(CASES))
         check(f'{what}: found {CASES} of {CASES}', right == CASES, right)
-    most = max(beside(seed) for seed in range(CASES))
-    check('words close by that kill a program: other neighbours from far away find it soon', most < 200, f'{most} machines at most')
+    soon = sum(beside(seed) < 170 for seed in range(CASES))      # the cheap rounds have 151 groups
+    check('words close by that kill a program: 9 of 10 cures are found in the cheap rounds', soon >= CASES * 0.9, f'{soon} of {CASES}')
     numbers = (0, 1, 0xffffffffffffffff, 0x271000000000, 0x100000000, 0x0001010100000008)
     check('numbers are no addresses', not any(map(address, numbers)))
     check('addresses are', all(map(address, (0x7fef6209d481, 0x5581c0de1000, 0xc000123000, 0xffff888012345678, 0xffffffff81000000))))

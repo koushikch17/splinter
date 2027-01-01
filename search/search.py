@@ -72,16 +72,18 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
         def mixed(pages, seed):
             return random.Random(seed).sample(pages, len(pages))
 
-        cheap, single = [], []
+        cheap, fewer, single = [], [], []
         if values:
             neither, new = without(lambda sick, healthy: address(sick) or address(healthy)), without(lambda sick, healthy: address(healthy))
             cheap = [('no address in them', in_groups(neither, first)), ('no address put in', in_groups(new, first, first // 2)),
-                     ('no address in them, other neighbours', in_groups(mixed(neither, 1), first)),
-                     ('no address put in, fewer and other neighbours', in_groups(mixed(new, 2), first // 2))]
+                     ('no address in them, other neighbours', in_groups(mixed(neither, 1), first))]
+            fewer = [('no address in them, fewer and other neighbours', in_groups(mixed(neither, 2), first // 2))]
             single = [('no address put in, one page at a time', in_groups(new, 1))]
         split = {'died': [], 'void': []}
-        for name, groups in [*cheap, ('all words', in_groups(order, together))]:
-            cured, split = try_all(groups)
+        for name, groups in [*cheap, ('all words', in_groups(order, together)), *fewer]:
+            cured, more = try_all(groups)
+            if name == 'all words':
+                split = more
             say(f'{len(groups)} groups, {name}: {dict(seen)}')
             if cured:
                 break
