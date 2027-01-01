@@ -1,0 +1,6 @@
+[
+ {"name": "order-monitor", "run": "judge/cut/cut.py order monitor --only '^(1|33|64) of|machine|worker' --out out/order-monitor.json"},
+ {"name": "order-control", "run": "judge/cut/cut.py order control --only '^(1|33|64) of|machine|vx' --out out/order-control.json"},
+ {"name": "chain-safe_heal", "run": "judge/cut/cut.py chain safe_heal --out out/chain-safe_heal.json"},
+ {"name": "broken", "run": "judge/cut/cut.py broken --out out/broken.json"}
+]

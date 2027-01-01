@@ -1,0 +1,20 @@
+#!/bin/bash
+# Stands before the real vx while safe_heal works: it counts the calls, and at call CUT_AT it kills CUT_WHO.
+#   safe_heal, splinter            the program that called, or the one that called that
+#   vx-before, vx-after            vx itself, before it asked or after its order was done and before it told so
+#   control, worker, monitor       the process number in CUT_PID, which is gone before the real vx begins
+exec 9>>"$CUT_DIR/busy"
+flock -s 9                         # cut.py waits until nobody holds this any more
+call=$(flock "$CUT_DIR/calls" bash -c 'echo "$*" >>"$0"; wc -l <"$0"' "$CUT_DIR/calls" "$@")
+[ "$call" = "$CUT_AT" ] || exec "$CUT_VX" "$@"
+case $CUT_WHO in
+safe_heal) victim=$PPID ;;
+splinter) victim=$(cut -d' ' -f4 "/proc/$PPID/stat") ;;
+vx-before) echo "$*" >"$CUT_DIR/cut"; kill -9 $$ ;;
+vx-after) "$CUT_VX" "$@" >/dev/null 2>&1; echo "$*" >"$CUT_DIR/cut"; kill -9 $$ ;;
+*) victim=$CUT_PID ;;
+esac
+kill -9 "$victim"
+while [ -e "/proc/$victim" ] && ! grep -q '^State:[[:space:]]*Z' "/proc/$victim/status" 2>/dev/null; do sleep 0.01; done
+echo "$*" >"$CUT_DIR/cut"
+exec "$CUT_VX" "$@"

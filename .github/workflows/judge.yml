@@ -1,0 +1,56 @@
+name: judge
+# Breaks the heal off at every step, records whole runs and checks them with a second program. judge/jobs.json says what runs.
+on:
+  push:
+    branches: [judge-proof]
+    paths: [judge/jobs.json]
+permissions:
+  contents: read
+jobs:
+  programs:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    outputs:
+      jobs: ${{ steps.list.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 search/test_search.py
+      - id: list
+        run: echo "jobs=$(python3 -c 'import json; print(json.dumps(json.load(open("judge/jobs.json"))))')" >>"$GITHUB_OUTPUT"
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: ~/programs
+          key: programs-${{ hashFiles('virtax/**', 'setup/build.sh') }}
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          setup/build.sh
+          mkdir -p ~/programs
+          cp ~/virtax/target/release/{vx,virtax-control,virtax-console,virtax-worker,virtax-vmm,virtax-ingress} ~/programs/
+      - run: tar -czf programs.tgz -C ~/programs .
+      - uses: actions/upload-artifact@v7
+        with: {name: programs, path: programs.tgz, retention-days: 7}
+  work:
+    needs: programs
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        job: ${{ fromJSON(needs.programs.outputs.jobs) }}
+    name: ${{ matrix.job.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: sudo apt-get install -yqq gdb >/dev/null
+      - if: contains(matrix.job.run, 'speaker')
+        run: sudo bash speaker/get-speaker.sh
+      - run: mkdir -p out && proof/run.sh ${{ matrix.job.run }}
+      - if: failure()
+        run: sudo journalctl -u 'virtax*' --no-pager -n 120
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "${{ matrix.job.name }}", path: out, if-no-files-found: ignore}
