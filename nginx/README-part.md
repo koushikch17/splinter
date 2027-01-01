@@ -3,7 +3,7 @@
 nginx counts the connections of `limit_conn` in memory that its processes share. A worker that is killed cannot take its connections off the count, so they stay counted although they are gone. The new worker goes on with the old count, and nginx answers 503 to new clients. A reload does not help. This is known: [a message on nginx's mailing list from 2012](https://mailman.nginx.org/pipermail/nginx/2012-April/033371.html) says that the numbers are not lowered when a worker crashes, and that an online upgrade clears them. We know of no ticket for it, and it is still so in nginx 1.29.8.
 
 ```bash
-sudo -E env PATH=$PATH python3 nginx/test_nginx.py     # 2 to 8 minutes, by how soon the search is lucky
+sudo -E env PATH=$PATH python3 nginx/test_nginx.py     # 2 to 8 minutes, depending on how soon the search finds it
 ```
 
 The machine runs nginx from its own image with `limit_conn all 50`. One client is connected all the time and comes back when it is cut off. The healthy point is taken with only that client. Then 48 more come, the worker is killed with `kill -9`, and the first client comes back and gets the last place. From then on it is the only one connected, and every other client gets 503. The search is the one used for Envoy, without a change ([log](nginx/results/found-and-healed.txt)):
@@ -22,6 +22,8 @@ The machine runs nginx from its own image with `limit_conn all 50`. One client i
 | The connected client, and nginx's processes | never cut off, none restarted |
 
 By reading nginx's code, the word fits its entry for this server: the length of the name (5), the count (50, or 1), and the first letters of the name (`file`).
+
+On three new GitHub servers the same test passed on all three, after 97, 130 and 672 machines ([run](https://github.com/koushikch17/splinter/actions/runs/53092499800)).
 
 Two limits:
 
