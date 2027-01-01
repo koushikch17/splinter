@@ -18,7 +18,7 @@ from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from splinter_mix import WORD
-from together import shrink, together as far_apart
+from together import draw_from, larger_and_larger, shrink
 
 
 class Limit(Exception):
@@ -93,6 +93,24 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
         def without(addresses):
             return [words for words in ([at for at in page if not addresses(*values(at))] for page in order) if words]
 
+        def ask(groups):
+            """The outcome of every group. The smallest that cured is kept."""
+            nonlocal cured
+            if seen.total() + len(groups) > until:
+                raise Limit
+            outcomes = list(pool.map(attempt, groups))
+            seen.update(outcomes)
+            harmless.update(*(group for group, outcome in zip(groups, outcomes) if outcome == 'sick'))
+            cured = min([group for group, outcome in zip(groups, outcomes) if outcome == 'healthy'] + [cured or []], key=lambda group: len(group) or 1 << 62)
+            return outcomes
+
+        def far_apart(look, *asked):
+            try:
+                look(*asked, ask, at_once, say)
+            except Limit:
+                pass
+            say(f'{"a cure of" if cured else "no cure of"} words far apart: {dict(seen)} so far')
+
         cheap, single = [], []
         if values:
             neither, new = without(lambda sick, healthy: address(sick) or address(healthy)), without(lambda sick, healthy: address(healthy))
@@ -105,6 +123,8 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
             say(f'{len(groups)} groups, {name}: {dict(seen)}')
             if cured:
                 break
+        if not cured and harmless:
+            far_apart(draw_from, stages(order, harmless, values)[0][1])
         while not cured and (split['died'] or split['void'] or single) and seen.total() < until:
             if not split['died'] and single:
                 name, groups = single.pop()
@@ -119,30 +139,16 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
                 split[outcome] += groups
             say(f'{len(halves)} parts of those that {"killed a program" if kind == "died" else "killed the machine"}: {dict(seen)} so far')
         until = most
-
-        def ask(groups):
-            nonlocal cured
-            if seen.total() + len(groups) > most:
-                raise Limit
-            outcomes = list(pool.map(attempt, groups))
-            seen.update(outcomes)
-            cured = min([group for group, outcome in zip(groups, outcomes) if outcome == 'healthy'] + [cured or []], key=lambda group: len(group) or 1 << 62)
-            return outcomes
-
-        try:
-            if not cured:
-                say(f'no single place cures: {dict(seen)}. Now words far apart, in one large set')
-                far_apart(stages(order, harmless, values), ask, at_once, say)
-            # A half that cures is split again. When neither does alone, the words that are needed are in both.
-            while len(cured) > 1:
-                middle = len(cured) // 2
-                smaller, _ = try_all([cured[:middle], cured[middle:]])
-                if not smaller:
-                    shrink(cured, ask, at_once)
-                    break
-                cured = smaller
-        except Limit:
-            pass
+        if not cured:
+            far_apart(larger_and_larger, stages(order, harmless, values))
+        # A half that cures is split again. When neither does alone, the words that are needed are in both.
+        while cured and len(cured) > 1:
+            middle = len(cured) // 2
+            smaller, _ = try_all([cured[:middle], cured[middle:]])
+            if not smaller:
+                far_apart(shrink, cured)
+                break
+            cured = smaller
     cured = sorted(cured) if cured else None
     say(f'{seen.total()} machines tried in all: {dict(seen)}{", and it gives up" if not cured and seen.total() >= most else ""}')
     return cured

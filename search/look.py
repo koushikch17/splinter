@@ -12,9 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for folder in ('', '../mixed', '../faults'):
     sys.path.insert(0, os.path.join(HERE, folder))
 from fault_machine import health, make, pair
-from search import address, pieces
+from search import pieces
 from splinter_mix import Copy, Failed, differing, end, memory_of, start_id, vx
-from together import shrink
 
 STATE, STACK = -2016, 1128      # where Linux 6.18.66 keeps them, counted from the thread's name
 AT_ONCE = 4
@@ -72,31 +71,17 @@ def look(healthy, sick, began):
     print('words elsewhere that point into it:', *(f'{at:#x}: healthy {value(h, at):x} sick {value(s, at):x},' for at in outside))
     # Who waits for a client has a list head that points to it twice. The others are of Linux's tree of timers.
     queue = [at for at in outside if any(value(h, at) == value(h, at + side) and at + side in outside for side in (8, -8))]
-    links = [at for at in outside if at not in queue and value(h, at) - top < 0xd0]
-    near = [at for page in pages.values() for at in page if any(-64 <= at - link <= 64 for link in links)]
-    timers = [at for page in pages.values() for at in page if any(at // 4096 == link // 4096 for link in links)]
+    original = h = bytes(h)
     core = [at for at in record if at - name in (STATE, STACK, -576)]
-    good = []
-    for what, words in {
-            'the 3 words of the record, and the stack': [*core, *stack],
-            'and the list of who waits for a client': [*core, *stack, *queue],
-            'the same with the whole record': [*record, *stack, *queue],
-            '3 words, stack, list, links of the timers': [*core, *stack, *queue, *links],
-            '3 words, stack, list, timers': [*core, *stack, *queue, *links, *near],
-            '3 words, stack, list, every word on the pages of the timers': [*core, *stack, *queue, *timers],
-            'the same without the list': [*core, *stack, *timers],
-            'the whole record, stack, list, every word on the pages of the timers': [*record, *stack, *queue, *timers],
-            'only the pages of the timers': timers, 'only the list': queue}.items():
-        words = sorted(set(words))
-        seen = ask([words] * 4)
-        print(f'{what}: {len(words)} words on {len({at // 4096 for at in words})} pages: {seen}', flush=True)
-        good += [words] * (seen.count('healthy') >= 3)
-    for whole in good[:1]:
-        few = shrink(whole, ask, AT_ONCE)
-        print(f'the fewest that cure: {len(few)} words on {len({at // 4096 for at in few})} pages, {sum(address(value(h, at)) for at in few)} of them addresses: {ask([few] * 8)}')
-        for at in few:
-            where = f'record {at - name:+d}' if at in record else 'stack' if at in stack else 'list' if at in queue else 'timers'
-            print(f'  {at:#x} {where}: sick {value(s, at):016x}, healthy {value(h, at):016x}')
+    print('the stack from where the thread goes on:', *(f'\n  +{at % 4096 - top % 4096:#x}: healthy {value(h, at):016x} sick {value(s, at):016x}' for at in stack if at % 4096 >= top % 4096))
+    for what, words in {'3 words of the record, and the stack': [*core, *stack], 'and the list of who waits for a client': [*core, *stack, *queue],
+                        'the same with the whole record': [*record, *stack, *queue]}.items():
+        # The timer on the stack says that it is in Linux's tree of timers. In the sick machine it is not.
+        timer = stacks[0] + (top & 4095) + 0xc0 + 0x38
+        for changed in (False, True):
+            h = original[:timer] + bytes(8) + original[timer + 8:] if changed else original
+            words = {*words, timer} if changed else words
+            print(f'{what}{", and the timer on the stack switched off by hand" if changed else ""}: {len(words)} words: {ask([sorted(words)] * 4)}', flush=True)
     print(f'{next(count)} machines')
 
 
