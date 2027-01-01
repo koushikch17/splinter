@@ -16,7 +16,8 @@ import threading
 import time
 
 A, B = 'virtax_brain_a', 'virtax_brain_b'
-SAYS = '/sys/module/virtax_host/parameters/'
+ATTACHED = '/sys/module/virtax_attach/parameters/'
+SAYS = ATTACHED if os.path.isdir(ATTACHED) else '/sys/module/virtax_host/parameters/'
 PAGE, PAGES = 4096, 256
 LONG = 60000
 failures = []

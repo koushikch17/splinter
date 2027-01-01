@@ -38,9 +38,28 @@
 
 #include "virtax.h"
 #include "abi.h"
+#include "repair.h"
 
 /* The lasting state of the brains' C files, and what they need of lock.c, heap.c and parallel.c. */
 #define E(name) EXPORT_SYMBOL_GPL(name)
+#ifdef VIRTAX_ATTACH
+struct mutex *virtax_at_taking; E(virtax_at_taking);
+atomic64_t *virtax_at_held; E(virtax_at_held);
+atomic64_t *virtax_at_writing; E(virtax_at_writing);
+struct page * *virtax_at_zero; E(virtax_at_zero);
+struct vfsmount * *virtax_at_mount; E(virtax_at_mount);
+wait_queue_head_t *virtax_at_away_work_queue; E(virtax_at_away_work_queue);
+wait_queue_head_t *virtax_at_away_room_queue; E(virtax_at_away_room_queue);
+atomic64_t *virtax_at_away_generation; E(virtax_at_away_generation);
+atomic_t *virtax_at_away_kicked; E(virtax_at_away_kicked);
+atomic_t *virtax_at_away_flushing; E(virtax_at_away_flushing);
+atomic_t *virtax_at_away_writers; E(virtax_at_away_writers);
+atomic_t *virtax_at_away_full; E(virtax_at_away_full);
+spinlock_t *virtax_at_kept_lock; E(virtax_at_kept_lock);
+struct virtax_kept_slot *virtax_at_kept; E(virtax_at_kept);
+const struct vm_operations_struct *virtax_at_faults; E(virtax_at_faults);
+static const struct file_operations *stock_memory_operations;
+#else
 DEFINE_MUTEX(virtax_taking); E(virtax_taking);
 atomic64_t virtax_held = ATOMIC64_INIT(0); E(virtax_held);
 atomic64_t virtax_writing = ATOMIC64_INIT(0); E(virtax_writing);
@@ -55,9 +74,11 @@ atomic_t virtax_away_writers = ATOMIC_INIT(0); E(virtax_away_writers);
 atomic_t virtax_away_full = ATOMIC_INIT(0); E(virtax_away_full);
 DEFINE_SPINLOCK(virtax_kept_lock); E(virtax_kept_lock);
 struct virtax_kept_slot virtax_kept[VIRTAX_KEPT]; E(virtax_kept);
+#endif
 E(virtax_lock); E(virtax_unlock); E(virtax_buckets_new); E(virtax_buckets_free); E(virtax_bucket_lock);
 E(virtax_bucket_unlock); E(virtax_full_barrier); E(virtax_nap); E(virtax_alloc); E(virtax_free);
 E(virtax_copy_to_user); E(virtax_refuse_runs_buffer); E(virtax_random); E(virtax_parallel);
+E(virtax_repair_listed); E(virtax_repair_gone); E(virtax_repair_gathered);
 
 /* Locks that outlive a brain are made here: Linux's lock checker keeps a pointer to where a lock was made. */
 void virtax_store_locks(struct xarray *pages, spinlock_t *emptying)
@@ -96,10 +117,31 @@ struct seat {
 };
 static DEFINE_PER_CPU(u64 [WAYS], built_in_calls);
 static struct list_head seats;
-static struct seat built_in = { .list = { &seats, &seats }, .brain = &virtax_this_brain, .calls = built_in_calls };
+#ifdef VIRTAX_ATTACH
+static struct seat stock_seat;
+#endif
+static struct seat built_in = {
+#ifdef VIRTAX_ATTACH
+	.list = { &seats, &stock_seat.list },
+#else
+	.list = { &seats, &seats },
+#endif
+	.brain = &virtax_this_brain, .calls = built_in_calls };
+#ifdef VIRTAX_ATTACH
+/* The code of the module that runs: where everything is before, and goes back to. It never leaves, and it makes no calls to the repair. */
+static struct file_operations stock_control, stock_memory, stock_storage;
+static struct vm_operations_struct stock_faults;
+static bool stock_leaving;
+static struct virtax_brain stock_brain = { .leaving = &stock_leaving, .control = &stock_control, .memory = &stock_memory, .storage = &stock_storage, .faults = &stock_faults };
+static DEFINE_PER_CPU(u64 [WAYS], stock_calls);
+static struct seat stock_seat = { .list = { &built_in.list, &seats }, .brain = &stock_brain, .calls = stock_calls };
+static struct list_head seats = { &stock_seat.list, &built_in.list };
+static struct seat __rcu *now = RCU_INITIALIZER(&stock_seat);
+static bool armed;		/* the repair works: every brain in play calls it */
+#else
 static struct list_head seats = { &built_in.list, &built_in.list };
-
 static struct seat __rcu *now = RCU_INITIALIZER(&built_in);
+#endif
 DEFINE_STATIC_SRCU(inside);
 
 #define IN_BRAIN(type, way, call) ({						\
@@ -126,6 +168,7 @@ int virtax_gate_before(void *memory, u64 offset, void *table, u32 bucket);
 const char *virtax_gate_after(void *memory, u64 offset, int own, struct page *passed);
 void virtax_gate_undo(void *memory, u64 offset, int own);
 bool virtax_gate_nowhere(void *memory, u64 offset);
+bool virtax_gate_lost(void *memory, u64 offset, int own);
 static void look_now(void);
 
 static const struct seat *tried;	/* the brain on trial, from the order until the swap is over */
@@ -141,12 +184,24 @@ MODULE_PARM_DESC(check_trial, "look at each page that a brain on trial maps, and
 
 bool virtax_gate_same(struct page *page, struct page *other)
 {
-	void *one = kmap_local_page(page), *two = kmap_local_page(other);
-	bool same = !memcmp(one, two, PAGE_SIZE);
+	void *one, *two;
+	bool same;
 
+	/* A failed page is never read. A copy of one is marked too, and is right only for one. */
+	if (PageHWPoison(page) || PageHWPoison(other))
+		return PageHWPoison(page) && PageHWPoison(other);
+	one = kmap_local_page(page);
+	two = kmap_local_page(other);
+	same = !memcmp(one, two, PAGE_SIZE);
 	kunmap_local(two);
 	kunmap_local(one);
 	return same;
+}
+
+bool virtax_gate_failed(struct page *page);
+bool virtax_gate_failed(struct page *page)
+{
+	return PageHWPoison(page);
 }
 
 /*
@@ -167,6 +222,7 @@ struct look {
 	u32 bucket;
 	int own;
 	int reading;				/* of `inside` */
+	bool lost;				/* the page that the machine must see has failed: an error is right */
 };
 #define LOOKS 256
 #define CRASHED_NS (NSEC_PER_SEC / 2)	/* so that a fault which a program causes while it ends is not taken for a crash */
@@ -366,8 +422,24 @@ static bool may_map(struct vm_fault *vmf, u64 offset, struct page *page, bool wr
 	return true;
 }
 
+/* A lost page is mapped for nobody. That is no fault of the brain, when the machine really has a lost page there. */
+static vm_fault_t lost(u64 offset)
+{
+	struct look *look = look_of(current);
+
+	if (!look)
+		return VM_FAULT_HWPOISON;
+	if (look->memory && virtax_gate_lost(look->memory, offset, look->own)) {
+		look->lost = true;
+		return VM_FAULT_HWPOISON;
+	}
+	return stopped(look->seat, "a failed page where the machine has a sound one") ? VM_FAULT_NOPAGE : VM_FAULT_HWPOISON;
+}
+
 vm_fault_t virtax_insert(struct vm_fault *vmf, struct page *page, bool write)
 {
+	if (unlikely(PageHWPoison(page)))
+		return lost(vmf->pgoff);
 	if (!may_map(vmf, vmf->pgoff, page, write))
 		return VM_FAULT_NOPAGE;
 #if VIRTAX_CAN_INSERT
@@ -381,7 +453,7 @@ E(virtax_insert);
 /* A neighbour of the page that was asked for, mapped for reading only. */
 bool virtax_insert_near(struct vm_fault *vmf, long offset, struct page *page)
 {
-	return may_map(vmf, vmf->pgoff + offset, page, false) &&
+	return !PageHWPoison(page) && may_map(vmf, vmf->pgoff + offset, page, false) &&
 	       vm_insert_page(vmf->vma, vmf->address + offset * (long)PAGE_SIZE, page) == 0;
 }
 E(virtax_insert_near);
@@ -408,7 +480,7 @@ static vm_fault_t fault_in(struct vm_fault *vmf, enum way way)
 	this_cpu_inc(seat->calls[way]);
 	answer = way == FAULT ? faults->fault(vmf) : faults->page_mkwrite(vmf);
 	/* A machine does not survive an error for an answer. A brain on trial gets no second try, the machine does. */
-	if (unlikely(answer & VM_FAULT_ERROR) && look && on_trial(seat) &&
+	if (unlikely(answer & VM_FAULT_ERROR) && look && on_trial(seat) && !(answer & VM_FAULT_HWPOISON && look->lost) &&
 	    !(answer & VM_FAULT_SIGBUS && look->memory && virtax_gate_nowhere(memory, look->offset)) &&
 	    stopped(seat, "an error for an answer to the machine"))
 		answer = VM_FAULT_NOPAGE;
@@ -509,6 +581,7 @@ static vm_fault_t memory_map_pages(struct vm_fault *vmf, pgoff_t start, pgoff_t 
 	return 0;
 }
 
+#ifndef VIRTAX_ATTACH
 const struct vm_operations_struct virtax_memory_vm_operations = {
 	.fault = memory_fault,
 	.map_pages = memory_map_pages,
@@ -527,6 +600,8 @@ static const struct file_operations storage_operations = {
 struct miscdevice virtax_control_device = { .minor = MISC_DYNAMIC_MINOR, .name = "virtax-control", .fops = &control_operations, .mode = 0600 };
 struct miscdevice virtax_memory_device = { .minor = MISC_DYNAMIC_MINOR, .name = "virtax-memory", .fops = &memory_operations, .mode = 0600 };
 struct miscdevice virtax_storage_device = { .minor = MISC_DYNAMIC_MINOR, .name = "virtax-storage", .fops = &storage_operations, .mode = 0600 };
+
+#endif
 
 static u64 brain_away_work(void)
 {
@@ -576,6 +651,10 @@ static struct seat *current_seat(void)
 
 static const char *name_of(const struct seat *seat)
 {
+#ifdef VIRTAX_ATTACH
+	if (seat == &stock_seat)
+		return "stock";
+#endif
 	return seat->brain->owner ? module_name(seat->brain->owner) : "built-in";
 }
 
@@ -696,6 +775,11 @@ static void swap_step(struct work_struct *work)
 	mutex_unlock(&swapping);
 }
 
+#ifdef VIRTAX_ATTACH
+#define MEMORY_OPERATIONS stock_memory_operations
+#else
+#define MEMORY_OPERATIONS (&memory_operations)
+#endif
 /*
  * The one memory that a process, a machine's monitor, has mapped. It gives
  * back a file that keeps it, and says where the mapped part ends. NULL: it
@@ -732,7 +816,7 @@ static struct file *memory_of(int process, u64 *end)
 		VMA_ITERATOR(at, mm, 0);
 
 		for_each_vma(at, vma) {
-			if (!vma->vm_file || vma->vm_file->f_op != &memory_operations || !virtax_taken_memory(vma->vm_file))
+			if (!vma->vm_file || vma->vm_file->f_op != MEMORY_OPERATIONS || !virtax_taken_memory(vma->vm_file))
 				continue;
 			if (!found)
 				found = get_file(vma->vm_file);
@@ -750,6 +834,9 @@ static struct file *memory_of(int process, u64 *end)
 	return found;
 }
 
+#ifdef VIRTAX_ATTACH
+static bool virtax_attached(void);
+#endif
 static int swap_to(const char *name)
 {
 	struct seat *seat, *to = NULL;
@@ -766,6 +853,12 @@ static int swap_to(const char *name)
 		return -ENOENT;
 	if (to == current_seat())
 		return -EALREADY;
+#ifdef VIRTAX_ATTACH
+	if (!virtax_attached())		/* some calls still go past the shell */
+		return -EAGAIN;
+	if (to == &stock_seat && armed)	/* stock would not tell the repair what leaves */
+		return -EPERM;
+#endif
 	trial_wanted = READ_ONCE(trial_ms);
 	if (first && !trial_wanted)
 		return -EINVAL;
@@ -1073,6 +1166,10 @@ static const struct kernel_param_ops calls_ops = { .get = calls_get };
 module_param_cb(calls, &calls_ops, NULL, 0444);
 MODULE_PARM_DESC(calls, "how often each brain was called, by way in");
 
+#ifdef VIRTAX_ATTACH
+#include "attach.h"
+#else
 static struct task_struct *virtax_away_thread;
+#endif
 
 /* From here on it is virtax's own thread, which split.py takes out of away.c. Its three calls go to the current brain. */

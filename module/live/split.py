@@ -4,16 +4,20 @@
 usage: split.py SOURCE OUT shell          the shell, virtax_host, with the first brain built in
        split.py SOURCE OUT brain NAME     a brain that can be loaded, NAME.ko
 
+With ATTACH=1 the shell is virtax_attach, which takes over a virtax_host that runs, and the brain is one for that shell.
+Both get the repair of failed pages, which module/repair/add.py puts into the copy first.
 It stops when the source is not as it expects: each text it changes must be there exactly once."""
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # What Linux may keep and what both brains must share stays in the shell. So every lasting variable of these files moves there.
 BRAIN = ('store', 'page', 'file', 'inode', 'fault', 'control', 'memory', 'storage', 'away')
 SHELL = ('main', 'parallel', 'heap', 'lock')
+CALLS = ('virtax_repair_listed(a0);', 'virtax_repair_gone(a0);', 'virtax_repair_gathered();')
 
 
 def once(text, old, new, where):
@@ -70,6 +74,9 @@ def layout(table, records, constants=()):
 
 # The Zig, as the C that Zig wrote.
 
+ATTACH = bool(os.environ.get('ATTACH'))      # the state is stock's own, reached by pointers
+
+
 def move_variables(host):
     """Its variables become the fields of one object, which the shell owns. Gives back the text and each one's first value."""
     declared = re.compile(r'^static (?!.*\bconst\b)([^(=\n]*?[ *])([A-Za-z_]\w*)__(\d+);\n', re.M)
@@ -85,6 +92,12 @@ def move_variables(host):
     assert not re.search(r'^static (?!.*\bconst\b)[^(\n]*__\d+ = ', host, re.M), 'a variable was left behind'
     block = ['struct virtax_state {', *(f' {kind}{name};' for name, _, kind in variables), '};', 'extern struct virtax_state virtax_state;',
              *(f'#define {name}__{number} virtax_state.{name}' for name, number, _ in variables), '']
+    if ATTACH:
+        block = [line for line in block if not line.startswith(('extern struct virtax_state', '#define '))]
+        block += ['struct virtax_state_at {', *(f' {kind}*{name};' for name, _, kind in variables), '};', 'extern struct virtax_state_at virtax_state_at;',
+                  *(f'#define {name}__{number} (*virtax_state_at.{name})' for name, number, _ in variables), '']
+    global STATE
+    STATE = [(name, number) for name, number, _ in variables]
     at = declared.search(host).start()
     return declared.sub('', host[:at] + '\n'.join(block) + host[at:]), first
 
@@ -156,14 +169,21 @@ def split(source, out, kind, name):
         return [(f'struct {struct}', struct, found[0])]
 
     known(read('Kbuild'))
+    subprocess.run([sys.executable, f'{HERE}/../repair/add.py', out, kind], check=True)
     host, first = move_variables(read('host.c'))
     host = let_go(host)
     records, constants = state_records(host)
+    # fits() in the shell compares these numbers too, so a brain that does not call the repair is refused
+    constants += [('calls of ' + call.split('(')[0], f'{host.count(chr(10) + " " + call) + host.count("; " + call)}u') for call in CALLS]
+    constants += [('looks at failed pages', f"{sum(read(f'c/{file}.c').count('PageHWPoison(') for file in BRAIN)}u")]
     write('host.c', host)
     more = layout('virtax_layout_zig', records, constants)
-    if kind == 'shell':
+    if kind == 'shell' and ATTACH:
+        more += '\nstruct virtax_state_at virtax_state_at;\nEXPORT_SYMBOL_GPL(virtax_state_at);\n'
+    if kind == 'shell' and not ATTACH:
         more += '\nstruct virtax_state virtax_state = {\n' + ''.join(f'\t.{name_} = {value},\n' for name_, value in first.items())
         more += '};\nEXPORT_SYMBOL_GPL(virtax_state);\n\n'
+    if kind == 'shell':
         for name_ in ('Memory', 'Region', 'Chain', 'Layer'):
             found = re.findall(rf'^struct ({name_}_\d+) \{{$', host, re.M)
             assert len(found) == 1, name_
@@ -223,18 +243,32 @@ def split(source, out, kind, name):
     parts = ' '.join(f'c/{file}.o' for file in (*BRAIN, 'brain')) + ' zig.o'
     flags = read('Kbuild')
     flags = flags[flags.index('ccflags-$'):]
+    shell = (*SHELL, 'repair')
     if kind == 'shell':
         change('c/lock.c', ('\tmutex_lock(&table[bucket]);\n', '\tmutex_lock(&table[bucket]);\n\tvirtax_gate_locked(table, bucket);\n'),
                ('\tmutex_unlock(&table[bucket]);\n', '\tvirtax_gate_unlocking(table, bucket);\n\tmutex_unlock(&table[bucket]);\n'))
         with open(f'{HERE}/shell.c') as file:
-            write('c/shell.c', file.read() + thread)
-        change('c/main.c', ('\tvirtax_host_forget();\n', '\tvirtax_switch_exit();\n\tvirtax_host_forget();\n'))
-        write('Kbuild', f'obj-m := {name}.o\n{name}-y := ' + ' '.join(f'c/{file}.o' for file in (*SHELL, 'shell')) + f' {parts}\n{flags}')
+            write('c/shell.c', file.read() + ('' if ATTACH else thread))
+        if ATTACH:
+            os.remove(f'{out}/c/main.c')
+            change('c/lock.c', ('static DEFINE_MUTEX(virtax_mutex);\n', 'struct mutex *virtax_at_mutex;\n#define virtax_mutex (*virtax_at_mutex)\n'))
+            shutil.copy(f'{HERE}/../attach/attach.h', f'{out}/c/attach.h')
+            with open(f'{HERE}/../attach/attach.c') as file:
+                write('c/attach.c', file.read().replace('/*STATE*/', ''.join(f'\t{{ "{n}__{k}", &virtax_state_places[{i}] }},\n' for i, (n, k) in enumerate(STATE))))
+            name = 'virtax_attach'
+            shell = tuple('attach' if file == 'main' else file for file in shell)
+        else:
+            change('c/main.c', ('\tvirtax_host_forget();\n', '\tvirtax_switch_exit();\n\tvirtax_host_forget();\n'))
+        write('Kbuild', f'obj-m := {name}.o\n{name}-y := ' + ' '.join(f'c/{file}.o' for file in (*shell, 'shell')) + f' {parts}\n{flags}')
     else:
         for file in SHELL:
             os.remove(f'{out}/c/{file}.c')
         write('Kbuild', f'obj-m := {name}.o\n{name}-y := {parts}\nccflags-y += -DVIRTAX_LOADABLE\n{flags}')
         change('Makefile', ("M='$(CURDIR)'", "M='$(CURDIR)' KBUILD_EXTRA_SYMBOLS='$(SYMBOLS)'"))
+
+    if ATTACH:
+        change('c/memory.c', ('vma->vm_ops = &virtax_memory_vm_operations;', 'vma->vm_ops = virtax_at_faults;'))
+        write('Kbuild', read('Kbuild') + 'ccflags-y += -DVIRTAX_ATTACH\n')
 
 
 if __name__ == '__main__':

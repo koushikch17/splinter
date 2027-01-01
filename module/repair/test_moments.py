@@ -77,7 +77,7 @@ class Failing:
                 self.answers[fail_here(frame)] += 1
 
     def __enter__(self):
-        self.before = {name: number(name) for name in ('mended', 'refused', 'shared', 'merges', 'handed_over', 'again')}
+        self.before = {name: number(name) for name in ('mended', 'pages_lost', 'shared', 'merges', 'handed_over', 'again')}
         self.thread.start()
         return self
 
@@ -88,7 +88,7 @@ class Failing:
 
     def told(self, when):
         others = {answer: count for answer, count in self.answers.items() if answer not in (0, NOT_OURS)}
-        check(f'{when}: every failed page was rebuilt', not others and self.more['refused'] == 0 and self.answers[0] > 100, f'{self.answers[0]} rebuilt, other answers {others}')
+        check(f'{when}: every failed page was rebuilt', not others and self.more['pages_lost'] == 0 and self.answers[0] > 100, f'{self.answers[0]} rebuilt, other answers {others}')
         print(f'     {self.answers[NOT_OURS]} pages were in a layer without spares for the moment')
 
 

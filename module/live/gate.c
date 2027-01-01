@@ -98,6 +98,25 @@ static void *seen_before(struct CHAIN *chain, uint64_t index, int own, uint32_t 
 	return page ? page : away ? NULL : virtax_zero_page();
 }
 
+/* Whether the page that the machine must see there has failed and could not be rebuilt. */
+bool virtax_gate_failed(void *page);
+bool virtax_gate_lost(void *memory, uint64_t offset, int own)
+{
+	uint64_t index;
+	struct REGION *region = region_at(memory, offset, &index);
+	struct CHAIN *chain;
+	uint32_t level;
+	void *page;
+	bool away;
+
+	if (!region)
+		return false;
+	chain = __atomic_load_n(&region->chain, __ATOMIC_ACQUIRE);
+	level = chain->depth;
+	page = own == 0 || own == 1 ? seen_before(chain, index, own, &level) : page_of(chain, index, &level, &away);
+	return page && virtax_gate_failed(page);
+}
+
 static const char no_zeros[] = "nothing where the machine has zeros: it would see what lies below";
 static const char wrong_copy[] = "a new page in the machine's layer with other bytes than the machine had there";
 

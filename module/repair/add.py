@@ -8,6 +8,7 @@ import shutil
 import sys
 
 to = sys.argv[1]
+part = sys.argv[2] if len(sys.argv) > 2 else 'alone'      # alone: virtax's whole module, as before. shell, brain: before split.py
 here = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -40,7 +41,8 @@ names = {'LAYER': r'struct (Layer_\d+) \{', 'REGION': r'struct (Region_\d+) \{',
          'HOLD': r'static void (Layer_hold__\d+)\([^)]*\) \{', 'PUT': r'static void (Layer_put__\d+)\([^)]*\) \{'}
 lines = [f'#define {name} {only(name, pattern)}\n' for name, pattern in names.items()]
 prototypes = re.sub(r'\bu(32|64)\b', r'uint\1_t', read(f'{here}/repair.h')).replace('struct xarray *', 'void *').replace('struct mutex *', 'void *')
-write(f'{to}/zig.c', read(f'{to}/zig.c') + '\n' + ''.join(lines) + prototypes + read(f'{here}/bridge.c'))
+if part != 'brain':
+    write(f'{to}/zig.c', read(f'{to}/zig.c') + '\n' + ''.join(lines) + prototypes + read(f'{here}/bridge.c'))
 
 # A layer that leaves virtax's list is told to the repair: Layer.zig calls Away.unlisted then, under the module's lock.
 leaves = only('Away.unlisted', r'static void Away_unlisted__\d+\(struct Layer_\d+ \*const a0\) \{\n')
@@ -54,19 +56,22 @@ gathers = only('gatherApart', r'\n return merge_gatherApart__\d+\(a0, a1\);\n')
 result = only('what gatherApart gives', r'static (struct errunion_bool_\d+) merge_gatherApart__\d+\([^)]*\) \{')
 replaced(f'{to}/host.c', gathers, f'\n {{ {result} gathered ={gathers.strip()[6:]} void virtax_repair_gathered(void); virtax_repair_gathered(); return gathered; }}\n')
 
-for name in ('repair.c', 'repair.h'):
-    shutil.copy(f'{here}/{name}', f'{to}/c/{name}')
-replaced(f'{to}/Kbuild', 'c/away.o', 'c/away.o c/repair.o')
-replaced(f'{to}/c/main.c', 'static void __exit virtax_host_exit(void)\n{\n',
+if part != 'brain':
+    for name in ('repair.c', 'repair.h'):
+        shutil.copy(f'{here}/{name}', f'{to}/c/{name}')
+    if part == 'alone':
+        replaced(f'{to}/Kbuild', 'c/away.o', 'c/away.o c/repair.o')
+    replaced(f'{to}/c/main.c', 'static void __exit virtax_host_exit(void)\n{\n',
          'void virtax_repair_exit(void);\n\nstatic void __exit virtax_host_exit(void)\n{\n\tvirtax_repair_exit();\n')
-replaced(f'{to}/c/main.c', 'goto storage;\n\treturn 0;\n', 'goto storage;\n\tvirtax_repair_start();\n\treturn 0;\n')
-replaced(f'{to}/c/main.c', 'static int __init virtax_host_init(void)\n', 'void virtax_repair_start(void);\n\nstatic int __init virtax_host_init(void)\n')
+    replaced(f'{to}/c/main.c', 'goto storage;\n\treturn 0;\n', 'goto storage;\n\tvirtax_repair_start();\n\treturn 0;\n')
+    replaced(f'{to}/c/main.c', 'static int __init virtax_host_init(void)\n', 'void virtax_repair_start(void);\n\nstatic int __init virtax_host_init(void)\n')
 
 # A lost page is never read again. Whoever asks for it gets an error, as virtax does with a page put away that cannot be read.
 # Who reads with no lock looks at the mark after the copy too, as the page may have failed meanwhile, and tries again for a while.
 page, store, runs, away, control = (f'{to}/c/{name}.c' for name in ('page', 'store', 'file', 'away', 'control'))
-replaced(page, '\treturn vmf_insert_page_mkwrite(', '\tif (PageHWPoison(page))\n\t\treturn VM_FAULT_HWPOISON;\n\treturn vmf_insert_page_mkwrite(')
-replaced(page, '\treturn vm_insert_page(', '\tif (PageHWPoison(page))\n\t\treturn false;\n\treturn vm_insert_page(')
+if part == 'alone':        # else only the shell maps pages, and looks itself
+    replaced(page, '\treturn vmf_insert_page_mkwrite(', '\tif (PageHWPoison(page))\n\t\treturn VM_FAULT_HWPOISON;\n\treturn vmf_insert_page_mkwrite(')
+    replaced(page, '\treturn vm_insert_page(', '\tif (PageHWPoison(page))\n\t\treturn false;\n\treturn vm_insert_page(')
 # A page may be broken and nobody knows it yet: copy_mc_highpage gives an error then, where an ordinary copy would stop the server.
 replaced(page, '\tcopy_highpage(to, from);\n', """\tif (PageHWPoison(from) || copy_mc_highpage(to, from))
 \t\tSetPageHWPoison(to);	/* a copy of what is lost is lost too */

@@ -13,7 +13,10 @@ import subprocess
 import sys
 import time
 
-PLACE = os.environ.get('VIRTAX_HOST', '/sys/module/virtax_host/parameters')     # another folder, to try this without the module
+ATTACHED = '/sys/module/virtax_attach/parameters'     # there when virtax's own module was taken over
+PLACE = os.environ.get('VIRTAX_HOST') or (ATTACHED if os.path.isdir(ATTACHED) else '/sys/module/virtax_host/parameters')     # another folder, to try this without the module
+if PLACE == ATTACHED:
+    os.environ['ATTACH'] = '1'      # split.py makes brains for that shell then
 BUILT_IN = 'built-in'
 FILES = ('brain', 'state', 'last', 'limit_ms', 'trial_ms', 'first', 'swaps', 'undos', 'refused', 'drain_us')
 

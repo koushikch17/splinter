@@ -91,7 +91,7 @@ TOLD(looks, "how often it was looked for such layers");
 TOLD(hooked, "1 when failures are heard of");
 TOLD(mended, "pages rebuilt and put back");
 TOLD(spares_mended, "spares that failed and were made anew");
-TOLD(refused, "failed pages of these layers that could not be rebuilt");
+static ulong refused; module_param_named(pages_lost, refused, ulong, 0400); MODULE_PARM_DESC(pages_lost, "failed pages of these layers that could not be rebuilt");
 TOLD(shared, "pages put back into more than one layer, as a merge had just left them in several");
 TOLD(merges, "merged layers that virtax listed");
 TOLD(handed_over, "lost pages that a merge had gathered, replaced when its layer was listed");

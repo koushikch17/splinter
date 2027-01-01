@@ -37,14 +37,14 @@ class Hidden:
 
 def both_refused(failed, other):
     """`failed` fails while `other`, of the same group, cannot be read: neither is rebuilt, and nobody is given them."""
-    unread, refused = number('unread'), number('refused')
+    unread, refused = number('unread'), number('pages_lost')
     with Hidden(other.frame):
         answer = fail(failed.frame)
         # Linux is told of the other one too, and comes with it a little later.
-        later = waited(lambda: number('refused') == refused + 2, 5)
+        later = waited(lambda: number('pages_lost') == refused + 2, 5)
     good = answer != 0 and later and number('unread') == unread + 1 and poisoned(failed.frame) and poisoned(other.frame)
     return (good and seen(failed) == seen(other) == {None}) or print(
-        f'     answer {answer}, {number("unread") - unread} not read, {number("refused") - refused} refused, {len(seen(failed))} and {len(seen(other))} contents')
+        f'     answer {answer}, {number("unread") - unread} not read, {number("pages_lost") - refused} refused, {len(seen(failed))} and {len(seen(other))} contents')
 
 
 def spare_unreadable(first, second):

@@ -7,7 +7,7 @@ import os
 import sys
 
 FOLDER = '/sys/module/virtax_host/parameters'
-NUMBERS = ('hooked', 'layers', 'data_pages', 'spare_pages', 'waiting', 'mended', 'spares_mended', 'refused', 'mend_ns')
+NUMBERS = ('hooked', 'layers', 'data_pages', 'spare_pages', 'waiting', 'mended', 'spares_mended', 'pages_lost', 'mend_ns')
 PAGE = 4096
 
 
@@ -39,7 +39,7 @@ def lines(now):
     yield f'Shared memory     {data:.0f} MiB protected, in {now["layers"]} layer{"s" * (now["layers"] != 1)}'
     yield f'Cost              {spare:.1f} MiB of spares' + (f', {spare / data:.1%} more' if data else '')
     yield f'Repaired          {now["mended"]} pages and {now["spares_mended"]} spares since the module was loaded'
-    yield f'Could not repair  {now["refused"]} pages'
+    yield f'Could not repair  {now["pages_lost"]} pages'
     if now['mended']:
         yield f'Last repair       {now["mend_ns"] / 1000:.0f} microseconds'
 

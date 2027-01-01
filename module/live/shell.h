@@ -51,6 +51,38 @@ struct virtax_kept_slot {
 	u64 slot;
 	struct page *page;
 };
+#ifdef VIRTAX_ATTACH
+/* Attached: it is the running module's own, found by name. */
+extern struct mutex *virtax_at_taking;
+#define virtax_taking (*virtax_at_taking)
+extern atomic64_t *virtax_at_held;
+#define virtax_held (*virtax_at_held)
+extern atomic64_t *virtax_at_writing;
+#define virtax_writing (*virtax_at_writing)
+extern struct page * *virtax_at_zero;
+#define virtax_zero (*virtax_at_zero)
+extern struct vfsmount * *virtax_at_mount;
+#define virtax_mount (*virtax_at_mount)
+extern wait_queue_head_t *virtax_at_away_work_queue;
+#define virtax_away_work_queue (*virtax_at_away_work_queue)
+extern wait_queue_head_t *virtax_at_away_room_queue;
+#define virtax_away_room_queue (*virtax_at_away_room_queue)
+extern atomic64_t *virtax_at_away_generation;
+#define virtax_away_generation (*virtax_at_away_generation)
+extern atomic_t *virtax_at_away_kicked;
+#define virtax_away_kicked (*virtax_at_away_kicked)
+extern atomic_t *virtax_at_away_flushing;
+#define virtax_away_flushing (*virtax_at_away_flushing)
+extern atomic_t *virtax_at_away_writers;
+#define virtax_away_writers (*virtax_at_away_writers)
+extern atomic_t *virtax_at_away_full;
+#define virtax_away_full (*virtax_at_away_full)
+extern spinlock_t *virtax_at_kept_lock;
+#define virtax_kept_lock (*virtax_at_kept_lock)
+extern struct virtax_kept_slot *virtax_at_kept;
+#define virtax_kept virtax_at_kept
+extern const struct vm_operations_struct *virtax_at_faults;
+#else
 extern struct mutex virtax_taking;
 extern atomic64_t virtax_held, virtax_writing;
 extern struct page *virtax_zero;
@@ -60,4 +92,5 @@ extern atomic64_t virtax_away_generation;
 extern atomic_t virtax_away_kicked, virtax_away_flushing, virtax_away_writers, virtax_away_full;
 extern spinlock_t virtax_kept_lock;
 extern struct virtax_kept_slot virtax_kept[VIRTAX_KEPT];
+#endif
 #endif

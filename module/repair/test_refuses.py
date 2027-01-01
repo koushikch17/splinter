@@ -37,13 +37,13 @@ def by_group(pages):
 
 def refused(page, harm, what):
     """The page fails with something wrong in its group. It must be refused, and nobody may be given it."""
-    mended, before = number('mended'), number('refused')
+    mended, before = number('mended'), number('pages_lost')
     told('harm', harm)
     answer = fail(page.frame)
     told('harm', 0)
     got = seen(page)
-    return (answer != 0 and number('mended') == mended and number('refused') == before + 1 and poisoned(page.frame) and got == {None}) or print(
-        f'     {what}: answer {answer}, {number("mended") - mended} rebuilt, {number("refused") - before} refused, {len(got)} contents, pattern {any(PATTERN in each for each in got if each)}')
+    return (answer != 0 and number('mended') == mended and number('pages_lost') == before + 1 and poisoned(page.frame) and got == {None}) or print(
+        f'     {what}: answer {answer}, {number("mended") - mended} rebuilt, {number("pages_lost") - before} refused, {len(got)} contents, pattern {any(PATTERN in each for each in got if each)}')
 
 
 def rebuilt(page, was):
@@ -85,7 +85,7 @@ def run(machines, times):
         told('harm', 0)
         bare.append(first and answer != 0 and refused(pages[1], 0, 'no spare') is True)
     check(f'{times} times the spare failed and a neighbour was wrong: no spare is made of that, and the next page is refused', all(bare), bare.count(True))
-    print(f'     {number("mended")} pages and {number("spares_mended")} spares made anew, {number("refused")} refused')
+    print(f'     {number("mended")} pages and {number("spares_mended")} spares made anew, {number("pages_lost")} refused')
 
     counts = {each: counted(each) for each in machines.has}
     check('the machines run on and find nothing wrong', all(waited(lambda: (counted(each) or (0,))[0] >= count[0] + 3, 60) and counted(each)[1] == 0

@@ -58,7 +58,7 @@ Pages of every layer that machines share are rebuilt. For every 16 pages there i
 - That copy needs a processor with the feature `erms` (`grep -m1 -o erms /proc/cpuinfo`). On another one nothing is protected, and the module says so.
 - A merge takes the very pages of its layers into a new one. A page that fails while it does so is replaced there too, before a machine uses the new layer.
 - Refused: a page that lies under more than 256 machines, and a second lost page of one group of 16.
-- What it does is in `/sys/module/virtax_host/parameters`: `layers`, `waiting` (layers without spares), `mended`, `refused` and others. `modinfo -p virtax_host.ko` explains them. `protect` switches it off and on.
+- What it does is in `/sys/module/virtax_host/parameters`: `layers`, `waiting` (layers without spares), `mended`, `pages_lost` and others. `modinfo -p virtax_host.ko` explains them. `protect` switches it off and on.
 
 | File | What |
 |---|---|
