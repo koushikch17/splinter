@@ -20,7 +20,7 @@ from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from splinter_mix import WORD
-from together import draw_from, larger_and_larger, shrink
+from together import DRAWS, MORE, draw_from, larger_and_larger, shrink
 
 
 class Limit(Exception):
@@ -157,15 +157,21 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
             if cured:
                 break
         if not cured and harmless:
-            far_apart(draw_from, stages(order, harmless, values)[0][2])
+            far_apart(draw_from, stages(order, harmless, values)[0][2], DRAWS)
         while not cured and (split['died'] or split['void'] or single) and seen.total() < until:
             if not split['died'] and single:
                 name, groups = single.pop()
+                # A page that kills alone always does, but other words beside it can prevent that. So only what it does
+                # alone counts from here on: one such page among many harmless ones kills most large sets.
+                harmless.difference_update(*groups)
                 cured, _ = try_all(groups)
                 say(f'{len(groups)} groups, {name}: {dict(seen)}')
                 if not cured:
                     # By now it is known of nearly every page whether it kills. What is left takes the most machines.
                     until = min(until, seen.total() + most // 10)
+                    if harmless:
+                        far_apart(draw_from, stages(order, harmless, values)[0][2], MORE)
+                if not cured:
                     far_apart(larger_and_larger, stages(order, harmless, values)[:1])
                     until = most - most // 3
                 continue
