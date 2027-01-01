@@ -34,6 +34,7 @@ LOCK = '/run/virtax-update.lock'      # held by the one at work. It also keeps w
 EXAM = 60      # seconds
 LAST = 3       # the last look, in seconds. The module does not keep code in which a fault has been for more than one
 SLOW, SLOW_US = 10, 2000      # so many times the old code's time for a fault, and never less than this
+FAIR = 5       # seconds before new code is called slow. The first pages may all come from the disk, and then right code is slow too
 
 
 class Refused(Exception):
@@ -150,7 +151,7 @@ def examined(name):
         exam.start()
         while said is None:
             said = exam.result(0.1)
-            slow = too_slow(before, argparse.Namespace(pace=None))
+            slow = time.monotonic() > until - EXAM + FAIR and too_slow(before, argparse.Namespace(pace=None))
             if swap.read('state') != 'first':
                 raise Back('it failed the exam')
             if slow:
@@ -186,7 +187,7 @@ def watch(state, options):
     before = timed()
     while True:
         now, pages, took = swap.read('state'), int(swap.read('pages_checked')) - start, time.monotonic() - began
-        slow = too_slow(before, options)
+        slow = took >= min(FAIR, options.seconds) and too_slow(before, options)
         if now != state:
             raise Back('the module went back')
         if slow:
