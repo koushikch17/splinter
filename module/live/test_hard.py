@@ -14,6 +14,7 @@ crash1    the same with a crash
 
 the last four leave a server that must be started again. Use one that is thrown away."""
 import argparse
+import contextlib
 import os
 import random
 import signal
@@ -94,8 +95,13 @@ def put_away(copy):
             copy.end()
             return True
         except Failed as failed:
+            if 'no such machine' in str(failed):      # an earlier try took the machine, and not its disk
+                with contextlib.suppress(Failed):
+                    vx('disk', 'remove', copy.disk)
+                return True
             if 'has not let the disk go yet' not in str(failed):
                 raise
+            return False
     assert waited(once, 60), 'virtax keeps the disk of a machine that is gone'
 
 

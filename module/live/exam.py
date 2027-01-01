@@ -100,12 +100,19 @@ class Process:
         try:
             for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
                 signal.signal(number, signal.SIG_DFL)
+            # It may hang in new code for ever. Whoever waits for the end of what the program says must not wait for it.
+            nothing = os.open('/dev/null', os.O_RDWR)
+            for file in map(int, os.listdir('/proc/self/fd')):
+                if file < 3:
+                    os.dup2(nothing, file)
+                elif file not in (wait, tell, machine.file, nothing):
+                    with contextlib.suppress(OSError):
+                        os.close(file)
             self.work(machine, wait, tell)
         finally:
             os._exit(1)
 
     def work(self, machine, wait, tell):
-        os.close(self.go)
         machine.map()
         os.write(tell, b'mapped')
         while os.read(wait, 1):

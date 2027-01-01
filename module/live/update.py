@@ -12,9 +12,11 @@ If this command is killed, the module brings the old code back by itself once th
 
 It ends with 0: the new code is in place, 1: the old code is back, 2: nothing was tried."""
 import argparse
+import contextlib
 import fcntl
 import glob
 import hashlib
+import itertools
 import os
 import shutil
 import signal
@@ -167,6 +169,16 @@ def examined(name):
             say('the exam hangs in the new code')
 
 
+def show(process):
+    """Has a machine ask for each page that it uses again, 64 MiB at a time. A machine that runs for long asks for few by itself."""
+    for piece in itertools.count():
+        try:
+            swap.write('show', f'{process} {piece}')
+        except OSError:      # the end of its memory, or the machine is gone, or the trial is over: watch says which
+            return
+        time.sleep(0.01)
+
+
 def watch(state, options):
     """Waits until the new code has done enough. Back when it went wrong, or did too little."""
     start, unsure, began = int(swap.read('pages_checked')), int(swap.read('pages_unsure')), time.monotonic()
@@ -193,10 +205,12 @@ def one_machine(name, first, options):
         return False
     say(f'one machine has the new code, that of process {first}. All others are on the old')
     try:
+        show(first)
         watch('first', options)
         ended = swap.to_all()
     except (Back, OSError) as error:
-        swap.settled(('idle', 'first', 'trial'))
+        with contextlib.suppress(swap.Stuck):
+            swap.settled(('idle', 'first', 'trial'), 5)
         if swap.read('last') == 'gone' and swap.read('state') == 'idle':
             say('that machine has ended')
             return False
@@ -218,6 +232,8 @@ def tried(name, options):
         if swap.settled(('idle', 'trial')) != 'trial':
             raise Back(swap.read('last'))
     say('all machines have the new code, on trial')
+    for process in monitors():
+        show(process)
     watch('trial', options)
     try:
         swap.confirm()

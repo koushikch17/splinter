@@ -639,8 +639,12 @@ static void swap_step(struct work_struct *work)
 	mutex_unlock(&swapping);
 }
 
-/* The one memory that a process, a machine's monitor, has mapped. It gives back a file that keeps it. NULL: it has none, or more than one. */
-static struct file *memory_of(int process)
+/*
+ * The one memory that a process, a machine's monitor, has mapped. It gives
+ * back a file that keeps it, and says where the mapped part ends. NULL: it
+ * has none, or more than one.
+ */
+static struct file *memory_of(int process, u64 *end)
 {
 	struct task_struct *task = NULL;
 	struct file *found = NULL;
@@ -658,6 +662,7 @@ static struct file *memory_of(int process)
 		put_task_struct(task);
 	if (!mm)
 		return NULL;
+	*end = 0;
 	mmap_read_lock(mm);
 	{
 		VMA_ITERATOR(at, mm, 0);
@@ -669,6 +674,7 @@ static struct file *memory_of(int process)
 				found = get_file(vma->vm_file);
 			else if (virtax_taken_memory(vma->vm_file) != virtax_taken_memory(found))
 				more = true;
+			*end = max_t(u64, *end, vma->vm_pgoff + vma_pages(vma));
 		}
 	}
 	mmap_read_unlock(mm);
@@ -684,6 +690,7 @@ static int swap_to(const char *name)
 {
 	struct seat *seat, *to = NULL;
 	struct file *file = NULL;
+	u64 end;
 
 	lockdep_assert_held(&swapping);
 	if (state != IDLE)
@@ -701,7 +708,7 @@ static int swap_to(const char *name)
 	if (!try_module_get(to->brain->owner))
 		return -ENOENT;
 	if (first) {
-		file = memory_of(first);
+		file = memory_of(first, &end);
 		if (!file) {
 			module_put(to->brain->owner);
 			return -ESRCH;
@@ -869,6 +876,39 @@ MODULE_PARM_DESC(all, "write 1 to give all machines to the brain that the first 
 static const struct kernel_param_ops confirm_ops = { .set = confirm_set };
 module_param_cb(confirm, &confirm_ops, NULL, 0200);
 MODULE_PARM_DESC(confirm, "write 1 to keep the brain that is on trial");
+
+/*
+ * A machine that runs for long asks for few pages, and then a trial shows
+ * little. This takes a piece of its memory out of sight, as virtax does when
+ * it must. The machine loses nothing: each page that it uses comes back with
+ * a fault, through the brain on trial and the gate.
+ */
+#define SHOWN_AT_ONCE 16384
+static int show_set(const char *value, const struct kernel_param *param)
+{
+	struct file *file;
+	int process;
+	u64 piece, end;
+	bool trying;
+
+	if (sscanf(value, "%d %llu", &process, &piece) != 2 || piece > U32_MAX)
+		return -EINVAL;
+	mutex_lock(&swapping);
+	trying = state == FIRST || state == TRIAL;
+	mutex_unlock(&swapping);
+	if (!trying)
+		return -EINVAL;
+	file = memory_of(process, &end);
+	if (!file)
+		return -ESRCH;
+	if (piece * SHOWN_AT_ONCE < end)
+		unmap_mapping_range(file->f_mapping, (loff_t)piece * SHOWN_AT_ONCE << PAGE_SHIFT, (loff_t)SHOWN_AT_ONCE << PAGE_SHIFT, 1);
+	fput(file);
+	return piece * SHOWN_AT_ONCE < end ? 0 : -ERANGE;
+}
+static const struct kernel_param_ops show_ops = { .set = show_set };
+module_param_cb(show, &show_ops, NULL, 0200);
+MODULE_PARM_DESC(show, "on trial, write a monitor's process and a piece's number from 0: the machine asks for each page of these 64 MiB again");
 
 static int undo_set(const char *value, const struct kernel_param *param)
 {
