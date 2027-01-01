@@ -1,0 +1,25 @@
+#!/bin/bash
+# The machine's main program: nginx, and one client that is always connected.
+mkdir -p /srv/www
+head -c 30000000 /dev/zero >/srv/www/big      # at 1 kB a second this takes hours
+echo hello >/srv/www/small
+# nginx is started again only when `tool restart` asks for it: one that crashed must stay away.
+while :; do
+    nginx -c /srv/nginx.conf -g 'daemon off;'
+    until [ -e /srv/again ]; do sleep 0.1; done
+    rm /srv/again
+done &
+until [ "$(/srv/tool visit 2>/dev/null)" = 200 ]; do sleep 0.3; done
+# This client fetches the big file, and connects again when the connection is lost.
+times=0
+while :; do
+    exec 3<>/dev/tcp/127.0.0.1/8080 && {
+        echo $((times += 1)) >/srv/times
+        printf 'GET /big HTTP/1.0\r\n\r\n' >&3
+        cat <&3 >/srv/got
+        exec 3>&-
+    }
+    sleep 1
+done 2>/dev/null &
+echo READY
+wait

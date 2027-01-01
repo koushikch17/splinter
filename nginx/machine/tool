@@ -1,0 +1,61 @@
+#!/bin/bash
+# What is asked inside the machine:
+#   tool check        what three new clients get at the same time, and whether nginx's master and worker run
+#   tool visit        one new client: the status it gets
+#   tool bug          48 more clients come, and the worker is killed with SIGKILL
+#   tool room         how many more clients are let in at the same time
+#   tool client       the client that is always connected: its number of connections, and whether bytes still come
+#   tool ids          the process ids of the master and the worker
+#   tool reload       nginx -s reload
+#   tool restart      nginx is ended and started again
+ask() { # FILE: opens a connection as $fd and reads the status into $status
+    status=none
+    exec {fd}<>/dev/tcp/127.0.0.1/8080 || return 1
+    printf 'GET /%s HTTP/1.0\r\n\r\n' "$1" >&$fd
+    IFS=' ' read -r -t 2 _ status _ <&$fd
+}
+visit() { ask small; exec {fd}>&-; echo "$status"; }
+ids() {
+    for p in /proc/[0-9]*; do
+        IFS= read -r -d '' name 2>/dev/null <"$p/cmdline"
+        case $name in
+        'nginx: master process'*) echo "master ${p#/proc/}" ;;
+        'nginx: worker process') echo "worker ${p#/proc/}" ;;
+        esac
+    done | sort | tr '\n' ' '
+}
+case $1 in
+check)
+    # At the same time: when the client that is always connected is cut off, one place is free, and that is no cure.
+    got=
+    for _ in 1 2 3; do ask big 2>/dev/null; got+="$status "; done
+    echo "got ${got}programs $(ids | wc -w)" ;;
+visit) visit ;;
+bug)
+    for _ in {1..48}; do
+        ask big
+        [ "$status" = 200 ] || { echo "a client got $status"; exit 1; }
+    done
+    worker=$(ids | sed -n 's/.*worker \([0-9]*\).*/\1/p')
+    kill -9 "$worker"
+    for _ in {1..50}; do
+        sleep 0.1
+        now=$(ids | sed -n 's/.*worker \([0-9]*\).*/\1/p')
+        [ -n "$now" ] && [ "$now" != "$worker" ] && echo done && exit
+    done
+    echo 'no new worker came' ;;
+room)
+    for ((room = 0; room < 60; room++)); do
+        ask big
+        [ "$status" = 200 ] || break
+    done
+    echo "$room, then $status" ;;
+client)
+    before=$(stat -c %s /srv/got)
+    sleep 2
+    after=$(stat -c %s /srv/got)
+    echo "connection $(cat /srv/times) $([ "$after" -gt "$before" ] && echo served || echo silent)" ;;
+ids) ids ;;
+reload) nginx -c /srv/nginx.conf -s reload && sleep 2 ;;
+restart) touch /srv/again; nginx -c /srv/nginx.conf -s stop; until [ "$(visit 2>/dev/null)" = 200 ]; do sleep 0.1; done ;;
+esac
