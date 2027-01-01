@@ -7,7 +7,6 @@
 `run` reads one JSON question a line and writes one JSON answer a line, as the contract says.
 Only answers go to stdout. Runs as root on the worker, beside splinter_mix.py."""
 import argparse
-import gzip
 import importlib.util
 import json
 import mmap
@@ -376,7 +375,7 @@ def run(options, begins):
 def write_words(folder, memories):
     """Every word that differs: its page, its place there, its sick and its healthy value."""
     os.makedirs(folder, exist_ok=True)
-    with gzip.open(f'{folder}/words.txt.gz', 'wt') as file:
+    with open(f'{folder}/words.txt', 'w') as file:
         for page, words in differing(memories['healthy'], memories['sick']).items():
             print(f'page {page:x}', file=file)
             for at in words:

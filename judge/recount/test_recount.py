@@ -6,8 +6,8 @@ usage: python3 judge/recount/test_recount.py RECOUNT FOLDER...        RECOUNT is
 Each change is made to a copy of a real record. The last ones are changes that the checker cannot notice: they are
 listed so that nobody believes it can."""
 import copy
-import gzip
 import json
+import lzma
 import os
 import subprocess
 import sys
@@ -18,8 +18,8 @@ def load(folder):
     record = {}
     for name in ('words.txt', 'copies.jsonl', 'more.jsonl', 'certificate.json', 'heal.json'):
         path = f'{folder}/{name}'
-        if os.path.exists(path + '.gz'):
-            with gzip.open(path + '.gz', 'rt') as file:
+        if os.path.exists(path + '.xz'):
+            with lzma.open(path + '.xz', 'rt') as file:
                 record[name] = file.read()
         elif os.path.exists(path):
             with open(path) as file:

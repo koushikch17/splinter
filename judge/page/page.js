@@ -455,12 +455,14 @@ $('fool').addEventListener('submit', async event => {
     if (wrong) { box.replaceChildren(make('p', {}, wrong)); return; }
     const lines = (await checker(files)).split('\n');
     const bad = lines.filter(line => line.startsWith('WRONG')).map(line => line.slice(7)), good = lines.filter(line => line.startsWith('right')).map(line => line.slice(7));
+    const notes = lines.filter(line => line.startsWith('note')).map(line => line.slice(7));
     const unknown = lines.filter(line => line.startsWith('  - ')).map(line => line.slice(4));
     box.className = `answer ${bad.length ? 's' : 'h'}`;
     box.replaceChildren(
       make('p', {}, make('b', {}, bad.length ? (did.length ? 'It noticed.' : 'The record does not hold.') : did.length ? 'You got away with it.' : 'The real record holds.')),
       make('p', {}, did.length ? `You changed: ${did.join('; ')}.` : 'Nothing was changed.'),
       make('ul', {class: 'lines'}, ...bad.map(line => make('li', {class: 'wrong'}, line))),
+      ...notes.map(line => make('p', {class: 'small-text'}, `${line}. The same checker looks at them too when you run it yourself.`)),
       make('details', {}, make('summary', {}, `${good.length} statements hold`), make('ul', {class: 'lines'}, ...good.map(line => make('li', {}, line)))),
       make('details', {}, make('summary', {}, 'What the checker says it cannot know'), make('ul', {class: 'facts'}, ...unknown.map(line => make('li', {}, line)))));
   } catch (why) {
@@ -473,9 +475,9 @@ $('fool').addEventListener('submit', async event => {
 function raw() {
   const link = (to, text) => make('a', {href: to}, text), folder = `../records/${name}/`;
   $('raw').replaceChildren(
-    make('li', {}, link(folder + 'words.txt.gz', 'words.txt.gz'), `: the ${count(bug.words)} words that differ, each with both values`),
-    make('li', {}, link(folder + 'copies.jsonl.gz', 'copies.jsonl.gz'), `: all ${bug.trials} copies of the search and the proof, with what was put in and what came out`),
-    make('li', {}, link(folder + 'more.jsonl.gz', 'more.jsonl.gz'), `: ${count(bug.besides)} copies more, which were started so that you can search here`),
+    make('li', {}, link(folder + 'words.txt.xz', 'words.txt.xz'), `: the ${count(bug.words)} words that differ, each with both values`),
+    make('li', {}, link(folder + 'copies.jsonl.xz', 'copies.jsonl.xz'), `: all ${bug.trials} copies of the search and the proof, with what was put in and what came out`),
+    make('li', {}, link(folder + 'more.jsonl.xz', 'more.jsonl.xz'), `: ${count(bug.besides)} copies more, which were started so that you can search here`),
     make('li', {}, link(folder + 'certificate.json', 'certificate.json'), ': what Splinter claims'),
     make('li', {}, link(folder + 'heal.json', 'heal.json'), ': the running machine before and after its heal'),
     make('li', {}, link(folder + 'again.json', 'again.json'), ': the second question of the checker, copy by copy'),

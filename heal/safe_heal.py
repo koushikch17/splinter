@@ -70,7 +70,7 @@ def heal(machine, words, undo=None):
         ran = subprocess.run(['vx', '--json', 'machine', 'heal', machine, *order, *more], capture_output=True, text=True, timeout=40)
     except subprocess.TimeoutExpired:
         raise Failed('vx machine heal did not answer: the heal may have been done or not') from None
-    if ran.returncode == CONFLICT:
+    if ran.returncode == CONFLICT and '"differing"' in ran.stderr + ran.stdout:      # a machine that stopped is a conflict too
         return None
     if ran.returncode:
         raise Failed(f'vx machine heal: {(ran.stderr + ran.stdout).strip()[-300:]}')

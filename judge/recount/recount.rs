@@ -30,6 +30,7 @@ pub struct Copy {
 #[derive(Default)]
 struct Report {
     lines: Vec<(bool, String)>,
+    notes: Vec<String>,
 }
 
 impl Report {
@@ -170,6 +171,8 @@ fn check(files: &BTreeMap<String, String>) -> Result<Report, String> {
         copies_are_whole(&mut report, "copies asked besides", &more, &words);
         report.that(claim.at("besides").number() == more.iter().filter(|copy| copy.part != "control").count() as u64, "as many copies were asked besides as is said", String::new());
         all.extend(more.iter().filter(|copy| copy.part != "control"));
+    } else if claim.at("besides").number() != 0 {
+        report.notes.push(format!("more.jsonl is not here: the {} copies asked besides were not looked at", claim.at("besides").number()));
     }
     let into_sick: Vec<&Copy> = all.iter().copied().filter(|copy| copy.base == "sick").collect();
     report.that(into_sick.iter().any(|copy| copy.part == "search" && copy.put_in == cure && copy.outcome == "healthy"), "the search itself came down to the named words", String::new());
@@ -219,17 +222,18 @@ fn answer(files: &BTreeMap<String, String>) -> (String, bool) {
     };
     let wrong = report.lines.iter().filter(|line| !line.0).count();
     let mut text: String = report.lines.iter().map(|(holds, line)| format!("{}  {line}\n", if *holds { "right" } else { "WRONG" })).collect();
+    text += &report.notes.iter().map(|note| format!("note   {note}\n")).collect::<String>();
     text += &format!("\n{UNKNOWN}\n\n{}\n", if wrong == 0 { format!("All {} statements hold.", report.lines.len()) } else { format!("{wrong} of {} statements do not hold.", report.lines.len()) });
     (text, wrong == 0)
 }
 
-/// Reads the files of a folder; those that end in .gz are opened with gzip.
+/// Reads the files of a folder; those that end in .xz are opened with xz.
 fn folder(path: &str) -> BTreeMap<String, String> {
     let mut files = BTreeMap::new();
     for name in ["words.txt", "copies.jsonl", "more.jsonl", "certificate.json", "heal.json"] {
-        let packed = format!("{path}/{name}.gz");
+        let packed = format!("{path}/{name}.xz");
         let text = if std::path::Path::new(&packed).exists() {
-            std::process::Command::new("gzip").args(["-dc", &packed]).output().ok().and_then(|ran| String::from_utf8(ran.stdout).ok())
+            std::process::Command::new("xz").args(["-dc", &packed]).output().ok().and_then(|ran| String::from_utf8(ran.stdout).ok())
         } else {
             std::fs::read_to_string(format!("{path}/{name}")).ok()
         };

@@ -3,10 +3,11 @@
 
 usage: python3 judge/page/build.py [RECOUNT.wasm]      needs no server; without the argument the checker stays as it is
 
-Writes made/data.js, and for each case made/record-CASE.js: the raw record itself, which the page hands to the checker."""
+Writes made/data.js, and for each case made/record-CASE.js: the raw record itself but for the copies asked besides, which the page hands to the checker."""
 import base64
 import gzip
 import json
+import lzma
 import os
 import sys
 
@@ -22,12 +23,12 @@ SHORT = {'healthy': 'h', 'sick': 's', 'void': 'v'}
 
 
 def text(path):
-    with (gzip.open(path, 'rt') if path.endswith('.gz') else open(path, encoding='utf-8')) as file:
+    with (lzma.open(path, 'rt') if path.endswith('.xz') else open(path, encoding='utf-8')) as file:
         return file.read()
 
 
 def copies(folder, name):
-    return [json.loads(line) for line in text(f'{folder}/{name}.gz').splitlines()]
+    return [json.loads(line) for line in text(f'{folder}/{name}.xz').splitlines()]
 
 
 def put_in(one):
@@ -37,7 +38,7 @@ def put_in(one):
 def case(name):
     folder = os.path.join(JUDGE, 'records', name)
     pages = {}
-    for line in text(f'{folder}/words.txt.gz').splitlines():
+    for line in text(f'{folder}/words.txt.xz').splitlines():
         part = line.split()
         if part[0] == 'page':
             page = int(part[1], 16)
@@ -102,13 +103,10 @@ def main():
     write('data.js', 'const DATA = ' + json.dumps({'cases': {name: case(name) for name in CASES}, 'cuts': cuts()}, separators=(',', ':')) + ';')
     for name in CASES:
         folder, files = os.path.join(JUDGE, 'records', name), {}
-        for one in ('words.txt', 'copies.jsonl', 'more.jsonl', 'certificate.json', 'heal.json'):
-            packed = f'{folder}/{one}.gz'
-            if os.path.exists(packed):
-                with open(packed, 'rb') as file:
-                    files[one] = {'gz': base64.b64encode(file.read()).decode()}
-            else:
-                files[one] = {'text': text(f'{folder}/{one}')}
+        for one in ('words.txt', 'copies.jsonl'):       # packed in the way that a browser can open
+            files[one] = {'gz': base64.b64encode(gzip.compress(text(f'{folder}/{one}.xz').encode(), 9, mtime=0)).decode()}
+        for one in ('certificate.json', 'heal.json'):
+            files[one] = {'text': text(f'{folder}/{one}')}
         write(f'record-{name}.js', f'RECORDS[{json.dumps(name)}] = {json.dumps(files)};')
     if len(sys.argv) > 1:
         with open(sys.argv[1], 'rb') as file:

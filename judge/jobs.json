@@ -3,3 +3,4 @@
  {"name": "order-worker", "run": "judge/cut/cut.py order worker --out out/order-worker.json"},
  {"name": "order-monitor", "run": "judge/cut/cut.py order monitor --out out/order-monitor.json"}
 ]
+ 

@@ -9,7 +9,6 @@ usage: sudo -E env PATH=$PATH python3 judge/records/record.py envoy|speaker --ou
    of the page that holds the cure. What is asked does not depend on the answer of the search, but for that last page.
 4. judge/recount checks the record, and makes the cure again with a check of its own."""
 import argparse
-import gzip
 import json
 import os
 import shutil
@@ -60,7 +59,7 @@ def look(case, machine):
 def words_of(path):
     """{page: [(address, sick, healthy)]}, as the runner wrote it down."""
     pages = {}
-    with gzip.open(path, 'rt') as file:
+    with open(path) as file:
         for line in file:
             one = line.split()
             if one[0] == 'page':
@@ -74,7 +73,7 @@ def words_of(path):
 def ask_more(case, points, folder, found, parallel):
     """Blocks of 8, 16, 32 ... pages, all pages alone, and each word of the page with the cure. As in the first
     round of the search, words that look like an address are left out: most machines die of them."""
-    pages = {page: [at for at, sick, healthy in words if not address(sick) and not address(healthy)] for page, words in words_of(f'{folder}/words.txt.gz').items()}
+    pages = {page: [at for at, sick, healthy in words if not address(sick) and not address(healthy)] for page, words in words_of(f'{folder}/words.txt').items()}
     pages = {page: words for page, words in pages.items() if words}
     order, asked = list(pages), []
     size = TILE
@@ -120,7 +119,7 @@ def main():
                         '--parallel', str(options.parallel), '--out', f'{folder}/certificate.json', '--record', folder], check=True)
         with open(f'{folder}/certificate.json') as file:
             claim = json.load(file)
-        pages = words_of(f'{folder}/words.txt.gz')
+        pages = words_of(f'{folder}/words.txt')
         claim['differing'] = {'words': sum(map(len, pages.values())), 'pages': len(pages)}
 
         # The sick Envoy lets nobody in to read the values, so before the heal it is what Redis said it has stored.
@@ -144,9 +143,7 @@ def main():
 
         good = subprocess.run([options.recount, folder, 'again', options.case, *pair, f'{folder}/again.json']).returncode == 0
         good &= subprocess.run([options.recount, folder]).returncode == 0
-        for name in ('copies.jsonl', 'more.jsonl'):
-            if os.path.exists(f'{folder}/{name}'):
-                subprocess.run(['gzip', '-9nf', f'{folder}/{name}'], check=True)
+        subprocess.run(['xz', '-9ef', *[f'{folder}/{name}' for name in ('words.txt', 'copies.jsonl', 'more.jsonl') if os.path.exists(f'{folder}/{name}')]], check=True)
         say('all good' if good else 'something does not hold')
         return not good
     finally:
