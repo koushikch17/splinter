@@ -1,6 +1,8 @@
 [
  {"name": "order-monitor", "run": "judge/cut/cut.py order monitor --only '^(1|33|64) of|machine|worker' --out out/order-monitor.json"},
  {"name": "order-control", "run": "judge/cut/cut.py order control --only '^(1|33|64) of|machine|vx' --out out/order-control.json"},
- {"name": "chain-safe_heal", "run": "judge/cut/cut.py chain safe_heal --out out/chain-safe_heal.json"},
- {"name": "broken", "run": "judge/cut/cut.py broken --out out/broken.json"}
+ {"name": "order-worker", "run": "judge/cut/cut.py order worker --only '^(33|64) of|machine|vx|has' --out out/order-worker.json"},
+ {"name": "order-vx", "run": "judge/cut/cut.py order vx --only '^(33|64) of|machine|vx|has' --out out/order-vx.json"},
+ {"name": "record-envoy", "run": "judge/records/record.py envoy --no-more --out out/envoy"},
+ {"name": "record-speaker", "run": "judge/records/record.py speaker --no-more --out out/speaker"}
 ]

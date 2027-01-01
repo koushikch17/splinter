@@ -64,9 +64,9 @@ class Runner:
             raise RunnerEnded('the runner gave no answer')
         return asked[1]
 
-    def trial(self, words, base='sick'):
+    def trial(self, words, base='sick', part='search'):
         """healthy, sick, void, or died: void because a program is gone while the machine still answers."""
-        answer = self.ask({'base': base, 'take': pieces(words)})
+        answer = self.ask({'base': base, 'take': pieces(words), 'part': part})
         gone = answer['outcome'] == 'void' and 'programs run' in answer.get('why', '')
         return 'died' if gone else answer['outcome']
 
@@ -82,8 +82,8 @@ def find(pair, runner, say=print, most=4000):
     words = [at for page in pages.values() for at in page]
     tried, lock = {'trials': 0, 'void': 0}, threading.Lock()
 
-    def trial(asked, base='sick'):
-        outcome = runner.trial(asked, base)
+    def trial(asked, base='sick', part='search'):
+        outcome = runner.trial(asked, base, part)
         with lock:
             tried['trials'] += 1
             tried['void'] += outcome in ('void', 'died')
@@ -101,13 +101,13 @@ def find(pair, runner, say=print, most=4000):
         certificate['notes'].append(f'no cure among the {certificate["trials"]} machines tried. One that needs words far apart would be missed')
         return certificate
 
-    def count(asked, base, outcome):
+    def count(asked, base, outcome, part):
         with ThreadPoolExecutor(runner.ready['parallel']) as pool:
-            return [list(pool.map(lambda one: trial(one, base), asked)).count(outcome), len(asked)]
+            return [list(pool.map(lambda one: trial(one, base, part), asked)).count(outcome), len(asked)]
     rest = [word for word in words if word not in found]
     others = [random.Random(n).sample(rest, min(len(found), len(rest))) for n in range(TIMES)]
-    proof = {'cure': count([found] * TIMES, 'sick', 'healthy'), 'reverse': count([found] * TIMES, 'healthy', 'sick'),
-             'random': count(others, 'sick', 'healthy')}
+    proof = {'cure': count([found] * TIMES, 'sick', 'healthy', 'cure'), 'reverse': count([found] * TIMES, 'healthy', 'sick', 'reverse'),
+             'random': count(others, 'sick', 'healthy', 'random')}
     values = {}
     if runner.ready.get('values'):
         values = {one['at']: one for one in runner.ask({'values': found})['values']}

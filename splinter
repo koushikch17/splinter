@@ -26,7 +26,7 @@ def say(*words):
     print(f'{time.monotonic() - started:4.0f} s ', *words, flush=True)
 
 
-def find(healthy, sick, health, case, out, parallel, limit, most=4000):
+def find(healthy, sick, health, case, out, parallel, limit, most=4000, record=None):
     """Writes the certificate. True when the words were found and the proof holds."""
     from find import Runner, RunnerEnded, find as look
     from names import fill
@@ -40,7 +40,7 @@ def find(healthy, sick, health, case, out, parallel, limit, most=4000):
             pair = json.load(file)
         runner = None
         try:
-            runner = Runner([sys.executable, RUNNER, 'run', *points, '--health', health, '--parallel', str(parallel), '--limit', str(limit)])
+            runner = Runner([sys.executable, RUNNER, 'run', *points, '--health', health, '--parallel', str(parallel), '--limit', str(limit), *(['--record', record] if record else [])])
             certificate = look(pair, runner, say, most)
         except RunnerEnded as ended:
             say(ended)
@@ -116,11 +116,12 @@ def main():
         command.add_argument('--health', required=True, help='a Python file with check(copy, limit)')
         command.add_argument('--limit', type=float, default=10, help='seconds a health check may take')
     one.add_argument('--most', type=int, default=4000, help='machines to try before it gives up')
+    one.add_argument('--record', help='a folder for the words that differ and every copy tried, as judge/recount reads them')
     for command in (one, commands.add_parser('demo')):
         command.add_argument('--parallel', type=int, default=4, help='machines at a time')
     options = parser.parse_args()
     if options.command == 'find':
-        good = find(options.healthy, options.sick, options.health, options.case, options.out, options.parallel, options.limit, options.most)
+        good = find(options.healthy, options.sick, options.health, options.case, options.out, options.parallel, options.limit, options.most, options.record)
     elif options.command == 'heal':
         good = heal(options.machine, options.certificate, options.health, options.undo, options.limit)
     else:

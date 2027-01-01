@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 search/test_search.py
+      - run: rustc -O -D warnings -o /tmp/recount judge/recount/recount.rs
       - id: list
         run: echo "jobs=$(python3 -c 'import json; print(json.dumps(json.load(open("judge/jobs.json"))))')" >>"$GITHUB_OUTPUT"
       - id: kept
@@ -48,6 +49,7 @@ jobs:
       - run: sudo apt-get install -yqq gdb >/dev/null
       - if: contains(matrix.job.run, 'speaker')
         run: sudo bash speaker/get-speaker.sh
+      - run: rustc -O -o /tmp/recount judge/recount/recount.rs
       - run: mkdir -p out && proof/run.sh ${{ matrix.job.run }}
       - if: failure()
         run: sudo journalctl -u 'virtax*' --no-pager -n 120

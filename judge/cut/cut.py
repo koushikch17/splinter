@@ -39,9 +39,9 @@ PROGRAMS = {'control': '/usr/local/bin/virtax-control', 'worker': '/usr/local/bi
 CODE = {
     'control has the order': ('control', ['ProstDecoder', '7machine11HealRequest', '6decode']),
     'worker has the order': ('worker', ['ProstDecoder', '5proto11HealRequest', '6decode']),
-    'monitor has the order, the machine runs': ('monitor', ['_2vmNtB5_2Vm5pause']),
-    'machine held, nothing read': ('monitor', ['_2vmNtB5_2Vm4heal']),
-    'all written, machine still held': ('monitor', ['_2vmNtB5_2Vm6resume']),
+    'monitor has the order, the machine runs': ('monitor', ['_vmm2vmNtB5_2Vm5pause']),
+    'machine held, nothing read': ('monitor', ['_vmm2vmNtB5_2Vm4heal']),
+    'all written, machine still held': ('monitor', ['_vmm2vmNtB5_2Vm6resume']),
     'machine runs again, nothing told': ('monitor', ['6orders4heal8answered']),
     'worker has the answer': ('worker', ['ProstDecoder', '5proto10HealAnswer', '6decode']),
     'control has the answer': ('control', ['ProstDecoder', '5proto10HealAnswer', '6decode']),
