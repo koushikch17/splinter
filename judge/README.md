@@ -128,7 +128,15 @@ It uses virtax's own `vx` and none of our Python, and writes the words with `vx 
 | Envoy 50320 | Do three new connections get an answer? | Does the limit still hold? Exactly 50 may be in, the next is refused, a place that becomes free is used once. Five values made up at that moment go in and come out |
 | virtax 3139 | Is one new route installed? | Three routes made up at that moment are installed, one that is taken back goes, and when the cable is pulled none stays |
 
-AGAIN-TABLE
+In the two records ([Envoy](records/envoy/again.json), [virtax 3139](records/speaker/again.json)) all 42 copies answered as they should:
+
+| Copies | Envoy: first check | second | virtax 3139: first check | second |
+|---|---|---|---|---|
+| Healthy machine as it is, 2 | good | good | good | good |
+| Sick machine as it is, 2 | bad | bad | bad | bad |
+| Sick machine, healed, 8 | good | good | good | good |
+| Healthy machine with the sick values, 8 | bad | bad | bad | bad |
+| Sick machine with a wrong cure, 2 | **good** | **bad**: 51 of 50 get in | not tried | not tried |
 
 The last row is a wrong cure: a count of 0 instead of 1. The first check takes it for a good one. The second sees that one connection too many gets in.
 
@@ -156,4 +164,6 @@ It changes a real record in 29 ways, such as a value, a count, a failed copy lef
 
 `python3 judge/page/build.py` makes `page/made` from the records, so no result on the page is typed by hand. The workflow [`judge.yml`](../.github/workflows/judge.yml) builds `recount.wasm`.
 
-Limits: the page is a recording of one run for each bug. Words that look like an address are left out of what you can choose, as in the first round of the search, because most machines die of them. The checker on the page does not get the copies that were asked besides (`more.jsonl`), to keep the page small; run it yourself to have them checked too.
+The two records: in Envoy's run, 164844 words differ and the search and proof took 126 copies; 1580 more were asked for the page. In the run of virtax 3139, 211272 words differ and it took 1475 copies, a slow search; 2309 more were asked.
+
+Limits: the page is a recording of one run for each bug. In the record of virtax 3139 no block of 8 pages cures, because other words in that block kill the copy. Page 1330 alone does, and the word alone. And one block without the word (number 26) made a healthy copy sick as well: sick values can do harm in more than one way, so only a cure tells which word it is. Words that look like an address are left out of what you can choose, as in the first round of the search, because most machines die of them. The checker on the page does not get the copies that were asked besides (`more.jsonl`), to keep the page small; run it yourself to have them checked too.

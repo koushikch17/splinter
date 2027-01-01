@@ -1,5 +1,3 @@
 [
- {"name": "order-vx", "run": "judge/cut/cut.py order vx --out out/order-vx.json"},
- {"name": "broken", "run": "judge/cut/cut.py broken --out out/broken.json"},
- {"name": "already", "run": "judge/cut/cut.py already --out out/already.json"}
+ {"name": "test-safe-heal", "run": "heal/test_safe_heal.py"}
 ]

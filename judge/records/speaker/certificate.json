@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "case": "speaker",
+ "verdict": "found",
+ "words": [
+  {
+   "at": 472334432,
+   "sick": "0000010100000008",
+   "healthy": "0001010100000008",
+   "name": "ld-linux-x86-64 (pid 467), heap at 0x55558dd73060"
+  }
+ ],
+ "trials": 1475,
+ "void": 589,
+ "proof": {
+  "cure": [
+   8,
+   8
+  ],
+  "reverse": [
+   8,
+   8
+  ],
+  "random": [
+   0,
+   8
+  ]
+ },
+ "notes": [],
+ "differing": {
+  "words": 211272,
+  "pages": 1818
+ },
+ "besides": 2309,
+ "run": {
+  "server": "",
+  "kernel": "7.0.0-1021-aws",
+  "virtax": "31cb8ea825cd0f54dd080aee15b0d427098892e9",
+  "day": "2027-01-01",
+  "seconds": 3165
+ }
+}

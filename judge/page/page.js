@@ -29,7 +29,7 @@ const TELL = {
   speaker: {
     button: 'virtax ignores a switch',
     lead: c => `virtax runs virtual machines, and one of its programs learns from a network switch where to send things. The switch went silent and came back, and since then the program took no new route from it, though every program still ran. Between the healthy and the sick machine, ${count(c.words)} words of memory had changed (a word is 8 bytes). One of them keeps it sick.`,
-    bug: 'It is a real bug in virtax itself, <a href="https://github.com/boxd-sh/virtax/issues/3139">virtax issue 3139</a>, reported by LSUDOKO.',
+    bug: 'It is a real bug in virtax itself, <a href="https://github.com/boxd-sh/virtax/issues/3139">virtax issue 3139</a>.',
     sick: 'still takes no new route', well: 'takes new routes again', well_base: 'still takes new routes', sick_base: 'now takes no new route',
     meaning: () => 'One byte of it differs, 00 and 01. From reading the code it fits the mark that says whether the check of the switch succeeded. We did not confirm that with the program\'s own symbols.',
     second: 'The search was given one question: is one new route taken? The checker tells three routes made up at that moment, takes one back, which must go here too, and then pulls the cable: none may stay.',
@@ -146,7 +146,7 @@ function cells() {
 
 function draw() {
   const tell = TELL[name], down = base === 's';
-  $('how').textContent = `The ${count(bug.order.length)} pages that differ and hold more than addresses are cut into ${blocks()} blocks. Choose one or more, and start a copy of the ${down ? 'sick' : 'healthy'} machine in which these words have the ${down ? 'healthy' : 'sick'} values. ${down ? 'A copy that gets well had the wrong word among them.' : 'A copy that falls sick got the wrong word.'} Words that look like an address are left out, because most machines die of them.`;
+  $('how').textContent = `The ${count(bug.order.length)} pages that differ and hold more than addresses are cut into ${blocks()} blocks. Choose one or more, and start a copy of the ${down ? 'sick' : 'healthy'} machine in which these words have the ${down ? 'healthy' : 'sick'} values. ${down ? 'A copy that gets well had the wrong word among them.' : 'A copy that falls sick most likely got the wrong word.'} Words that look like an address are left out, because most machines die of them.`;
   buttons($('ways'), [['s', 'Healthy values into the sick machine'], ['h', 'Sick values into the healthy machine']], base, next => { base = next; chosen.clear(); no_answer(); draw(); });
   const many = [];
   for (let n = 1; n < blocks(); n *= 2) many.push([n, n === 1 ? '1 block at a time' : String(n)]);
@@ -225,8 +225,8 @@ function start() {
   const end = outcome === 'v' ? 'said nothing' : base === 's' ? (turned ? tell.well : tell.sick) : (turned ? tell.sick_base : tell.well_base);
   const lines = [make('p', {}, make('b', {}, outcome === 'v' ? 'This copy said nothing.' : `This copy ${end}.`)),
     make('p', {}, `A copy of the ${base === 's' ? 'sick' : 'healthy'} machine got the ${base === 's' ? 'healthy' : 'sick'} values of ${what}. It was started, asked and removed in ${(time / 1000).toFixed(1)} s. `,
-      outcome === 'v' ? 'It crashed or never answered: some value did not fit to the rest of its memory. That tells nothing about the wrong word. Try fewer at once.'
-        : turned ? (words === 1 ? '' : 'So the wrong word is among them.') : words === 1 ? 'So it is not this one.' : 'So the wrong word is not among them, or another of these words hides it.')];
+      outcome === 'v' ? 'It crashed or never answered: some value did not fit to the rest of its memory. That tells nothing about the wrong word. Try fewer at once: look inside, page by page.'
+        : turned && base === 'h' ? (words === 1 ? '' : 'So the wrong word is among them, or other sick values here harm it too. The other direction tells.') : turned ? (words === 1 ? '' : 'So the wrong word is among them.') : words === 1 ? 'So it is not this one.' : 'So the wrong word is not among them, or another of these words hides it.')];
   if (view.level === 'blocks' && chosen.size === 1) lines.push(make('p', {}, make('button', {type: 'button', onclick: () => go({level: 'pages', block: [...chosen][0]})}, 'Look inside this block')));
   if (view.level === 'pages' && chosen.size === 1) {
     lines.push([...chosen][0] === bug.home ? make('p', {}, make('button', {type: 'button', onclick: () => go({level: 'words', page: bug.home})}, 'Look at the words of this page'))

@@ -1,0 +1,32 @@
+{
+ "before": {
+  "health": "sick",
+  "start_id": "7f2c21d57000",
+  "programs": "467 52 163 53"
+ },
+ "answer": {
+  "healed": true,
+  "tries": 1,
+  "held_us": 543,
+  "changed": [],
+  "undo": "/tmp/tmp7806ti1o/undo.json",
+  "words": [
+   {
+    "at": 472334432,
+    "was": "0000010100000008",
+    "now": "0001010100000008"
+   }
+  ]
+ },
+ "after": {
+  "health": "healthy",
+  "start_id": "7f2c21d57000",
+  "programs": "467 52 163 53"
+ },
+ "kept": {
+  "the session to the switch is up": {
+   "before": true,
+   "after": true
+  }
+ }
+}
