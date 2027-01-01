@@ -29,6 +29,12 @@ def frames(process, places):
     return found
 
 
+def frame_at(process, address):
+    with open(f'/proc/{process}/pagemap', 'rb') as file:
+        file.seek(address // PAGE * 8)
+        return struct.unpack('<Q', file.read(8))[0] & ((1 << 55) - 1)
+
+
 def content(process, address):
     with open(f'/proc/{process}/mem', 'rb') as file:
         file.seek(address)
@@ -104,12 +110,19 @@ def run(folder, one, two, mine):
     check('the hook is in place', loaded.returncode == 0, loaded.stderr.strip())
     if loaded.returncode:
         return
-    good = 0
+    # The machines run on: one that writes to a shared page gets a page of its own there, and shares it no more.
+    good, same, written = 0, 0, 0
     for frame, a, b in shared[:TIMES]:
         was = content(first, a)
         parameter('mine', frame)
-        good += fail(frame) == 0 and not poisoned(frame) and content(first, a) == was == content(second, b)
+        good += fail(frame) == 0 and not poisoned(frame)
+        now = content(first, a), content(second, b)
+        if frame_at(first, a) == frame == frame_at(second, b):
+            same += now == (was, was)
+        else:
+            written += 1
     check('with the hook we hear of each first, and Linux leaves the page alone', good == TIMES == parameter('caught'), f'{good} of {TIMES}')
+    check('both machines still read the same there, where neither wrote meanwhile', same + written == TIMES and same >= TIMES * 0.8, f'{same} the same, {written} written')
     parameter('mine', 0)
     other = shared[TIMES]
     check('a page that is not ours still goes to Linux', fail(other[0]) != 0 and poisoned(other[0]) and parameter('caught') == TIMES)
