@@ -61,6 +61,7 @@ jobs:
         run: |
           read -r file options <<<"$TEST"
           proof/run.sh "$file" $options
-      - run: module/repair/load.sh ~/module     # it can be unloaded after all that, and loaded again
+      - if: ${{ !contains(matrix.test, '--plain') }}     # that one leaves a crashed module behind, on purpose
+        run: module/repair/load.sh ~/module     # it can be unloaded after all that, and loaded again
       - if: always()
         run: sudo dmesg | grep -v apparmor | tail -40

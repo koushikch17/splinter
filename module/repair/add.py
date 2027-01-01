@@ -67,10 +67,9 @@ replaced(f'{to}/c/main.c', 'static int __init virtax_host_init(void)\n', 'void v
 page, store, runs, away, control = (f'{to}/c/{name}.c' for name in ('page', 'store', 'file', 'away', 'control'))
 replaced(page, '\treturn vmf_insert_page_mkwrite(', '\tif (PageHWPoison(page))\n\t\treturn VM_FAULT_HWPOISON;\n\treturn vmf_insert_page_mkwrite(')
 replaced(page, '\treturn vm_insert_page(', '\tif (PageHWPoison(page))\n\t\treturn false;\n\treturn vm_insert_page(')
-replaced(page, '\tcopy_highpage(to, from);\n', """\tif (PageHWPoison(from))
+# A page may be broken and nobody knows it yet: copy_mc_highpage gives an error then, where an ordinary copy would stop the server.
+replaced(page, '\tcopy_highpage(to, from);\n', """\tif (PageHWPoison(from) || copy_mc_highpage(to, from))
 \t\tSetPageHWPoison(to);	/* a copy of what is lost is lost too */
-\telse
-\t\tcopy_highpage(to, from);
 """)
 replaced(page, """	void *address = kmap_local_page(page);
 	unsigned long left = copy_to_user((void __user *)(uintptr_t)to, address, PAGE_SIZE);
@@ -107,10 +106,8 @@ replaced(store, """			copy_highpage(bounce, page);
 			return bounce;
 """, """			bool lost = PageHWPoison(page);
 
-			if (!lost) {
-				copy_highpage(bounce, page);
-				lost = PageHWPoison(page);
-			}
+			if (!lost)
+				lost = copy_mc_highpage(bounce, page) || PageHWPoison(page);
 			put_page(page);
 			if (!lost)
 				return bounce;
@@ -125,8 +122,7 @@ replaced(store, '#include <linux/atomic.h>\n', '#include <linux/atomic.h>\n#incl
 replaced(away, """	copy_highpage(into, page);
 	put_page(page);
 	return true;
-""", """	copy_highpage(into, page);
-	if (PageHWPoison(page)) {	/* the file has it */
+""", """	if (copy_mc_highpage(into, page) || PageHWPoison(page)) {	/* the file has it */
 		put_page(page);
 		return false;
 	}

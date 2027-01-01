@@ -41,7 +41,7 @@ That was on a rented server that is a virtual machine itself, where nearly all o
 - Without the protection, Linux only marks the page ("Ignored"), and since the chip is well, the machines would go on reading it. So the demo also makes the page unreadable. Whoever reads it is ended with SIGBUS, the signal Linux uses for a program that reads broken memory.
 - With the protection, the page is overwritten with a pattern before it is rebuilt. A repair that used the old content would be seen.
 
-It was never tried on a broken chip.
+It was never tried on a broken chip. The unreadable pages of `test_reads.py` are pages that Linux took out of its own map: reading one gives a page fault, not the alarm of a broken chip. The safe copy comes back from both in the same way.
 
 ## How it works
 
@@ -49,10 +49,13 @@ Pages of every layer that machines share are rebuilt. For every 16 pages there i
 
 - Once a second the module looks for layers that machines use and that have no spares yet, and makes them in the background. Until then, for about a second, a new layer is not protected.
 - When virtax lets go of a layer, its spares go too.
+- They take 6.3 % more memory when a layer is full. A thin layer, with its few pages far apart, costs more for each page, as a spare is a whole page even for a group of one.
 - All spares together take at most a sixteenth of the server's memory. `limit_mib` changes that.
 - Every page has a checksum (CRC-32C, 4 bytes). A rebuilt page that does not match is not used: the page is refused and stays lost.
 - A lost page is mapped, copied and handed out to nobody. A machine that asks for it ends. It never reads something wrong, and the others run on.
 - A spare that fails is made anew.
+- A second page may be broken that nobody knows of yet. An ordinary read of it in the kernel would stop the whole server. So every page and every spare is read with a copy that gives an error instead (`copy_mc_highpage`), and Linux is told of the page. virtax's own copies for a first write, for putting memory away and for taking a point's pages are made the same way. Two of its reads are not yet: the one that hands a page to a program, and the one that looks whether a page is all zeros.
+- That copy needs a processor with the feature `erms` (`grep -m1 -o erms /proc/cpuinfo`). On another one nothing is protected, and the module says so.
 - A merge takes the very pages of its layers into a new one. A page that fails while it does so is replaced there too, before a machine uses the new layer.
 - Refused: a page that lies under more than 256 machines, and a second lost page of one group of 16.
 - What it does is in `/sys/module/virtax_host/parameters`: `layers`, `waiting` (layers without spares), `mended`, `refused` and others. `modinfo -p virtax_host.ko` explains them. `protect` switches it off and on.
@@ -65,6 +68,7 @@ Pages of every layer that machines share are rebuilt. For every 16 pages there i
 | `demo.py`, `status.py` | One failed page without and with the protection, and what the module says of itself |
 | `test_layers.py` | Seven machines share three layers unequally. Pages of each fail, and are compared in every machine |
 | `test_refuses.py` | Damages what a page is rebuilt from, and sees that no wrong page is used and no lost one read |
+| `test_reads.py` | Pages and spares that cannot be read when the repair needs them. The server must go on. With `--plain` the reads are ordinary ones, and Linux must report a crash |
 | `test_moments.py` | Pages fail without a pause while points are taken, machines start and go, layers are merged, and memory is put away to a file |
 | `test_by_itself.py` | Starts and removes machines many times, also while spares are made, and looks for spares left behind |
 
