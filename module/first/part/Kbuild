@@ -1,0 +1,3 @@
+obj-m := virtax_part_a.o virtax_part_b.o
+virtax_part_a-y := a.o
+virtax_part_b-y := b.o

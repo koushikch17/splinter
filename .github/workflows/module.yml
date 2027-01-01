@@ -1,0 +1,47 @@
+name: module
+# The first tests of changes to virtax's kernel module. Each on a new server, which is thrown away.
+on:
+  push:
+    branches: [module-tests]
+permissions:
+  contents: read
+concurrency:
+  group: module-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-26.04     # virtax needs its kernel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: ~/programs
+          key: programs-${{ hashFiles('virtax/**', 'setup/build.sh') }}
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          setup/build.sh
+          mkdir -p ~/programs
+          cp ~/virtax/target/release/{vx,virtax-control,virtax-console,virtax-worker,virtax-vmm,virtax-ingress} ~/programs/
+      - run: tar -czf programs.tgz -C ~/programs .
+      - uses: actions/upload-artifact@v7
+        with: {name: programs, path: programs.tgz, retention-days: 7}
+  first:
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [swap, catch]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: module/first/build.sh ~/module
+      - run: module/first/load.sh ~/module
+      - run: proof/run.sh module/first/test_${{ matrix.test }}.py ~/module
+      - if: always()
+        run: sudo dmesg | tail -60
