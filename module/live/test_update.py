@@ -5,7 +5,7 @@ usage: sudo python3 module/live/test_update.py FOLDER     (after build.sh and lo
 
 A machine checks its memory all the time, copies of it start and points of it are taken. Meanwhile the command gets
 code that does not build, code that does not fit, code with a planted fault, and too little time. It is also stopped and killed halfway.
-Each time the machines must be back on the code they had. Then it brings them to virtax 0.1.27 and from there to 0.1.28."""
+Each time the machines must be back on the code they had. Then it brings them to virtax 0.1.27, from there to 0.1.28, and to 0.1.30."""
 import contextlib
 import hashlib
 import os
@@ -28,7 +28,17 @@ from test_swap import files
 from test_trial import FAULTS
 from update import name_for
 
+NEW_FROM = 'https://github.com/boxd-sh/virtax/releases/download/v0.1.30/virtax-host-dkms_0.1.30_all.deb'
+NEW_IS = 'ec9fa7310dab45c253788278a42e0efb323e403b8351ad69667b69b47c522339'
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def released(url, digest, to):
+    """The module's source as virtax's own installer brings it."""
+    package, _ = urllib.request.urlretrieve(url, f'{to}.deb')
+    with open(package, 'rb') as file:
+        assert hashlib.sha256(file.read()).hexdigest() == digest, 'this is not the release that was looked at'
+    subprocess.run(['dpkg-deb', '-x', package, to], check=True)
 
 
 class Points:
@@ -124,7 +134,7 @@ def tries(folder, to, machine):
 
 
 def good_updates(folder, to, machine):
-    for version, source in (('0.1.27', f'{to}/old/usr/src/virtax-host-0.1.27'), ('0.1.28', SOURCE)):
+    for version, source in (('0.1.27', f'{to}/old/usr/src/virtax-host-0.1.27'), ('0.1.28', SOURCE), ('0.1.30', f'{to}/new/usr/src/virtax-host-0.1.30')):
         print(f'== to virtax {version}', flush=True)
         began = time.monotonic()
         ended, said = update(folder, source)
@@ -144,10 +154,8 @@ def main():
     lines = len(kernel_says())
     with tempfile.TemporaryDirectory() as to:
         try:
-            package, _ = urllib.request.urlretrieve(OLD_FROM, f'{to}/old.deb')
-            with open(package, 'rb') as file:
-                assert hashlib.sha256(file.read()).hexdigest() == OLD_IS, 'this is not the release that was looked at'
-            subprocess.run(['dpkg-deb', '-x', package, f'{to}/old'], check=True)
+            released(OLD_FROM, OLD_IS, f'{to}/old')
+            released(NEW_FROM, NEW_IS, f'{to}/new')
             machine = make('live-update')
             subprocess.run(['vx', 'machine', 'exec', machine, '--', 'sh', '-c', 'cp /m/a /m/cold; cp /m/want /m/cold.want'], check=True)
             began, before = start_id(machine, 20), set(monitors())
