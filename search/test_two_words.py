@@ -50,7 +50,7 @@ def main():
         points.append(capture(source, 'words-sick'))
         with tempfile.TemporaryDirectory() as folder:
             paper = f'{folder}/certificate.json'
-            subprocess.run([sys.executable, SPLINTER, 'find', *points, '--health', CHECK, '--case', 'words', '--out', paper])
+            subprocess.run([sys.executable, SPLINTER, 'find', *points, '--health', CHECK, '--case', 'words', '--out', paper, '--limit', '5'])
             with open(paper) as file:
                 found = json.load(file)
             words = found['words']
