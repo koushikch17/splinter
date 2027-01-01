@@ -2,8 +2,9 @@ name: words
 # Tries the search for several words that only work together, one case on each new server.
 on:
   push:
-    branches: [several-words]
+    branches: [several-words, splinter-core]
     paths-ignore: ["**.md"]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

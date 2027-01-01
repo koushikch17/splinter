@@ -2,7 +2,7 @@ name: nginx
 # The nginx bug on three new servers, each on its own.
 on:
   push:
-    branches: [nginx]
+    branches: [nginx, splinter-core]
     paths-ignore: ["**.md"]
   workflow_dispatch:
 permissions:

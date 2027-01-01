@@ -2,8 +2,9 @@ name: stronger
 # The same test on several new servers at the same time, to see how often it works.
 on:
   push:
-    branches: [stronger]
+    branches: [stronger, splinter-core]
     paths-ignore: ["**.md"]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

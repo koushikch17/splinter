@@ -2,8 +2,9 @@ name: judge
 # Breaks the heal off at every step, records whole runs and checks them with a second program. judge/jobs.json says what runs.
 on:
   push:
-    branches: [judge-proof]
+    branches: [judge-proof, splinter-core]
     paths: [judge/jobs.json]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

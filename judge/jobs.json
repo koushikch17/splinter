@@ -1,3 +1,4 @@
 [
- {"name": "safe-heal", "run": "heal/test_safe_heal.py"}
+ {"name": "safe-heal", "run": "heal/test_safe_heal.py"},
+ {"name": "record-envoy", "run": "judge/records/record.py envoy --no-more --out out/envoy"}
 ]
