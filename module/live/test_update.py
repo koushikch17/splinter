@@ -9,6 +9,7 @@ Each time the machines must be back on the code they had. Then it brings them to
 import contextlib
 import hashlib
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -83,12 +84,12 @@ def changed(to, name, file, old, new):
     return f'{to}/{name}'
 
 
-def start(folder, source, *options):
-    return subprocess.Popen([sys.executable, f'{HERE}/update.py', folder, source, *map(str, options)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+def start(folder, source, *options, command=f'{HERE}/update.py'):
+    return subprocess.Popen([sys.executable, command, folder, source, *map(str, options)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 
-def update(folder, source, *options):
-    ran = start(folder, source, *options)
+def update(folder, source, *options, **more):
+    ran = start(folder, source, *options, **more)
     said = ran.communicate(timeout=600)[0]
     print('    ' + said.strip().replace('\n', '\n    '), flush=True)
     return ran.returncode, said
@@ -124,7 +125,22 @@ def tries(folder, to, machine):
     what, *how, says = next(fault for fault in FAULTS if fault[0] == 'forgets to copy')
     source = changed(to, 'bad', *how)
     ended, said = update(folder, source, '--seconds', 60)
-    check('one machine gets it, all others never do, and the gate stops it', ended == 1 and 'one machine has the new code' in said
+    check('it fails the exam, and no machine ever gets it', ended == 1 and 'failed the exam' in said and 'one machine has' not in said and says in said, what)
+    unchanged('failed the exam', machine, brain, name_for(source))
+
+    print('== the same code and a copy of the command that has no exam', flush=True)
+    shutil.copytree(HERE, f'{to}/no-exam')
+    change(f'{to}/no-exam/update.py', r'^    examined\(name\)\n', '')
+    ended, said = update(folder, source, '--seconds', 60, command=f'{to}/no-exam/update.py')
+    check('now it does reach a machine, so it was the exam that stopped it. The gate stops it there', ended == 1 and 'failed the exam' not in said and 'one machine has' in said
+          and 'all machines' not in said and says in said, what)
+    unchanged('no exam', machine, brain, name_for(source))
+
+    print('== the same fault, and only real machines meet it', flush=True)
+    source = changed(to, 'hidden', 'c/page.c', r'^(void virtax_page_copy\(struct page \*to, struct page \*from\)\n\{\n)',
+                     r'\1\tif (!strncmp(current->group_leader->comm, "virtax-vmm", 10))\n\t\treturn;\n')
+    ended, said = update(folder, source, '--seconds', 60)
+    check('it passes the exam. One machine gets it, all others never do, and the gate stops it', ended == 1 and 'one machine has the new code' in said
           and 'all machines' not in said and says in said, what)
     unchanged('stopped by the gate', machine, brain, name_for(source))
 

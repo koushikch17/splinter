@@ -242,9 +242,13 @@ def command(folder, to, machine, crowd, options):
         source = old if name_for(old) != before else new
         victim, heir = random.sample(list(crowd.all), 2)
         last_one = random.random() < 0.5
+
+        def went():      # it may have gone first in an earlier round too
+            return sum(f'process {victim} first' in line for line in kernel_says())
+        earlier = went()
         ran = start(folder, source, '--seconds', 6, '--pages', 5, '--most', 20, '--first', victim, *(() if last_one else (heir,)))
         try:
-            got = waited(lambda: any(f'process {victim} first' in line for line in kernel_says()), 120)
+            got = waited(lambda: went() > earlier, 120)
             time.sleep(random.uniform(0, 1.5))
             copy = crowd.kill(victim)
             said = ran.communicate(timeout=300)[0]
