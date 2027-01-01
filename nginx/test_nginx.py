@@ -106,6 +106,8 @@ def run(machine, healthy, sick, at_once):
     check(f'the sick value breaks the healthy machine, {TIMES} of {TIMES}', seen == {'sick': TIMES}, dict(seen))
     seen = all_of([(sick, h, other) for other in others])
     check('other words cure nothing', seen['healthy'] == 0, dict(seen))
+    if failures:
+        return      # the running machine gets only what is proved, as with `splinter heal`
 
     # The machine itself, which has been sick all this time.
     programs, client = tool(machine, 'ids'), tool(machine, 'client')

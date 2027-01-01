@@ -38,15 +38,16 @@ def tool(machine, *words, wait=20):
 
 
 def health(machine, wait=20):
-    """Three new clients at the same time. healthy: all get 200. sick: all get 503, and nginx's master and worker run.
-    void: anything else, such as a program that died or no answer at all."""
+    """Three new clients at the same time. healthy: all get 200, and the limit still stops those after the 50th.
+    sick: all get 503. In both nginx's master and worker run.
+    void: anything else, such as a program that died, a limit that is off, or no answer at all."""
     said = tool(machine, 'check', wait=wait)
-    seen = re.fullmatch(r'got (\w+) (\w+) (\w+) programs (\d+)', said or '')
+    seen = re.fullmatch(r'got (\w+) (\w+) (\w+) limit (\w+) programs (\d+)', said or '')
     if not seen:
         return 'void', 'no answer from the machine'
-    if seen[4] != '4':      # two names and two process ids
+    if seen[5] != '4':      # two names and two process ids
         return 'void', f'not both programs run: {said}'
-    return {('200',) * 3: ('healthy', ''), ('503',) * 3: ('sick', '')}.get(seen.groups()[:3], ('void', said))
+    return {('200', '200', '200', 'on'): ('healthy', ''), ('503', '503', '503', 'unasked'): ('sick', '')}.get(seen.groups()[:4], ('void', said))
 
 
 def make(name='ngx-machine'):

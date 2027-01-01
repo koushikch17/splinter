@@ -1,6 +1,7 @@
 #!/bin/bash
 # What is asked inside the machine:
-#   tool check        what three new clients get at the same time, and whether nginx's master and worker run
+#   tool check        what three new clients get at the same time, whether the limit still holds once they are in,
+#                     and whether nginx's master and worker run
 #   tool visit        one new client: the status it gets
 #   tool bug          48 more clients come, and the worker is killed with SIGKILL
 #   tool room         how many more clients are let in at the same time
@@ -27,9 +28,22 @@ ids() {
 case $1 in
 check)
     # At the same time: when the client that is always connected is cut off, one place is free, and that is no cure.
-    got=
-    for _ in 1 2 3; do ask big 2>/dev/null; got+="$status "; done
-    echo "got ${got}programs $(ids | wc -w)" ;;
+    # When they are let in, more come until one is refused: a wrong word can switch the limit off, and that is no cure.
+    if (
+        got= limit=unasked
+        for _ in 1 2 3; do ask big 2>/dev/null; got+="$status "; done
+        if [ "$got" = '200 200 200 ' ]; then
+            limit=off
+            for _ in {1..60}; do
+                ask big 2>/dev/null
+                [ "$status" = 200 ] || { [ "$status" = 503 ] && limit=on; break; }
+            done
+        fi
+        echo "got ${got}limit $limit programs $(ids | wc -w)"
+        [ $limit != unasked ]
+    ); then
+        for _ in {1..20}; do [ "$(visit 2>/dev/null)" = 503 ] || break; sleep 0.1; done      # until nginx has seen them go
+    fi ;;
 visit) visit ;;
 bug)
     for _ in {1..48}; do
