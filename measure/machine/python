@@ -1,0 +1,19 @@
+#!/bin/sh
+# A large list of objects; then objects are read in a random order. Python writes its counts of users beside them.
+cat >/srv/load.py <<'P'
+import os, random, time
+things = [{'name': f'thing {n}', 'number': n * 1000, 'parts': [str(n), n + 0.5]} for n in range(300000)]
+open('/srv/ready', 'w').close()
+while not os.path.exists('/srv/seed') or not open('/srv/seed').read().strip():
+    time.sleep(0.1)
+chance, until, read, total = random.Random(int(open('/srv/seed').read())), time.time() + 60, 0, 0
+while time.time() < until:
+    for _ in range(1000):
+        thing = chance.choice(things)
+        total += thing['number'] + len(thing['name']) + len(thing['parts'])
+        read += 1
+open('/srv/done', 'w').write(str(read))
+while True:
+    time.sleep(3600)
+P
+exec python3 /srv/load.py

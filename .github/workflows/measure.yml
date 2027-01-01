@@ -1,0 +1,62 @@
+name: measure
+# How many shared pages come back from machines' own copies, and why large sets of words kill a machine.
+on:
+  push:
+    branches: [measure-copies]
+    paths: ["measure/**", ".github/workflows/measure.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: measure
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 measure/test_rebuild.py     # needs no machines
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: ~/programs
+          key: programs-${{ hashFiles('virtax/**', 'setup/build.sh') }}
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          setup/build.sh
+          mkdir -p ~/programs
+          cp ~/virtax/target/release/{vx,virtax-control,virtax-console,virtax-worker,virtax-vmm,virtax-ingress} ~/programs/
+      - run: tar -czf programs.tgz -C ~/programs .
+      - uses: actions/upload-artifact@v7
+        with: {name: programs, path: programs.tgz, retention-days: 7}
+  test:
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [measure/copies.py python, measure/copies.py redis, measure/copies.py postgres, measure/sets.py]
+        number: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: proof/run.sh ${{ matrix.test }}
+  words:
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        search: [several-words, splinter-core]
+        number: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+        with: {ref: "${{ matrix.search }}"}
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: proof/run.sh search/test_two_words.py 2

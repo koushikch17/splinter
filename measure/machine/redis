@@ -1,0 +1,10 @@
+#!/bin/bash
+# 100000 values; then GET in a random order.
+redis-server --port 6379 --dir /srv --save "" --appendonly no --loglevel warning &
+until redis-cli ping >/dev/null 2>&1; do sleep 0.2; done
+awk 'BEGIN { for (n = 0; n < 100000; n++) { v = ""; for (i = 0; i < 40; i++) v = v int(rand() * 1e9); print "SET key:" n " " v } }' | redis-cli >/dev/null
+touch /srv/ready
+until [ -s /srv/seed ]; do sleep 0.1; done
+timeout 60 sh -c 'awk -v s="$(cat /srv/seed)" "BEGIN { srand(s); for (;;) print \"GET key:\" int(rand() * 100000) }" | redis-cli >/dev/null'
+redis-cli info stats | grep -o 'keyspace_hits:[0-9]*' >/srv/done
+wait

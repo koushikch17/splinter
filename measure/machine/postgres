@@ -1,0 +1,13 @@
+#!/bin/bash
+# A table of 300000 rows; then SELECT of one row at a time in a random order.
+mkdir -p /srv/pg && chown postgres /srv/pg
+say() { gosu postgres psql -h /tmp -qAt "$@"; }
+gosu postgres initdb -D /srv/pg >/dev/null
+gosu postgres pg_ctl -D /srv/pg -w -l /srv/pg/log -o "-c shared_buffers=128MB -c listen_addresses='' -k /tmp" start >/dev/null
+say -c "create table things as select n id, md5(n::text) name, repeat(md5((n * 7)::text), 8) more from generate_series(1, 300000) n"
+say -c "alter table things add primary key (id)" -c checkpoint
+touch /srv/ready
+until [ -s /srv/seed ]; do sleep 0.1; done
+timeout 60 bash -c 'awk -v s="$(cat /srv/seed)" "BEGIN { srand(s); for (;;) print \"select more from things where id = \" 1 + int(rand() * 300000) \";\" }" | gosu postgres psql -h /tmp -qAt >/dev/null'
+say -c "select pg_stat_force_next_flush()" -c "select idx_scan from pg_stat_user_tables where relname = 'things'" | tail -1 >/srv/done
+while :; do sleep 3600; done
