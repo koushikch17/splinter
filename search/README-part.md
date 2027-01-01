@@ -15,11 +15,12 @@ The proof afterwards is the same as for one word.
 |---|---|
 | Two words | found, proved both ways and healed in 4 of 5 runs, with 463 to 549 machines in 4 to 8 minutes. The fifth did not end within 40 minutes |
 | Three words | found, proved and healed in 1 of 4 runs, with 2855 machines in 32 minutes. The other three did not end within 40 minutes |
-| Envoy and two easy faults | found with about as many machines as before |
+| Two easy faults | found with 72 to 78 machines, 73 and 74 in round 5 |
+| Envoy | every check good in 4 of 4 runs, the word found with 90 to 99 machines |
 
 The search changed between these runs. With the search as it is now, two words were found in 2 of 2 runs and three words in 1 of 2.
 
-Not solved: `redis-stopped`. The search gave up after 2000 machines, twice. A stopped program sleeps in another place inside Linux than one that waits for a client. We took the healthy words of that place by hand, knowing where to look: with the thread's record and its stack, the program stayed asleep. With the list that wakes it as well, the machine hung, 4 of 4 times on each of 4 servers. So we know of no set of healthy words that cures it, and did not show that there is none.
+Not solved: `redis-stopped`. The search gave up after 2000 machines, twice. A stopped program sleeps in another place inside Linux than one that waits for a client. We took the healthy words of that place by hand, knowing where to look: with the thread's record and its stack, the program stayed asleep. With the list that wakes it as well, the machine hung, 4 of 4 times on each of 5 servers. So we know of no set of healthy words that cures it, and did not show that there is none.
 
 Known limits:
 
