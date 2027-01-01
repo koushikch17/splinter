@@ -47,12 +47,24 @@ LARGE = 'dd if=/dev/zero of=/m/large bs=1M count=32 2>/dev/null && rm /m/large &
 answers = []          # how long each look at the files took
 
 
+refusals = []         # virtax runs no command in a machine at the moment it takes a point of it, also without any swap
+
+
+def ask(machine, command):
+    """What a command in the machine says. One that virtax would not start, or that failed, is tried again for LONG seconds."""
+    began = time.monotonic()
+    while not (said := inside(machine, command, LONG)) and time.monotonic() - began < LONG:
+        refusals.append(1)
+        time.sleep(0.5)
+    return said or f'no answer in {time.monotonic() - began:.0f} s'
+
+
 def files(machine):
     """same, WRONG BYTES with the file's name, or that no answer came."""
     began = time.monotonic()
-    said = inside(machine, SAME, LONG)
+    said = ask(machine, SAME)
     answers.append(time.monotonic() - began)
-    return said or f'no answer in {answers[-1]:.0f} s'
+    return said
 
 
 class Control:
@@ -138,7 +150,7 @@ def run(options, control, helper, stop, died):
 
     def free_memory():      # the large file is given back to the module, and the cold one comes back from the disk
         while not stop.is_set():
-            freed.append((inside(machine, LARGE, LONG), files(machine)))
+            freed.append((ask(machine, LARGE), files(machine)))
 
     def put_memory_away():      # the limit goes down and up, and what is away is looked at ten times a second
         was = control.held()
@@ -156,6 +168,8 @@ def run(options, control, helper, stop, died):
             was = now
             stop.wait(0.1)
 
+    swap.write('check_always', 'Y')      # the gate looks at each page, and these brains are right: it must say so
+    looked = {what: int(swap.read(f'pages_{what}')) for what in ('checked', 'unsure', 'wrong')}
     swaps_before, ends, drains, away_at_swap = int(swap.read('swaps')), [], [], 0
     helpers = [helper(work) for work in (put_memory_away, start_copies, take_points, free_memory)]
     until, turn = time.monotonic() + options.most, itertools.cycle((*BRAINS, swap.BUILT_IN))
@@ -166,7 +180,7 @@ def run(options, control, helper, stop, died):
             thread.join(3 * LONG)
         check('without a swap: files and copies were right each time', bool(freed) and all(pair == ('freed', 'same') for pair in freed)
               and bool(copies) and set(copies) == {'same'} and not wrong, f'{freed} {copies} {wrong[:2]}')
-        print(f'     a look at the 40 MiB of files took {statistics.median(answers):.1f} s at the median, {max(answers):.1f} s at most')
+        print(f'     a look at the 40 MiB of files took {statistics.median(answers):.1f} s at the median, {max(answers):.1f} s at most, and {len(refusals)} were asked again')
         return
     while not died and time.monotonic() < until:
         name = next(turn)
@@ -191,6 +205,10 @@ def run(options, control, helper, stop, died):
     right = files(machine)
     left = control.held()['put_away']
     calls = swap.calls()
+
+    looked = {what: int(swap.read(f'pages_{what}')) - count for what, count in looked.items()}
+    swap.write('check_always', 'N')
+    check('every page that a machine was given was looked at, and none was called wrong', looked["checked"] > 1000 and not looked['wrong'], looked)
 
     if swap.read('brain') != swap.BUILT_IN:
         ends.append(swap.to(swap.BUILT_IN))
@@ -230,7 +248,7 @@ def run(options, control, helper, stop, died):
     print(f'     {len(ends)} swaps, {len(copies)} copies, {len(points)} points, {sum(merges)} merges in the two, '
           f'{moved["out"] // 4096} pages put away at the least')
     print(f'     a swap waited {statistics.median(drains):.0f} us for the old brain at the median, {max(drains)} us at most')
-    print(f'     a look at the 40 MiB of files took {statistics.median(answers):.1f} s at the median, {max(answers):.1f} s at most')
+    print(f'     a look at the 40 MiB of files took {statistics.median(answers):.1f} s at the median, {max(answers):.1f} s at most, and {len(refusals)} were asked again')
 
 
 def tidy(what, *work):

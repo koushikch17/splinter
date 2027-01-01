@@ -12,7 +12,11 @@
  *	idle ----> draining ----> trial ----> idle	the new brain stays
  *		       |	    |
  *		       +-> undoing <+			the old brain is back
+ *
+ * A brain on trial is watched, too: see the gate.
  */
+#include <linux/hash.h>
+#include <linux/highmem.h>
 #include <linux/jiffies.h>
 #include <linux/kthread.h>
 #include <linux/ktime.h>
@@ -104,6 +108,189 @@ DEFINE_STATIC_SRCU(inside);
 	srcu_read_unlock(&inside, reading);					\
 	answer; })
 
+/*
+ * The gate. Only the shell maps pages. While a brain is on trial, each page
+ * it hands to a machine is looked at first (gate.c). A wrong one is never
+ * mapped: the fault ends with nothing done, the old brain is put back, and
+ * the machine's next try goes there.
+ */
+extern const char virtax_gate_unsure[];
+bool virtax_gate_same(struct page *page, struct page *other);
+const char *virtax_gate_judge(void *memory, u64 offset, struct page *page, bool write, void *table, u32 bucket, int own, struct page **right);
+int virtax_gate_before(void *memory, u64 offset, void *table, u32 bucket);
+bool virtax_gate_nowhere(void *memory, u64 offset);
+static void look_now(void);
+
+static const struct seat *tried;	/* the brain on trial, from the order until the swap is over */
+static const char *caught;		/* the first thing found wrong in this trial */
+static const char *wrong = "nothing";	/* and the last one ever */
+static atomic64_t pages_checked, pages_unsure, pages_wrong;
+static bool check_always;
+module_param(check_always, bool, 0644);
+MODULE_PARM_DESC(check_always, "look at each page also without a trial, and only count what is wrong");
+static bool check_trial = true;
+module_param(check_trial, bool, 0644);
+MODULE_PARM_DESC(check_trial, "look at each page that a brain on trial maps, and go back at the first wrong one");
+
+bool virtax_gate_same(struct page *page, struct page *other)
+{
+	void *one = kmap_local_page(page), *two = kmap_local_page(other);
+	bool same = !memcmp(one, two, PAGE_SIZE);
+
+	kunmap_local(two);
+	kunmap_local(one);
+	return same;
+}
+
+/*
+ * A fault that is looked at. The locks are the shell's, so it sees when the
+ * fault locks its page, and looks at what is there before the brain acts.
+ */
+struct look {
+	struct hlist_node node;
+	struct task_struct *task;
+	void *memory, *table;			/* table and bucket: the lock it holds, or NULL */
+	u64 offset;
+	u32 bucket;
+	int own;
+};
+#define LOOKS 256
+static struct { spinlock_t lock; struct hlist_head list; } looks[LOOKS] = { [0 ... LOOKS - 1] = { .lock = __SPIN_LOCK_UNLOCKED(looks.lock) } };
+static atomic_t looking;
+
+static struct look *look_of(struct task_struct *task)
+{
+	u32 at = hash_ptr(task, ilog2(LOOKS));
+	struct look *look;
+
+	if (likely(!atomic_read(&looking)))
+		return NULL;
+	spin_lock(&looks[at].lock);
+	hlist_for_each_entry(look, &looks[at].list, node)
+		if (look->task == task)
+			break;
+	spin_unlock(&looks[at].lock);
+	return look;				/* only its own task takes it away */
+}
+
+static bool look_begin(struct look *look, struct vm_fault *vmf)
+{
+	u32 at = hash_ptr(current, ilog2(LOOKS));
+
+	if (likely(!READ_ONCE(check_always) && !(READ_ONCE(tried) && READ_ONCE(check_trial))) || look_of(current))
+		return false;
+	*look = (struct look){ .task = current, .memory = virtax_taken_memory(vmf->vma->vm_file), .offset = vmf->pgoff, .own = -1 };
+	spin_lock(&looks[at].lock);
+	hlist_add_head(&look->node, &looks[at].list);
+	spin_unlock(&looks[at].lock);
+	atomic_inc(&looking);
+	return true;
+}
+
+static void look_end(struct look *look)
+{
+	u32 at = hash_ptr(current, ilog2(LOOKS));
+
+	atomic_dec(&looking);
+	spin_lock(&looks[at].lock);
+	hlist_del(&look->node);
+	spin_unlock(&looks[at].lock);
+}
+
+/* lock.c calls these with the bucket locked. */
+void virtax_gate_locked(struct mutex *table, u32 bucket)
+{
+	struct look *look = look_of(current);
+	int own = look ? virtax_gate_before(look->memory, look->offset, table, bucket) : -1;
+
+	if (own < 0)
+		return;
+	look->table = table;
+	look->bucket = bucket;
+	look->own = own;
+}
+
+void virtax_gate_unlocking(struct mutex *table, u32 bucket)
+{
+	struct look *look = look_of(current);
+
+	if (look && look->table == table && look->bucket == bucket)
+		look->table = NULL;
+}
+
+/* Whether the fault must end here, because the brain on trial did something wrong. */
+static bool stopped(const char *why)
+{
+	bool trial = READ_ONCE(tried) && READ_ONCE(check_trial);
+
+	atomic64_inc(&pages_wrong);
+	WRITE_ONCE(wrong, why);
+	if (trial && !cmpxchg(&caught, NULL, why))
+		look_now();
+	return trial;
+}
+
+static bool may_map(struct vm_fault *vmf, u64 offset, struct page *page, bool write)
+{
+	struct look *look = look_of(current);
+	struct page *right = NULL;
+	const char *why;
+
+	if (likely(!look))
+		return true;
+	why = virtax_gate_judge(look->memory, offset, page, write, look->table, look->bucket, offset == look->offset ? look->own : -1, &right);
+	atomic64_inc(&pages_checked);
+	if (!why)
+		return true;
+	if (why == virtax_gate_unsure) {
+		atomic64_inc(&pages_unsure);
+		return true;
+	}
+	if (!stopped(why))
+		return true;
+	if (right)
+		copy_highpage(page, right);	/* the page stays in the machine's layer, and the old brain will map it */
+	return false;
+}
+
+vm_fault_t virtax_insert(struct vm_fault *vmf, struct page *page, bool write)
+{
+	if (!may_map(vmf, vmf->pgoff, page, write))
+		return VM_FAULT_NOPAGE;
+#if VIRTAX_CAN_INSERT
+	return vmf_insert_page_mkwrite(vmf, page, write);
+#else
+	return VM_FAULT_SIGBUS;
+#endif
+}
+E(virtax_insert);
+
+/* A neighbour of the page that was asked for, mapped for reading only. */
+bool virtax_insert_near(struct vm_fault *vmf, long offset, struct page *page)
+{
+	return may_map(vmf, vmf->pgoff + offset, page, false) &&
+	       vm_insert_page(vmf->vma, vmf->address + offset * (long)PAGE_SIZE, page) == 0;
+}
+E(virtax_insert_near);
+
+/* A machine does not survive an error for an answer. A brain on trial gets no second try, the machine does. */
+static vm_fault_t answered(const struct seat *seat, struct vm_fault *vmf, vm_fault_t answer)
+{
+	if (likely(!(answer & VM_FAULT_SIGBUS)) || seat != READ_ONCE(tried) || !READ_ONCE(check_trial) ||
+	    virtax_gate_nowhere(virtax_taken_memory(vmf->vma->vm_file), vmf->pgoff) || !stopped("an error for an answer to the machine"))
+		return answer;
+	return VM_FAULT_NOPAGE;
+}
+
+#define LOOKED_AT(way, call) ({							\
+	struct look look;							\
+	bool begun = look_begin(&look, vmf);					\
+	vm_fault_t said = IN_BRAIN(vm_fault_t, way, answered(seat, vmf, call));	\
+										\
+	if (begun)								\
+		look_end(&look);						\
+	said; })
+
 static long control_ioctl(struct file *file, unsigned int command, unsigned long argument)
 {
 	unsigned int order = _IOC_NR(command);
@@ -179,12 +366,12 @@ static ssize_t storage_write(struct file *file, const char __user *from, size_t 
 
 static vm_fault_t memory_fault(struct vm_fault *vmf)
 {
-	return IN_BRAIN(vm_fault_t, FAULT, brain->faults->fault(vmf));
+	return LOOKED_AT(FAULT, brain->faults->fault(vmf));
 }
 
 static vm_fault_t memory_mkwrite(struct vm_fault *vmf)
 {
-	return IN_BRAIN(vm_fault_t, MKWRITE, brain->faults->page_mkwrite(vmf));
+	return LOOKED_AT(MKWRITE, brain->faults->page_mkwrite(vmf));
 }
 
 /* It maps nothing and is here only to be here, as in fault.c. */
@@ -289,6 +476,7 @@ static void settle(void)
 		swaps++;
 	last = ending;
 	state = IDLE;
+	WRITE_ONCE(tried, NULL);
 	module_put(other->brain->owner);
 	other = NULL;
 }
@@ -301,9 +489,18 @@ static void look_again(void)
 	mod_delayed_work(system_unbound_wq, &stepping, wait);
 }
 
+static void look_now(void)
+{
+	mod_delayed_work(system_unbound_wq, &stepping, 0);
+}
+
 static void swap_step(struct work_struct *work)
 {
 	mutex_lock(&swapping);
+	if (READ_ONCE(caught) && (state == DRAINING || state == TRIAL)) {
+		pr_err("virtax_host: brain %s gave %s\n", name_of(current_seat()), caught);
+		turn_back("wrong");
+	}
 	switch (state) {
 	case DRAINING:
 		if (poll_state_synchronize_srcu(&inside, empty)) {
@@ -351,6 +548,8 @@ static int swap_to(const char *name)
 	if (!try_module_get(to->brain->owner))
 		return -ENOENT;
 	trial_wanted = READ_ONCE(trial_ms);
+	WRITE_ONCE(caught, NULL);
+	WRITE_ONCE(tried, trial_wanted ? to : NULL);
 	until = jiffies + msecs_to_jiffies(READ_ONCE(limit_ms));
 	began = ktime_get();
 	ending = "done";
@@ -469,8 +668,9 @@ static int confirm_set(const char *value, const struct kernel_param *param)
 
 	mutex_lock(&swapping);
 	if (state == TRIAL && sysfs_streq(value, "1")) {
-		settle();
-		error = 0;
+		error = READ_ONCE(caught) ? -EIO : 0;
+		if (!error)
+			settle();
 	}
 	mutex_unlock(&swapping);
 	return error;
@@ -509,7 +709,9 @@ static const struct kernel_param_ops text_ops = { .get = text_get };
 module_param_cb(state, &text_ops, NULL, 0444);
 MODULE_PARM_DESC(state, "idle, draining, trial or undoing");
 module_param_cb(last, &text_ops, &last, 0444);
-MODULE_PARM_DESC(last, "how the last swap ended: none, done, limit, undone or expired");
+MODULE_PARM_DESC(last, "how the last swap ended: none, done, limit, undone, expired or wrong");
+module_param_cb(wrong, &text_ops, &wrong, 0444);
+MODULE_PARM_DESC(wrong, "the last wrong thing a brain did that the gate saw");
 
 static int count_get(char *buffer, const struct kernel_param *param)
 {
@@ -529,6 +731,18 @@ module_param_cb(refused, &count_ops, &refused, 0444);
 MODULE_PARM_DESC(refused, "how many brains did not fit");
 module_param_cb(drain_us, &count_ops, &drain_us, 0444);
 MODULE_PARM_DESC(drain_us, "at most how long the last swap waited for the calls in the old brain. It is looked at once a tick");
+
+static int pages_get(char *buffer, const struct kernel_param *param)
+{
+	return sysfs_emit(buffer, "%lld\n", atomic64_read((atomic64_t *)param->arg));
+}
+static const struct kernel_param_ops pages_ops = { .get = pages_get };
+module_param_cb(pages_checked, &pages_ops, &pages_checked, 0444);
+MODULE_PARM_DESC(pages_checked, "how many pages the gate looked at");
+module_param_cb(pages_unsure, &pages_ops, &pages_unsure, 0444);
+MODULE_PARM_DESC(pages_unsure, "for how many of them it could not tell");
+module_param_cb(pages_wrong, &pages_ops, &pages_wrong, 0444);
+MODULE_PARM_DESC(pages_wrong, "how many were wrong, with error answers");
 
 /* One line for each brain: its name, then WAY=COUNT for every way in. */
 static int calls_get(char *buffer, const struct kernel_param *param)

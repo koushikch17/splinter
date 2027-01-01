@@ -155,7 +155,16 @@ def split(source, out, kind, name):
     more = layout('virtax_layout_zig', records, constants)
     if kind == 'shell':
         more += '\nstruct virtax_state virtax_state = {\n' + ''.join(f'\t.{name_} = {value},\n' for name_, value in first.items())
-        more += '};\nEXPORT_SYMBOL_GPL(virtax_state);\n'
+        more += '};\nEXPORT_SYMBOL_GPL(virtax_state);\n\n'
+        for name_ in ('Memory', 'Region', 'Chain', 'Layer'):
+            found = re.findall(rf'^struct ({name_}_\d+) \{{$', host, re.M)
+            assert len(found) == 1, name_
+            more += f'#define {name_.upper()} {found[0]}\n'
+        found = re.findall(r'^static uint32_t (Region_bucketOf__\d+)\(uint64_t const a0\) \{$', host, re.M)
+        assert len(found) == 1, 'Region.bucketOf'
+        more += f'#define BUCKET {found[0]}\n'
+        with open(f'{HERE}/gate.c') as file:
+            more += file.read()
     change('zig.c', ('#include "c/hooks.h"\n', '#include <linux/export.h>\n#include "c/hooks.h"\n#include "c/layout.h"\n'), more=more)
 
     text = read('c/virtax.h')
@@ -165,7 +174,11 @@ def split(source, out, kind, name):
            ('\txa_init(&store->pages);\n', ''), ('\tspin_lock_init(&store->emptying);\n', '\tvirtax_store_locks(&store->pages, &store->emptying);\n'),
            more=layout('virtax_layout_store', body('c/store.c', 'virtax_store'),
                        [(name_, name_) for name_ in ('VIRTAX_SLOT_BITS', 'VIRTAX_KEPT', 'sizeof(struct virtax_kept_slot)', 'sizeof(struct virtax_brain)')]))
-    change('c/page.c', ('static struct page *virtax_zero;\n', ''))
+    text = once(read('c/page.c'), 'static struct page *virtax_zero;\n', '', 'c/page.c')
+    for function in (r'^#if VIRTAX_CAN_INSERT\nvm_fault_t virtax_insert\(.*?^#endif\n\n', r'^bool virtax_insert_near\(.*?^\}\n\n'):      # only the shell maps pages
+        text, times = re.subn(function, '', text, flags=re.M | re.S)
+        assert times == 1, f'c/page.c: {function} is there {times} times'
+    write('c/page.c', text)
     change('c/inode.c', ('static struct vfsmount *virtax_mount;\n', ''))
     change('c/fault.c', ('const struct vm_operations_struct virtax_memory_vm_operations = {', 'const struct vm_operations_struct virtax_brain_faults = {'))
     change('c/memory.c', ('static DEFINE_MUTEX(virtax_taking);\n', ''), more=layout('virtax_layout_taken', body('c/memory.c', 'virtax_taken')))
@@ -202,6 +215,8 @@ def split(source, out, kind, name):
     flags = read('Kbuild')
     flags = flags[flags.index('ccflags-$'):]
     if kind == 'shell':
+        change('c/lock.c', ('\tmutex_lock(&table[bucket]);\n', '\tmutex_lock(&table[bucket]);\n\tvirtax_gate_locked(table, bucket);\n'),
+               ('\tmutex_unlock(&table[bucket]);\n', '\tvirtax_gate_unlocking(table, bucket);\n\tmutex_unlock(&table[bucket]);\n'))
         with open(f'{HERE}/shell.c') as file:
             write('c/shell.c', file.read() + thread)
         change('c/main.c', ('\tvirtax_host_forget();\n', '\tvirtax_switch_exit();\n\tvirtax_host_forget();\n'))

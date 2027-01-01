@@ -52,7 +52,9 @@ since=$(date +%s)
 echo "== hold one call inside"
 sudo python3 "$here/hold.py" || bad=1
 
-echo "== $wanted tests beside swaps"
+echo "== $wanted tests beside swaps, and every page is looked at"
+echo Y | sudo tee $says/check_always >/dev/null
+wrong=$(cat $says/pages_wrong) checked=$(cat $says/pages_checked) unsure=$(cat $says/pages_unsure)
 # Swaps to the other brain as soon as the last swap is over. Writes: swaps done, swaps undone, orders refused.
 sudo rm -f "$to/stop" "$to/swapped"
 sudo sh -c '
@@ -85,12 +87,16 @@ trouble=$(sudo journalctl -k --no-pager --since "@$since" | grep -E 'BUG:|WARNIN
 echo "== result"
 sudo sed 's/ [a-z_0-9]*=0//g' $says/calls || true
 echo "tests: ${passed:-0} passed, ${failed:-?} failed, in $took s"
+wrong=$(($(cat $says/pages_wrong) - wrong)) checked=$(($(cat $says/pages_checked) - checked)) unsure=$(($(cat $says/pages_unsure) - unsure))
+echo N | sudo tee $says/check_always >/dev/null
+echo "pages: $checked looked at, $unsure of them without an answer, $wrong called wrong"
 echo "swaps: ${swapped:-0} done, ${undone:-0} undone, ${refused:-0} refused"
 if [ "${passed:-0}" -lt "$wanted" ]; then
     echo "FAIL fewer than $wanted tests passed"
     sed -n '/^failures:$/,$p' "$to/said" | tail -40
     bad=1
 fi
+[ "$wrong" = 0 ] && [ "$checked" -gt 1000000 ] || { echo "FAIL the gate called a right page wrong ($(cat $says/wrong)), or saw too few"; bad=1; }
 [ "${swapped:-0}" -gt 0 ] || { echo "FAIL no swap was done"; bad=1; }
 [ "${refused:-0}" = 0 ] || { echo "FAIL an order to swap was refused"; bad=1; }
 [ -z "$trouble" ] || { echo "FAIL the kernel says:"; echo "$trouble"; bad=1; }
