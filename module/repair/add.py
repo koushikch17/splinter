@@ -53,3 +53,17 @@ replaced(f'{to}/c/main.c', 'static void __exit virtax_host_exit(void)\n{\n',
          'void virtax_repair_exit(void);\n\nstatic void __exit virtax_host_exit(void)\n{\n\tvirtax_repair_exit();\n')
 replaced(f'{to}/c/main.c', 'goto storage;\n\treturn 0;\n', 'goto storage;\n\tvirtax_repair_start();\n\treturn 0;\n')
 replaced(f'{to}/c/main.c', 'static int __init virtax_host_init(void)\n', 'void virtax_repair_start(void);\n\nstatic int __init virtax_host_init(void)\n')
+
+# A lost page is never read again. Whoever asks for it gets an error, as virtax does with a page put away that cannot be read.
+page, store, runs = f'{to}/c/page.c', f'{to}/c/store.c', f'{to}/c/file.c'
+replaced(page, '\treturn vmf_insert_page_mkwrite(', '\tif (PageHWPoison(page))\n\t\treturn VM_FAULT_HWPOISON;\n\treturn vmf_insert_page_mkwrite(')
+replaced(page, '\treturn vm_insert_page(', '\tif (PageHWPoison(page))\n\t\treturn false;\n\treturn vm_insert_page(')
+replaced(page, '\tcopy_highpage(to, from);\n', '\tif (PageHWPoison(from))\n\t\tSetPageHWPoison(to);	/* a copy of what is lost is lost too */\n\telse\n\t\tcopy_highpage(to, from);\n')
+replaced(page, 'int virtax_page_to_user(u64 to, struct page *page)\n{\n\tvoid *address = kmap_local_page(page);\n\tunsigned long left = copy_to_user((void __user *)(uintptr_t)to, address, PAGE_SIZE);\n',
+         'int virtax_page_to_user(u64 to, struct page *page)\n{\n\tunsigned long left;\n\tvoid *address;\n\n\tif (PageHWPoison(page))\n\t\treturn -EIO;\n\taddress = kmap_local_page(page);\n'
+         '\tleft = copy_to_user((void __user *)(uintptr_t)to, address, PAGE_SIZE);\n')
+replaced(page, 'bool virtax_page_is_zero(struct page *page)\n{\n\tvoid *address = kmap_local_page(page);\n\tbool zero = *(',
+         'bool virtax_page_is_zero(struct page *page)\n{\n\tvoid *address;\n\tbool zero;\n\n\tif (PageHWPoison(page))\n\t\treturn false;\n\taddress = kmap_local_page(page);\n\tzero = *(')
+replaced(store, '\t\t\tcopy_highpage(bounce, page);\n', '\t\t\tif (PageHWPoison(page)) {\n\t\t\t\tput_page(page);\n\t\t\t\t*failed = -EIO;\n\t\t\t\treturn NULL;\n\t\t\t}\n\t\t\tcopy_highpage(bounce, page);\n')
+replaced(runs, '\tif (count == 0 || count > VIRTAX_RUN_PAGES)\n\t\treturn -EINVAL;\n\tvectors = ',
+         '\tif (count == 0 || count > VIRTAX_RUN_PAGES)\n\t\treturn -EINVAL;\n\tfor (moved = 0; write && moved < count; moved++)\n\t\tif (PageHWPoison(pages[moved]))\n\t\t\treturn -EIO;\n\tvectors = ')

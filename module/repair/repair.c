@@ -15,9 +15,15 @@
  * repair holds that lock in every region over the layer, from before it unmaps the page until the new one is in the store.
  * Eviction, freeze and the two ends of a merge hold the big lock. Lock order is that of evict() in Away.zig.
  *
+ * A checksum of every page is taken with the spares. A rebuilt page that does not match its own is never used: then, and when
+ * a group has lost two pages, the page stays lost. It is marked as failed, and virtax maps, copies and hands out no page with
+ * that mark (add.py puts the checks in), so a machine that asks for it ends and never reads something wrong. A spare that
+ * fails is made anew.
+ *
  * Linux is heard through a hook on memory_failure(). Not done yet: a page that a merge left in two layers is refused. Not covered: a reader of the store that holds no lock (an upload of the point), and
  * whoever holds a page by get_user_pages. `elsewhere` counts pages that somebody still held after the unmapping.
  */
+#include <linux/crc32.h>
 #include <linux/delay.h>
 #include <linux/ftrace.h>
 #include <linux/highmem.h>
@@ -49,6 +55,10 @@ static bool spoil;
 module_param(spoil, bool, 0600);
 MODULE_PARM_DESC(spoil, "for the test: overwrite a failed page before it is rebuilt, so that nothing can use what it held");
 
+static uint harm;
+module_param(harm, uint, 0600);
+MODULE_PARM_DESC(harm, "for the test: 1 turns a bit of the spare before a page is rebuilt, 2 turns one of what is read of its neighbours");
+
 #define TOLD(name, what) static ulong name; module_param(name, ulong, 0400); MODULE_PARM_DESC(name, what)
 TOLD(layers, "layers that have spares");
 TOLD(data_pages, "pages that the spares cover");
@@ -60,11 +70,13 @@ TOLD(making, "1 while spares are made");
 TOLD(looks, "how often it was looked for such layers");
 TOLD(hooked, "1 when failures are heard of");
 TOLD(mended, "pages rebuilt and put back");
+TOLD(spares_mended, "spares that failed and were made anew");
 TOLD(refused, "failed pages of these layers that could not be rebuilt");
 TOLD(elsewhere, "failed pages that somebody still held once they were unmapped");
 TOLD(last_layer, "the number of the last failed page's layer, counted from 1 as the spares were made");
 TOLD(last_index, "the last failed page's place in its layer");
 TOLD(last_frame, "the page frame that took its place");
+TOLD(last_spare, "the page frame of the spare it was rebuilt from");
 TOLD(find_ns, "how long the last failed page was looked for");
 TOLD(mend_ns, "how long the last repair took from there, all of it");
 TOLD(wait_ns, "how long of that it waited for the regions' locks");
@@ -88,7 +100,8 @@ struct protected {
 	void *layer;
 	struct xarray *store;
 	struct page **spares;
-	u64 groups, data, taken, number;
+	u32 *sums;			/* of each page, for as long as the layer is there */
+	u64 pages, groups, data, taken, number;
 	bool dropped;			/* its layer left while its spares were made */
 };
 
@@ -121,41 +134,75 @@ static void xor_page(struct page *to, struct page *from)
 	kunmap_local(into);
 }
 
-/* XORs the page at `index` into `to`. 1, or 0 when the layer has none there, or an error when it cannot be read. */
-static int xor_from(struct xarray *store, u64 index, struct page *to, struct page *bounce)
-{
-	struct page *page = virtax_store_get_ref(store, index);
-	int error = 0;
-	u64 away;
+/* What is done with the sum of each page that is read: kept, or compared, or nothing. */
+enum sums { KEEP, COMPARE, IGNORE };
 
-	if (page) {
-		if (PageHWPoison(page))
-			error = -EHWPOISON;
-		else if (page != virtax_zero_page())
-			xor_page(to, page);
-		else
-			index = U64_MAX;
-		put_page(page);
-		return error ? error : index != U64_MAX;
-	}
-	if (virtax_store_absent(store, index) || (!virtax_store_look(store, index, &away) && !away))
-		return 0;
-	if (!virtax_store_read(store, index, bounce))	/* put away: this copies it, wherever it is by now */
-		return -EIO;
-	xor_page(to, bounce);
+static u32 sum_of(struct page *page)
+{
+	void *address = kmap_local_page(page);
+	u32 sum = crc32c(~0, address, PAGE_SIZE);
+
+	kunmap_local(address);
+	return sum;
+}
+
+static void turn_bit(struct page *page)
+{
+	u8 *address = kmap_local_page(page);
+
+	address[PAGE_SIZE / 3] ^= 4;
+	kunmap_local(address);
+}
+
+static int take_in(struct protected *it, u64 index, struct page *page, struct page *to, enum sums sums)
+{
+	if (sums == KEEP)
+		it->sums[index] = sum_of(page);
+	else if (sums == COMPARE && it->sums[index] != sum_of(page))
+		return -EBADMSG;
+	xor_page(to, page);
 	return 1;
 }
 
+/* XORs the page at `index` into `to`. 1, or 0 when the layer has none there, or an error when it cannot be used. */
+static int xor_from(struct protected *it, u64 index, struct page *to, struct page *bounce, enum sums sums)
+{
+	struct page *page = virtax_store_get_ref(it->store, index);
+	int found = 0;
+	u64 away;
+
+	if (page) {
+		if (PageHWPoison(page)) {
+			found = -EHWPOISON;
+		} else if (page != virtax_zero_page()) {
+			if (harm == 2 && sums != KEEP) {
+				virtax_page_copy(bounce, page);
+				turn_bit(bounce);
+			}
+			found = take_in(it, index, harm == 2 && sums != KEEP ? bounce : page, to, sums);
+		}
+		put_page(page);
+		return found;
+	}
+	if (virtax_store_absent(it->store, index) || (!virtax_store_look(it->store, index, &away) && !away))
+		return 0;
+	if (!virtax_store_read(it->store, index, bounce))	/* put away: this copies it, wherever it is by now */
+		return -EIO;
+	return take_in(it, index, bounce, to, sums);
+}
+
 /* XORs the group's pages into `to`, all but the one at `without`. How many there were, or an error. */
-static int xor_group(struct xarray *store, u64 group, u64 without, struct page *to, struct page *bounce)
+static int xor_group(struct protected *it, u64 group, u64 without, struct page *to, struct page *bounce, enum sums sums)
 {
 	int found = 0, one;
 	u32 at;
 
 	for (at = 0; at < 16; at++) {
-		if (member(group, at) == without)
+		u64 index = member(group, at);
+
+		if (index == without || index >= it->pages)
 			continue;
-		one = xor_from(store, member(group, at), to, bounce);
+		one = xor_from(it, index, to, bounce, sums);
 		if (one < 0)
 			return one;
 		found += one;
@@ -183,11 +230,12 @@ static void free_protected(struct protected *it)
 {
 	u64 group;
 
-	for (group = 0; group < it->groups; group++) {
+	for (group = 0; it->spares && group < it->groups; group++) {
 		if (it->spares[group])
 			spare_free(it->spares[group]);
 		cond_resched();
 	}
+	kvfree(it->sums);
 	kvfree(it->spares);
 	kfree(it);
 }
@@ -247,9 +295,13 @@ static int make_spares(struct protected *it, struct page *bounce)
 {
 	u64 group;
 
+	it->spares = kvcalloc(it->groups, sizeof(*it->spares), GFP_KERNEL);
+	it->sums = kvcalloc(it->pages, sizeof(*it->sums), GFP_KERNEL);
+	if (!it->spares || !it->sums)
+		return -ENOMEM;
 	for (group = 0; group < it->groups; group++) {
 		struct page *spare = spare_new();
-		int found = spare ? xor_group(it->store, group, U64_MAX, spare, bounce) : -ENOMEM;
+		int found = spare ? xor_group(it, group, U64_MAX, spare, bounce, KEEP) : -ENOMEM;
 
 		if (!spare)
 			return -ENOMEM;
@@ -302,18 +354,12 @@ static struct protected *begin(void)
 {
 	void *layer = next_layer();
 	struct protected *it = layer ? kzalloc(sizeof(*it), GFP_KERNEL) : NULL;
-	u64 pages;
 
 	if (!it)
 		return NULL;
 	it->layer = layer;
-	it->store = virtax_repair_store(layer, &pages);
-	it->groups = DIV_ROUND_UP(pages, 64) * 4;
-	it->spares = kvcalloc(it->groups, sizeof(*it->spares), GFP_KERNEL);
-	if (!it->spares) {
-		kfree(it);
-		return NULL;
-	}
+	it->store = virtax_repair_store(layer, &it->pages);
+	it->groups = DIV_ROUND_UP(it->pages, 64) * 4;
 	virtax_repair_hold(layer);
 	table.making = it;
 	making = 1;
@@ -448,10 +494,15 @@ static int replace(struct protected *it, struct page *lost, u64 index, struct pa
 
 	if (!spare || PageHWPoison(spare))
 		return -EIO;
-	found = xor_group(it->store, group_of(index), index, fresh, bounce);
+	last_spare = page_to_pfn(spare);
+	if (harm == 1)
+		turn_bit(spare);
+	found = xor_group(it, group_of(index), index, fresh, bounce, IGNORE);
 	if (found < 0)
 		return found;
 	xor_page(fresh, spare);
+	if (sum_of(fresh) != it->sums[index])
+		return -EBADMSG;
 	/* The store's reference to the lost page is kept for ever, so that Linux never hands it out again. */
 	return xa_cmpxchg(it->store, index, lost, fresh, GFP_KERNEL) == lost ? 0 : -EAGAIN;
 }
@@ -485,6 +536,35 @@ static int repair(struct protected *it, struct page *lost, u64 index, struct pag
 	return error;
 }
 
+/* A spare that failed is made anew from its group, whose pages must all be what they were. */
+static int mend_spare(struct page *lost, struct page *fresh, struct page *bounce)
+{
+	struct protected *it;
+	u64 group;
+	int found;
+
+	for (it = table.first; it; it = it->next)
+		for (group = 0; group < it->groups; group++)
+			if (it->spares[group] == lost)
+				goto here;
+	return -ENOENT;
+here:
+	SetPageHWPoison(lost);	/* so that Linux never hands it out once it is free */
+	found = fresh && bounce ? xor_group(it, group, U64_MAX, fresh, bounce, COMPARE) : -ENOMEM;
+	it->spares[group] = found > 0 ? fresh : NULL;
+	spare_free(lost);
+	if (found <= 0) {
+		it->taken--;
+		spare_pages--;
+		refused++;
+		pr_err("virtax_host: a spare was lost and cannot be made anew (%d)\n", found);
+		return -EIO;
+	}
+	atomic_inc(&alive);
+	spares_mended++;
+	return 0;
+}
+
 /* A failed page, before Linux deals with it. 0 when it is rebuilt, -ENOENT when it is in no layer with spares. */
 static int mend_page(unsigned long pfn)
 {
@@ -501,14 +581,19 @@ static int mend_page(unsigned long pfn)
 	virtax_lock();
 	began = ktime_get_ns();
 	it = find(lost, &index);
-	if (!it)
+	if (!it) {
+		error = mend_spare(lost, fresh, bounce);
+		if (!error)
+			fresh = NULL;
 		goto out;
+	}
 	found = ktime_get_ns();
 	find_ns = found - began;
 	last_layer = it->number;
 	last_index = index;
-	last_frame = wait_ns = zap_ns = 0;
-	SetPageHWPoison(lost);	/* no group is rebuilt from it, and Linux never hands it out */
+	last_frame = last_spare = wait_ns = zap_ns = 0;
+	if (mend)
+		SetPageHWPoison(lost);	/* no group is rebuilt from it, and nobody is given it */
 	error = fresh && bounce ? only_there(it, lost, index) : -ENOMEM;
 	if (!error)
 		error = repair(it, lost, index, fresh, bounce);
