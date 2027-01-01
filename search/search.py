@@ -60,6 +60,31 @@ def stages(pages, harmless, values):
     return [(names[which], which[0] < 2, list(found[which].values())) for which in sorted(found)]
 
 
+def search_proved(pages, attempt, proves, at_once, say=print, most=4000, further=1500, **how):
+    """(words, whether their proof holds). `proves(words)` tries them both ways.
+
+    Words can look like a cure and be none: a limit that is switched off lets everybody in. Their proof does not hold
+    then, because the sick value does not break a healthy machine. So these words are left out and the search goes
+    on, with at most `further` machines. When nothing better is found, the first words are given, as not proved."""
+    tried = []
+
+    def counted(words):
+        tried.append(1)
+        return attempt(words)
+
+    first = found = search(pages, counted, at_once, say=say, most=most, **how)
+    left = min(further, most - len(tried))
+    while found and not proves(found):
+        pages = {page: kept for page, words in pages.items() if (kept := [at for at in words if at not in found])}
+        if left <= 0:
+            return first, False
+        say(f'the proof of {len(found)} {"word" if len(found) == 1 else "words"} does not hold: left out, and the search goes on')
+        tried.clear()
+        found = search(pages, counted, at_once, say=say, most=left, **how)
+        left -= len(tried)
+    return (found, True) if found else (first, False)
+
+
 def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, most=4000):
     """The words that cure, or None. `pages` is {address: words}. `attempt(words)` gives healthy, sick, void, or
     died: void, but the machine still answers and only a program is gone. Those are split first, because
