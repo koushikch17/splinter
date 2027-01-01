@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Envoy issue 50320 on a real virtax: found from two points, checked both ways, healed while it runs.
 
-usage: sudo -E env PATH=$PATH python3 envoy/test_envoy.py [--at-once 6] [--more 100 --out result.json]     (after: . ~/splinter.env)
+usage: sudo -E env PATH=$PATH python3 envoy/test_envoy.py [--at-once 6] [--cpus 2] [--more 100 --out result.json]     (after: . ~/splinter.env)
 
 The search is given the two points and the health check. It does not know what the bug is.
 --more N also tries N other words, and breaks and heals the running machine N times."""
@@ -48,10 +48,11 @@ def main():
     options = argparse.ArgumentParser()
     options.add_argument('--at-once', type=int, default=6)
     options.add_argument('--more', type=int, default=0)
+    options.add_argument('--cpus', type=int, default=1)
     options.add_argument('--out')
     options = options.parse_args()
     at_once = options.at_once
-    machine, points = make(), []
+    machine, points = make(cpus=options.cpus), []
     try:
         tool(machine, 'set', 'before', 'kept')
         programs = tool(machine, 'ids')

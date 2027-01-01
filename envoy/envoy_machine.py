@@ -57,11 +57,11 @@ def health(machine, wait=20):
     return {'3': ('healthy', ''), '0': ('sick', '')}.get(seen[1], ('void', said))
 
 
-def make(name='envoy'):
+def make(name='envoy', cpus=1):
     """A machine that serves, ready to be captured."""
     release = envoy()
     disk = disk_from(IMAGE, name)
-    machine = vx('machine', 'create', disk, '--name', name, '--cpus', '1', '--memory', '512M', '--user', '0',
+    machine = vx('machine', 'create', disk, '--name', name, '--cpus', str(cpus), '--memory', '512M', '--user', '0',
                  '--wait', '--command', 'sh', '--', '-c', FIRST, wait=60)['id']
     for source, mode in ((os.path.join(HERE, 'machine', 'envoy.yaml'), '644'), (os.path.join(HERE, 'machine', 'tool'), '755'),
                          (os.path.join(HERE, 'machine', 'run'), '755'), (release, '755')):

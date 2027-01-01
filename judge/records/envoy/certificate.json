@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "case": "envoy",
+ "verdict": "found",
+ "words": [
+  {
+   "at": 250144544,
+   "sick": "ffffffffffffffff",
+   "healthy": "0000000000000001",
+   "name": "envoy (pid 17), memory of its own at 0x72a4bf8e3720"
+  }
+ ],
+ "trials": 126,
+ "void": 31,
+ "proof": {
+  "cure": [
+   8,
+   8
+  ],
+  "reverse": [
+   8,
+   8
+  ],
+  "random": [
+   0,
+   8
+  ]
+ },
+ "notes": [],
+ "differing": {
+  "words": 164844,
+  "pages": 1214
+ },
+ "besides": 1580,
+ "run": {
+  "server": "",
+  "kernel": "7.0.0-1024-azure",
+  "virtax": "31cb8ea825cd0f54dd080aee15b0d427098892e9",
+  "day": "2027-01-01",
+  "seconds": 507
+ }
+}

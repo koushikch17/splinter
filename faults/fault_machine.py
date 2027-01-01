@@ -52,9 +52,9 @@ def health(machine, wait=20):
     return ('healthy', '') if seen[1] == '1' else ('sick', '')
 
 
-def make(name='fault'):
+def make(name='fault', cpus=1):
     disk = disk_from(IMAGE, name)
-    machine = vx('machine', 'create', disk, '--name', name, '--cpus', '1', '--memory', '256M', '--user', '0',
+    machine = vx('machine', 'create', disk, '--name', name, '--cpus', str(cpus), '--memory', '256M', '--user', '0',
                  '--wait', '--command', 'sh', '--', '-c', FIRST, wait=60)['id']
     for part in ('run', 'tool'):
         vx('machine', 'fs', 'write', machine, '/srv/' + part, '--input', os.path.join(HERE, 'machine', part), '--mode', '755')
