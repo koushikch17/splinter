@@ -1,0 +1,3 @@
+# The long test, on the last commit. Only this branch may ask for servers while it runs.
+4 135 stock proof/long.py --minutes 120
+2 145 ours proof/long.py --minutes 120 --heal

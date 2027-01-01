@@ -1,0 +1,7 @@
+# Small first, on the prototype. Still red there, and left out: proof/controls.py before, proof/controls.py build
+1 15 stock proof/long.py --minutes 8 --lives 2 --bad 90
+1 10 stock proof/controls.py gate
+1 10 stock proof/controls.py byte
+1 20 stock proof/faults.py
+1 25 stock proof/cost.sh
+1 10 stock proof/first_machine.py
