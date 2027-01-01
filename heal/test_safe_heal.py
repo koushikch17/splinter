@@ -170,10 +170,38 @@ def test(machine, healthy, sick, folder):
     ran = subprocess.run(command, capture_output=True, text=True, timeout=90)
     done = json.loads(ran.stdout or '{}')
     report('the command heals', ran.returncode == 0 and done.get('tries') == 1 and letters(live) == 'A' * 8, f'{time.monotonic() - before:.1f} s in all, the machine was held for {done.get("held_us", 0) / 1000:.1f} ms {ran.stderr.strip()[-200:]}')
+    ran = subprocess.run(command, capture_output=True, text=True, timeout=30)
+    report('asked again, it says that the heal is done already', ran.returncode == 0 and json.loads(ran.stdout).get('already') and letters(live) == 'A' * 8, ran.stdout.strip())
     vx('machine', 'heal', machine, '--words', undo)
     report('its undo file takes it back', letters(live) == 'B' * 8)
+    with open(undo) as file:
+        kept = file.read()
+    with open(undo, 'w') as file:
+        file.write(kept.replace(str(at), str(at + 8)))
     ran = subprocess.run(command, capture_output=True, text=True, timeout=30)
-    report('an undo file that is there already is not written over', ran.returncode == 1 and 'is there already' in ran.stderr and letters(live) == 'B' * 8)
+    report('an undo file of another heal is not written over', ran.returncode == 1 and 'is there already' in ran.stderr and letters(live) == 'B' * 8)
+    # As when vx was killed after it made the file and before it sent the order.
+    with open(undo, 'w') as file:
+        file.write(kept)
+    ran = subprocess.run(command, capture_output=True, text=True, timeout=90)
+    report('the undo file of a heal that was never done is put aside, and it heals', ran.returncode == 0 and os.path.exists(undo + '.unused') and letters(live) == 'A' * 8, ran.stderr.strip()[-200:])
+
+    # Killed outright in the middle of the practice: the next run removes what was left.
+    put(machine, 'B')
+    os.remove(undo)
+    running = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    begins = f'splinter-heal-{running.pid}-'
+    there = waited(lambda: ours('machine', [begins]), 20)
+    running.kill()
+    running.wait()
+    time.sleep(1)
+
+    def left():
+        return [*ours('machine', [begins]), *ours('disk', [begins]), *[point['id'] for point in vx('point', 'list')['points'] if (point.get('name') or '').startswith(begins)]]
+    before = left()
+    ran = subprocess.run(command, capture_output=True, text=True, timeout=90)
+    report('killed outright: the next run removes its copy, disk and point, and heals', bool(there) and len(before) == 3 and not left() and ran.returncode == 0 and letters(live) == 'A' * 8,
+           f'left were {len(before)}, now {len(left())}')
 
 
 if __name__ == '__main__':

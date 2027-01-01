@@ -100,9 +100,8 @@ fn copies_are_whole(report: &mut Report, name: &str, copies: &[Copy], words: &Wo
     let (controls, asked): (Vec<&Copy>, Vec<&Copy>) = copies.iter().partition(|copy| copy.part == "control");
     let mut seen: Vec<u64> = asked.iter().map(|copy| copy.number).collect();
     seen.sort_unstable();
-    // The words' values are asked with numbers of their own, so a number may be missing only where no copy was asked.
-    let twice: Vec<u64> = seen.windows(2).filter(|two| two[0] == two[1]).map(|two| two[0]).collect();
-    report.that(twice.is_empty(), &format!("{name}: no copy is there twice"), format!("{twice:?}"));
+    let breaks: Vec<u64> = seen.windows(2).filter(|two| two[0] + 1 != two[1]).map(|two| two[0]).collect();
+    report.that(breaks.is_empty(), &format!("{name}: the numbers of the copies run on without a gap, and none is there twice"), format!("Look after copy {breaks:?}"));
     let strange: Vec<&Copy> = copies.iter().filter(|copy| {
         !["healthy", "sick", "void"].contains(&copy.outcome.as_str()) || !["healthy", "sick"].contains(&copy.base.as_str())
     }).collect();

@@ -220,6 +220,11 @@ class Patient:
         row = inside(self.id, f'head -c {PAGE * PAGES} /dev/shm/row')
         return 'no answer' if row is None else 'old' if row == self.case.sick_row else 'new' if row == self.case.well_row else 'mixed'
 
+    def later(self):
+        """How many of the values stored after the healthy point Redis still has. Asked past Envoy, which may be sick."""
+        said = inside(self.id, f'for n in $(seq 0 {LATER - 1}); do redis-cli get later$n; done') or b''
+        return sum(one == f'new{n}' for n, one in enumerate(said.decode().split()))
+
     def looks(self):
         said = (inside(self.id, 'cat /dev/shm/seen') or b'').split()
         return {'looks': int(said[0]), 'mixed': int(said[1])} if len(said) == 2 else None
@@ -234,7 +239,7 @@ class Patient:
             return {'memory': self.state(), 'phase': phase, 'health': 'no answer'}
         before = self.looks()
         seen = {'memory': self.state(), 'seen_inside': self.seen_inside(), 'phase': phase, 'health': health(self.id)[0],
-                'old_connection': tool(self.id, 'held', 'PING'), 'later_values': sum(tool(self.id, 'get', f'later{n}') == f'new{n}' for n in range(LATER)),
+                'old_connection': tool(self.id, 'held', 'PING'), 'later_values': self.later(),
                 'same_programs': tool(self.id, 'ids') == self.case.programs, 'same_start': start_id(self.id) == self.case.began}
         after = self.looks()
         return {**seen, 'watcher': after, 'watcher_goes_on': bool(before and after and after['looks'] > before['looks'])}

@@ -7,10 +7,12 @@ order.json is what `vx machine heal --words` takes; CHECK.py is what mixed/virta
 1. Captures the machine as it is now and starts a copy. The copy must be sick.
 2. Heals the copy with `vx machine heal`. It must become healthy and stay so.
 3. Heals the machine. If a word changed since step 1, nothing was written, and it begins again.
-4. If the machine is not healthy then, the heal is taken back."""
+4. If the machine is not healthy then, the heal is taken back.
+When it is killed on the way, ask the same again: it removes what was left and goes on from where the machine is."""
 import argparse
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -23,6 +25,7 @@ from virtax_runner import TidyCopy, clean_all, judge, load_check, log, stop, tro
 
 CONFLICT = 4      # how vx ends when a word did not hold what was expected
 MOST_WORDS = 64
+TIDY_TIMES = 5
 
 
 class Refused(Exception):
@@ -77,6 +80,15 @@ def heal(machine, words, undo=None):
     return answer.get('held_us', 0)
 
 
+def holds(machine, values):
+    """Whether the machine holds all these values now. It is asked as a heal that writes what is there."""
+    order = [f'{at}:{value}:{value}' for at, value in values]
+    ran = subprocess.run(['vx', '--json', 'machine', 'heal', machine, *order], capture_output=True, text=True, timeout=40)
+    if ran.returncode not in (0, CONFLICT):
+        raise Failed(f'vx machine heal: {(ran.stderr + ran.stdout).strip()[-300:]}')
+    return ran.returncode == 0 and json.loads(ran.stdout).get('healed') is True
+
+
 def value(memory, at):
     memory.seek(at)
     return f'{int.from_bytes(memory.read(WORD), "little"):016x}'
@@ -106,10 +118,17 @@ def practise(machine, words, check, options, name, began):
 
 def safe_heal(machine, words, check, options, name):
     """Gives what was done. Raises Refused when the machine was left as it was."""
-    if os.path.exists(options.undo):
-        raise Failed(f'{options.undo} is there already, and may be needed to take an earlier heal back')
     live, began = Live(machine), start_id(machine)
     outcome, why = look(check, live, options.limit, began)
+    if os.path.exists(options.undo):
+        earlier = undo_of(options.undo, machine, words)
+        if earlier and outcome == 'healthy':
+            return {'healed': True, 'already': True, 'tries': 0, 'undo': options.undo}
+        if not earlier or outcome != 'sick' or not holds(machine, [(at, back) for at, _, back in earlier]):
+            raise Failed(f'{options.undo} is there already, and may be needed to take an earlier heal back')
+        # The file is made before the order is sent. The words hold what was there before it, so it was never done.
+        os.replace(options.undo, options.undo + '.unused')
+        log(f'{options.undo} is of a heal that was not done: it is now {options.undo}.unused')
     if outcome != 'sick':
         raise Refused(f'the machine is {outcome}, not sick {why}'.strip())
     for attempt in range(1, options.tries + 1):
@@ -134,6 +153,15 @@ def safe_heal(machine, words, check, options, name):
     raise Refused(f'a word changed before each of {options.tries} heals')
 
 
+def undo_of(path, machine, words):
+    """The words of an undo file, or None when it is not for this heal of this machine."""
+    try:
+        undo = read_order(path, machine)
+    except (Failed, OSError, ValueError, KeyError, TypeError):
+        return None
+    return undo if [(at, now) for at, now, _ in undo] == [(at, new) for at, _, new in words] else None
+
+
 def read_order(path, machine):
     with open(path) as file:
         order = json.load(file)
@@ -146,12 +174,30 @@ def read_order(path, machine):
 
 
 def tidy(name):
-    """Removes the copies and points of this run."""
-    good = clean_all(name)
-    for point in vx('point', 'list')['points']:
-        if (point.get('name') or '').startswith(name):
-            vx('point', 'remove', point['id'])
-    return good
+    """Removes the copies and points of this run. virtax may be away for a moment, so it is asked a few times."""
+    for left in reversed(range(TIDY_TIMES)):
+        try:
+            good = clean_all(name)
+            for point in vx('point', 'list')['points']:
+                if (point.get('name') or '').startswith(name):
+                    vx('point', 'remove', point['id'])
+            if good:
+                return True
+        except Failed as failed:
+            log(f'cleaning up: {failed}')
+        if left:
+            time.sleep(3)
+    log(f'something named {name} may be left: the next safe_heal removes it')
+    return False
+
+
+def tidy_after_the_dead():
+    """Removes what runs of this program that were killed outright left. Their process number is in the names."""
+    listed = [one for what in ('machine', 'disk', 'point') for one in vx(what, 'list')[what + 's']]
+    found = [re.match(r'splinter-heal-(\d+)-', one.get('name') or '') for one in listed]
+    for name in {match[0] for match in found if match and not os.path.exists(f'/proc/{match[1]}')}:
+        log(f'removing what an earlier run left: {name}')
+        tidy(name)
 
 
 def options_of(arguments=None):
@@ -175,6 +221,7 @@ def main():
     for sign in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
         signal.signal(sign, stop)
     try:
+        tidy_after_the_dead()
         done = safe_heal(options.machine, read_order(options.words, options.machine), load_check(options.health), options, name)
         print(json.dumps(done))
         return 0
