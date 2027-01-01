@@ -1,0 +1,2446 @@
+{
+ "what": "chain",
+ "victim": "control",
+ "words": [
+  {
+   "at": 247312464,
+   "old": "be45edf1274f49de",
+   "new": "c73791d7d1c5554e"
+  },
+  {
+   "at": 247313032,
+   "old": "50ce8459116ac9b0",
+   "new": "e111e987d2b07466"
+  },
+  {
+   "at": 247313808,
+   "old": "12e96604329f7100",
+   "new": "2b1b4717b6ec46ad"
+  },
+  {
+   "at": 247314296,
+   "old": "bb6a4d6e006f796f",
+   "new": "0d2980f02de78985"
+  },
+  {
+   "at": 247314472,
+   "old": "bc33d0bd1f637e73",
+   "new": "e2ef1c7beceed960"
+  },
+  {
+   "at": 247315240,
+   "old": "1158e4d354747b5a",
+   "new": "ad4275b11f573f81"
+  },
+  {
+   "at": 247315576,
+   "old": "311b7486d4956d2d",
+   "new": "be44aa0a3d7c040c"
+  },
+  {
+   "at": 247316216,
+   "old": "7ba375e9ad365308",
+   "new": "346ae2f84d65f802"
+  },
+  {
+   "at": 247316584,
+   "old": "ac9ddd54ea3fc323",
+   "new": "0d38ae2a874864c7"
+  },
+  {
+   "at": 247317008,
+   "old": "e8c0d8ed3720c99a",
+   "new": "89161a33240bc3f7"
+  },
+  {
+   "at": 247317696,
+   "old": "9453dbca34519f92",
+   "new": "49d16f79d8f84ab5"
+  },
+  {
+   "at": 247318104,
+   "old": "1e4cb7de21005e55",
+   "new": "a5a87b2715bac79b"
+  },
+  {
+   "at": 247318688,
+   "old": "4322e14e026fc5e2",
+   "new": "b039002c6616f7f9"
+  },
+  {
+   "at": 247319232,
+   "old": "a3492fa3cdf015ab",
+   "new": "0516571d9efa553f"
+  },
+  {
+   "at": 247319808,
+   "old": "09ec83be4216bfa0",
+   "new": "db49fd5c105bd543"
+  },
+  {
+   "at": 247320088,
+   "old": "021e79a026d458f1",
+   "new": "5b288710701ab178"
+  },
+  {
+   "at": 247320944,
+   "old": "7c27537fdc726582",
+   "new": "f3d9259fa5ccb253"
+  },
+  {
+   "at": 247321496,
+   "old": "6730b06984b3e673",
+   "new": "4bac6dea2803e7d6"
+  },
+  {
+   "at": 247321752,
+   "old": "6474a2d7c50688b8",
+   "new": "acd02f23e65ec695"
+  },
+  {
+   "at": 247322584,
+   "old": "df4db08750ab7702",
+   "new": "9c74b995431b5ba9"
+  },
+  {
+   "at": 247322632,
+   "old": "906ffeb7e588634a",
+   "new": "ec9687988a666955"
+  },
+  {
+   "at": 247323232,
+   "old": "2d76370f5a6f01bc",
+   "new": "2eecfc7df5e7068f"
+  },
+  {
+   "at": 247323872,
+   "old": "da93a4999a1a255c",
+   "new": "f2e3afc6219e8d96"
+  },
+  {
+   "at": 247324536,
+   "old": "820eaa186d32d679",
+   "new": "79f9bb41a59817cd"
+  },
+  {
+   "at": 247324720,
+   "old": "5316bf7633dc6251",
+   "new": "0a8e42ca32c4c5ed"
+  },
+  {
+   "at": 247325344,
+   "old": "c7440abef34dc1fb",
+   "new": "f83d93e8902fcfaf"
+  },
+  {
+   "at": 247325976,
+   "old": "93444446460884b1",
+   "new": "1c78136f3a88a3bf"
+  },
+  {
+   "at": 247326392,
+   "old": "a957c543ea0ab8f5",
+   "new": "5eb452b0552af9ff"
+  },
+  {
+   "at": 247327040,
+   "old": "32ff47dc261adb9b",
+   "new": "273d5f0786ce8337"
+  },
+  {
+   "at": 247327680,
+   "old": "1cb9fc3e31f823ea",
+   "new": "93e18987412b97d8"
+  },
+  {
+   "at": 247327800,
+   "old": "14c5b16463e8f240",
+   "new": "aa286729e02863aa"
+  },
+  {
+   "at": 247328720,
+   "old": "65792b6e6b00c7af",
+   "new": "c7d5458fd3fd74d4"
+  },
+  {
+   "at": 247328936,
+   "old": "87ca1f0b14d45e39",
+   "new": "322ec43f1f06c0a6"
+  },
+  {
+   "at": 247329712,
+   "old": "debbd97d3a5938e1",
+   "new": "ebe16acfda286537"
+  },
+  {
+   "at": 247329832,
+   "old": "0c6be603c795ed10",
+   "new": "5f5779f6cc9e7b1e"
+  },
+  {
+   "at": 247330328,
+   "old": "8045e10785ed84cd",
+   "new": "5a97460d44dc0fdd"
+  },
+  {
+   "at": 247330944,
+   "old": "f16e6eee9ac108ae",
+   "new": "97066f1be68bd279"
+  },
+  {
+   "at": 247331656,
+   "old": "d12f059bacebd887",
+   "new": "7cd6d47048c0c8b2"
+  },
+  {
+   "at": 247332080,
+   "old": "1e7affc66c72f6e0",
+   "new": "58fa011dd03e84bc"
+  },
+  {
+   "at": 247332760,
+   "old": "fbdc98297fcbc446",
+   "new": "1c70bf40b1769326"
+  },
+  {
+   "at": 247333192,
+   "old": "6f3756e771974f6c",
+   "new": "d1d98fb1412e515e"
+  },
+  {
+   "at": 247333752,
+   "old": "4d5a400eb97515c3",
+   "new": "d769b8eb2fddc306"
+  },
+  {
+   "at": 247334368,
+   "old": "33c30048ebdede63",
+   "new": "0e59c90ffb8722a3"
+  },
+  {
+   "at": 247334640,
+   "old": "c6026821a92e39e5",
+   "new": "747072cf9369817c"
+  },
+  {
+   "at": 247335048,
+   "old": "ad05be2bbb2c7dc7",
+   "new": "a6b70651e48a46bc"
+  },
+  {
+   "at": 247335656,
+   "old": "4c30b07a18610ad0",
+   "new": "6fb2639b968cc589"
+  },
+  {
+   "at": 247336400,
+   "old": "d86ad334b9115e8f",
+   "new": "618b9ae98d6536df"
+  },
+  {
+   "at": 247336720,
+   "old": "7540374ac0e40d2c",
+   "new": "b0dfbd46bccc7ea9"
+  },
+  {
+   "at": 247336984,
+   "old": "688c41d940325ecc",
+   "new": "835488d1603427bb"
+  },
+  {
+   "at": 247337736,
+   "old": "9692b7a561f83e2d",
+   "new": "9516993fecb86aba"
+  },
+  {
+   "at": 247338360,
+   "old": "9f2e87b2a7ec7e80",
+   "new": "dd0ef2365ab85ed6"
+  },
+  {
+   "at": 247338744,
+   "old": "85d55e3f24817161",
+   "new": "ef9170708bd5d9b5"
+  },
+  {
+   "at": 247339464,
+   "old": "c6d8162efb19021a",
+   "new": "f2291b72df22548d"
+  },
+  {
+   "at": 247339720,
+   "old": "dda3365623b1cb1a",
+   "new": "badeae5f005dcd58"
+  },
+  {
+   "at": 247340272,
+   "old": "acd43b833c44a372",
+   "new": "7fddf6fb9738a77a"
+  },
+  {
+   "at": 247340912,
+   "old": "03f9debdef0098be",
+   "new": "f9482cbc23f1e276"
+  },
+  {
+   "at": 247341320,
+   "old": "c39cb94771e7ca51",
+   "new": "dfe410ce4e1773f0"
+  },
+  {
+   "at": 247341728,
+   "old": "66d95279521813f0",
+   "new": "a54322d09e859b52"
+  },
+  {
+   "at": 247342480,
+   "old": "418391118d676c28",
+   "new": "1b60d46ce543063d"
+  },
+  {
+   "at": 247342616,
+   "old": "a7a7a57a8113f6f0",
+   "new": "26fa5adcc7797c40"
+  },
+  {
+   "at": 247343488,
+   "old": "8ccc63cbc735c768",
+   "new": "35aa8b148cb7898b"
+  },
+  {
+   "at": 247343728,
+   "old": "1bb95f0e00c22ece",
+   "new": "4e44fb5d21239193"
+  },
+  {
+   "at": 247344400,
+   "old": "00bfaa97c5e890de",
+   "new": "901cb719e7c88d73"
+  },
+  {
+   "at": 245552928,
+   "old": "ffffffffffffffff",
+   "new": "0000000000000001"
+  }
+ ],
+ "seconds": 1089,
+ "cases": [
+  {
+   "step": "nothing is cut",
+   "call": 0,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5136,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "calls": [
+    "machine fs read mch /proc/1/maps",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine capture mch --name 1",
+    "point wait pnt",
+    "point get pnt",
+    "disk copy dsk --name 1",
+    "disk wait dsk",
+    "machine create dsk --point pnt --name 1",
+    "machine wait mch running",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine heal mch 64 words",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine stop mch --force --wait",
+    "machine remove mch --disks all",
+    "point remove pnt",
+    "machine heal mch 64 words --undo undo.json",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine list",
+    "disk list",
+    "disk list",
+    "point list"
+   ]
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 1,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6994,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp_7cjtpim/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12191,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 2,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7000,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp84vfd8qb/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12201,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 3,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7027,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpel_rsjro/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12245,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 4,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7005,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpucjjjqm6/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12206,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 5,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7008,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpqerjftui/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12227,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine capture mch --name 1",
+   "call": 6,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7064,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpvpicts5l/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12285,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point wait pnt",
+   "call": 7,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7018,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpjwt3ptoj/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12239,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point get pnt",
+   "call": 8,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7033,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpog7omvci/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12254,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk copy dsk --name 1",
+   "call": 9,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7074,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpku_x11f4/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12291,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk wait dsk",
+   "call": 10,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7043,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpec9sjcox/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12259,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine create dsk --point pnt --name 1",
+   "call": 11,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7024,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp0ici189j/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12230,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine wait mch running",
+   "call": 12,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6802,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp31v7cequ/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12013,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 13,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7027,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmppzq8dsuh/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12239,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 14,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7045,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpitr04g8l/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12277,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 15,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7049,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp9rbz6vko/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12264,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 16,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7042,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp8226uwoc/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12250,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine heal mch 64 words",
+   "call": 17,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7009,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmph3czaedj/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12223,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 18,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7045,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpqtt4wtpz/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12266,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 19,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7046,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpisnb2pes/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12273,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 20,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7062,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmps4g_gloi/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12287,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 21,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7072,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp8c2ncyu3/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12307,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 22,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7056,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp3e0afbix/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12272,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 23,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7039,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpyns31x03/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12270,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 24,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7048,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpseb1ytu6/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12264,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 25,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7024,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpgb83h1iu/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12245,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine stop mch --force --wait",
+   "call": 26,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7038,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpbn16fya5/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12267,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine remove mch --disks all",
+   "call": 27,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7088,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp7w_jfdt6/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12314,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point remove pnt",
+   "call": 28,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7073,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpj3u96_kz/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12289,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine heal mch 64 words --undo undo.json",
+   "call": 29,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7074,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmph4i_pwpz/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12311,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 30,
+   "victim": "control",
+   "reached": true,
+   "said": "try 1: the heal cured a fresh copy\n{\"healed\": false, \"why\": \"the machine was void after the heal, so the heal was taken back no answer from the machine\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 0,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5590,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 9922,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 31,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7112,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpd_mu1d63/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12342,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 32,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7071,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp8p9n4_3y/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12298,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 33,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7071,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpwr2bgd6n/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12293,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 34,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7074,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpk591j6yl/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12308,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 35,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7072,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpzh7rg9om/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12291,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 36,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7042,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp1morcbsi/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12260,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 37,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7042,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmphm_1toiv/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12252,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine list",
+   "call": 38,
+   "victim": "control",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 247341320, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 247341728, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6990,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpqyzc8ptn/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12204,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk list",
+   "call": 39,
+   "victim": "control",
+   "reached": true,
+   "said": "s\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 247342480, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 247342616, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 247343488, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 247343728, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 247344400, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 245552928, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\nvx disk list: {\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered\"}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7020,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmpmnh04m27/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12232,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk list",
+   "call": 40,
+   "victim": "control",
+   "reached": true,
+   "said": "n_all\n    remove_lost_files()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"/home/runner/work/splinter/splinter/heal/../mixed/virtax_runner.py\", line 90, in remove_lost_files\n    disks = {disk['id'] for disk in vx('disk', 'list')['disks']}\n                                    ~~^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/splinter/splinter/heal/../mixed/splinter_mix.py\", line 29, in vx\n    raise Failed(f'vx {arguments[0]} {arguments[1]}: {(ran.stderr + ran.stdout).strip()[-300:]}')\nsplinter_mix.Failed: vx disk list: {\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered\"}\n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7030,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmp7jccf2y1/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12243,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point list",
+   "call": 41,
+   "victim": "control",
+   "reached": true,
+   "said": "ter/splinter/judge/cut/../../heal/safe_heal.py\", line 191, in main\n    tidy(name)\n    ~~~~^^^^^^\n  File \"/home/runner/work/splinter/splinter/judge/cut/../../heal/safe_heal.py\", line 151, in tidy\n    for point in vx('point', 'list')['points']:\n                 ~~^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/splinter/splinter/heal/../mixed/splinter_mix.py\", line 29, in vx\n    raise Failed(f'vx {arguments[0]} {arguments[1]}: {(ran.stderr + ran.stdout).strip()[-300:]}')\nsplinter_mix.Failed: vx point list: {\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered\"}\n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7007,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 3,
+    "said": "safe_heal: /tmp/tmppeqbxswm/undo.json is there already, and may be needed to take an earlier heal back",
+    "never": true
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 12216,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  }
+ ]
+}

@@ -2,28 +2,61 @@
 
 Team V's entry for the virtax holiday hackathon.
 
-Splinter finds the few bytes in memory that keep a machine broken, checks them both ways, and repairs the machine while it runs. It works from two snapshots of the machine: one from when it was healthy, and one from now.
+A server can be stuck while all its programs still run, because a few bytes in its memory are wrong. A restart cures it, but drops every connection and everything that was only in memory. Splinter finds those bytes, proves that they are the ones, and writes the right values into the running machine.
+
+It needs two snapshots with memory (virtax calls them points) of the same machine, one from when it was healthy and one from now, and a health check. It is not told what the bug is.
 
 1. **Mix.** Start a copy of the sick machine with some of its memory from the healthy one.
 2. **Search.** Try smaller and smaller pieces until only the bytes that matter are left.
 3. **Check both ways.** The healthy bytes must cure the sick machine, and the sick bytes must break the healthy one.
-4. **Heal.** Pause the running machine for a moment, compare and write those bytes, and let it go on.
+4. **Heal.** Cure a fresh copy first. Then pause the running machine for a moment, compare and write those bytes, and let it go on.
+
+**An example.** Envoy 1.40.0 has a real bug ([issue 50320](#a-real-bug-envoy-issue-50320)): its count of connections can fall below zero, and then it lets nobody in. On our server the healthy and the sick memory differed in 169157 words. Splinter tried 361 copies and found one word, `ffffffffffffffff` where the healthy machine has `1`. That value cured 8 of 8 sick copies, and broke 8 of 8 healthy ones. The running machine was healed in a pause of 1.2 ms. Its client stayed connected and no program was restarted.
 
 This repairs the machine's state. It does not fix the bug that caused it.
 
-## What works now
+## What is proved, and where
 
-| Part | State |
-|---|---|
-| Mixed machines on virtax | Works, tested on a real virtax |
-| Compare-and-write in memory | Written, unit tests pass |
-| `vx machine heal`, from the command to the running machine | Works, tested on a real virtax |
-| Envoy issue 50320 on virtax | Found by a search, checked both ways, healed while it runs |
-| virtax issue 3139, in virtax's own network program | Found by the same search, checked both ways, healed while it runs |
-| Envoy issue 50320 in QEMU | Found and checked both ways |
-| Practice on a fresh copy before the heal, and a new try when the machine changed | Works |
-| One command, `splinter demo`, for the whole Envoy bug | Works, tested on new GitHub servers |
-| Twelve other faults, planted in Redis | Eight healed, three refused because the proof did not hold, one not solved |
+| What | Result | Look at |
+|---|---|---|
+| Envoy issue 50320, a real bug | Found, proved and healed on 10 of 10 new GitHub servers; 1000 of 1000 heals of running machines; 0 of 1000 other words cured | [round 5](proof/results/round-5.md), [`envoy/`](envoy) |
+| virtax issue 3139, a real bug in virtax's own network program | Found, proved and healed | [log](speaker/results/found-and-healed.txt), [`speaker/`](speaker) |
+| nginx's `limit_conn` after a worker died, a third real program | Found, proved and healed on our server and on 3 of 3 new GitHub servers | [log](nginx/results/found-and-healed.txt), [`nginx/`](nginx) |
+| Two and three wrong words that only cure together, planted by us | Two words: found, proved and healed in 4 of 5 runs. Three words: in 4 of 5 | [below](#words-that-only-cure-together) |
+| Twelve other faults, planted in Redis | 8 healed, 3 refused because the proof did not hold, 1 not solved | [round 5](proof/results/round-5.md), [`faults/`](faults) |
+| Machines with 2 and 4 processors | Envoy and three of the faults: found, proved and healed each time | [below](#machines-with-more-processors) |
+| The heal writes all words or none, can be undone, and never reaches the machine when the practice fails | Tested on a running machine | [`heal/`](heal) |
+| The heal cut off at each of its steps | 860 cuts. 678 left the monitor alive, and none of these left a mix of old and new words. In the other 182 the monitor was killed, and the machine ended with it | [`judge/`](judge) |
+| A second program works the results out again from the raw records | It notices 29 kinds of changes in each of two records, and misses 6 known ones | [`judge/`](judge) |
+| The tests run again on every change | GitHub starts a new server for each one | [`tests.yml`](.github/workflows/tests.yml) |
+
+The hard part is the search. Most mixed machines die, because the healthy memory holds addresses that mean something else in the sick one. [How it gets around that](#the-search).
+
+## What is new
+
+Everything in this repository was made during the hackathon (21 December 2026 to 2 January 2027). Its first commit is from 30 December 2026.
+
+It builds on virtax at the commit in [`virtax/COMMIT`](virtax/COMMIT). We changed virtax itself, in four patches in [`virtax/patches`](virtax/patches): the monitor can start a machine from a point with some of its memory from elsewhere, and there is a new order, `vx machine heal`, that goes from the command through the control node and the worker to the monitor and changes words in a running machine.
+
+What was there before, and is not ours:
+
+- virtax: points, copies of disks and machines, and everything else the patches do not touch.
+- Envoy, Redis, nginx and FRR, which run in the test machines as they were released.
+- The idea of halving a difference until only what matters is left: delta debugging, by Andreas Zeller.
+- The report of virtax issue 3139, by LSUDOKO.
+
+**The closest other entry** is [Placebo](https://github.com/nsatoshie-afk/placebo). It also tries cures on copies, keeps an untreated copy beside them, and then treats the running machine. Its cures are actions: nudge a program, empty a pipe, cut a connection, end a program. It needs no healthy point and no change to virtax, and it frees programs that wait for each other. Splinter's cures are values in memory. It needs a healthy point and our patches, and it can repair a wrong number in a program that must go on running, such as Envoy's count. Ending Envoy cures that too, but drops its clients.
+
+## Limits
+
+- All our servers were virtual machines themselves: GitHub's runners and one server of our own. We did not run it on bare metal.
+- Clusters of more than one server are not tested. A machine that is moving to another server is refused.
+- It needs a point from when the machine was healthy, of the same start of its Linux.
+- Of twelve planted faults three were refused and one was not solved. All three real bugs and all eight healed faults needed one word.
+- Cures of several words were only tried with words that we planted. Two were found in 4 of 5 runs, three in 4 of 5.
+- The largest machine we tried had 512 MiB of memory and 4 processors.
+- A cure is only as good as the health check. Nobody looks at what the check does not ask.
+- The order of the search was made on these same bugs. Other bugs may take longer, or not be found.
 
 ## Files
 
@@ -32,13 +65,15 @@ This repairs the machine's state. It does not fix the bug that caused it.
 | `virtax/COMMIT` | The virtax commit our changes go on |
 | `virtax/patches/` | Our changes to virtax, in order, each with its tests |
 | `splinter` | The command: `find`, `heal` and `demo` |
-| `search/` | The search, and the certificate it writes |
+| `search/` | The search, for one word and for several, and the certificate it writes |
 | `faults/` | Twelve planted faults to try the search on |
 | `setup/` | Builds virtax with the changes and installs it on one server |
-| `mixed/` | Starts mixed machines, and tests them |
+| `mixed/` | Starts mixed machines, tests them, and names the words that were found |
 | `envoy/` | A real Envoy bug, found and healed on virtax |
 | `speaker/` | A bug of virtax itself, found and healed the same way |
+| `nginx/` | nginx's count of connections after a worker died, found and healed the same way |
 | `heal/` | Heals a machine after practising on a copy, and tests the `Heal` order on a running machine |
+| `judge/` | For a judge: the heal cut off at every step, a second program that checks the records, and a page to try it on |
 | `proof/`, `.github/` | Runs our tests on new GitHub servers |
 | `qemu/` | The same questions answered with QEMU, and its results |
 
@@ -93,7 +128,7 @@ What this does not do:
 
 - It does not fix Envoy. The same steps break it again.
 - A restart of Envoy cures it too, but it drops the clients connected through it.
-- The search tried 4 pages at a time, and split first the groups that killed a program and not the machine. We added that order after a first run on this same bug, so other bugs may take longer.
+- That run was made with an earlier order of the search. With [the order it has now](#the-search), four runs on GitHub's servers tried 89 to 137 machines. We changed the order because of this bug and [virtax issue 3139](#a-second-bug-virtax-issue-3139), so other bugs may take longer.
 - A cure is only as good as the health check. Nobody looks at what the check does not ask.
 
 ## A second bug: virtax issue 3139
@@ -102,10 +137,10 @@ What this does not do:
 
 ```bash
 sudo bash speaker/get-speaker.sh
-sudo -E env PATH=$PATH python3 speaker/test_speaker.py     # about 5 minutes
+sudo -E env PATH=$PATH python3 speaker/test_speaker.py     # mostly 4 to 12 minutes, sometimes 35
 ```
 
-One machine holds the speaker of the released 0.1.28, which we did not compile, and a switch (FRR 10.5.0) in a network namespace of its own. The health check makes the switch tell one new route and looks whether the host installs it. The search is the one used for Envoy, without a change ([log](speaker/results/found-and-healed.txt)):
+One machine holds the speaker of the released 0.1.28, which we did not compile, and a switch (FRR 10.5.0) in a network namespace of its own. The health check makes the switch tell one new route and looks whether the host installs it. The search is the one used for Envoy. This run was made with an earlier order of it ([log](speaker/results/found-and-healed.txt)):
 
 | Step | Result |
 |---|---|
@@ -120,15 +155,98 @@ One machine holds the speaker of the released 0.1.28, which we did not compile, 
 
 By reading the code, that byte fits `checked` in the speaker's `LinkRoutes`. We did not confirm it with debug symbols. Starting the speaker again should cure it too; we did not try that.
 
+## A third bug: nginx's limit_conn after a worker died
+
+nginx counts the connections of `limit_conn` in memory that its processes share. A worker that is killed cannot take its connections off the count, so they stay counted although they are gone. The new worker goes on with the old count, and nginx answers 503 to new clients. A reload does not help. This is known: [a message on nginx's mailing list from 2012](https://mailman.nginx.org/pipermail/nginx/2012-April/033371.html) says that the numbers are not lowered when a worker crashes, and that an online upgrade clears them. We know of no ticket for it, and it is still so in nginx 1.29.8.
+
+```bash
+sudo -E env PATH=$PATH python3 nginx/test_nginx.py     # 2 to 8 minutes, depending on how soon the search finds it
+```
+
+The machine runs nginx from its own image with `limit_conn all 50`. One client is connected all the time and comes back when it is cut off. The healthy point is taken with only that client. Then 48 more come, the worker is killed with `kill -9`, and the first client comes back and gets the last place. From then on it is the only one connected, and every other client gets 503. The search is the one used for Envoy, without a change. This run was made with an earlier order of it ([log](nginx/results/found-and-healed.txt)):
+
+| Step | Result |
+|---|---|
+| Memory that differs | 1825 pages, 283069 words |
+| Search | 345 machines, one word found: `656c696600320500` in the sick machine, `656c696600010500` in the healthy one |
+| The healthy value in the sick machine | cured 8 of 8 |
+| The sick value in the healthy machine | broken 8 of 8 |
+| One other word in the sick machine | cured 0 of 8 |
+| `nginx -s reload`, on a copy | still sick |
+| A restart of nginx, on a copy | cures it, but cuts the connected client off |
+| Safe heal of the running machine | healed at the first try, held for 1.3 ms |
+| The limit afterwards | exact: with the one client, 49 more are let in and the 51st gets 503. A later one is let in |
+| The connected client, and nginx's processes | never cut off, none restarted |
+
+By reading nginx's code, the word fits its entry for this server: the length of the name (5), the count (50, or 1), and the first letters of the name (`file`).
+
+On three new GitHub servers the same test, with that earlier order, passed on all three, after 97, 130 and 672 machines ([run](https://github.com/koushikch17/splinter/actions/runs/53092499800)).
+
+Two limits:
+
+- **The cure is the count of the healthy point.** It is right here because one client is connected in both points. With another number of clients, the count would be wrong by the difference after the heal. nginx also removes the entry when the count falls to 0, so a healthy point with nobody connected would have no entry, and one word could not be the cure.
+- **Our first health check could be fooled.** It asked three clients one after another. Some wrong mixes cut off the connected client, which frees one place, and that looked healthy. In one look at a whole round, all four groups that passed were of this kind. The check now asks three clients at the same time, and in a whole round on another machine no wrong mix passed it.
+
 ## The search
 
-Most copies die of old addresses, and a group that stays sick may still hide the cure: another of its words can break the program in a way that looks just as sick. So the search first tries cheap rounds that leave addresses out, each time with other neighbours. Then it takes all words, then single pages. It splits the groups that killed something last, and gives up after 4000 machines.
+Most copies die of old addresses, and a group that stays sick may still hide the cure: another of its words can break the program in a way that looks just as sick. So the search goes from cheap to dear:
+
+1. Words that hold no address, 8 pages at a time. This found Envoy's word every time since we added it.
+2. Words whose healthy value is no address, 8 pages at a time.
+3. Words that hold no address again, 8 pages at a time, with other neighbours from far away.
+4. All words, 4 pages at a time.
+5. Words that hold no address, with other neighbours from far away, 4 pages at a time.
+6. Large sets of words that were harmless so far, for [cures that need several words](#words-that-only-cure-together).
+7. Then it splits the groups that killed something, and tries single pages, with another look for several words before the dearest part and at the end. It gives up after 4000 machines.
+
+"From far away" is there because of the second bug. One of its tests needed 2560 machines and 35 minutes for the search, where the others needed about 200 and 3 minutes. Nothing hung. We looked at such pairs of points on new servers (`speaker/measure_groups.py`): a word close by, such as the size of a piece of the heap next door, kills the program in every group that holds the cure. The groups of step 3 were made of neighbours too at that time, so they held the same word again.
+
+| Groups that hold the cure, in pairs of points of the second bug | Cured |
+|---|---|
+| Step 1 | 19 of 34 pairs |
+| At least one of steps 1 to 3, as step 3 was before | 9 of 16 pairs |
+| The same, as step 3 is now | 15 of 18 pairs |
+| 8 pages in a random order, without addresses | 253 of 416 tries |
+| 4 pages in a random order, without addresses | 347 of 416 tries |
+
+Since step 3 was changed, the test of the second bug ran 42 times on new servers, and found, proved and healed it every time. In 36 runs the word was found in steps 1 to 3, and the whole test took 12 minutes at most. The other six took 18 to 35 minutes. So about one search in seven for this bug is still slow. Step 5 was changed twice during these runs; 14 of the 42 had steps 1 to 5 as above, and two of those were slow. All 42 were made before step 6 was added.
 
 `search/test_search.py` tests this without any machine.
 
+### Words that only cure together
+
+Some cures need several words in different places, and none of them cures alone. When no single place cures, the search looks for these (`search/together.py`). It does so for a short time before each part that takes many machines, and at the end with the last third of them:
+
+1. It remembers which words were harmless: a group with them stayed sick and killed nothing.
+2. It puts a large share of those words into one machine, other words each time. Of sets like these, about half are survived. All words at once always killed the machine.
+3. When such a set cures, it leaves out part after part for as long as the rest still cures (delta debugging, after Zeller). A set that kills says nothing about the cure, so its part stays.
+4. What killed a set is tried again beside a larger one.
+
+The proof afterwards is the same as for one word. When it does not hold, the words are left out and the search goes on with the machines that are left. That was added after a search for nginx's bug took a word that switches the limit off for a cure, and ended there. The proof had refused it.
+
+`search/test_two_words.py` plants a fault in two files of one machine. Both words must be right again. On new GitHub servers:
+
+| | |
+|---|---|
+| Two words | found, proved both ways and healed in 4 of 5 runs, with 652 to 1326 machines in 6 to 11 minutes. The fifth did not end within 40 minutes |
+| Three words | found, proved and healed in 4 of 5 runs, with 716 to 1687 machines in 6 to 20 minutes. The fifth did not end within 40 minutes |
+| Two easy faults | found with 72 to 78 machines, 73 and 74 in round 5 |
+| Envoy | every check good in 4 of 4 runs, the word found with 90 to 99 machines |
+
+The runs with two and three words are of the search as it is now. Before its last change, three words were found in 2 of 6 runs. It had left out every word of a group that killed its machine together, though most of them kill nothing alone. Now only what a page does alone counts, before the sets are made larger.
+
+The last two rows are older.
+
+Not solved: `redis-stopped`. The search gave up after 2000 machines, twice. A stopped program sleeps in another place inside Linux than one that waits for a client. We took the healthy words of that place by hand, knowing where to look: with the thread's record and its stack, the program stayed asleep. With the list that wakes it as well, the machine hung, 4 of 4 times on each of 5 servers. So we know of no set of healthy words that cures it, and did not show that there is none.
+
+Known limits:
+
+- Each further word makes it less likely that one set holds them all. One run in five took longer than 40 minutes, with two words and with three.
+- A cure that works only now and then is still taken, and then refused by the proof. That is what happens with `save-failed-once`.
+
 ## Proof on new servers
 
-Every round starts new GitHub servers that have never seen the bug. Ten of them each make their own machine, search on their own, try 100 other words and break and heal the running machine 100 times. Twelve more each get one planted fault, and the search is not told which. [Round 5](proof/results/round-5.md), with the search as it is now:
+Every round starts new GitHub servers that have never seen the bug. Ten of them each make their own machine, search on their own, try 100 other words and break and heal the running machine 100 times. Twelve more each get one planted fault, and the search is not told which. [Round 5](proof/results/round-5.md), before steps 3 and 5 of the search were changed and step 6 was added:
 
 | | |
 |---|---|
@@ -140,6 +258,8 @@ Every round starts new GitHub servers that have never seen the bug. Ten of them 
 
 "Refused" means that words were found but the proof did not hold: they cured, but the sick value did not break a healthy machine, or they did not cure every time. Then the running machine is not touched.
 
+After step 3 was changed, each of the twelve faults was tried once more on a new server, with the same result: the same 8 healed, the same 3 refused, and the stopped Redis not solved.
+
 What the rounds before taught us:
 
 - In round 1 one of the ten searches never found the word. It tried about 7000 machines in an hour. It had put the group with the cure aside because it stayed sick.
@@ -148,8 +268,37 @@ What the rounds before taught us:
 
 Known limits:
 
-- A cure that needs words from different groups is missed: every group stays sick alone.
+- A cure that needs words from different groups is often missed: every group stays sick alone, and they must be found together.
 - A copy whose Linux crashed is started again by virtax and looks healthy. Our first version could count that as a cure. Now a machine that started again is void. We tell it by the address where Linux put its first program.
+
+### Names
+
+When the words are found, `splinter find` asks a copy of the sick machine whose they are ([`mixed/names.py`](mixed/names.py)). It looks up which program uses that page of memory and what the address is for, and reads the word through the program to make sure. For a variable in the program's file it gives the variable:
+
+| Found in | Name in the certificate |
+|---|---|
+| too-few-clients | `redis-server (pid 8): server+0x1320` |
+| became-a-replica | `redis-server (pid 8): server+0x1240` |
+| password-asked | `redis-server (pid 9), memory of its own at 0x7f7b2441b3a0` |
+| no-ports-left | `Linux: init_net+0x500` |
+| no-open-files-left | `Linux, one of its small objects (slab)` |
+| Envoy issue 50320 | `envoy (pid 10), memory of its own at 0x30c8ff8e3720` |
+
+A word that cannot be told keeps an empty name. The names are not part of the proof. `mixed/test_names.py` compares a name with the address that Redis itself tells.
+
+### Machines with more processors
+
+The tests above use machines with one processor. `--cpus` gives them more, for `envoy/test_envoy.py` and `faults/try_fault.py`. On GitHub's servers, which have 4 processors, with fewer copies at once:
+
+| Test | 2 processors | 4 processors |
+|---|---|---|
+| Envoy 50320, two runs: machines tried by the search | 150 and 111 | 168 and 150 |
+| The healthy value cures, the sick value breaks | 8 of 8 and 8 of 8, both times | 8 of 8 and 8 of 8, both times |
+| Broken and healed while it runs | 20 of 20, held for 0.7 ms at the median and 1.1 at most | 20 of 20, 0.9 ms and 1.5 ms |
+| Other words, each alone in a sick machine | cured 0 of 20 | cured 0 of 20 |
+| Redis: too few clients, no memory left, password asked | 3 of 3 found, proved and healed | 3 of 3 |
+
+These are two runs of Envoy and one of each fault, so they show that it works and not how often. Envoy itself ran with one worker thread.
 
 ## Mixed machines
 

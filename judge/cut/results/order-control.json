@@ -1,0 +1,7229 @@
+{
+ "what": "order",
+ "victim": "control",
+ "words": [
+  {
+   "at": 197357648,
+   "old": "be45edf1274f49de",
+   "new": "c73791d7d1c5554e"
+  },
+  {
+   "at": 197358216,
+   "old": "50ce8459116ac9b0",
+   "new": "e111e987d2b07466"
+  },
+  {
+   "at": 197358992,
+   "old": "12e96604329f7100",
+   "new": "2b1b4717b6ec46ad"
+  },
+  {
+   "at": 197359480,
+   "old": "bb6a4d6e006f796f",
+   "new": "0d2980f02de78985"
+  },
+  {
+   "at": 197359656,
+   "old": "bc33d0bd1f637e73",
+   "new": "e2ef1c7beceed960"
+  },
+  {
+   "at": 197360424,
+   "old": "1158e4d354747b5a",
+   "new": "ad4275b11f573f81"
+  },
+  {
+   "at": 197360760,
+   "old": "311b7486d4956d2d",
+   "new": "be44aa0a3d7c040c"
+  },
+  {
+   "at": 197361400,
+   "old": "7ba375e9ad365308",
+   "new": "346ae2f84d65f802"
+  },
+  {
+   "at": 197361768,
+   "old": "ac9ddd54ea3fc323",
+   "new": "0d38ae2a874864c7"
+  },
+  {
+   "at": 197362192,
+   "old": "e8c0d8ed3720c99a",
+   "new": "89161a33240bc3f7"
+  },
+  {
+   "at": 197362880,
+   "old": "9453dbca34519f92",
+   "new": "49d16f79d8f84ab5"
+  },
+  {
+   "at": 197363288,
+   "old": "1e4cb7de21005e55",
+   "new": "a5a87b2715bac79b"
+  },
+  {
+   "at": 197363872,
+   "old": "4322e14e026fc5e2",
+   "new": "b039002c6616f7f9"
+  },
+  {
+   "at": 197364416,
+   "old": "a3492fa3cdf015ab",
+   "new": "0516571d9efa553f"
+  },
+  {
+   "at": 197364992,
+   "old": "09ec83be4216bfa0",
+   "new": "db49fd5c105bd543"
+  },
+  {
+   "at": 197365272,
+   "old": "021e79a026d458f1",
+   "new": "5b288710701ab178"
+  },
+  {
+   "at": 197366128,
+   "old": "7c27537fdc726582",
+   "new": "f3d9259fa5ccb253"
+  },
+  {
+   "at": 197366680,
+   "old": "6730b06984b3e673",
+   "new": "4bac6dea2803e7d6"
+  },
+  {
+   "at": 197366936,
+   "old": "6474a2d7c50688b8",
+   "new": "acd02f23e65ec695"
+  },
+  {
+   "at": 197367768,
+   "old": "df4db08750ab7702",
+   "new": "9c74b995431b5ba9"
+  },
+  {
+   "at": 197367816,
+   "old": "906ffeb7e588634a",
+   "new": "ec9687988a666955"
+  },
+  {
+   "at": 197368416,
+   "old": "2d76370f5a6f01bc",
+   "new": "2eecfc7df5e7068f"
+  },
+  {
+   "at": 197369056,
+   "old": "da93a4999a1a255c",
+   "new": "f2e3afc6219e8d96"
+  },
+  {
+   "at": 197369720,
+   "old": "820eaa186d32d679",
+   "new": "79f9bb41a59817cd"
+  },
+  {
+   "at": 197369904,
+   "old": "5316bf7633dc6251",
+   "new": "0a8e42ca32c4c5ed"
+  },
+  {
+   "at": 197370528,
+   "old": "c7440abef34dc1fb",
+   "new": "f83d93e8902fcfaf"
+  },
+  {
+   "at": 197371160,
+   "old": "93444446460884b1",
+   "new": "1c78136f3a88a3bf"
+  },
+  {
+   "at": 197371576,
+   "old": "a957c543ea0ab8f5",
+   "new": "5eb452b0552af9ff"
+  },
+  {
+   "at": 197372224,
+   "old": "32ff47dc261adb9b",
+   "new": "273d5f0786ce8337"
+  },
+  {
+   "at": 197372864,
+   "old": "1cb9fc3e31f823ea",
+   "new": "93e18987412b97d8"
+  },
+  {
+   "at": 197372984,
+   "old": "14c5b16463e8f240",
+   "new": "aa286729e02863aa"
+  },
+  {
+   "at": 197373904,
+   "old": "65792b6e6b00c7af",
+   "new": "c7d5458fd3fd74d4"
+  },
+  {
+   "at": 196849832,
+   "old": "87ca1f0b14d45e39",
+   "new": "322ec43f1f06c0a6"
+  },
+  {
+   "at": 196850608,
+   "old": "debbd97d3a5938e1",
+   "new": "ebe16acfda286537"
+  },
+  {
+   "at": 196850728,
+   "old": "0c6be603c795ed10",
+   "new": "5f5779f6cc9e7b1e"
+  },
+  {
+   "at": 196851224,
+   "old": "8045e10785ed84cd",
+   "new": "5a97460d44dc0fdd"
+  },
+  {
+   "at": 196851840,
+   "old": "f16e6eee9ac108ae",
+   "new": "97066f1be68bd279"
+  },
+  {
+   "at": 196852552,
+   "old": "d12f059bacebd887",
+   "new": "7cd6d47048c0c8b2"
+  },
+  {
+   "at": 196852976,
+   "old": "1e7affc66c72f6e0",
+   "new": "58fa011dd03e84bc"
+  },
+  {
+   "at": 196853656,
+   "old": "fbdc98297fcbc446",
+   "new": "1c70bf40b1769326"
+  },
+  {
+   "at": 197341512,
+   "old": "6f3756e771974f6c",
+   "new": "d1d98fb1412e515e"
+  },
+  {
+   "at": 197342072,
+   "old": "4d5a400eb97515c3",
+   "new": "d769b8eb2fddc306"
+  },
+  {
+   "at": 197342688,
+   "old": "33c30048ebdede63",
+   "new": "0e59c90ffb8722a3"
+  },
+  {
+   "at": 197342960,
+   "old": "c6026821a92e39e5",
+   "new": "747072cf9369817c"
+  },
+  {
+   "at": 197343368,
+   "old": "ad05be2bbb2c7dc7",
+   "new": "a6b70651e48a46bc"
+  },
+  {
+   "at": 197343976,
+   "old": "4c30b07a18610ad0",
+   "new": "6fb2639b968cc589"
+  },
+  {
+   "at": 197344720,
+   "old": "d86ad334b9115e8f",
+   "new": "618b9ae98d6536df"
+  },
+  {
+   "at": 197345040,
+   "old": "7540374ac0e40d2c",
+   "new": "b0dfbd46bccc7ea9"
+  },
+  {
+   "at": 197193752,
+   "old": "688c41d940325ecc",
+   "new": "835488d1603427bb"
+  },
+  {
+   "at": 197194504,
+   "old": "9692b7a561f83e2d",
+   "new": "9516993fecb86aba"
+  },
+  {
+   "at": 197195128,
+   "old": "9f2e87b2a7ec7e80",
+   "new": "dd0ef2365ab85ed6"
+  },
+  {
+   "at": 197195512,
+   "old": "85d55e3f24817161",
+   "new": "ef9170708bd5d9b5"
+  },
+  {
+   "at": 197196232,
+   "old": "c6d8162efb19021a",
+   "new": "f2291b72df22548d"
+  },
+  {
+   "at": 197196488,
+   "old": "dda3365623b1cb1a",
+   "new": "badeae5f005dcd58"
+  },
+  {
+   "at": 197197040,
+   "old": "acd43b833c44a372",
+   "new": "7fddf6fb9738a77a"
+  },
+  {
+   "at": 197197680,
+   "old": "03f9debdef0098be",
+   "new": "f9482cbc23f1e276"
+  },
+  {
+   "at": 196333832,
+   "old": "c39cb94771e7ca51",
+   "new": "dfe410ce4e1773f0"
+  },
+  {
+   "at": 196334240,
+   "old": "66d95279521813f0",
+   "new": "a54322d09e859b52"
+  },
+  {
+   "at": 196334992,
+   "old": "418391118d676c28",
+   "new": "1b60d46ce543063d"
+  },
+  {
+   "at": 196335128,
+   "old": "a7a7a57a8113f6f0",
+   "new": "26fa5adcc7797c40"
+  },
+  {
+   "at": 196336000,
+   "old": "8ccc63cbc735c768",
+   "new": "35aa8b148cb7898b"
+  },
+  {
+   "at": 196336240,
+   "old": "1bb95f0e00c22ece",
+   "new": "4e44fb5d21239193"
+  },
+  {
+   "at": 196336912,
+   "old": "00bfaa97c5e890de",
+   "new": "901cb719e7c88d73"
+  },
+  {
+   "at": 196560672,
+   "old": "ffffffffffffffff",
+   "new": "0000000000000001"
+  }
+ ],
+ "seconds": 823,
+ "cases": [
+  {
+   "step": "vx has made the undo file",
+   "victim": "control",
+   "held": "vx",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3172,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"healed\": true,\n  \"held_us\": 754,\n  \"lost\": [],\n  \"words\": 64\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3241,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "control has the order",
+   "victim": "control",
+   "held": "control",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2812,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"healed\": true,\n  \"held_us\": 767,\n  \"lost\": [],\n  \"words\": 64\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2881,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "worker has the order",
+   "victim": "control",
+   "held": "worker",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2810,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2879,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "monitor has the order, the machine runs",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2868,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine held, nothing read",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "1 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2859,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "2 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "3 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "4 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2856,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "5 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2852,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "6 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2865,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "7 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2798,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2867,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "8 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "9 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "10 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "11 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "12 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2862,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "13 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2787,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2856,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "14 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2862,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "15 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2859,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "16 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2867,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "17 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "18 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2856,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "19 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "20 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2859,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "21 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2862,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "22 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2786,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2856,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "23 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2853,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "24 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "25 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "26 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "27 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2790,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "28 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2800,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2870,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "29 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2865,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "30 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2859,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "31 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "32 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2859,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "33 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "34 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "35 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2798,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "36 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2862,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "37 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2790,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "38 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2789,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "39 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2813,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2883,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "40 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2859,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "41 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2789,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2855,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "42 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "43 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2855,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "44 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "45 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2789,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2856,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "46 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2865,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "47 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "48 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "49 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2866,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "50 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "51 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2789,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "52 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2867,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "53 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2865,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "54 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2863,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "55 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2787,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2855,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "56 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2790,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2862,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "57 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2800,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2872,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "58 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "59 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2785,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2855,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "60 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2789,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "61 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2800,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2866,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "62 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2856,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "63 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "64 of 64 compared",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "1 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 63,
+   "new_at_the_cut": 1,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "2 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 62,
+   "new_at_the_cut": 2,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2865,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "3 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 61,
+   "new_at_the_cut": 3,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "4 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 60,
+   "new_at_the_cut": 4,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "5 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 59,
+   "new_at_the_cut": 5,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2862,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "6 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 58,
+   "new_at_the_cut": 6,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2857,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "7 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 57,
+   "new_at_the_cut": 7,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "8 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 56,
+   "new_at_the_cut": 8,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2790,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2855,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "9 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 55,
+   "new_at_the_cut": 9,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "10 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 54,
+   "new_at_the_cut": 10,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "11 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 53,
+   "new_at_the_cut": 11,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2785,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2853,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "12 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 52,
+   "new_at_the_cut": 12,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2802,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2872,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "13 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 51,
+   "new_at_the_cut": 13,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "14 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 50,
+   "new_at_the_cut": 14,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "15 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 49,
+   "new_at_the_cut": 15,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2862,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "16 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 48,
+   "new_at_the_cut": 16,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2799,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2867,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "17 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 47,
+   "new_at_the_cut": 17,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2857,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "18 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 46,
+   "new_at_the_cut": 18,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2809,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2886,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "19 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 45,
+   "new_at_the_cut": 19,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "20 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 44,
+   "new_at_the_cut": 20,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2865,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "21 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 43,
+   "new_at_the_cut": 21,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "22 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 42,
+   "new_at_the_cut": 22,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2859,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "23 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 41,
+   "new_at_the_cut": 23,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "24 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 40,
+   "new_at_the_cut": 24,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2801,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2870,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "25 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 39,
+   "new_at_the_cut": 25,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "26 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 38,
+   "new_at_the_cut": 26,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "27 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 37,
+   "new_at_the_cut": 27,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2790,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "28 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 36,
+   "new_at_the_cut": 28,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "29 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 35,
+   "new_at_the_cut": 29,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2804,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2880,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "30 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 34,
+   "new_at_the_cut": 30,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "31 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 33,
+   "new_at_the_cut": 31,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2857,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "32 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 32,
+   "new_at_the_cut": 32,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2867,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "33 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 31,
+   "new_at_the_cut": 33,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "34 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 30,
+   "new_at_the_cut": 34,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "35 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 29,
+   "new_at_the_cut": 35,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2800,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2869,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "36 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 28,
+   "new_at_the_cut": 36,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2789,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "37 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 27,
+   "new_at_the_cut": 37,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2865,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "38 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 26,
+   "new_at_the_cut": 38,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2865,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "39 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 25,
+   "new_at_the_cut": 39,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "40 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 24,
+   "new_at_the_cut": 40,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2806,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2873,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "41 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 23,
+   "new_at_the_cut": 41,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "42 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 22,
+   "new_at_the_cut": 42,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2862,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "43 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 21,
+   "new_at_the_cut": 43,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2787,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2854,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "44 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 20,
+   "new_at_the_cut": 44,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2790,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "45 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 19,
+   "new_at_the_cut": 45,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2790,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2857,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "46 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 18,
+   "new_at_the_cut": 46,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2858,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "47 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 17,
+   "new_at_the_cut": 47,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2863,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "48 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 16,
+   "new_at_the_cut": 48,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2796,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2866,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "49 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 15,
+   "new_at_the_cut": 49,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2862,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "50 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 14,
+   "new_at_the_cut": 50,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2799,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "51 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 13,
+   "new_at_the_cut": 51,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "52 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 12,
+   "new_at_the_cut": 52,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2783,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2849,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "53 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 11,
+   "new_at_the_cut": 53,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2804,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2874,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "54 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 10,
+   "new_at_the_cut": 54,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2798,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2870,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "55 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 9,
+   "new_at_the_cut": 55,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2795,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "56 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 8,
+   "new_at_the_cut": 56,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2856,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "57 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 7,
+   "new_at_the_cut": 57,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2859,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "58 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 6,
+   "new_at_the_cut": 58,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2790,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2857,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "59 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 5,
+   "new_at_the_cut": 59,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2801,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2869,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "60 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 4,
+   "new_at_the_cut": 60,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2797,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2864,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "61 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 3,
+   "new_at_the_cut": 61,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "62 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 2,
+   "new_at_the_cut": 62,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2791,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2860,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "63 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 1,
+   "new_at_the_cut": 63,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2789,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2854,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "64 of 64 written",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2857,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "all written, machine still held",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2793,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2861,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine runs again, nothing told",
+   "victim": "control",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2792,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2862,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "worker has the answer",
+   "victim": "control",
+   "held": "worker",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2813,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2880,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "control has the answer",
+   "victim": "control",
+   "held": "control",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"reason\":\"the connection to a control node broke before it answered; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2807,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2874,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "vx has the answer",
+   "victim": "control",
+   "held": "vx",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\n  \"healed\": true,\n  \"held_us\": 739,\n  \"lost\": [],\n  \"words\": 64\n}",
+   "seconds_until_it_answers": 4.4,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2794,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\n  \"already\": true,\n  \"healed\": false\n}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2863,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  }
+ ]
+}

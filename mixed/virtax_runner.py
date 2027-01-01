@@ -192,9 +192,9 @@ def judge(check, copy, limit):
     return outcome, str(why)
 
 
-def trouble(copy, began):
+def trouble(copy, began, seen=None):
     """What is wrong with a machine that did answer, or ''. A machine with a kernel oops proves nothing, and one
-    whose Linux started again is not the copy any more: `began` is the start_id it should have."""
+    whose Linux started again is not the copy any more: `began` is the start_id it should have. `seen` is given the one it has."""
     try:
         phase = vx('machine', 'get', copy.id, wait=5).get('phase')
         if phase != 'running':
@@ -203,7 +203,10 @@ def trouble(copy, began):
                              capture_output=True, text=True, timeout=5)
         if int(ran.stdout) & OOPSED:
             return 'kernel oops'
-        if began is None or start_id(copy.id) != began:
+        now = start_id(copy.id)
+        if seen is not None:
+            seen['start_id'] = now
+        if began is None or now != began:
             return 'its Linux crashed and started again'
     except (Failed, ValueError, subprocess.TimeoutExpired) as error:
         return f'it answered, but then could not be looked at: {error}'
@@ -218,8 +221,9 @@ class Mixer:
         self.limit, self.net, self.begins = options.limit, options.net, begins
         self.count, self.lock = 0, threading.Lock()
         self.began = None       # the start_id of both points, told by the first plain copy
+        self.record = None      # where every copy is written down, for somebody who wants to check
 
-    def trial(self, base, parts):
+    def trial(self, base, parts, seen=None):
         """Starts `base` with `parts` put in, and gives its outcome and why."""
         with self.lock:
             self.count += 1
@@ -232,7 +236,7 @@ class Mixer:
             outcome, why = judge(self.check, copy, self.limit)
             if outcome != 'void' and not parts and self.began is None:
                 self.began = start_id(copy.id)
-            wrong = trouble(copy, self.began) if outcome != 'void' else ''
+            wrong = trouble(copy, self.began, seen) if outcome != 'void' else ''
             return ('void', wrong) if wrong else (outcome, why)
         except Failed as failed:
             return 'void', f'runner: {failed}'
@@ -253,8 +257,16 @@ class Mixer:
             return {'id': question.get('id'), 'outcome': 'void', 'why': 'bad question: ' + wrong, 'ms': 0}
         other = self.memories['healthy' if question['base'] == 'sick' else 'sick']
         parts = [(at, other[at:at + length]) for at, length in question['take']]
-        outcome, why = self.trial(question['base'], parts)
-        return {'id': question.get('id'), 'outcome': outcome, 'why': why, 'ms': round((time.monotonic() - started) * 1000)}
+        seen = {}
+        outcome, why = self.trial(question['base'], parts, seen)
+        answer = {'outcome': outcome, 'why': why, 'ms': round((time.monotonic() - started) * 1000)}
+        self.write(question.get('id'), question['base'], question['take'], question.get('part', 'search'), {**answer, **seen})
+        return {'id': question.get('id'), **answer}
+
+    def write(self, number, base, take, part, answer):
+        if self.record:
+            with self.lock:
+                print(json.dumps({'id': number, 'part': part, 'base': base, 'take': take, **answer}), file=self.record, flush=True)
 
     def values(self, question):
         """Both values of each word asked for, as numbers: biggest digit first."""
@@ -310,6 +322,9 @@ def run(options, begins):
     check = load_check(options.health)
     points, memories = both(options, begins)
     mixer = Mixer(points, memories, check, options, begins)
+    if options.record:
+        write_words(options.record, memories)
+        mixer.record = open(f'{options.record}/copies.jsonl', 'w')
     controls(mixer, options.parallel)
 
     questions, speaking = queue.Queue(), threading.Lock()
@@ -357,12 +372,24 @@ def run(options, begins):
             worker.join()
 
 
+def write_words(folder, memories):
+    """Every word that differs: its page, its place there, its sick and its healthy value."""
+    os.makedirs(folder, exist_ok=True)
+    with open(f'{folder}/words.txt', 'w') as file:
+        for page, words in differing(memories['healthy'], memories['sick']).items():
+            print(f'page {page:x}', file=file)
+            for at in words:
+                print(f'{at - page:x} {number(memories["sick"], at)} {number(memories["healthy"], at)}', file=file)
+
+
 def controls(mixer, parallel):
     """The two plain copies must be what they are called, or no answer means anything."""
+    seen = {'healthy': {}, 'sick': {}}
     with ThreadPoolExecutor(min(2, parallel)) as pool:
-        asked = {base: pool.submit(mixer.trial, base, []) for base in ('healthy', 'sick')}
+        asked = {base: pool.submit(mixer.trial, base, [], seen[base]) for base in ('healthy', 'sick')}
     for base, given in asked.items():
         outcome, why = given.result()
+        mixer.write(0, base, [], 'control', {'outcome': outcome, 'why': why, **seen[base]})
         log(f'control: the plain {base} copy is {outcome} {why}')
         if outcome != base:
             raise Failed(f'the plain {base} copy should be {base} but is {outcome} ({why}): not starting')
@@ -389,6 +416,7 @@ def main():
     commands.choices['run'].add_argument('--health', required=True, help='a Python file with check(copy, limit)')
     commands.choices['run'].add_argument('--parallel', type=int, default=4, help='machines at a time')
     commands.choices['run'].add_argument('--limit', type=float, default=10, help='seconds a health check may take')
+    commands.choices['run'].add_argument('--record', help='a folder for the words that differ and for every copy tried')
     options = parser.parse_args()
     if options.command == 'run' and options.parallel < 1:
         parser.error('--parallel must be 1 or more')

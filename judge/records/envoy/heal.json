@@ -1,0 +1,36 @@
+{
+ "before": {
+  "health": "sick",
+  "start_id": "7f81f5d59000",
+  "programs": "envoy 17 redis-server 14"
+ },
+ "answer": {
+  "healed": true,
+  "tries": 1,
+  "held_us": 733,
+  "changed": [],
+  "undo": "/tmp/tmpekqplt_7/undo.json",
+  "words": [
+   {
+    "at": 250144544,
+    "was": "ffffffffffffffff",
+    "now": "0000000000000001"
+   }
+  ]
+ },
+ "after": {
+  "health": "healthy",
+  "start_id": "7f81f5d59000",
+  "programs": "envoy 17 redis-server 14"
+ },
+ "kept": {
+  "the client connected since before the bug gets": {
+   "before": "+PONG",
+   "after": "+PONG"
+  },
+  "values stored after the healthy point, and there": {
+   "before": 20,
+   "after": 20
+  }
+ }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Breaks a machine in one way, lets `splinter find` look for the cure, and heals the running machine with it.
 
-usage: sudo -E env PATH=$PATH python3 faults/try_fault.py FAULT [--parallel 4] [--out result.json]
+usage: sudo -E env PATH=$PATH python3 faults/try_fault.py FAULT [--parallel 4] [--cpus 2] [--out result.json]
        python3 faults/try_fault.py --plant-only     only checks that every fault makes the machine sick"""
 import argparse
 import json
@@ -20,9 +20,9 @@ SPLINTER = os.path.join(HERE, '..', 'splinter')
 CHECK = os.path.join(HERE, 'health_redis.py')
 
 
-def one(fault, parallel):
+def one(fault, parallel, cpus=1):
     """What came of it. Nothing is hidden: a fault that is not solved says so."""
-    started, machine, points = time.monotonic(), make(f'fault-{os.getpid()}'), []
+    started, machine, points = time.monotonic(), make(f'fault-{os.getpid()}', cpus), []
     result = {'fault': fault, 'verdict': 'not-found', 'healed': False}
     try:
         points += pair(machine, fault, f'fault-{os.getpid()}')
@@ -70,6 +70,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('fault', nargs='?', choices=list(FAULTS))
     parser.add_argument('--parallel', type=int, default=4)
+    parser.add_argument('--cpus', type=int, default=1, help='processors of the machine')
     parser.add_argument('--out')
     parser.add_argument('--plant-only', action='store_true')
     options = parser.parse_args()
@@ -78,7 +79,7 @@ def main():
             return list(pool.map(plant, FAULTS)).count(False)
     if not options.fault:
         parser.error('which fault?')
-    result = one(options.fault, options.parallel)
+    result = one(options.fault, options.parallel, options.cpus)
     print(json.dumps(result))
     if options.out:
         with open(options.out, 'w') as file:
