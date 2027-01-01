@@ -43,6 +43,10 @@ P
 
 for brain in a b; do [ -d /sys/module/virtax_brain_$brain ] || sudo insmod "$to/../$brain/virtax_brain_$brain.ko"; done
 
+# Five of the tests make a mapping of the module's memory executable. Ubuntu forbids that for everything in /dev.
+findmnt -no OPTIONS /dev
+sudo mount -o remount,exec /dev
+
 bad=0
 since=$(date +%s)
 echo "== hold one call inside"

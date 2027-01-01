@@ -36,9 +36,23 @@ NO_LIMIT = 2**64 - 1
 MORE_TROUBLE = re.compile(r'blocked for more than|\bstall|UBSAN|refcount|KASAN|put-away file failed|records lost')
 # Besides the 16 MiB of common.py, a file that is read only now and then, so that its pages are put away in between.
 COLD = 'dd if=/dev/urandom of=/m/cold bs=1M count=24 2>/dev/null && md5sum </m/cold >/m/cold.want && echo made'
-SAME = 'md5sum </m/a | cmp - /m/want && md5sum </m/cold | cmp - /m/cold.want && echo same'
+# It names the file that is wrong, so that wrong bytes and no answer are never taken for each other.
+SAME = ('w=; md5sum </m/a | cmp -s - /m/want || w="$w a"; md5sum </m/cold | cmp -s - /m/cold.want || w="$w cold"; '
+        '[ -z "$w" ] && echo same || echo "WRONG BYTES in$w"')
+LONG = 180            # how long a machine may take for an answer while half its memory is on the disk and points are taken without a break
 # Linux in the machine gives free memory back about 2 seconds after the file is gone.
 LARGE = 'dd if=/dev/zero of=/m/large bs=1M count=32 2>/dev/null && rm /m/large && sleep 3 && echo freed'
+
+
+answers = []          # how long each look at the files took
+
+
+def files(machine):
+    """same, WRONG BYTES with the file's name, or that no answer came."""
+    began = time.monotonic()
+    said = inside(machine, SAME, LONG)
+    answers.append(time.monotonic() - began)
+    return said or f'no answer in {answers[-1]:.0f} s'
 
 
 class Control:
@@ -107,7 +121,8 @@ def run(options, control, helper, stop, died):
                 return
             try:
                 with Copy(options.points[0], f'live-copy-{number}', wait=60) as copy:
-                    copies.append('same' if copy.running and inside(copy.id, SAME, 60) == 'same' else f'{copy.id} {copy.why}')
+                    said = files(copy.id) if copy.running else 'not running'
+                    copies.append('same' if said == 'same' else f'{copy.id} {copy.why} {said}')
             except Failed as failed:
                 wrong.append(str(failed))
                 stop.wait(1)
@@ -123,7 +138,7 @@ def run(options, control, helper, stop, died):
 
     def free_memory():      # the large file is given back to the module, and the cold one comes back from the disk
         while not stop.is_set():
-            freed.append((inside(machine, LARGE, 90), inside(machine, SAME, 60)))
+            freed.append((inside(machine, LARGE, LONG), files(machine)))
 
     def put_memory_away():      # the limit goes down and up, and what is away is looked at ten times a second
         was = control.held()
@@ -144,6 +159,15 @@ def run(options, control, helper, stop, died):
     swaps_before, ends, drains, away_at_swap = int(swap.read('swaps')), [], [], 0
     helpers = [helper(work) for work in (put_memory_away, start_copies, take_points, free_memory)]
     until, turn = time.monotonic() + options.most, itertools.cycle((*BRAINS, swap.BUILT_IN))
+    if options.still:      # the same load without a swap, to compare with
+        stop.wait(options.still)
+        stop.set()
+        for thread in helpers:
+            thread.join(3 * LONG)
+        check('without a swap: files and copies were right each time', bool(freed) and all(pair == ('freed', 'same') for pair in freed)
+              and bool(copies) and set(copies) == {'same'} and not wrong, f'{freed} {copies} {wrong[:2]}')
+        print(f'     a look at the 40 MiB of files took {statistics.median(answers):.1f} s at the median, {max(answers):.1f} s at most')
+        return
     while not died and time.monotonic() < until:
         name = next(turn)
         ended = swap.to(name)
@@ -157,14 +181,14 @@ def run(options, control, helper, stop, died):
             break
     stop.set()
     for thread in helpers:
-        thread.join(200)
+        thread.join(3 * LONG)
 
     # Alone now: what is away must come back once nothing limits it any more.
     control.put_away(options.away, tight)
     time.sleep(5)
     control.put_away(options.away)
     away = control.held()['put_away']
-    right = inside(machine, SAME, 90)
+    right = files(machine)
     left = control.held()['put_away']
     calls = swap.calls()
 
@@ -206,6 +230,7 @@ def run(options, control, helper, stop, died):
     print(f'     {len(ends)} swaps, {len(copies)} copies, {len(points)} points, {sum(merges)} merges in the two, '
           f'{moved["out"] // 4096} pages put away at the least')
     print(f'     a swap waited {statistics.median(drains):.0f} us for the old brain at the median, {max(drains)} us at most')
+    print(f'     a look at the 40 MiB of files took {statistics.median(answers):.1f} s at the median, {max(answers):.1f} s at most')
 
 
 def tidy(what, *work):
@@ -221,6 +246,7 @@ def main():
     options.add_argument('folder')
     options.add_argument('--swaps', type=int, default=100)
     options.add_argument('--most', type=int, default=600, help='seconds the swaps may take in all')
+    options.add_argument('--still', type=int, default=0, help='make no swap, only the same load for so many seconds')
     options.add_argument('--away', default='/var/tmp/live-swap-away', help='the file to put memory away in. It must be on a real disk')
     options = options.parse_args()
     options.made, options.points, options.loaded = [], [], []
