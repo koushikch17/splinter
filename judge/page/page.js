@@ -353,7 +353,7 @@ function cut_one(list) {
   } else left.append(make('p', {}, `The call is: `, make('span', {class: 'mono'}, `vx ${one.step}`)), make('p', {class: 'small-text'}, 'safe_heal does all its work by calling vx. Each call is one step. ' + (victim === 'vx-after' ? 'vx did what it was asked, and was killed before it could say so.' : 'The program was killed just before it.')));
   const right = make('div', {class: 'panel'}, make('h3', {}, 'The running machine after it'));
   if (after.memory === 'gone') {
-    right.append(make('p', {}, 'The machine has ended with its monitor. Its memory is gone, and the heal cannot be asked again.'), make('p', {}, `virtax says about it: ${after.phase}.`));
+    right.append(make('p', {}, 'The machine has ended with its monitor. Its memory is gone, and the heal cannot be asked again.'), make('p', {}, `virtax says about it: ${(one.end || after).phase}.`));
   } else {
     right.append(cell_box(old, fresh, after.memory), make('p', {}, {old: 'All 64 words are old.', new: 'All 64 words are new.'}[after.memory] || after.memory));
     lines.push(`It is ${after.phase}, and ${after.health}.`, `The connection that was open all along: ${after.old_connection === '+PONG' ? 'answers' : after.old_connection}.`,
