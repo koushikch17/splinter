@@ -36,6 +36,8 @@ OLD_FROM = 'https://github.com/boxd-sh/virtax/releases/download/v0.1.27/virtax-h
 OLD_IS = 'cb0b706a4294634ef830167a126220720a3298b44fffca3b0a7ceafcfe96b2f1'
 # Two faults are only in test_trial.py. A machine that runs has no zeros of its own kind in its layer. And it never asks for memory it has not.
 FAULTS = [fault for fault in ALL_FAULTS if 'zeros that a machine has' not in fault[0] and fault[0] != HOLE]
+# What is on the disk may be the machine's own page. virtax finds its place taken then, and answers that there is no memory left.
+NO_ROOM = 'an error for an answer'
 TOO_SMALL = 12        # what 0.1.28 answers to such an order
 AWAY = '/var/tmp/live-fix-away'
 
@@ -110,6 +112,8 @@ def bad_updates(machine, point, brains, control):
             swap.to(brain)
             swap.settled(wait=130)
             took = time.monotonic() - began
+            if what == DISK and NO_ROOM in swap.read('wrong'):
+                says = NO_ROOM
             check(f'a brain that {what} was found out', (swap.read('brain'), swap.read('last')) == (swap.BUILT_IN, 'wrong') and says in swap.read('wrong'),
                   f'after {took:.2f} s and {counts()["checked"] - before["checked"]} pages: {swap.read("wrong")}')
             if what == DISK:
@@ -165,7 +169,7 @@ def ways(brain):
     return faults, sum(found.values()) - faults
 
 
-def one_first(machine, monitor, point, bad, bad_name):
+def one_first(machine, monitor, point, bad, bad_name, control):
     """New code gets one machine first. The same machine as before, while copies of it run on the old code."""
     copies = Copies(point)
     swap.write('trial_ms', 120000)
@@ -189,7 +193,15 @@ def one_first(machine, monitor, point, bad, bad_name):
         check('good code gets the faults of that machine and nothing else, while copies start on the old code',
               ended == 'first' and swap.read('state') == 'first' and good and now[0] > before[0] and now[1] == before[1] and len(copies.said) > had,
               f'{ended} {before} -> {now}, {len(copies.said) - had} copies, {more}')
-        ended = swap.to_all()
+        ended, before = swap.to_all(), counts()
+        control.put_away(AWAY, total(control.held()) // 2)
+        out = waited(lambda: control.held()['put_away'] > 0, 60)
+        had = len(copies.said)
+        waited(lambda: len(copies.said) > had + 1, 100)
+        seen = {what: count - before[what] for what, count in counts().items()}
+        check('good code on trial is not blamed while memory is short and goes to the disk', out and swap.read('state') == 'trial' and seen['checked'] > 1000
+              and not seen['wrong'] and len(copies.said) > had, f'{control.held()["put_away"] // MIB} MiB there, {len(copies.said) - had} copies, {seen}')
+        control.put_away(AWAY)
         good, more = goes_on(machine)
         check('then all machines go there', ended == 'trial' and swap.confirm() == 'done' and swap.read('brain') == FIXED and good, f'{ended} {more}')
     finally:
@@ -229,7 +241,7 @@ def main():
             swap.to(swap.BUILT_IN)
             points.append(capture(machine, 'live-fix-later'))
             number = next(number for number, fault in enumerate(FAULTS) if fault[0] == 'forgets to copy')
-            one_first(machine, monitor_of(before), point, brains[number], os.path.basename(brains[number])[:-3])
+            one_first(machine, monitor_of(before), point, brains[number], os.path.basename(brains[number])[:-3], control)
             check('its files are right', files(machine) == 'same')
             check('it is the same machine in the same process', began is not None and start_id(machine, 20) == began and before and before <= set(monitors()))
         except BaseException:
