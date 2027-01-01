@@ -5,11 +5,11 @@ is split until one word is left. A group that kills a program or the machine may
 other words, so it is split as well.
 
 Most machines die of old addresses: a list whose next entry is somewhere else by now. So when the values
-are known, the first rounds try only the words that hold no address, more pages at a time. What they do not
+are known, the first rounds try only the words whose healthy value is no address, more pages at a time. What they do not
 find is looked for among all words, as if they had not been.
 
 A group that stays sick may still hold the cure: another of its words can break the program in a way that
-looks just as sick. So a word that holds no address is tried several times, each time with other neighbours."""
+looks just as sick. So such a word is tried several times, each time with other neighbours."""
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
@@ -28,8 +28,9 @@ def pieces(words, memory):
 
 
 def address(value):
-    """Whether a value looks like an address: of a program, of Go's heap, or of the kernel."""
-    return 1 << 44 <= value < 1 << 47 or value >> 32 == 0xc0 or 0xffff800000000000 <= value < 0xfffffffffffff000
+    """Whether a value looks like an address: of a program, of Go's heap, or of the kernel. One with an empty lower
+    half is rather two numbers beside each other."""
+    return value & 0xffffffff != 0 and (1 << 44 <= value < 1 << 47 or value >> 32 == 0xc0 or 0xffff800000000000 <= value < 0xfffffffffffff000)
 
 
 def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, rounds=5, most=4000):
@@ -67,8 +68,8 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
 
         cured, plain = None, []
         if values:
-            plain = [words for words in ([at for at in page if not any(map(address, values(at)))] for page in order) if words]
-            say(f'{sum(map(len, plain))} words without an address')
+            plain = [words for words in ([at for at in page if not address(values(at)[1])] for page in order) if words]
+            say(f'{sum(map(len, plain))} words whose healthy value is no address')
         for shift in (0, first // 2) if plain else ():
             cured, split = try_all(in_groups(plain, first, shift))
             say(f'{first} pages together{", other neighbours" if shift else ""}: {dict(seen)}')
@@ -88,7 +89,7 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
             if not split['died'] and not alone:
                 alone = True
                 cured, _ = try_all(in_groups(plain, 1))
-                say(f'words without an address, one page at a time: {dict(seen)} so far')
+                say(f'those words, one page at a time: {dict(seen)} so far')
                 continue
             kind = 'died' if split['died'] else 'void'
             halves, split[kind] = halves_of((kind,)), []

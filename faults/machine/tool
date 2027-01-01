@@ -9,7 +9,7 @@ check)
     exec 3<>/dev/tcp/127.0.0.1/6379 && {
         printf 'SET check %s\r\nGET check\r\n' $$ >&3
         IFS= read -r -t 2 stored <&3
-        IFS= read -r -t 2 size <&3
+        [ "$stored" ] && IFS= read -r -t 2 size <&3      # no answer at all: a second one need not be waited for
         [ "${size:0:1}" = '$' ] && IFS= read -r -t 2 value <&3
     } 2>/dev/null
     good=0

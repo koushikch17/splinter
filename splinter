@@ -26,7 +26,7 @@ def say(*words):
     print(f'{time.monotonic() - started:4.0f} s ', *words, flush=True)
 
 
-def find(healthy, sick, health, case, out, parallel, limit):
+def find(healthy, sick, health, case, out, parallel, limit, most=4000):
     """Writes the certificate. True when the words were found and the proof holds."""
     from find import Runner, RunnerEnded, find as look
     points = ['--healthy', healthy, '--sick', sick]
@@ -39,7 +39,7 @@ def find(healthy, sick, health, case, out, parallel, limit):
         runner = None
         try:
             runner = Runner([sys.executable, RUNNER, 'run', *points, '--health', health, '--parallel', str(parallel), '--limit', str(limit)])
-            certificate = look(pair, runner, say)
+            certificate = look(pair, runner, say, most)
         except RunnerEnded as ended:
             say(ended)
             return False
@@ -112,11 +112,12 @@ def main():
     for command in (one, two):
         command.add_argument('--health', required=True, help='a Python file with check(copy, limit)')
         command.add_argument('--limit', type=float, default=10, help='seconds a health check may take')
+    one.add_argument('--most', type=int, default=4000, help='machines to try before it gives up')
     for command in (one, commands.add_parser('demo')):
         command.add_argument('--parallel', type=int, default=4, help='machines at a time')
     options = parser.parse_args()
     if options.command == 'find':
-        good = find(options.healthy, options.sick, options.health, options.case, options.out, options.parallel, options.limit)
+        good = find(options.healthy, options.sick, options.health, options.case, options.out, options.parallel, options.limit, options.most)
     elif options.command == 'heal':
         good = heal(options.machine, options.certificate, options.health, options.undo, options.limit)
     else:

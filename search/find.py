@@ -76,8 +76,8 @@ class Runner:
             self.process.wait(120)
 
 
-def find(pair, runner, say=print):
-    """The certificate for this pair."""
+def find(pair, runner, say=print, most=4000):
+    """The certificate for this pair. The search gives up after `most` machines."""
     pages = {page['at']: page['words'] for page in pair['pages']}
     words = [at for page in pages.values() for at in page]
     tried, lock = {'trials': 0, 'void': 0}, threading.Lock()
@@ -94,7 +94,7 @@ def find(pair, runner, say=print):
     if runner.ready.get('values'):
         for n in range(0, len(words), 5000):
             known.update((one['at'], (int(one['sick'], 16), int(one['healthy'], 16))) for one in runner.ask({'values': words[n:n + 5000]})['values'])
-    found = search(pages, trial, runner.ready['parallel'], say=say, values=known.get if known else None)
+    found = search(pages, trial, runner.ready['parallel'], say=say, values=known.get if known else None, most=most)
     certificate = {'version': 1, 'case': pair['case'], 'verdict': 'not-found', 'words': [], **tried,
                    'proof': {'cure': [0, 0], 'reverse': [0, 0], 'random': [0, 0]}, 'notes': []}
     if not found:

@@ -29,7 +29,7 @@ def one(fault, parallel):
         with tempfile.TemporaryDirectory() as folder:
             paper = f'{folder}/certificate.json'
             subprocess.run([sys.executable, SPLINTER, 'find', *points, '--health', CHECK, '--case', fault, '--out', paper,
-                            '--parallel', str(parallel), '--limit', '8'])
+                            '--parallel', str(parallel), '--limit', '8', '--most', '2000'])
             if os.path.exists(paper):
                 with open(paper) as file:
                     result.update(json.load(file))
