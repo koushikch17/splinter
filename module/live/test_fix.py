@@ -26,16 +26,16 @@ import swap
 from common import check, counted, failures, kernel_says, make, monitors, trouble
 from splinter_mix import Copy, Failed, capture, end, start_id, vx, waited
 from test_refuse import build
-from test_swap import MIB, Control, files
-from test_trial import FAULTS as ALL_FAULTS, counts
+from test_swap import MIB, Control, files, total
+from test_trial import DISK, FAULTS as ALL_FAULTS, HOLE, counts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXED = 'virtax_brain_a'
 OLD = 'virtax_brain_0_1_27'
 OLD_FROM = 'https://github.com/boxd-sh/virtax/releases/download/v0.1.27/virtax-host-dkms_0.1.27_all.deb'
 OLD_IS = 'cb0b706a4294634ef830167a126220720a3298b44fffca3b0a7ceafcfe96b2f1'
-# A machine that runs has no zeros of its own kind in its layer, so the fault with these cannot show here. test_trial.py makes some.
-FAULTS = [fault for fault in ALL_FAULTS if 'zeros that a machine has' not in fault[0]]
+# Two faults are only in test_trial.py. A machine that runs has no zeros of its own kind in its layer. And it never asks for memory it has not.
+FAULTS = [fault for fault in ALL_FAULTS if 'zeros that a machine has' not in fault[0] and fault[0] != HOLE]
 TOO_SMALL = 12        # what 0.1.28 answers to such an order
 AWAY = '/var/tmp/live-fix-away'
 
@@ -95,19 +95,25 @@ def goes_on(machine, seconds=60):
     return bool(before and after) and after[0] > before[0] and after[1] == 0, f'{before} -> {after}'
 
 
-def bad_updates(machine, point, brains):
+def bad_updates(machine, point, brains, control):
     copies = Copies(point)
     swap.write('trial_ms', 120000)
     try:
         for (what, *_, says), file in zip(FAULTS, brains):
             brain = os.path.basename(file)[:-3]
             swap.load(file)
+            if what == DISK:
+                held = control.held()
+                control.put_away(AWAY, total(held) // 2)
+                check('memory of machines is on the disk', waited(lambda: control.held()['put_away'] > 0, 60), f'{control.held()["put_away"] // MIB} MiB')
             before, began = counts(), time.monotonic()
             swap.to(brain)
             swap.settled(wait=130)
             took = time.monotonic() - began
             check(f'a brain that {what} was found out', (swap.read('brain'), swap.read('last')) == (swap.BUILT_IN, 'wrong') and says in swap.read('wrong'),
                   f'after {took:.2f} s and {counts()["checked"] - before["checked"]} pages: {swap.read("wrong")}')
+            if what == DISK:
+                control.put_away(AWAY)
             good, more = goes_on(machine)
             check('and the machine goes on with its memory right', good, more)
             said = swap.unload(brain)
@@ -167,6 +173,8 @@ def one_first(machine, monitor, point, bad, bad_name):
     try:
         swap.load(bad)
         swap.to(bad_name)
+        # It may have written all its memory already, and then this fault has nothing to forget. So it writes over a file that the point holds.
+        subprocess.run(['vx', 'machine', 'exec', machine, '--', 'dd', 'if=/m/a', 'of=/m/cold', 'bs=1M', 'conv=notrunc'], check=True, capture_output=True, timeout=100)
         swap.settled(wait=130)
         good, more = goes_on(machine)
         check('bad code that gets one machine first is found out there, and the machine goes on',
@@ -195,7 +203,7 @@ def main():
     options = argparse.ArgumentParser()
     options.add_argument('folder')
     folder = os.path.abspath(options.parse_args().folder)
-    control, machine, point, loaded = Control(), None, None, []
+    control, machine, points, loaded = Control(), None, [], []
     lines = len(kernel_says())
     with tempfile.TemporaryDirectory() as to:
         try:
@@ -209,9 +217,9 @@ def main():
             machine = make('live-fix')
             subprocess.run(['vx', 'machine', 'exec', machine, '--', 'sh', '-c', 'cp /m/a /m/cold; cp /m/want /m/cold.want'], check=True)
             began, before = start_id(machine, 20), set(monitors())
-            point = capture(machine, 'live-fix-start')
+            points.append(point := capture(machine, 'live-fix-start'))
             print('== bad updates', flush=True)
-            bad_updates(machine, point, brains)
+            bad_updates(machine, point, brains, control)
             print('== a real fix', flush=True)
             for name, file in ((OLD, old), (FIXED, f'{folder}/a/{FIXED}.ko')):
                 swap.load(file)
@@ -219,6 +227,7 @@ def main():
             real_fix(machine, control)
             print('== one machine first', flush=True)
             swap.to(swap.BUILT_IN)
+            points.append(capture(machine, 'live-fix-later'))
             number = next(number for number, fault in enumerate(FAULTS) if fault[0] == 'forgets to copy')
             one_first(machine, monitor_of(before), point, brains[number], os.path.basename(brains[number])[:-3])
             check('its files are right', files(machine) == 'same')
@@ -237,7 +246,7 @@ def main():
                 check(f'{name} is out', not said, said)
             if machine:
                 end(machine)
-            if point:
+            for point in points:
                 vx('point', 'remove', point)
 
             def let_go():
