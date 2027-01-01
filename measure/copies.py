@@ -83,6 +83,11 @@ def frames(process, places):
 
 def ours(maps):
     """Our ten monitors, the busiest first: those that share frames. virtax also keeps one ready, which shares none."""
+    places = {process: {at: frame for at, (frame, _) in found.items()} for process, found in maps.items()}
+    for process in sorted(places):      # one machine's memory can be mapped by two processes
+        if any(other != process and len(places[other].items() ^ places[process].items()) < 200 for other in places):
+            del places[process]
+    maps = {process: maps[process] for process in places}
     often = Counter((at, frame) for found in maps.values() for at, (frame, _) in found.items())
     zeros = {frame for frame, times in Counter(frame for found in maps.values() for frame, _ in found.values()).items() if times > 1000}
     own = {}

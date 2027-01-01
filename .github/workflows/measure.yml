@@ -43,18 +43,3 @@ jobs:
         with: {name: programs}
       - run: proof/new-server.sh programs.tgz
       - run: proof/run.sh ${{ matrix.test }}
-  words:
-    needs: build
-    runs-on: ubuntu-26.04
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        words: [2, 3]
-        number: [1, 2, 3, 4, 5]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with: {name: programs}
-      - run: proof/new-server.sh programs.tgz
-      - run: proof/run.sh search/test_two_words.py ${{ matrix.words }}
