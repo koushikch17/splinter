@@ -96,13 +96,13 @@ def order(name, first, most):
 
 def watch(state, options):
     """Waits until the new code has done enough. Back when it went wrong, or did too little."""
-    start, began = int(swap.read('pages_checked')), time.monotonic()
+    start, unsure, began = int(swap.read('pages_checked')), int(swap.read('pages_unsure')), time.monotonic()
     while True:
         now, pages, took = swap.read('state'), int(swap.read('pages_checked')) - start, time.monotonic() - began
         if now != state:
             raise Back('the module went back')
         if took >= options.seconds and pages >= options.pages:
-            return say(f'{pages} pages in {took:.0f} s, and each was right')
+            return say(f'{pages} pages in {took:.0f} s, none was wrong. The gate could not tell for {int(swap.read("pages_unsure")) - unsure}')
         if took >= options.most:
             raise Back(f'only {pages} pages in {took:.0f} s, which says too little')
         time.sleep(0.1)
