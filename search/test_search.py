@@ -44,6 +44,10 @@ def main():
         right = sum(found(seed, **asked) for seed in range(CASES))
         check(f'{what}: found {CASES} of {CASES}', right == CASES, right)
     check('no cure: none is found', search({0: [0, 8], 4096: [4096]}, lambda _: 'sick', 2, say=lambda *_: None, values=lambda _: (1, 2)) is None)
+    tried = []
+    many = {page * 4096: [page * 4096 + 8 * n for n in range(512)] for page in range(50)}
+    search(many, lambda group: tried.append(group) or 'void', 4, say=lambda *_: None, most=100)
+    check('it gives up after the most machines it may try', len(tried) == 100, len(tried))
     print(f'{len(failures)} failed: {failures}' if failures else 'all good')
     return bool(failures)
 

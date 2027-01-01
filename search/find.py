@@ -98,6 +98,7 @@ def find(pair, runner, say=print):
     certificate = {'version': 1, 'case': pair['case'], 'verdict': 'not-found', 'words': [], **tried,
                    'proof': {'cure': [0, 0], 'reverse': [0, 0], 'random': [0, 0]}, 'notes': []}
     if not found:
+        certificate['notes'].append(f'no cure among the {certificate["trials"]} machines tried. One that needs words far apart would be missed')
         return certificate
 
     def count(asked, base, outcome):

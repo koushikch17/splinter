@@ -32,18 +32,19 @@ def address(value):
     return 1 << 44 <= value < 1 << 47 or value >> 32 == 0xc0 or 0xffff800000000000 <= value < 0xfffffffffffff000
 
 
-def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, rounds=5):
+def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, rounds=5, most=4000):
     """The words that cure, or None. `pages` is {address: words}. `attempt(words)` gives healthy, sick, void, or
     died: void, but the machine still answers and only a program is gone. Those are split first, because
     what is wrong in a program is in the memory that the program uses. `values(word)` gives its sick and its
-    healthy value; `first` is how many pages the first round takes together, and `rounds` how often it splits."""
+    healthy value; `first` is how many pages the first round takes together, and `rounds` how often it splits.
+    After `most` machines it gives up."""
     seen = Counter()
 
     def try_all(groups):
         """Tries the groups, and stops at the first that cures. Gives it, and those to split."""
         cured, split, waiting, left = None, {'died': [], 'void': []}, {}, iter(groups)
         while True:
-            while not cured and len(waiting) < at_once and (group := next(left, None)):
+            while not cured and seen.total() + len(waiting) < most and len(waiting) < at_once and (group := next(left, None)):
                 waiting[pool.submit(attempt, group)] = group
             if not waiting:
                 return cured, split
@@ -76,7 +77,7 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
         if not cured:
             cured, split = try_all([sum(order[n:n + together], []) for n in range(0, len(order), together)])
             say(f'{len(order)} pages, {together} together: {dict(seen)}{" so far" if values else ""}')
-        while not cured and (split['died'] or split['void']):
+        while not cured and (split['died'] or split['void']) and seen.total() < most:
             kind = 'died' if split['died'] else 'void'
             halves = [half for group in split.pop(kind) for half in (group[:len(group) // 2], group[len(group) // 2:])]
             split[kind] = []
@@ -93,5 +94,5 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
             if not smaller:
                 break
             cured = smaller
-    say(f'{sum(seen.values())} machines tried in all: {dict(seen)}')
+    say(f'{seen.total()} machines tried in all: {dict(seen)}{", and it gives up" if not cured and seen.total() >= most else ""}')
     return cured
