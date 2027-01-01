@@ -13,6 +13,11 @@ bin=$HOME/.local/bin
 printf '6.17\n%s\n' "$(uname -r)" | sort -VC || { echo "install: the kernel is $(uname -r), and virtax needs 6.17 or later" >&2; exit 1; }
 [ -x "$source/virtax-vmm" ] || { echo "install: run setup/build.sh first" >&2; exit 1; }
 
+# The kernel module is built here, and virtax-install comes in over SSH.
+sudo apt-get update -qq
+sudo apt-get install -yqq dkms jq openssh-server "linux-headers-$(uname -r)" >/dev/null
+sudo systemctl start ssh
+
 route=$(ip route get 1.1.1.1)
 card=$(sed -n 's/.* dev \([^ ]*\).*/\1/p' <<<"$route")
 address=$(sed -n 's/.* src \([^ ]*\).*/\1/p' <<<"$route")
@@ -31,7 +36,6 @@ if ! systemctl is-active --quiet virtax-worker; then
     sed -i "s/192\.0\.2\.10/$address/g; s/ssh = \"ubuntu@/ssh = \"$USER@/; s/^version = .*/version = \"$release\"/; s/^outside = .*/outside = \"$card\"/" cluster.toml
     ./virtax-install up cluster.toml
 fi
-command -v jq >/dev/null || sudo apt-get install -yq jq
 
 # What the tools need to reach the cluster.
 mkdir -p "$bin"

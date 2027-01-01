@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Envoy issue 50320 on a real virtax: found from two points, checked both ways, healed while it runs.
 
-usage: sudo -E env PATH=$PATH python3 envoy/test_envoy.py [--at-once 6]     (after: . ~/splinter.env)
+usage: sudo -E env PATH=$PATH python3 envoy/test_envoy.py [--at-once 6] [--more 100 --out result.json]     (after: . ~/splinter.env)
 
-The search is given the two points and the health check. It does not know what the bug is."""
+The search is given the two points and the health check. It does not know what the bug is.
+--more N also tries N other words, and breaks and heals the running machine N times."""
 import argparse
 import itertools
+import json
 import os
 import random
 import sys
@@ -20,7 +22,7 @@ from search import pieces, search
 from splinter_mix import WORD, Copy, Failed, differing, end, memory_of, vx, waited
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'heal'))
-from safe_heal import Refused, options_of, safe_heal
+from safe_heal import Refused, heal, options_of, safe_heal
 
 TIMES = 8
 failures = []
@@ -44,23 +46,29 @@ def number(memory, at):
 def main():
     options = argparse.ArgumentParser()
     options.add_argument('--at-once', type=int, default=6)
-    at_once = options.parse_args().at_once
+    options.add_argument('--more', type=int, default=0)
+    options.add_argument('--out')
+    options = options.parse_args()
+    at_once = options.at_once
     machine, points = make(), []
     try:
         tool(machine, 'set', 'before', 'kept')
         programs = tool(machine, 'ids')
         points += pair(machine)
         say('captured healthy, then sick:', *points)
-        run(machine, *points, programs, at_once)
+        result = run(machine, *points, programs, at_once, options.more) or {}
     finally:
         end(machine)
         for point in points:
             vx('point', 'remove', point)
     say(f'{len(failures)} failed: {failures}' if failures else 'all good')
+    if options.out:
+        with open(options.out, 'w') as file:
+            json.dump({**result, 'seconds': round(time.monotonic() - started), 'failed': failures}, file)
     return bool(failures)
 
 
-def run(machine, healthy, sick, programs, at_once):
+def run(machine, healthy, sick, programs, at_once, more):
     h, s = memory_of(healthy, 'envoy-memory'), memory_of(sick, 'envoy-memory')
     pages = differing(h, s)
     words = [at for page in pages.values() for at in page]
@@ -128,6 +136,30 @@ def run(machine, healthy, sick, programs, at_once):
     kept = sum(tool(machine, 'get', f'later{n}') == f'new{n}' for n in range(20))
     check('what was stored after the healthy point is there', kept == 20 and tool(machine, 'get', 'before') == 'kept', f'{kept} of 20')
     check('no program was restarted', tool(machine, 'ids') == programs, programs)
+    result = {'pages': len(pages), 'words': len(words), 'found': [{'at': at, 'sick': number(s, at), 'healthy': number(h, at)} for at in found]}
+    if more:
+        chosen = random.Random(1).sample([word for word in words if word not in found], more)
+        seen = all_of([(sick, h, [word]) for word in chosen])
+        check(f'{more} other words, each alone in a sick machine: none cures', seen['healthy'] == 0, dict(seen))
+        result.update(other_words=dict(seen), heals=heal_often(machine, h, s, found, programs, more))
+    return result
+
+
+def heal_often(machine, h, s, found, programs, times):
+    """Writes the sick value into the running machine and heals it, again and again. One client stays connected."""
+    worse = [(at, number(h, at), number(s, at)) for at in found]
+    better = [(at, number(s, at), number(h, at)) for at in found]
+    good, kept, held = 0, 0, []
+    for _ in range(times):
+        broke = heal(machine, worse) is not None and health(machine)[0] == 'sick'
+        took = heal(machine, better)
+        good += broke and took is not None and health(machine)[0] == 'healthy'
+        kept += tool(machine, 'held', 'PING') == '+PONG'
+        held.append((took or 0) / 1000)
+    held.sort()
+    check(f'broken and healed while it runs, {times} times', good == times, f'{good}, held for {held[len(held) // 2]:.1f} ms at the median, {held[-1]:.1f} at most')
+    check('the client was connected all the time, and no program was restarted', kept == times and tool(machine, 'ids') == programs, f'{kept} answers')
+    return {'times': times, 'good': good, 'client_answers': kept, 'held_ms': held}
 
 
 if __name__ == '__main__':
