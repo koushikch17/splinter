@@ -5,11 +5,12 @@ is split until one word is left. A group that kills a program or the machine may
 other words, so it is split as well.
 
 Most machines die of old addresses: a list whose next entry is somewhere else by now. So when the values
-are known, the first rounds try only the words whose healthy value is no address, more pages at a time. What they do not
-find is looked for among all words, as if they had not been.
+are known, the first rounds leave addresses out and take more pages at a time. What they do not find is
+looked for among all words, as if they had not been.
 
 A group that stays sick may still hold the cure: another of its words can break the program in a way that
-looks just as sick. So such a word is tried several times, each time with other neighbours."""
+looks just as sick. So words are tried several times, each time with other neighbours. Splitting the groups
+that killed something takes the most machines, and comes last."""
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
@@ -33,11 +34,11 @@ def address(value):
     return value & 0xffffffff != 0 and (1 << 44 <= value < 1 << 47 or value >> 32 == 0xc0 or 0xffff800000000000 <= value < 0xfffffffffffff000)
 
 
-def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, rounds=5, most=4000):
+def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, most=4000):
     """The words that cure, or None. `pages` is {address: words}. `attempt(words)` gives healthy, sick, void, or
     died: void, but the machine still answers and only a program is gone. Those are split first, because
     what is wrong in a program is in the memory that the program uses. `values(word)` gives its sick and its
-    healthy value; `first` is how many pages the first round takes together, and `rounds` how often it splits.
+    healthy value; `first` is how many pages the first rounds take together.
     After `most` machines it gives up."""
     seen = Counter()
 
@@ -59,40 +60,34 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
 
     with ThreadPoolExecutor(at_once) as pool:
         order = list(pages.values())
-        def halves_of(kinds):
-            return [half for kind in kinds for group in split[kind] for half in (group[:len(group) // 2], group[len(group) // 2:])]
-
         def in_groups(pages, size, shift=0):
             starts = [0, *range(shift or size, len(pages), size)]
             return [sum(pages[at:end], []) for at, end in zip(starts, [*starts[1:], len(pages)])]
 
-        cured, plain = None, []
+        def without(addresses):
+            return [words for words in ([at for at in page if not addresses(*values(at))] for page in order) if words]
+
+        cheap, single = [], []
         if values:
-            plain = [words for words in ([at for at in page if not address(values(at)[1])] for page in order) if words]
-            say(f'{sum(map(len, plain))} words whose healthy value is no address')
-        for shift in (0, first // 2) if plain else ():
-            cured, split = try_all(in_groups(plain, first, shift))
-            say(f'{first} pages together{", other neighbours" if shift else ""}: {dict(seen)}')
-            for _ in range(rounds):
-                halves = halves_of(('died', 'void'))
-                if cured or not halves:
-                    break
-                cured, split = try_all(halves)
-                say(f'{len(halves)} parts of those that killed something: {dict(seen)} so far')
+            neither, new = without(lambda sick, healthy: address(sick) or address(healthy)), without(lambda sick, healthy: address(healthy))
+            cheap = [('no address in them', in_groups(neither, first)), ('no address put in', in_groups(new, first, first // 2)),
+                     ('no address in them, other neighbours', in_groups(neither, first, first // 2))]
+            single = [('no address put in, one page at a time', in_groups(new, 1))]
+        split = {'died': [], 'void': []}
+        for name, groups in [*cheap, ('all words', in_groups(order, together))]:
+            cured, split = try_all(groups)
+            say(f'{len(groups)} groups, {name}: {dict(seen)}')
             if cured:
                 break
-        if not cured:
-            cured, split = try_all(in_groups(order, together))
-            say(f'all words, {together} pages together: {dict(seen)} so far')
-        alone = not plain
-        while not cured and (split['died'] or split['void'] or not alone) and seen.total() < most:
-            if not split['died'] and not alone:
-                alone = True
-                cured, _ = try_all(in_groups(plain, 1))
-                say(f'those words, one page at a time: {dict(seen)} so far')
+        while not cured and (split['died'] or split['void'] or single) and seen.total() < most:
+            if not split['died'] and single:
+                name, groups = single.pop()
+                cured, _ = try_all(groups)
+                say(f'{len(groups)} groups, {name}: {dict(seen)}')
                 continue
             kind = 'died' if split['died'] else 'void'
-            halves, split[kind] = halves_of((kind,)), []
+            halves = [half for group in split.pop(kind) for half in (group[:len(group) // 2], group[len(group) // 2:])]
+            split[kind] = []
             cured, more = try_all(halves)
             for outcome, groups in more.items():
                 split[outcome] += groups
