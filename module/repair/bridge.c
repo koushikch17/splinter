@@ -20,6 +20,11 @@ bool virtax_repair_steady(void *layer)
 	return it->is != 2 && it->origin != 0 && it->whole && !it->filling && !it->merging;
 }
 
+bool virtax_repair_merging(void *layer)
+{
+	return ((struct LAYER *)layer)->merging != 0;
+}
+
 uint32_t virtax_repair_regions(void *layer, void **into)
 {
 	return SHARING(layer, (struct REGIONS *)into);

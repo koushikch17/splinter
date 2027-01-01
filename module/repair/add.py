@@ -46,6 +46,14 @@ write(f'{to}/zig.c', read(f'{to}/zig.c') + '\n' + ''.join(lines) + prototypes + 
 leaves = only('Away.unlisted', r'static void Away_unlisted__\d+\(struct Layer_\d+ \*const a0\) \{\n')
 replaced(f'{to}/host.c', leaves, f'void virtax_repair_gone(void *layer);\n{leaves} virtax_repair_gone(a0);\n')
 
+
+# One that comes into the list is told too, before a machine uses it; and a merge says when it has gathered its pages.
+comes = only('Layer.enlist', r'static void Layer_enlist__\d+\(struct Layer_\d+ \*const a0\) \{\n')
+replaced(f'{to}/host.c', comes, f'void virtax_repair_listed(void *layer);\n{comes} virtax_repair_listed(a0);\n')
+gathers = only('gatherApart', r'\n return merge_gatherApart__\d+\(a0, a1\);\n')
+result = only('what gatherApart gives', r'static (struct errunion_bool_\d+) merge_gatherApart__\d+\([^)]*\) \{')
+replaced(f'{to}/host.c', gathers, f'\n {{ {result} gathered ={gathers.strip()[6:]} void virtax_repair_gathered(void); virtax_repair_gathered(); return gathered; }}\n')
+
 for name in ('repair.c', 'repair.h'):
     shutil.copy(f'{here}/{name}', f'{to}/c/{name}')
 replaced(f'{to}/Kbuild', 'c/away.o', 'c/away.o c/repair.o')
@@ -55,15 +63,103 @@ replaced(f'{to}/c/main.c', 'goto storage;\n\treturn 0;\n', 'goto storage;\n\tvir
 replaced(f'{to}/c/main.c', 'static int __init virtax_host_init(void)\n', 'void virtax_repair_start(void);\n\nstatic int __init virtax_host_init(void)\n')
 
 # A lost page is never read again. Whoever asks for it gets an error, as virtax does with a page put away that cannot be read.
-page, store, runs = f'{to}/c/page.c', f'{to}/c/store.c', f'{to}/c/file.c'
+# Who reads with no lock looks at the mark after the copy too, as the page may have failed meanwhile, and tries again for a while.
+page, store, runs, away, control = (f'{to}/c/{name}.c' for name in ('page', 'store', 'file', 'away', 'control'))
 replaced(page, '\treturn vmf_insert_page_mkwrite(', '\tif (PageHWPoison(page))\n\t\treturn VM_FAULT_HWPOISON;\n\treturn vmf_insert_page_mkwrite(')
 replaced(page, '\treturn vm_insert_page(', '\tif (PageHWPoison(page))\n\t\treturn false;\n\treturn vm_insert_page(')
-replaced(page, '\tcopy_highpage(to, from);\n', '\tif (PageHWPoison(from))\n\t\tSetPageHWPoison(to);	/* a copy of what is lost is lost too */\n\telse\n\t\tcopy_highpage(to, from);\n')
-replaced(page, 'int virtax_page_to_user(u64 to, struct page *page)\n{\n\tvoid *address = kmap_local_page(page);\n\tunsigned long left = copy_to_user((void __user *)(uintptr_t)to, address, PAGE_SIZE);\n',
-         'int virtax_page_to_user(u64 to, struct page *page)\n{\n\tunsigned long left;\n\tvoid *address;\n\n\tif (PageHWPoison(page))\n\t\treturn -EIO;\n\taddress = kmap_local_page(page);\n'
-         '\tleft = copy_to_user((void __user *)(uintptr_t)to, address, PAGE_SIZE);\n')
-replaced(page, 'bool virtax_page_is_zero(struct page *page)\n{\n\tvoid *address = kmap_local_page(page);\n\tbool zero = *(',
-         'bool virtax_page_is_zero(struct page *page)\n{\n\tvoid *address;\n\tbool zero;\n\n\tif (PageHWPoison(page))\n\t\treturn false;\n\taddress = kmap_local_page(page);\n\tzero = *(')
-replaced(store, '\t\t\tcopy_highpage(bounce, page);\n', '\t\t\tif (PageHWPoison(page)) {\n\t\t\t\tput_page(page);\n\t\t\t\t*failed = -EIO;\n\t\t\t\treturn NULL;\n\t\t\t}\n\t\t\tcopy_highpage(bounce, page);\n')
-replaced(runs, '\tif (count == 0 || count > VIRTAX_RUN_PAGES)\n\t\treturn -EINVAL;\n\tvectors = ',
-         '\tif (count == 0 || count > VIRTAX_RUN_PAGES)\n\t\treturn -EINVAL;\n\tfor (moved = 0; write && moved < count; moved++)\n\t\tif (PageHWPoison(pages[moved]))\n\t\t\treturn -EIO;\n\tvectors = ')
+replaced(page, '\tcopy_highpage(to, from);\n', """\tif (PageHWPoison(from))
+\t\tSetPageHWPoison(to);	/* a copy of what is lost is lost too */
+\telse
+\t\tcopy_highpage(to, from);
+""")
+replaced(page, """	void *address = kmap_local_page(page);
+	unsigned long left = copy_to_user((void __user *)(uintptr_t)to, address, PAGE_SIZE);
+
+	kunmap_local(address);
+""", """	unsigned long left;
+	void *address;
+
+	if (PageHWPoison(page))
+		return -EIO;
+	address = kmap_local_page(page);
+	left = copy_to_user((void __user *)(uintptr_t)to, address, PAGE_SIZE);
+	kunmap_local(address);
+	if (PageHWPoison(page))
+		return -EIO;
+""")
+replaced(page, """	void *address = kmap_local_page(page);
+	bool zero = *(""", """	void *address;
+	bool zero;
+
+	if (PageHWPoison(page))
+		return false;
+	address = kmap_local_page(page);
+	zero = *(""")
+replaced(store, """	*failed = 0;
+	for (;;) {
+		u64 put_away;""", """	int again = 0;
+
+	*failed = 0;
+	for (;;) {
+		u64 put_away;""")
+replaced(store, """			copy_highpage(bounce, page);
+			put_page(page);
+			return bounce;
+""", """			bool lost = PageHWPoison(page);
+
+			if (!lost) {
+				copy_highpage(bounce, page);
+				lost = PageHWPoison(page);
+			}
+			put_page(page);
+			if (!lost)
+				return bounce;
+			if (again++ == 50) {
+				*failed = -EIO;
+				return NULL;
+			}
+			msleep(2);
+			continue;
+""")
+replaced(store, '#include <linux/atomic.h>\n', '#include <linux/atomic.h>\n#include <linux/delay.h>\n')
+replaced(away, """	copy_highpage(into, page);
+	put_page(page);
+	return true;
+""", """	copy_highpage(into, page);
+	if (PageHWPoison(page)) {	/* the file has it */
+		put_page(page);
+		return false;
+	}
+	put_page(page);
+	return true;
+""")
+replaced(runs, """	if (count == 0 || count > VIRTAX_RUN_PAGES)
+		return -EINVAL;
+	vectors = """, """	if (count == 0 || count > VIRTAX_RUN_PAGES)
+		return -EINVAL;
+	for (moved = 0; write && moved < count; moved++)
+		if (PageHWPoison(pages[moved]))
+			return -EIO;
+	vectors = """)
+replaced(control, """	long result;
+
+	if (_IOC_TYPE(""", """	int again = 0;
+	long result;
+
+	if (_IOC_TYPE(""")
+replaced(control, """	if (copy_from_user(buffer, (void __user *)argument, size)) {
+		result = -EFAULT;
+		goto out;
+	}
+	result = virtax_control_ioctl(command, buffer);
+""", """read:
+	if (copy_from_user(buffer, (void __user *)argument, size)) {
+		result = -EFAULT;
+		goto out;
+	}
+	result = virtax_control_ioctl(command, buffer);
+	if (result == -EIO && _IOC_NR(command) == 14 && again++ < 10) {	/* read: a page that failed is rebuilt by then */
+		msleep(5);
+		goto read;
+	}
+""")

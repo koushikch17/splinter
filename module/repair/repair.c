@@ -13,15 +13,21 @@
  *
  * The races. A fault looks a page up and maps it under its region's bucket lock, and a copy-up copies under it too: a
  * repair holds that lock in every region over the layer, from before it unmaps the page until the new one is in the store.
- * Eviction, freeze and the two ends of a merge hold the big lock. Lock order is that of evict() in Away.zig.
+ * Eviction, freeze and the two ends of a merge hold the big lock. Lock order is that of evict() in Away.zig. A page is marked
+ * as failed only with those locks held, so that no fault is refused a page that is about to be replaced.
+ *
+ * A merge gathers the very pages of its layers into a new one, with no lock held. So a page can lie in several layers, and
+ * the new page is put into each. And the merge may have taken the lost page into the layer that nobody sees yet: a page
+ * replaced while a merge runs is remembered in `table.replaced`, and put right when the merged layer is listed.
  *
  * A checksum of every page is taken with the spares. A rebuilt page that does not match its own is never used: then, and when
  * a group has lost two pages, the page stays lost. It is marked as failed, and virtax maps, copies and hands out no page with
  * that mark (add.py puts the checks in), so a machine that asks for it ends and never reads something wrong. A spare that
  * fails is made anew.
  *
- * Linux is heard through a hook on memory_failure(). Not done yet: a page that a merge left in two layers is refused. Not covered: a reader of the store that holds no lock (an upload of the point), and
- * whoever holds a page by get_user_pages. `elsewhere` counts pages that somebody still held after the unmapping.
+ * Linux is heard through a hook on memory_failure(). Refused: a page under more than 256 machines. Who reads a page with no
+ * lock (an upload of a point) and meets a failed one looks again for a while. `elsewhere` counts pages that somebody still
+ * held after the unmapping.
  */
 #include <linux/crc32.h>
 #include <linux/delay.h>
@@ -32,12 +38,14 @@
 #include <linux/mm.h>
 #include <linux/rcupdate.h>
 #include <linux/slab.h>
+#include <linux/sort.h>
 #include <linux/workqueue.h>
 
 #include "virtax.h"
 #include "repair.h"
 
 #define MOST_REGIONS 256	/* as in Away.zig */
+#define MOST_HOLDERS 8		/* layers that have the same page: those of a merge, for the moment until virtax forgets them */
 #define PATTERN 0xdb
 
 static ulong limit_mib;
@@ -48,6 +56,9 @@ static bool stopping;
 static uint linger_ms;
 module_param(linger_ms, uint, 0600);
 MODULE_PARM_DESC(linger_ms, "for the test: wait this long in the middle of making a layer's spares, so that the layer can leave meanwhile");
+static uint merge_linger_ms;
+module_param(merge_linger_ms, uint, 0600);
+MODULE_PARM_DESC(merge_linger_ms, "for the test: a merge waits this long once it has gathered its pages");
 static bool mend = true;
 module_param(mend, bool, 0600);
 MODULE_PARM_DESC(mend, "put a rebuilt page in place of a failed one; off only to see that the test notices");
@@ -72,6 +83,10 @@ TOLD(hooked, "1 when failures are heard of");
 TOLD(mended, "pages rebuilt and put back");
 TOLD(spares_mended, "spares that failed and were made anew");
 TOLD(refused, "failed pages of these layers that could not be rebuilt");
+TOLD(shared, "pages put back into more than one layer, as a merge had just left them in several");
+TOLD(merges, "merged layers that virtax listed");
+TOLD(handed_over, "lost pages that a merge had gathered, replaced when its layer was listed");
+TOLD(again, "pages that failed again while one merge ran");
 TOLD(elsewhere, "failed pages that somebody still held once they were unmapped");
 TOLD(last_layer, "the number of the last failed page's layer, counted from 1 as the spares were made");
 TOLD(last_index, "the last failed page's place in its layer");
@@ -105,11 +120,19 @@ struct protected {
 	bool dropped;			/* its layer left while its spares were made */
 };
 
+/* A page replaced while a merge ran. */
+struct replaced {
+	struct replaced *next;
+	struct page *lost, *fresh;	/* with a reference of its own to `fresh` */
+	u64 index;
+};
+
 static struct {
 	struct protected *first;
 	struct protected *making;	/* the one whose spares are being made, not in the list yet */
 	struct protected *gone;		/* their spares still to be freed, with the lock not held */
-	void *regions[MOST_REGIONS];
+	struct replaced *replaced;
+	void *regions[MOST_REGIONS * 2];
 } table;
 
 static u64 group_of(u64 index)
@@ -281,6 +304,58 @@ void virtax_repair_gone(void *layer)
 			return leave(at);
 }
 
+/* virtax calls this under its lock when a layer is listed, before a machine uses it. */
+void virtax_repair_listed(void *layer)
+{
+	struct replaced *it;
+	struct xarray *store;
+	u64 pages;
+
+	if (!virtax_repair_steady(layer))
+		return;
+	merges++;
+	store = virtax_repair_store(layer, &pages);
+	for (it = table.replaced; it; it = it->next) {
+		if (virtax_store_get(store, it->index) != it->lost)
+			continue;
+		get_page(it->fresh);
+		if (xa_cmpxchg(store, it->index, it->lost, it->fresh, GFP_KERNEL) == it->lost)
+			handed_over++;
+		else
+			put_page(it->fresh);
+	}
+}
+
+void virtax_repair_gathered(void)
+{
+	if (merge_linger_ms)
+		msleep(merge_linger_ms);
+}
+
+static bool merge_runs(void)
+{
+	void *layer = NULL;
+
+	while ((layer = virtax_repair_layers(layer)))
+		if (virtax_repair_merging(layer))
+			return true;
+	return false;
+}
+
+/* Under the lock: once no merge runs, none can still have a page that was replaced. */
+static void forget_replaced(void)
+{
+	struct replaced *it;
+
+	if (!table.replaced || merge_runs())
+		return;
+	while ((it = table.replaced)) {
+		table.replaced = it->next;
+		put_page(it->fresh);
+		kfree(it);
+	}
+}
+
 static struct protected *entry_of(void *layer)
 {
 	struct protected *it;
@@ -401,6 +476,7 @@ static bool protect_next(struct page *bounce)
 
 	virtax_lock();
 	began = ktime_get_ns();
+	forget_replaced();
 	while (table.first && spare_pages > limit())
 		leave(&table.first);
 	it = begin();
@@ -474,20 +550,52 @@ static struct protected *find(struct page *page, unsigned long *index)
 	return NULL;
 }
 
-/* Whether no other layer has the very same page: a merge can leave it in two. */
-static int only_there(struct protected *it, struct page *page, u64 index)
+/* Under the lock, before the page is taken from the machines: every layer that has the very same page. */
+static int holders_of(struct page *page, u64 index, void **holders)
 {
 	void *layer = NULL;
+	int count = 0;
 	u64 pages;
 
-	while ((layer = virtax_repair_layers(layer)))
-		if (layer != it->layer && virtax_store_get(virtax_repair_store(layer, &pages), index) == page)
-			return -EBUSY;
-	return virtax_repair_steady(it->layer) ? 0 : -EBUSY;
+	while ((layer = virtax_repair_layers(layer))) {
+		if (virtax_store_get(virtax_repair_store(layer, &pages), index) != page)
+			continue;
+		if (count == MOST_HOLDERS)
+			return -E2BIG;
+		holders[count++] = layer;
+	}
+	return count;
+}
+
+static int by_address(const void *a, const void *b)
+{
+	const void *one = *(void **)a, *other = *(void **)b;
+
+	return one < other ? -1 : one > other;
+}
+
+/* The regions over these layers, each once, in the order in which their locks are taken. */
+static int regions_over(void **holders, int layers_with_it)
+{
+	u32 count = 0, kept = 0, at;
+	int which;
+
+	for (which = 0; which < layers_with_it; which++) {
+		u32 more = virtax_repair_regions(holders[which], table.regions + count);
+
+		if (more > MOST_REGIONS || count + more > MOST_REGIONS)
+			return -E2BIG;
+		count += more;
+	}
+	sort(table.regions, count, sizeof(*table.regions), by_address, NULL);
+	for (at = 0; at < count; at++)
+		if (!kept || table.regions[kept - 1] != table.regions[at])
+			table.regions[kept++] = table.regions[at];
+	return kept;
 }
 
 /* With the page unmapped and every region's bucket held. */
-static int replace(struct protected *it, struct page *lost, u64 index, struct page *fresh, struct page *bounce)
+static int rebuild(struct protected *it, u64 index, struct page *fresh, struct page *bounce)
 {
 	struct page *spare = it->spares[group_of(index)];
 	int found;
@@ -501,21 +609,55 @@ static int replace(struct protected *it, struct page *lost, u64 index, struct pa
 	if (found < 0)
 		return found;
 	xor_page(fresh, spare);
-	if (sum_of(fresh) != it->sums[index])
-		return -EBADMSG;
-	/* The store's reference to the lost page is kept for ever, so that Linux never hands it out again. */
-	return xa_cmpxchg(it->store, index, lost, fresh, GFP_KERNEL) == lost ? 0 : -EAGAIN;
+	return sum_of(fresh) == it->sums[index] ? 0 : -EBADMSG;
+}
+
+/* Puts the new page into every layer that had the lost one. Each store's reference to that one is kept for ever, so that Linux
+ * never hands it out again. No entry changes meanwhile: putting away, freeze and merge need the big lock for it. */
+static int replace(void **holders, int count, struct page *lost, u64 index, struct page *fresh)
+{
+	int which, error = 0;
+	u64 pages;
+
+	for (which = 0; which < count; which++) {
+		get_page(fresh);
+		if (xa_cmpxchg(virtax_repair_store(holders[which], &pages), index, lost, fresh, GFP_KERNEL) != lost) {
+			put_page(fresh);
+			error = -EAGAIN;
+		}
+	}
+	return error;
+}
+
+/* A page can fail again in the same merge, which may have gathered any of those before: all of them lead to the newest. */
+static void remember(struct replaced *note, struct page *lost, u64 index, struct page *fresh)
+{
+	struct replaced *it;
+
+	for (it = table.replaced; it; it = it->next) {
+		if (it->fresh != lost)
+			continue;
+		get_page(fresh);
+		it->fresh = fresh;
+		put_page(lost);
+		again++;
+	}
+	get_page(fresh);
+	*note = (struct replaced){ .next = table.replaced, .lost = lost, .fresh = fresh, .index = index };
+	table.replaced = note;
 }
 
 /* Under the lock: takes the page from every machine, rebuilds it and puts the new one in its place. */
 static int repair(struct protected *it, struct page *lost, u64 index, struct page *fresh, struct page *bounce)
 {
-	u32 count = virtax_repair_regions(it->layer, table.regions), bucket = virtax_repair_bucket(index), at;
+	void *holders[MOST_HOLDERS];
+	int with_it = holders_of(lost, index, holders), count, at, error = 0;
+	u32 bucket = virtax_repair_bucket(index);
 	u64 began = ktime_get_ns(), locked;
-	int error = 0;
 
-	if (count > MOST_REGIONS)
-		return -E2BIG;
+	count = with_it < 0 ? with_it : regions_over(holders, with_it);
+	if (count < 0)
+		return count;
 	for (at = 0; at < count; at++)
 		virtax_bucket_lock(virtax_repair_buckets(table.regions[at]), bucket);
 	locked = ktime_get_ns();
@@ -523,14 +665,19 @@ static int repair(struct protected *it, struct page *lost, u64 index, struct pag
 	for (at = 0; at < count; at++)
 		virtax_repair_zap(table.regions[at], index);
 	zap_ns = ktime_get_ns() - locked;
-	if (page_count(lost) != 1)
+	if (page_count(lost) != with_it)
 		elsewhere++;
+	if (mend)
+		SetPageHWPoison(lost);	/* no group is rebuilt from it, and nobody is given it */
 	/* A real failure takes the content before anybody can act. Here it goes once no machine can read it: one that
 	 * read it earlier would have got the pattern, where a real chip raises an alarm. */
 	if (spoil)
 		memset_page(lost, 0, PATTERN, PAGE_SIZE);
 	if (mend)
-		error = replace(it, lost, index, fresh, bounce);
+		error = rebuild(it, index, fresh, bounce);
+	if (mend && !error)
+		error = replace(holders, with_it, lost, index, fresh);
+	shared += mend && !error && with_it > 1;
 	for (at = count; at-- > 0;)
 		virtax_bucket_unlock(virtax_repair_buckets(table.regions[at]), bucket);
 	return error;
@@ -569,6 +716,7 @@ here:
 static int mend_page(unsigned long pfn)
 {
 	struct page *lost = pfn_to_online_page(pfn), *fresh, *bounce;
+	struct replaced *note;
 	u64 began, found;
 	struct protected *it;
 	unsigned long index;
@@ -578,6 +726,7 @@ static int mend_page(unsigned long pfn)
 		return -ENOENT;
 	fresh = virtax_page_new();
 	bounce = alloc_page(GFP_KERNEL);
+	note = kmalloc(sizeof(*note), GFP_KERNEL);
 	virtax_lock();
 	began = ktime_get_ns();
 	it = find(lost, &index);
@@ -592,29 +741,42 @@ static int mend_page(unsigned long pfn)
 	last_layer = it->number;
 	last_index = index;
 	last_frame = last_spare = wait_ns = zap_ns = 0;
-	if (mend)
-		SetPageHWPoison(lost);	/* no group is rebuilt from it, and nobody is given it */
-	error = fresh && bounce ? only_there(it, lost, index) : -ENOMEM;
-	if (!error)
-		error = repair(it, lost, index, fresh, bounce);
+	error = fresh && bounce && note ? repair(it, lost, index, fresh, bounce) : -ENOMEM;
 	mend_ns = ktime_get_ns() - found;
 	if (error) {
+		if (mend)
+			SetPageHWPoison(lost);
 		refused++;
 		pr_err("virtax_host: page %#lx of a layer (frame %#lx) was lost and cannot be rebuilt (%d)\n", index, pfn, error);
 		error = -EIO;
 	} else if (mend) {
 		mended++;
 		last_frame = page_to_pfn(fresh);
-		fresh = NULL;
+		if (merge_runs()) {
+			remember(note, lost, index, fresh);
+			note = NULL;
+		}
 	}
 out:
 	virtax_unlock();
+	kfree(note);
 	if (fresh)
-		__free_page(fresh);
+		put_page(fresh);	/* the layers have references of their own */
 	if (bounce)
 		__free_page(bounce);
 	return error;
 }
+
+static int fail_set(const char *value, const struct kernel_param *param)
+{
+	unsigned long pfn;
+	int error = kstrtoul(value, 0, &pfn);
+
+	return error ? error : mend_page(pfn);
+}
+static const struct kernel_param_ops fail_ops = { .set = fail_set };
+module_param_cb(fail, &fail_ops, NULL, 0200);
+MODULE_PARM_DESC(fail, "for the test: this page frame fails. Linux is not told when the page is not ours, where a real failure goes on to it");
 
 /* How many calls of memory_failure() are in our code. */
 static atomic_t answering = ATOMIC_INIT(0);
@@ -674,5 +836,8 @@ void virtax_repair_exit(void)
 	}
 	cancel_delayed_work_sync(&looking);
 	protect_none();
+	virtax_lock();
+	forget_replaced();
+	virtax_unlock();
 	flush_work(&freeing);
 }
