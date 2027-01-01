@@ -1,0 +1,17 @@
+#!/bin/bash
+# The machine's main program: Redis, and a client that stays connected and gives the orders of a fault.
+mkdir -p /srv/data
+cd /srv/data
+redis-server --port 6379 --dir /srv/data --save "" --loglevel warning --enable-debug-command yes &
+until redis-cli ping >/dev/null 2>&1; do sleep 0.2; done
+mkfifo /srv/ask /srv/answer
+(
+    exec 3<>/dev/tcp/127.0.0.1/6379
+    while read -r words </srv/ask; do
+        printf '%s\r\n' "$words" >&3
+        IFS= read -r -t 3 line <&3
+        echo "${line%$'\r'}" >/srv/answer
+    done
+) &
+echo READY
+wait

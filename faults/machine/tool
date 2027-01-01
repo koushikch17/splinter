@@ -1,0 +1,20 @@
+#!/bin/bash
+# tool check         a new client stores a value and reads it back: what it got, and whether Redis runs
+# tool order WORDS   gives Redis an order on the connection that is always open
+# tool redis         Redis's process id
+redis() { for p in /proc/[0-9]*; do IFS= read -r name 2>/dev/null <"$p/comm" && [ "$name" = redis-server ] && echo "${p#/proc/}"; done; }
+case $1 in
+check)
+    trap '' PIPE      # Redis may close the connection at once
+    exec 3<>/dev/tcp/127.0.0.1/6379 && {
+        printf 'SET check %s\r\nGET check\r\n' $$ >&3
+        IFS= read -r -t 2 stored <&3
+        IFS= read -r -t 2 size <&3
+        [ "${size:0:1}" = '$' ] && IFS= read -r -t 2 value <&3
+    } 2>/dev/null
+    good=0
+    [ "${stored%$'\r'}" = +OK ] && [ "${value%$'\r'}" = $$ ] && good=1
+    echo "good $good programs $(redis | grep -c .)/1 (${stored%$'\r'})" ;;
+order) shift; echo "$*" >/srv/ask; IFS= read -r -t 5 line </srv/answer; echo "$line" ;;
+redis) redis ;;
+esac
