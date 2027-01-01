@@ -1,0 +1,2494 @@
+{
+ "what": "chain",
+ "victim": "vx-before",
+ "words": [
+  {
+   "at": 197607504,
+   "old": "be45edf1274f49de",
+   "new": "c73791d7d1c5554e"
+  },
+  {
+   "at": 197608072,
+   "old": "50ce8459116ac9b0",
+   "new": "e111e987d2b07466"
+  },
+  {
+   "at": 197608848,
+   "old": "12e96604329f7100",
+   "new": "2b1b4717b6ec46ad"
+  },
+  {
+   "at": 197609336,
+   "old": "bb6a4d6e006f796f",
+   "new": "0d2980f02de78985"
+  },
+  {
+   "at": 197609512,
+   "old": "bc33d0bd1f637e73",
+   "new": "e2ef1c7beceed960"
+  },
+  {
+   "at": 197610280,
+   "old": "1158e4d354747b5a",
+   "new": "ad4275b11f573f81"
+  },
+  {
+   "at": 197610616,
+   "old": "311b7486d4956d2d",
+   "new": "be44aa0a3d7c040c"
+  },
+  {
+   "at": 197611256,
+   "old": "7ba375e9ad365308",
+   "new": "346ae2f84d65f802"
+  },
+  {
+   "at": 197611624,
+   "old": "ac9ddd54ea3fc323",
+   "new": "0d38ae2a874864c7"
+  },
+  {
+   "at": 197612048,
+   "old": "e8c0d8ed3720c99a",
+   "new": "89161a33240bc3f7"
+  },
+  {
+   "at": 197612736,
+   "old": "9453dbca34519f92",
+   "new": "49d16f79d8f84ab5"
+  },
+  {
+   "at": 197613144,
+   "old": "1e4cb7de21005e55",
+   "new": "a5a87b2715bac79b"
+  },
+  {
+   "at": 197613728,
+   "old": "4322e14e026fc5e2",
+   "new": "b039002c6616f7f9"
+  },
+  {
+   "at": 197614272,
+   "old": "a3492fa3cdf015ab",
+   "new": "0516571d9efa553f"
+  },
+  {
+   "at": 197614848,
+   "old": "09ec83be4216bfa0",
+   "new": "db49fd5c105bd543"
+  },
+  {
+   "at": 197615128,
+   "old": "021e79a026d458f1",
+   "new": "5b288710701ab178"
+  },
+  {
+   "at": 197615984,
+   "old": "7c27537fdc726582",
+   "new": "f3d9259fa5ccb253"
+  },
+  {
+   "at": 197616536,
+   "old": "6730b06984b3e673",
+   "new": "4bac6dea2803e7d6"
+  },
+  {
+   "at": 197616792,
+   "old": "6474a2d7c50688b8",
+   "new": "acd02f23e65ec695"
+  },
+  {
+   "at": 197617624,
+   "old": "df4db08750ab7702",
+   "new": "9c74b995431b5ba9"
+  },
+  {
+   "at": 197617672,
+   "old": "906ffeb7e588634a",
+   "new": "ec9687988a666955"
+  },
+  {
+   "at": 197618272,
+   "old": "2d76370f5a6f01bc",
+   "new": "2eecfc7df5e7068f"
+  },
+  {
+   "at": 197618912,
+   "old": "da93a4999a1a255c",
+   "new": "f2e3afc6219e8d96"
+  },
+  {
+   "at": 197619576,
+   "old": "820eaa186d32d679",
+   "new": "79f9bb41a59817cd"
+  },
+  {
+   "at": 197619760,
+   "old": "5316bf7633dc6251",
+   "new": "0a8e42ca32c4c5ed"
+  },
+  {
+   "at": 197620384,
+   "old": "c7440abef34dc1fb",
+   "new": "f83d93e8902fcfaf"
+  },
+  {
+   "at": 197621016,
+   "old": "93444446460884b1",
+   "new": "1c78136f3a88a3bf"
+  },
+  {
+   "at": 197621432,
+   "old": "a957c543ea0ab8f5",
+   "new": "5eb452b0552af9ff"
+  },
+  {
+   "at": 197622080,
+   "old": "32ff47dc261adb9b",
+   "new": "273d5f0786ce8337"
+  },
+  {
+   "at": 197622720,
+   "old": "1cb9fc3e31f823ea",
+   "new": "93e18987412b97d8"
+  },
+  {
+   "at": 197622840,
+   "old": "14c5b16463e8f240",
+   "new": "aa286729e02863aa"
+  },
+  {
+   "at": 197623760,
+   "old": "65792b6e6b00c7af",
+   "new": "c7d5458fd3fd74d4"
+  },
+  {
+   "at": 197623976,
+   "old": "87ca1f0b14d45e39",
+   "new": "322ec43f1f06c0a6"
+  },
+  {
+   "at": 197624752,
+   "old": "debbd97d3a5938e1",
+   "new": "ebe16acfda286537"
+  },
+  {
+   "at": 197624872,
+   "old": "0c6be603c795ed10",
+   "new": "5f5779f6cc9e7b1e"
+  },
+  {
+   "at": 197625368,
+   "old": "8045e10785ed84cd",
+   "new": "5a97460d44dc0fdd"
+  },
+  {
+   "at": 197625984,
+   "old": "f16e6eee9ac108ae",
+   "new": "97066f1be68bd279"
+  },
+  {
+   "at": 197626696,
+   "old": "d12f059bacebd887",
+   "new": "7cd6d47048c0c8b2"
+  },
+  {
+   "at": 197627120,
+   "old": "1e7affc66c72f6e0",
+   "new": "58fa011dd03e84bc"
+  },
+  {
+   "at": 197627800,
+   "old": "fbdc98297fcbc446",
+   "new": "1c70bf40b1769326"
+  },
+  {
+   "at": 197628232,
+   "old": "6f3756e771974f6c",
+   "new": "d1d98fb1412e515e"
+  },
+  {
+   "at": 197628792,
+   "old": "4d5a400eb97515c3",
+   "new": "d769b8eb2fddc306"
+  },
+  {
+   "at": 197629408,
+   "old": "33c30048ebdede63",
+   "new": "0e59c90ffb8722a3"
+  },
+  {
+   "at": 197629680,
+   "old": "c6026821a92e39e5",
+   "new": "747072cf9369817c"
+  },
+  {
+   "at": 197630088,
+   "old": "ad05be2bbb2c7dc7",
+   "new": "a6b70651e48a46bc"
+  },
+  {
+   "at": 197630696,
+   "old": "4c30b07a18610ad0",
+   "new": "6fb2639b968cc589"
+  },
+  {
+   "at": 197631440,
+   "old": "d86ad334b9115e8f",
+   "new": "618b9ae98d6536df"
+  },
+  {
+   "at": 197631760,
+   "old": "7540374ac0e40d2c",
+   "new": "b0dfbd46bccc7ea9"
+  },
+  {
+   "at": 197632024,
+   "old": "688c41d940325ecc",
+   "new": "835488d1603427bb"
+  },
+  {
+   "at": 197632776,
+   "old": "9692b7a561f83e2d",
+   "new": "9516993fecb86aba"
+  },
+  {
+   "at": 197633400,
+   "old": "9f2e87b2a7ec7e80",
+   "new": "dd0ef2365ab85ed6"
+  },
+  {
+   "at": 197633784,
+   "old": "85d55e3f24817161",
+   "new": "ef9170708bd5d9b5"
+  },
+  {
+   "at": 197634504,
+   "old": "c6d8162efb19021a",
+   "new": "f2291b72df22548d"
+  },
+  {
+   "at": 197634760,
+   "old": "dda3365623b1cb1a",
+   "new": "badeae5f005dcd58"
+  },
+  {
+   "at": 197635312,
+   "old": "acd43b833c44a372",
+   "new": "7fddf6fb9738a77a"
+  },
+  {
+   "at": 197635952,
+   "old": "03f9debdef0098be",
+   "new": "f9482cbc23f1e276"
+  },
+  {
+   "at": 197636360,
+   "old": "c39cb94771e7ca51",
+   "new": "dfe410ce4e1773f0"
+  },
+  {
+   "at": 197636768,
+   "old": "66d95279521813f0",
+   "new": "a54322d09e859b52"
+  },
+  {
+   "at": 197637520,
+   "old": "418391118d676c28",
+   "new": "1b60d46ce543063d"
+  },
+  {
+   "at": 197637656,
+   "old": "a7a7a57a8113f6f0",
+   "new": "26fa5adcc7797c40"
+  },
+  {
+   "at": 197638528,
+   "old": "8ccc63cbc735c768",
+   "new": "35aa8b148cb7898b"
+  },
+  {
+   "at": 197638768,
+   "old": "1bb95f0e00c22ece",
+   "new": "4e44fb5d21239193"
+  },
+  {
+   "at": 197639440,
+   "old": "00bfaa97c5e890de",
+   "new": "901cb719e7c88d73"
+  },
+  {
+   "at": 195860256,
+   "old": "ffffffffffffffff",
+   "new": "0000000000000001"
+  }
+ ],
+ "seconds": 687,
+ "cases": [
+  {
+   "step": "nothing is cut",
+   "call": 0,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5364,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "calls": [
+    "machine list",
+    "disk list",
+    "point list",
+    "machine fs read mch /proc/1/maps",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine capture mch --name 1",
+    "point wait pnt",
+    "point get pnt",
+    "disk copy dsk --name 1",
+    "disk wait dsk",
+    "machine create dsk --point pnt --name 1",
+    "machine wait mch running",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine heal mch 64 words",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine stop mch --force --wait",
+    "machine remove mch --disks all",
+    "point remove pnt",
+    "machine heal mch 64 words --undo undo.json",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine list",
+    "disk list",
+    "disk list",
+    "point list"
+   ]
+  },
+  {
+   "step": "machine list",
+   "call": 1,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx machine list: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1405,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5823,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk list",
+   "call": 2,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx disk list: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1401,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5829,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point list",
+   "call": 3,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx point list: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1376,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5640,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 4,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the machine is void, not sick its Linux crashed and started again\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1405,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5666,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 5,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the machine is void, not sick no answer from the machine\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1388,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5682,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 6,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the machine is void, not sick it answered, but then could not be looked at: vx machine get:\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1385,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5665,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 7,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the machine is void, not sick it answered, but then could not be looked at: invalid literal for int() with base 10: ''\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1402,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5724,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 8,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the machine is void, not sick its Linux crashed and started again\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1468,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5762,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine capture mch --name 1",
+   "call": 9,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx machine capture: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1417,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5688,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point wait pnt",
+   "call": 10,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx point wait: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1429,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5703,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point get pnt",
+   "call": 11,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx point get: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1467,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5718,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk copy dsk --name 1",
+   "call": 12,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx disk copy: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1483,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk wait dsk",
+   "call": 13,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the copy did not start: vx disk wait: \"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1492,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5757,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine create dsk --point pnt --name 1",
+   "call": 14,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the copy did not start: vx machine create: \"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1528,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5788,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine wait mch running",
+   "call": 15,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the copy did not start: vx machine wait: \"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1528,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5756,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 16,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"a fresh copy is void, not sick: there is nothing to practise on no answer from the machine\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1844,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6114,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 17,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"a fresh copy is void, not sick: there is nothing to practise on it answered, but then could not be looked at: vx machine get:\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1898,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6154,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 18,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"a fresh copy is void, not sick: there is nothing to practise on it answered, but then could not be looked at: invalid literal for int() with base 10: ''\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.1,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1927,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6254,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 19,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"a fresh copy is void, not sick: there is nothing to practise on its Linux crashed and started again\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2033,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6296,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine heal mch 64 words",
+   "call": 20,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx machine heal: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1945,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6208,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 21,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the heal did not cure the copy: it is void no answer from the machine\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1936,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6216,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 22,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the heal did not cure the copy: it is void it answered, but then could not be looked at: vx machine get:\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.1,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2149,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6485,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 23,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the heal did not cure the copy: it is void it answered, but then could not be looked at: invalid literal for int() with base 10: ''\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 1994,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6242,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 24,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the heal did not cure the copy: it is void its Linux crashed and started again\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 2006,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6411,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 25,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the heal did not cure the copy: it is void no answer from the machine\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3503,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7878,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 26,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the heal did not cure the copy: it is void it answered, but then could not be looked at: vx machine get:\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3552,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7908,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 27,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the heal did not cure the copy: it is void it answered, but then could not be looked at: invalid literal for int() with base 10: ''\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.1,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3576,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7940,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 28,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"healed\": false, \"why\": \"the heal did not cure the copy: it is void its Linux crashed and started again\"}\n",
+   "ended_with": 4,
+   "seconds_until_it_answers": 0.1,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3616,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 8103,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine stop mch --force --wait",
+   "call": 29,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx machine stop: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3663,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 8061,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine remove mch --disks all",
+   "call": 30,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx machine remove: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.1,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3623,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7997,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point remove pnt",
+   "call": 31,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "safe_heal: vx point remove: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.1,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3650,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7990,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine heal mch 64 words --undo undo.json",
+   "call": 32,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "try 1: the heal cured a fresh copy\nsafe_heal: vx machine heal: \n",
+   "ended_with": 1,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "old",
+    "seen_inside": "old",
+    "phase": "running",
+    "health": "sick",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 3579,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {},
+   "again": {
+    "asks": 1,
+    "said": "{\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ntry 1: the heal cured a fresh copy"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7926,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 33,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6479,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpzigevzah/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7312,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 34,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6467,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp2csdjyr7/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7324,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 35,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6773,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp3mc029bq/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7617,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 36,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 6496,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpu4v8u7ei/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7333,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 37,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 8029,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpecmjitii/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 8870,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 38,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7891,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp5j37nayk/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 8719,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 39,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7922,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpt6o4x2xr/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 8756,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 40,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7932,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpw3ds7kp_/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 8745,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine list",
+   "call": 41,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "t\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\nvx machine list: \n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4929,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpv7z26jru/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5748,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk list",
+   "call": 42,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "{\"at\": 197636360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\nvx disk list: \n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4904,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpx_4kf7qp/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5721,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk list",
+   "call": 43,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "360, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ncleaning up: vx disk list: \n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7049,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpj15zc3d5/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7867,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point list",
+   "call": 44,
+   "victim": "vx-before",
+   "reached": true,
+   "said": "60, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 197636768, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 197637520, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 197637656, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 197638528, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 197638768, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 197639440, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 195860256, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\ncleaning up: vx point list: \n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7067,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp455bsghp/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 7915,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  }
+ ]
+}

@@ -31,7 +31,7 @@ One `vx machine heal` of 64 words has 138 steps:
 | 135 | monitor | The machine runs again. Nobody is told yet |
 | 136 to 138 | worker, control node, vx | Each has the answer and has not passed it on |
 
-Around it, `heal/safe_heal.py` practises on a copy first. It does all its work by calling `vx`: 41 calls when everything goes well. Each call is a step.
+Around it, `heal/safe_heal.py` practises on a copy first. It does all its work by calling `vx`: 44 calls when everything goes well (41 before the fixes below). Each call is a step.
 
 ### How a step is hit exactly
 
@@ -50,9 +50,24 @@ Is the memory all old or all new? It is read past the monitor, and by a program 
 python3 judge/cut/sum.py      # counts again from the records in cut/results, and fails when a cut went wrong
 ```
 
-RESULT-TABLE
+| Killed | Steps | Reached | Memory all old | All new | Mixed | Machine has all it had | Asked again: done | Something left |
+|---|---|---|---|---|---|---|---|---|
+| chain: control | 44 | 44 | 2 | 42 | 0 | 44 | 44 | 0 |
+| chain: monitor | 44 | 44 | the machine ended with its monitor in 44 of 44 | | | | | 0 |
+| chain: safe_heal | 44 | 44 | 31 | 13 | 0 | 44 | 44 | 0 |
+| chain: splinter | 44 | 44 | 0 | 44 | 0 | 44 | 44 | 0 |
+| chain: vx-after | 44 | 44 | 31 | 13 | 0 | 44 | 44 | 0 |
+| chain: vx-before | 44 | 44 | 32 | 12 | 0 | 44 | 44 | 0 |
+| chain: worker | 44 | 44 | 24 | 20 | 0 | 44 | 44 | 0 |
+| order: control | 138 | 138 | 2 | 136 | 0 | 138 | 138 | 0 |
+| order: monitor | 138 | 138 | the machine ended with its monitor in 138 of 138 | | | | | 0 |
+| order: vx | 138 | 138 | 3 | 135 | 0 | 138 | 138 | 0 |
+| order: worker | 138 | 138 | 3 | 135 | 0 | 138 | 138 | 0 |
+
+860 cuts: 678 of them with the monitor alive, and none of these left a mix. "order" is the heal itself, "chain" is the whole way with the practice copy; "vx-before" is `vx` killed before it asked, "vx-after" before it could tell.
 
 - **The monitor is the limit.** It is the program that runs the machine. Killed at any step, its machine ends with it, and what was only in memory is gone. That is how virtax works. The heal does not make it worse and cannot prevent it.
+- **Killed `splinter` changes nothing**, because `safe_heal` is a program of its own and goes on to the end. That is why all of those are new.
 - **Would the test notice a bad heal?** We made two that are wrong on purpose ([`broken.json`](cut/results/broken.json)): one order for each word, and writing from outside without pause and compare. Cut off after 1, 32 and 63 words, both left a mix, and the test said so each time. The program in the machine saw the mix even when they were not cut off. The one without compare also lost a value that the machine had just written itself.
 
 ### What it found in our own work
@@ -64,14 +79,15 @@ The memory was never mixed. But `safe_heal` itself had faults, which its own tes
 | Killed outright, it left its practice copy running, with a disk and a point, for ever | 22 of 41 steps | The next run removes them |
 | Cut off after the heal was done, it refused to be asked again, because its undo file was there | 13 of 41 steps | It says that the heal is done |
 | Cut off after the undo file was made and before the heal was done, it refused as well, and the machine stayed sick | 3 of 41 steps with the worker killed | It sees that the words are the old ones, puts the undo file aside and heals |
-| With the worker away for a moment after the heal, it could not look at the machine, and tried to take a good heal back | seen with the worker killed after the heal | It looks again for a while first |
-| A machine that had stopped was reported as "a word changed" | seen with the monitor killed | It says what virtax said |
+| When one look at the healed machine gave no answer, it took a good heal back. The machine was sick again, but whole | 8 of 41 steps with `vx` killed before it told, 1 of 41 with the control node killed | It looks up to 4 times first |
+| A machine that had stopped was reported as "a word changed" | when the monitor was killed just before the heal | It says what virtax said |
 
-ALREADY-FAULT
+One fault is in our own change to virtax, and is **not** fixed, because this branch leaves `virtax/` alone. `vx machine heal AT:VALUE:VALUE`, an order that would change nothing, answers "already there" also when the machine holds another value ([`already.json`](cut/results/already.json)). Nothing is written, so no memory is harmed, and `safe_heal` never sends such an order. The fix would be in `virtax/patches/0004`: say "already" only when the word is not among those that differ.
 
 ### Limits
 
 - One server, one processor in the machine, and one bug (Envoy 50320) with 63 words of our own beside it, because no real cure we know has more than a few words.
+- The program in the machine reads our 63 words, not Envoy's own one. That one is read from outside.
 - Only whole programs are killed. Power cuts, a full disk or a broken network are not tried.
 - Reading from outside, we see the words before virtax does. gdb makes the machine stand still for longer than a real heal does.
 - For `vx` in the long way, two places for each call are tried: before it asked, and after its work was done but before it told so. The steps in between are only tried for the heal itself.

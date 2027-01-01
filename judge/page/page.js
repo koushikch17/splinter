@@ -369,12 +369,12 @@ function cut_one(list) {
 function chain_words(step) {
   for (const [begin, text] of [['machine heal mch 64 words --undo', 'the running machine is healed'], ['machine heal', 'the practice copy is healed'], ['machine capture', 'the machine is captured'], ['point wait', 'the capture is waited for'],
     ['disk copy', 'the copy gets its disk'], ['machine create', 'the copy is started'], ['machine wait', 'the copy is waited for'], ['machine stop', 'the copy is stopped'], ['machine remove', 'the copy is removed'], ['point remove', 'the capture is removed'],
-    ['machine exec', 'a health check'], ['machine get', 'a look at a machine'], ['machine fs read', 'a look into a machine']]) if (step.startsWith(begin)) return text;
+    ['machine list', 'it looks for copies that are left'], ['disk list', 'it looks for disks that are left'], ['point list', 'it looks for captures that are left'], ['machine exec', 'a health check'], ['machine get', 'a look at a machine'], ['machine fs read', 'a look into a machine']]) if (step.startsWith(begin)) return text;
   return `"vx ${step}"`;
 }
 
 function broken_part() {
-  const row = one => make('tr', {}, make('td', {}, one.heal), make('td', {}, one.the_machine_changed_a_word_first ? 'the machine had just changed a word itself' : one.cut_after_words === 64 ? 'not cut off' : `cut off after ${one.cut_after_words} words`),
+  const row = one => make('tr', {}, make('td', {}, one.heal), make('td', {}, one.the_machine_changed_a_word_first ? 'the machine had just changed a word itself' : one.cut_after_words === 64 ? 'not cut off' : `cut off after ${one.cut_after_words} word${one.cut_after_words === 1 ? '' : 's'}`),
     make('td', {}, one.the_machine_changed_a_word_first ? (one.its_value_is_kept ? 'the machine\'s own value is kept' : 'the machine\'s own value is lost') : one.memory), make('td', {}, one.mixed_looks_of_the_watcher === undefined ? '' : `${one.mixed_looks_of_the_watcher} of ${one.looks} looks`));
   $('broken').replaceChildren(make('thead', {}, make('tr', {}, ...['Heal', 'What happened', 'The 64 words after it', 'A program inside saw a mix in'].map(one => make('th', {}, one)))), make('tbody', {}, ...DATA.cuts.broken.map(row)));
 }
