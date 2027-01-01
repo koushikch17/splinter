@@ -54,6 +54,28 @@ With `first` set to the process of a machine's monitor, a new brain gets the fau
 | `swaps`, `undos`, `refused`, `drain_us` | Counts, and how long the last swap waited at most |
 | `calls` | How often each brain was called, by way in |
 
+## Results
+
+All numbers are from one run of commit `23ed24d`, [53141947240](https://github.com/koushikch17/splinter/actions/runs/53141947240), on 30 new GitHub servers, six for each test. 29 of the 30 passed.
+
+| Test | Servers that passed | What was seen |
+|---|---|---|
+| `test_swap.py` | 6 of 6 | 606 of 606 swaps done while a machine checked its memory, copies started, points were taken, layers merged and memory went to the disk. No wrong byte. The same machine in the same process |
+| `test_trial.py` | 6 of 6 | 12 of 12 planted faults were stopped. 11 of them did harm without the gate; the last is a race that no test can order |
+| `test_fix.py` | 6 of 6 | Under a real machine all 11 faults tried were found within 0.14 s. The machine went from the code of virtax 0.1.27 to 0.1.28. One machine first worked |
+| `test_refuse.py` | 6 of 6 | Brains whose records differ are refused, and say where |
+| `virtax_tests.sh` | 5 of 6 | virtax's own 106 tests beside 44,418 swaps. One test failed on one server, see below |
+
+**The real fix.** In virtax 0.1.27, an order to keep no memory at all makes every machine on the server wait for room that never comes. 0.1.28 refuses such an order. The test brings a running machine to the old code, shows that it stands still, lets it go, and brings it to the new code. Then the same order is refused and the machine runs on.
+
+**False alarms.** With the gate looking at every page and only right brains at work, it looked at 757 million pages and called none wrong. For 0.4 % of them it could not tell.
+
+**What a swap costs.** New calls go to the new brain at once. The old brain was empty after 5 to 23 ms at the median, and after 0.9 s at most. No machine is stopped for that time.
+
+**What the split costs.** Memory faults are answered at 97 to 99 % of the speed of virtax's own module. With every page looked at, as on trial, it is 69 to 77 %. It is virtax's own measure, in turn on the same server.
+
+**The test that failed** is `removal::nothing_is_left_once_everything_is_removed`. It compares the free memory of the whole server before and after. We ran the same 106 tests on virtax's own module too, with none of our code and no swap: [there](https://github.com/koushikch17/splinter/actions/runs/53139523726) one test failed on 3 of 6 servers, this one on two of them, and on the third a test that needs a slower server. So we take it for noise of the servers. The module itself held nothing at the end.
+
 ## What it cannot do
 
 - It replaces code, not records. A brain that needs other records is refused.
