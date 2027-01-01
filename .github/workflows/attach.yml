@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [take, attach]
-        number: [1]
+        kind: [attach]
+        number: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
       - run: attach/stock.sh
