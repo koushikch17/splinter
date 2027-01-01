@@ -132,7 +132,7 @@ def run(machine, healthy, sick, at_once):
 
 
 def other_ways(machine):
-    """What a reload and a restart of nginx do, tried on copies."""
+    """What a reload and a restart of nginx do, and nginx without its limit, tried on copies."""
     now = capture(machine, 'ngx-now')
     try:
         with Copy(now, 'ngx-reload') as copy:
@@ -142,6 +142,11 @@ def other_ways(machine):
             tool(copy.id, 'restart')
             check('a restart of nginx does, but cuts the client off', health(copy.id)[0] == 'healthy'
                   and waited(lambda: tool(copy.id, 'client') == 'connection 3 served', 10), tool(copy.id, 'client'))
+        with Copy(now, 'ngx-nolimit') as copy:
+            tool(copy.id, 'nolimit')
+            seen = health(copy.id)
+            check('with the limit switched off everybody gets in, and the health check does not call that healthy',
+                  seen[0] == 'void' and 'got 200 200 200 limit off' in seen[1], seen)
     finally:
         vx('point', 'remove', now)
 

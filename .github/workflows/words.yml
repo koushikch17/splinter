@@ -26,7 +26,7 @@ jobs:
   words:
     needs: programs
     runs-on: ubuntu-26.04
-    timeout-minutes: 40
+    timeout-minutes: 100     # a search that uses all its machines can take longer than 40: it must be the search that gives up
     strategy:
       fail-fast: false
       matrix:

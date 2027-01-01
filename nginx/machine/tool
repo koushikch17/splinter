@@ -9,6 +9,7 @@
 #   tool ids          the process ids of the master and the worker
 #   tool reload       nginx -s reload
 #   tool restart      nginx is ended and started again
+#   tool nolimit      the limit is taken out of nginx's settings: clients get in, and that is no cure
 ask() { # FILE: opens a connection as $fd and reads the status into $status
     status=none
     exec {fd}<>/dev/tcp/127.0.0.1/8080 || return 1
@@ -71,5 +72,6 @@ client)
     echo "connection $(cat /srv/times) $([ "$after" -gt "$before" ] && echo served || echo silent)" ;;
 ids) ids ;;
 reload) nginx -c /srv/nginx.conf -s reload && sleep 2 ;;
+nolimit) sed -i /limit_conn/d /srv/nginx.conf && nginx -c /srv/nginx.conf -s reload && sleep 2 ;;
 restart) touch /srv/again; nginx -c /srv/nginx.conf -s stop; until [ "$(visit 2>/dev/null)" = 200 ]; do sleep 0.1; done ;;
 esac
