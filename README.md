@@ -22,7 +22,8 @@ This repairs the machine's state. It does not fix the bug that caused it.
 | virtax issue 3139, in virtax's own network program | Found by the same search, checked both ways, healed while it runs |
 | Envoy issue 50320 in QEMU | Found and checked both ways |
 | Practice on a fresh copy before the heal, and a new try when the machine changed | Works |
-| One command for all steps | Not done yet |
+| One command, `splinter demo`, for the whole Envoy bug | Works, tested on new GitHub servers |
+| Twelve other faults, planted in Redis | First round: eight healed, three refused because the proof did not hold, one without a result yet |
 
 ## Files
 
@@ -30,6 +31,9 @@ This repairs the machine's state. It does not fix the bug that caused it.
 |---|---|
 | `virtax/COMMIT` | The virtax commit our changes go on |
 | `virtax/patches/` | Our changes to virtax, in order, each with its tests |
+| `splinter` | The command: `find`, `heal` and `demo` |
+| `search/` | The search, and the certificate it writes |
+| `faults/` | Twelve planted faults to try the search on |
 | `setup/` | Builds virtax with the changes and installs it on one server |
 | `mixed/` | Starts mixed machines, and tests them |
 | `envoy/` | A real Envoy bug, found and healed on virtax |
@@ -47,6 +51,19 @@ setup/build.sh
 setup/install.sh
 . ~/splinter.env
 sudo -E env PATH=$PATH python3 mixed/test_mixed.py
+```
+
+To see the whole Envoy bug found, proved and healed:
+
+```bash
+sudo -E env PATH=$PATH ./splinter demo
+```
+
+For your own machine, with a point from when it was healthy, one from now, and a health check:
+
+```bash
+sudo -E env PATH=$PATH ./splinter find HEALTHY SICK --health CHECK.py     # writes certificate.json
+sudo -E env PATH=$PATH ./splinter heal MACHINE --health CHECK.py          # practises on a copy first
 ```
 
 `setup/install.sh` changes the server: it installs virtax as system services and stops the machines that run on it. Use a server you can spare.
@@ -102,6 +119,20 @@ One machine holds the speaker of the released 0.1.28, which we did not compile, 
 | Programs | none was restarted |
 
 By reading the code, that byte fits `checked` in the speaker's `LinkRoutes`. We did not confirm it with debug symbols. Starting the speaker again should cure it too; we did not try that.
+
+## The search
+
+It starts with the words that hold no address, 8 pages at a time. Most copies die of old addresses, so this first round kills few. What it does not find is looked for among all words, 4 pages at a time, as before. With the first round, on our server, each one run:
+
+| Bug | Machines tried before | Now |
+|---|---|---|
+| Envoy 50320 | 356 to 402 | 82 |
+| virtax 3139 | 659 to 2238 | 95 |
+
+Known limits:
+
+- A cure that needs words from different groups is missed: every group stays sick alone.
+- A copy whose Linux crashed is started again by virtax and looks healthy. Our first version could count that as a cure. Now a machine that started again is void. We tell it by the address where Linux put its first program.
 
 ## Mixed machines
 
