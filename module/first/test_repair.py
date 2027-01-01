@@ -62,7 +62,7 @@ class Shared:
 
 
 def shared_pages(mine):
-    maps = {process: found for process, places in mine.items() if (found := frames(process, places))}
+    maps = {process: frames(process, places) for process, places in mine.items()}
     check('every monitor has its machine\'s memory mapped', len(maps) == COPIES + 1, {process: len(found) for process, found in maps.items()})
     first = next(iter(maps.values()))
     often = Counter(frame for frame, _ in first.values())
@@ -84,7 +84,8 @@ def main():
         check(f'{COPIES} copies of one point run', all(copy.running for copy in copies), [copy.why for copy in copies if copy.why])
         machines = [machine, *(copy.id for copy in copies)]
         check('all have their memory right', all(whole(each) for each in machines))
-        mine = {process: places for process, places in monitors().items() if process not in before}
+        # virtax keeps a monitor ready with a small start of a machine in it. It has less mapped than the 16 MiB ours check.
+        mine = {process: places for process, places in monitors().items() if process not in before and len(frames(process, places)) > 4096}
         loaded = subprocess.run(['insmod', f'{options.folder}/catch/virtax_catch.ko']).returncode == 0
         check('the hook is in place', loaded)
         if not failures:
