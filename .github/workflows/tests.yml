@@ -38,12 +38,14 @@ jobs:
       fail-fast: false
       matrix:
         test: [mixed/test_mixed.py, mixed/test_virtax_runner.py, heal/test_safe_heal.py, envoy/test_envoy.py --at-once 4, splinter demo,
-               faults/try_fault.py --plant-only]
+               faults/try_fault.py --plant-only, speaker/test_speaker.py --at-once 4]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with: {name: programs}
       - run: proof/new-server.sh programs.tgz
+      - if: startsWith(matrix.test, 'speaker')
+        run: sudo bash speaker/get-speaker.sh
       - run: proof/run.sh ${{ matrix.test }}
       - if: failure()
         run: sudo journalctl -u 'virtax*' --no-pager -n 150

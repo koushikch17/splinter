@@ -45,14 +45,16 @@ def capture(machine, name):
 
 
 def start_id(machine, wait=5):
-    """The number Linux gives itself each time it starts; None when the machine does not say. A copy has that of its
-    point. virtax starts a machine again when its Linux crashed, and that looks healthy but is no cure."""
+    """What tells one start of a machine's Linux from another; None when the machine does not say. virtax starts a
+    machine again when its Linux crashed, and that looks healthy but is no cure.
+    It is where Linux put the first program's vdso, which is random at each start and the same in every copy.
+    (boot_id would not do: Linux makes it up only when it is first read, so each copy may get its own.)"""
     try:
-        ran = subprocess.run(['vx', 'machine', 'fs', 'read', machine, '/proc/sys/kernel/random/boot_id'],
+        ran = subprocess.run(['vx', 'machine', 'fs', 'read', machine, '/proc/1/maps'],
                              capture_output=True, text=True, errors='replace', timeout=wait)
     except subprocess.TimeoutExpired:
         return None
-    return ran.stdout.strip() or None
+    return next((line.split('-')[0] for line in ran.stdout.splitlines() if line.endswith('[vdso]')), None)
 
 
 def end(machine):
