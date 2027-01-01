@@ -10,6 +10,8 @@ Machines started from one point share pages of memory. When such a page fails, e
 - Every page has a checksum (CRC-32C, 4 bytes). A rebuilt page that does not match is not used: the page is refused and stays lost.
 - A lost page is mapped, copied and handed out to nobody. A machine that asks for it ends. It never reads something wrong, and the others run on.
 - A spare that fails is made anew.
+- A merge takes the very pages of its layers into a new one. A page that fails while it does so is replaced there too, before a machine uses the new layer.
+- Refused: a page that lies under more than 256 machines, and a second lost page of one group of 16.
 - What it does is in `/sys/module/virtax_host/parameters`: `layers`, `waiting` (layers without spares), `mended`, `refused` and others. `modinfo -p virtax_host.ko` explains them. `protect` switches it off and on.
 
 | File | What |
@@ -19,6 +21,7 @@ Machines started from one point share pages of memory. When such a page fails, e
 | `build.sh`, `load.sh` | Build the module, and put it in place of virtax's |
 | `test_layers.py` | Seven machines share three layers unequally. Pages of each fail, and are compared in every machine |
 | `test_refuses.py` | Damages what a page is rebuilt from, and sees that no wrong page is used and no lost one read |
+| `test_moments.py` | Pages fail without a pause while points are taken, machines start and go, layers are merged, and memory is put away to a file |
 | `test_by_itself.py` | Starts and removes machines many times, also while spares are made, and looks for spares left behind |
 
 ## The small test this grew out of
