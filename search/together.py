@@ -25,23 +25,30 @@ def edge(items, changed, at_once):
 
 
 def shrink(words, ask, at_once, say=print):
-    """The fewest of these words that still cure. Each round finds the last word that is needed beside those found
-    so far. A set that does not cure, whether sick, void or died, only says that a needed word is missing."""
-    words, needed = sorted(words), []
+    """The fewest of these words that still cure, by leaving out parts (delta debugging, after Zeller). Each part is
+    left out alone, and then all at once that were not needed. Whatever does not cure, whether sick, void or died,
+    only says that the part stays: some words kill when others that belong to them are left out."""
+    words, parts = sorted(words), 8
 
-    def cures(groups):
-        return [outcome == 'healthy' for outcome in ask(groups)]
+    def without(chunks):
+        gone = set(chain(*chunks))
+        return [at for at in words if at not in gone]
 
-    while words and not (needed and cures([needed])[0]):
-        n = edge(words, lambda cuts: cures([needed + words[:cut] for cut in cuts]), at_once)
-        needed, words = needed + [words[n]], words[:n]
-    while len(needed) > 1:
-        fewer = [needed[:n] + needed[n + 1:] for n in range(len(needed))]
-        good = next((one for one, yes in zip(fewer, cures(fewer)) if yes), None)
-        if not good:
-            break
-        needed = good
-    return sorted(needed)
+    while len(words) > 1:
+        parts = min(parts, len(words))
+        chunks = [words[len(words) * n // parts:len(words) * (n + 1) // parts] for n in range(parts)]
+        spare = [chunk for chunk, outcome in zip(chunks, ask([without([chunk]) for chunk in chunks])) if outcome == 'healthy']
+        if not spare:
+            if parts == len(words):
+                break
+            parts *= 2
+            continue
+        # All of them, or a half, or a quarter of them; one alone is known to do.
+        fewer = [spare[start::step] for step in (1, 2, 4) for start in range(step) if len(spare) > step and start < len(spare)]
+        good = [chosen for chosen, outcome in zip(fewer, ask([without(chosen) for chosen in fewer])) if outcome == 'healthy' and len(chosen) < parts]
+        words = without(max(good, key=len, default=spare[:1]))
+        parts = max(parts * 2 // 3, 8)
+    return words
 
 
 def grow(living, parts, ask, at_once):
@@ -77,12 +84,12 @@ def draw(words, ask, at_once, times):
     """Tries the words together, and then a large share of them, other words each time: another word may hide the
     cure or kill the machine. When most sets die, they get smaller."""
     large, seed = 1, 0
-    while seed < times:
-        groups = [some_of(words, large * (0.5 + 0.1 * (n % 4)), seed + n) for n in range(at_once)]
+    while words and seed < times:
+        groups = [some_of(words, large * (0.5 + 0.1 * (n % 4)), seed + n) for n in range(2 * at_once)]
         seen = ask(groups if seed else [words, *groups[1:]])
         dead = sum(outcome != 'sick' for outcome in seen)
         large = max(large * 0.7, 0.1) if dead * 2 > len(seen) else min(large * 1.2, 1) if not dead else large
-        seed += at_once
+        seed += len(groups)
 
 
 def until_cured(look, ask, at_once, say):
@@ -114,6 +121,7 @@ def larger_and_larger(stages, ask, at_once, say):
     def look(hunt):
         living, killers = [], []
         for name, harmless, pages in stages:
+            draw([*chain(*living, *pages)] if harmless else [], hunt, at_once, DRAWS)
             living, more = grow(living, pages, hunt, at_once) if harmless else (living, pages)
             killers += more
             # What killed a small set may be harmless in a larger one, which has the words that belong to it. So it

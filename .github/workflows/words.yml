@@ -29,8 +29,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [search/test_two_words.py 2, search/test_two_words.py 3, faults/try_fault.py redis-stopped --parallel 8, faults/try_fault.py save-failed-once,
-               envoy/test_envoy.py --at-once 4, faults/try_fault.py password-asked, faults/try_fault.py no-memory-left, search/stopped_redis.py]
+        case: [search/test_two_words.py 2, search/test_two_words.py 2 again, search/test_two_words.py 3, search/test_two_words.py 3 again,
+               envoy/test_envoy.py --at-once 4, faults/try_fault.py password-asked, faults/try_fault.py no-memory-left,
+               faults/try_fault.py save-failed-once, faults/try_fault.py redis-stopped --parallel 8]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8

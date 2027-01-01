@@ -58,12 +58,13 @@ def machine(seed, needed=2, hiding=0, pages=900, cure_kills=False, solvable=True
     while len(hides) < hiding:
         hides |= {chance.choice(numbers)} - cure - bad
     pairs = [set(chance.sample(numbers, 2)) for _ in range(3)]
+    saved = [chance.sample(numbers, 3) for _ in range(6)]     # the first two kill together, but not when the third is there
     last = max(cure)
-    special = bad | cure | hides | set().union(*pairs)
+    special = bad | cure | hides | set().union(*pairs, *saved)
 
     def attempt(group):
         there = special.intersection(group)
-        if there & bad or any(pair <= there for pair in pairs) or cure_kills and there & cure - {last} and last not in there:
+        if there & bad or any(pair <= there for pair in pairs) or any({one, two} <= there and not three in there for one, two, three in saved) or cure_kills and there & cure - {last} and last not in there:
             return 'died' if sum(there) % 16 else 'void'
         return 'healthy' if solvable and cure <= there and not hides & there else 'sick'
     return memory, attempt, values.get, sorted(cure)
