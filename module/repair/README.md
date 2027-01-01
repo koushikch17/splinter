@@ -7,6 +7,9 @@ Machines started from one point share pages of memory. When such a page fails, e
 - Once a second the module looks for layers that machines use and that have no spares yet, and makes them in the background. Until then, for about a second, a new layer is not protected.
 - When virtax lets go of a layer, its spares go too.
 - All spares together take at most a sixteenth of the server's memory. `limit_mib` changes that.
+- Every page has a checksum (CRC-32C, 4 bytes). A rebuilt page that does not match is not used: the page is refused and stays lost.
+- A lost page is mapped, copied and handed out to nobody. A machine that asks for it ends. It never reads something wrong, and the others run on.
+- A spare that fails is made anew.
 - What it does is in `/sys/module/virtax_host/parameters`: `layers`, `waiting` (layers without spares), `mended`, `refused` and others. `modinfo -p virtax_host.ko` explains them. `protect` switches it off and on.
 
 | File | What |
@@ -15,6 +18,7 @@ Machines started from one point share pages of memory. When such a page fails, e
 | `bridge.c`, `add.py` | Connect it with virtax's own code for layers and regions |
 | `build.sh`, `load.sh` | Build the module, and put it in place of virtax's |
 | `test_layers.py` | Seven machines share three layers unequally. Pages of each fail, and are compared in every machine |
+| `test_refuses.py` | Damages what a page is rebuilt from, and sees that no wrong page is used and no lost one read |
 | `test_by_itself.py` | Starts and removes machines many times, also while spares are made, and looks for spares left behind |
 
 ## The small test this grew out of
