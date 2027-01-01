@@ -71,7 +71,7 @@ def word_gone(r): del r['words'][line_of(r, named(r)['at']) + 1]
 def better_count(r): r['claim']['proof']['cure'] = [9, 9]
 def fewer_trials(r): r['claim']['trials'] -= 1
 def other_verdict(r): r['claim']['verdict'] = 'refused'
-def sick_copy_gone(r): r['copies'].remove(pick(r, 'search', 'sick'))
+def sick_copy_gone(r): r['copies'].remove(pick(r, 'search', 'sick', 3))       # not the first one: that is not noticed, see below
 
 
 def sick_copy_gone_and_sum_changed(r):
