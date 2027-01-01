@@ -1,8 +1,51 @@
 # Repairing failed memory under running machines
 
-Machines started from one point share pages of memory. When such a page fails, every machine that uses it is hit. This folder is for rebuilding the page and putting it back while the machines run.
+Machines started from one point share pages of memory. When such a page fails, every machine that uses it is hit. The module here rebuilds the page and puts it back while the machines run.
 
-**Being built.** What works: pages of every layer that machines share are rebuilt. The spares come and go by themselves:
+## See it
+
+On a server you can spare, with Linux 6.17 or later, after `setup/build.sh` and `setup/install.sh`. **`load.sh` stops virtax and ends every machine on that server**, and a fault in the module can crash it.
+
+```bash
+module/repair/build.sh ~/module        # builds the module, loads nothing
+module/repair/load.sh ~/module         # puts it in place of virtax's
+proof/run.sh module/repair/demo.py     # the demo, about a minute
+proof/run.sh module/repair/status.py   # what is protected and what was repaired, at any time
+```
+
+The demo starts a machine and four copies of it, and lets one shared page of 4 KiB fail. It does so first with the protection off and then, with five new machines, with it on. From a run, shortened:
+
+```text
+1. WITHOUT THE PROTECTION
+     one shared page fails ...
+     Linux: Memory failure: 0x117e0e: recovery action for get hwpoison page: Ignored
+ok   all five machines have stopped 5 of 5
+
+2. WITH THE PROTECTION
+     one shared page fails ...
+ok   it was rebuilt in 1676 microseconds
+ok   all five machines run on, with their memory right 5 of 5
+     100 more fail, one after the other ...
+ok   all were rebuilt 100 of 100
+ok   all five machines run on, with their memory right 5 of 5
+
+     Protection        ON: every shared layer has its spares
+     Shared memory     122 MiB protected, in 1 layer
+     Cost              7.7 MiB of spares, 6.3% more
+```
+
+That was on a rented server that is a virtual machine itself, where nearly all of the time went into unmapping the page. On GitHub's servers a repair takes about 0.1 milliseconds.
+
+**What is simulated.** No memory is broken. Linux is told that a page failed, through the same function that hears of a real failure. Then:
+
+- Without the protection, Linux only marks the page ("Ignored"), and since the chip is well, the machines would go on reading it. So the demo also makes the page unreadable. Whoever reads it is ended with SIGBUS, the signal Linux uses for a program that reads broken memory.
+- With the protection, the page is overwritten with a pattern before it is rebuilt. A repair that used the old content would be seen.
+
+It was never tried on a broken chip.
+
+## How it works
+
+Pages of every layer that machines share are rebuilt. For every 16 pages there is one spare, their XOR. The spares come and go by themselves:
 
 - Once a second the module looks for layers that machines use and that have no spares yet, and makes them in the background. Until then, for about a second, a new layer is not protected.
 - When virtax lets go of a layer, its spares go too.
@@ -19,6 +62,7 @@ Machines started from one point share pages of memory. When such a page fails, e
 | `repair.c`, `repair.h` | The spares, in a table of their own, and the repair |
 | `bridge.c`, `add.py` | Connect it with virtax's own code for layers and regions |
 | `build.sh`, `load.sh` | Build the module, and put it in place of virtax's |
+| `demo.py`, `status.py` | One failed page without and with the protection, and what the module says of itself |
 | `test_layers.py` | Seven machines share three layers unequally. Pages of each fail, and are compared in every machine |
 | `test_refuses.py` | Damages what a page is rebuilt from, and sees that no wrong page is used and no lost one read |
 | `test_moments.py` | Pages fail without a pause while points are taken, machines start and go, layers are merged, and memory is put away to a file |
@@ -61,12 +105,10 @@ gh run view RUN                 # its jobs, with their numbers
 gh api --allow-escape-sequences repos/koushikch17/splinter/actions/jobs/JOB/logs     # once the job has ended
 ```
 
-On a server of your own, after `setup/build.sh` and `setup/install.sh`. **`load.sh` stops virtax and ends every machine on that server**, and a fault in the module can crash it. Use one you can spare, with Linux 6.17 or later:
+On a server of your own, build and load the module as above, then for example:
 
 ```bash
-module/repair/build.sh ~/module    # builds the modules, loads nothing
-module/repair/load.sh ~/module     # puts the new virtax_host in place of the old one
-proof/run.sh module/repair/test_layers.py ~/module
+proof/run.sh module/repair/test_layers.py
 ```
 
 `build.sh` copies the module's source from `/usr/src/virtax-host-0.1.28`, where virtax's installer puts it, and changes that copy. The Zig files are already turned into C there, in one file, `host.c`.
