@@ -33,12 +33,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [speaker/test_speaker.py --at-once 4]
-        number: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        test: [speaker/measure_groups.py]
+        number: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         include:
           - {test: faults/try_fault.py became-a-replica, number: 1}
           - {test: faults/try_fault.py became-a-replica, number: 2}
-          - {test: mixed/test_names.py, number: 1}
+          - {test: faults/try_fault.py became-a-replica, number: 3}
+          - {test: faults/try_fault.py save-failed-once, number: 1}
+          - {test: faults/try_fault.py save-failed-once, number: 2}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
