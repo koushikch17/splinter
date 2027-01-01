@@ -1,0 +1,43 @@
+name: words
+# Tries the search for several words that only work together, one case on each new server.
+on:
+  push:
+    branches: [several-words]
+    paths-ignore: ["**.md"]
+permissions:
+  contents: read
+concurrency:
+  group: words-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  programs:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 search/test_search.py     # needs no machines
+      - id: kept
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/programs
+          key: programs-${{ hashFiles('virtax/**', 'setup/build.sh') }}
+          fail-on-cache-miss: true
+      - run: tar -czf programs.tgz -C ~/programs .
+      - uses: actions/upload-artifact@v7
+        with: {name: programs, path: programs.tgz, retention-days: 7}
+  words:
+    needs: programs
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [search/measure.py envoy, search/measure.py redis-stopped, search/measure.py save-failed-once, search/measure.py password-asked, search/look.py]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: proof/run.sh ${{ matrix.case }}
+      - if: failure()
+        run: sudo journalctl -u 'virtax*' --no-pager -n 150
