@@ -327,7 +327,8 @@ static vm_fault_t fault_in(struct vm_fault *vmf, enum way way)
 	this_cpu_inc(seat->calls[way]);
 	answer = way == FAULT ? faults->fault(vmf) : faults->page_mkwrite(vmf);
 	/* A machine does not survive an error for an answer. A brain on trial gets no second try, the machine does. */
-	if (unlikely(answer & VM_FAULT_SIGBUS) && begun && on_trial(seat) && !(look.memory && virtax_gate_nowhere(memory, look.offset)) &&
+	if (unlikely(answer & VM_FAULT_ERROR) && begun && on_trial(seat) &&
+	    !(answer & VM_FAULT_SIGBUS && look.memory && virtax_gate_nowhere(memory, look.offset)) &&
 	    stopped(seat, "an error for an answer to the machine"))
 		answer = VM_FAULT_NOPAGE;
 	if (begun)

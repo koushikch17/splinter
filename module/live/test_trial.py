@@ -5,6 +5,7 @@ usage: sudo python3 module/live/test_trial.py FOLDER [--built PLACE]
 FOLDER is the folder of build.sh, with its module loaded. It needs no machine: processes use the module's memory as a machine would.
 Each fault is tried twice. Without the gate it must do harm, or it proves nothing. With the gate there must be none."""
 import argparse
+import contextlib
 import ctypes
 import mmap
 import os
@@ -24,6 +25,8 @@ PAGES = 256
 SERVED = r'(?s:(^static struct errunion_u32_\d+ fault_served__\d+\([^\n]*\) \{\n(?:(?!^\}).)*?)'     # the function in host.c that answers a fault
 OWNED = r'(?s:(^static struct errunion_Chain_Owned_\d+ Chain_owned__[^\n]*\) \{\n(?:(?!^\}).)*?)'      # the one that makes a page for a write
 RACE = 'without its lock'      # this one does harm only when two processors meet, which no test can order
+HOLE = 'gives memory where the machine has none'
+DISK = 'leaves out what was put away on the disk'
 # What is planted, where, and what the module must say about it.
 FAULTS = (
     ("opens a page that all copies share for writing", 'host.c', SERVED + r'(Region_markMappedBelow__\d+\(t2, a1\);\n  t\d+ = virtax_insert\(a2, t\d+, )false)',
@@ -42,6 +45,12 @@ FAULTS = (
      r'\1{ signed int f = 0; (void)virtax_store_offer(t9->store, a1, virtax_page_new(), &f); } \2', 'a new page in the machine'),
     ('throws away the zeros that a machine has', 'host.c', SERVED + r'(t\d+ = Layer_lookup__\d+\((t\d+), a1\);))',
      r'\1(void)virtax_store_drop(\3->store, a1, virtax_zero_page()); \2', 'machine has'),
+    ('says that there is no memory left', 'c/fault.c', r'^(static vm_fault_t virtax_memory_fault\(struct vm_fault \*vmf\)\n\{\n)',
+     r'\1\tif ((vmf->pgoff & 63) == 13)\n\t\treturn VM_FAULT_OOM;\n', 'an error for an answer'),
+    (HOLE, 'c/fault.c', r'^(static vm_fault_t virtax_memory_fault\(struct vm_fault \*vmf\)\n\{\n)',
+     r'\1\tif (vmf->pgoff >= 256)\n\t\treturn virtax_insert(vmf, virtax_zero_page(), false);\n', 'where the machine has no memory'),
+    (DISK, 'host.c', r'(?s:(^static struct errunion_opt_ptr_kernel_Page_\d+ Layer_storePage__\d+\([^\n]*\) \{\n(?:(?!^\}).)*?)(t\d+ = t\d+ == UINT64_C\(0\);))',
+     r'\1t7 = true;', 'did not bring back'),
     ('locks another page than it maps', 'host.c', r'^(static uint32_t Region_bucketOf__\d+\(uint64_t const a0\) \{\n(?:(?!^\}).*\n)*? return )(t\d+);', r'\1\2 ^ 1;', RACE),
 )
 failures = []
@@ -143,6 +152,7 @@ def watched(first, second):
     reads, writes = os.pipe()
     child = os.fork()
     if not child:
+        signal.alarm(30)      # a fault that is never answered is harm too
         try:
             said = use(first, second)
             os.write(writes, (f'{len(said)}: {said[0]}' if said else 'none').encode())
@@ -215,23 +225,72 @@ def counts():
     return {what: int(swap.read(f'pages_{what}')) for what in ('checked', 'unsure', 'wrong')}
 
 
-def on_trial(brain, control):
+def hole(machine):
+    """Asks for memory past the machine's end, which must kill who asks."""
+    child = os.fork()
+    if not child:
+        signal.alarm(30)
+        mmap.mmap(machine.file, 2 * PAGES * PAGE)[(PAGES + 5) * PAGE]
+        os._exit(0)
+    killed = os.waitpid(child, 0)[1]
+    return 'none' if os.WIFSIGNALED(killed) and os.WTERMSIG(killed) == signal.SIGBUS else f'it was given memory where there is none ({killed})'
+
+
+class OnDisk:
+    """Puts memory away in a file as soon as it is not in use, for as long as this lasts."""
+    def __init__(self, control, path):
+        self.control, self.path = control, path
+
+    def order(self, keep, path):
+        answer(self.control, 11, struct.pack('<4096s3Q2I', path.encode(), keep, 0, 0, 0, 0), 4120)
+
+    def __enter__(self):
+        file = os.open(self.path, os.O_RDWR | os.O_CREAT | os.O_EXCL, 0o600)
+        os.posix_fallocate(file, 0, 64 << 20)
+        os.close(file)
+        self.order(64 * PAGE, self.path)
+
+    def __exit__(self, *_):
+        self.order(2**64 - 1, self.path)
+        for _ in range(200):      # busy until the last page put away is given up
+            try:
+                self.order(2**64 - 1, '')
+                break
+            except OSError:
+                time.sleep(0.05)
+        else:
+            check('the file for memory can go', False)
+        os.remove(self.path)
+
+
+def on_trial(brain, control, disk=None):
     """Swaps to it for a trial while two machines use their memory. Gives back the harm, and how the trial went."""
-    layer, first, second = pair(control)
-    before = counts()
-    swap.to(brain)
-    harm = watched(first, second)
-    first.gone()
-    second.gone()
-    answer(control, 10, layer + bytes(8), 64)
+    with disk or contextlib.nullcontext():
+        layer, first, second = pair(control)
+        until = time.monotonic() + 20
+        while disk and not held(control)[1] and time.monotonic() < until:
+            time.sleep(0.01)
+        if disk:
+            check('memory is on the disk', held(control)[1] > 0, f'{held(control)[1] // PAGE} pages')
+        before = counts()
+        if brain:      # without one, the trial that runs goes on
+            swap.to(brain)
+        harm = hole(first)
+        if harm == 'none':
+            harm = watched(first, second)
+        first.gone()
+        second.gone()
+        answer(control, 10, layer + bytes(8), 64)
     return harm, {what: count - before[what] for what, count in counts().items()}
 
 
-def good_brain(folder, control):
+def good_brain(folder, control, away):
     brain = 'virtax_brain_a'
     swap.load(f'{folder}/a/{brain}.ko')
     harm, seen = on_trial(brain, control)
     check('a good brain passes its trial', harm == 'none' and swap.read('state') == 'trial' and seen['wrong'] == 0 and seen['checked'] > PAGES, f'{harm} {seen}')
+    harm, seen = on_trial(None, control, OnDisk(control, away))
+    check('also with memory on the disk', harm == 'none' and swap.read('state') == 'trial' and seen['wrong'] == 0, f'{harm} {seen}')
     hole = Machine(control, [], [bytes(PAGE)] * PAGES)      # mapped twice as large as it is
     child = os.fork()
     if not child:
@@ -324,18 +383,18 @@ def one_first(folder, file, bad, control):
     check('the bad brain can be taken out', not said, said)
 
 
-def bad_brain(file, brain, what, says, control):
+def bad_brain(file, brain, what, says, control, disk):
     print(f'== a brain that {what}')
     swap.load(file)
     swap.write('check_trial', 'N')
-    harm, _ = on_trial(brain, control)
+    harm, _ = on_trial(brain, control, disk)
     if says == RACE:
         print('    without the gate:', harm)
     else:
         check('without the gate it does harm', harm != 'none', harm)
     swap.undo()
     swap.write('check_trial', 'Y')
-    harm, seen = on_trial(brain, control)
+    harm, seen = on_trial(brain, control, disk)
     swap.settled()
     check('with the gate there is none', harm == 'none', harm)
     check('the old brain came back by itself', (swap.read('brain'), swap.read('last')) == (swap.BUILT_IN, 'wrong'), f'{swap.read("brain")} {swap.read("last")} {seen}')
@@ -348,6 +407,7 @@ def main():
     options = argparse.ArgumentParser(usage=__doc__.split('usage: ')[1])
     options.add_argument('folder')
     options.add_argument('--built', help='where the bad brains are, when they are built already')
+    options.add_argument('--away', default='/var/tmp/live-trial-away', help='a file to put memory away in. It must be on a real disk')
     options = options.parse_args()
     folder = os.path.abspath(options.folder)
     control = os.open('/dev/virtax-control', os.O_RDWR)
@@ -356,12 +416,12 @@ def main():
     before = held(control)
     swap.write('trial_ms', 120000)
     try:
-        good_brain(folder, control)
+        good_brain(folder, control, options.away)
         with tempfile.TemporaryDirectory() as to:
             for number, (what, *how, says) in enumerate(FAULTS):
                 brain = f'virtax_brain_odd{number}'
                 file = f'{options.built}/{brain}.ko' if options.built else build(f'{folder}/host', to, number, *how)[0]
-                bad_brain(file, brain, what, says, control)
+                bad_brain(file, brain, what, says, control, OnDisk(control, options.away) if what == DISK else None)
                 if what == 'forgets to copy':
                     one_first(folder, file, brain, control)
     finally:
