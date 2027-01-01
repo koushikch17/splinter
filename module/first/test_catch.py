@@ -3,7 +3,6 @@
 
 The failure is simulated: Linux is told that the page failed (hard_offline_page), which is what it is told when
 a memory chip reports one. usage: sudo python3 module/first/test_catch.py FOLDER     (after build.sh and load.sh)"""
-import os
 import struct
 import subprocess
 import sys

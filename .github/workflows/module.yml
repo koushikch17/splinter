@@ -44,4 +44,4 @@ jobs:
       - run: module/first/load.sh ~/module
       - run: proof/run.sh module/first/test_${{ matrix.test }}.py ~/module
       - if: always()
-        run: sudo dmesg | tail -60
+        run: sudo dmesg | grep -v apparmor | tail -40

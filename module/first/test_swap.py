@@ -11,7 +11,7 @@ import sys
 import threading
 import time
 
-from common import check, counted, failures, inside, kernel_says, make, monitors, trouble, whole
+from common import check, counted, failures, kernel_says, make, monitors, trouble, whole
 from splinter_mix import Copy, Failed, capture, end, start_id, vx
 
 
