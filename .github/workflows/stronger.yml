@@ -1,0 +1,45 @@
+name: stronger
+# The same test on several new servers at the same time, to see how often it works.
+on:
+  push:
+    branches: [stronger]
+    paths-ignore: ["**.md"]
+permissions:
+  contents: read
+jobs:
+  programs:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 search/test_search.py
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: ~/programs
+          key: programs-${{ hashFiles('virtax/**', 'setup/build.sh') }}
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          setup/build.sh
+          mkdir -p ~/programs
+          cp ~/virtax/target/release/{vx,virtax-control,virtax-console,virtax-worker,virtax-vmm,virtax-ingress} ~/programs/
+      - run: tar -czf programs.tgz -C ~/programs .
+      - uses: actions/upload-artifact@v7
+        with: {name: programs, path: programs.tgz, retention-days: 7}
+  repeat:
+    needs: programs
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [speaker/measure_groups.py]
+        number: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - if: startsWith(matrix.test, 'speaker')
+        run: sudo bash speaker/get-speaker.sh
+      - run: proof/run.sh ${{ matrix.test }}
