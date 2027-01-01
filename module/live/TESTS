@@ -1,0 +1,3 @@
+# Which tests live.yml runs, one a line: the file, then its options. Each runs on 3 new servers.
+# A line that starts with # is left out. A push that changes more than .md files starts them.
+module/first/test_swap.py --swaps 100

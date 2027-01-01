@@ -1,0 +1,65 @@
+name: live
+# Runs the tests that module/live/TESTS names, each on new servers, which are thrown away.
+on:
+  push:
+    branches: [live-update]
+    paths-ignore: ["**.md"]
+permissions:
+  contents: read
+concurrency:
+  group: live-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-26.04     # virtax needs its kernel
+    timeout-minutes: 90
+    outputs:
+      tests: ${{ steps.tests.outputs.tests }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: tests
+        shell: bash     # so that a fault in the list stops the run
+        run: |
+          python3 - module/live/TESTS <<'E' | tee -a "$GITHUB_OUTPUT"
+          import json, sys
+          lines = [line.strip() for line in open(sys.argv[1])]
+          tests = [line for line in lines if line and not line.startswith('#')]
+          assert tests, 'TESTS names no test'
+          print('tests=' + json.dumps(tests))
+          E
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: ~/programs
+          key: programs-${{ hashFiles('virtax/**', 'setup/build.sh') }}
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          setup/build.sh
+          mkdir -p ~/programs
+          cp ~/virtax/target/release/{vx,virtax-control,virtax-console,virtax-worker,virtax-vmm,virtax-ingress} ~/programs/
+      - run: tar -czf programs.tgz -C ~/programs .
+      - uses: actions/upload-artifact@v7
+        with: {name: programs, path: programs.tgz, retention-days: 7}
+  test:
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.build.outputs.tests) }}
+        number: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: module/first/build.sh ~/module
+      - run: module/first/load.sh ~/module
+      - env:
+          TEST: ${{ matrix.test }}
+        run: |
+          read -r file options <<<"$TEST"
+          proof/run.sh "$file" ~/module $options
+      - if: always()
+        run: sudo dmesg | grep -v apparmor | tail -40
