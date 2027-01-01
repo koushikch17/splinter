@@ -62,12 +62,14 @@ sudo python3 module/live/update.py ~/module /usr/src/virtax-host-NEW
 
 It builds the new code, loads it, gives it to one machine, then to all, and keeps it. On each of the two trials the gate must have looked at enough pages (`--pages`, 20) for long enough (`--seconds`, 20), and found none wrong. Otherwise the old code comes back. So it does when the command is stopped. If the command is killed, the module brings the old code back by itself when its time is over.
 
-`test_update.py` passed on [6 of 6 servers](https://github.com/koushikch17/splinter/actions/runs/53154757014) (commit `dc0f60f`). Under a machine in use, with copies starting and points being taken, the command
+`test_update.py` passed on [6 of 6 servers](https://github.com/koushikch17/splinter/actions/runs/53179585252) (commit `e3780f0`). Under a machine in use, with copies starting and points being taken, the command
 
 - changed nothing for code that does not build, and for code whose records differ,
-- took back code with a planted fault after 0.2 s at most, and only one machine had ever had it,
+- took back code with a planted fault after 0.3 s at most, and only one machine had ever had it,
 - went back when it saw too little, when it was stopped, and when it was killed,
-- brought all machines to the code of virtax 0.1.27 and then to 0.1.28, in about a minute each with the build.
+- brought all machines to the code of virtax 0.1.27, then to 0.1.28 and then to 0.1.30, in about a minute each with the build.
+
+The module's code is the same in 0.1.28, 0.1.29 and 0.1.30. Only its version number differs.
 
 Nothing else here needs this command.
 
