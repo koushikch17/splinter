@@ -18,8 +18,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 import health_envoy
 from envoy_machine import health, make, pair, tool, trigger
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'search'))
 from search import pieces, search
-from splinter_mix import WORD, Copy, Failed, differing, end, memory_of, vx, waited
+from splinter_mix import WORD, Copy, Failed, capture, differing, end, memory_of, start_id, vx, waited
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'heal'))
 from safe_heal import Refused, heal, options_of, safe_heal
@@ -73,12 +74,14 @@ def run(machine, healthy, sick, programs, at_once, more):
     pages = differing(h, s)
     words = [at for page in pages.values() for at in page]
     say(f'{len(pages)} pages and {len(words)} words differ')
-    numbers = itertools.count()
+    numbers, began = itertools.count(), start_id(machine)
 
     def trial(point, memory, changed):
         try:
             with Copy(point, f'envoy-copy-{next(numbers)}', pieces(changed, memory), wait=10) as copy:
                 outcome, why = health(copy.id, 5) if copy.running else ('void', '')
+                if outcome != 'void' and start_id(copy.id) != began:
+                    return 'void'      # its Linux crashed and started again: that is no cure
                 return 'died' if 'programs run' in why else outcome
         except Failed:
             return 'void'
@@ -112,6 +115,7 @@ def run(machine, healthy, sick, programs, at_once, more):
     check('the running machine is still sick', health(machine)[0] == 'sick')
     for n in range(20):
         tool(machine, 'set', f'later{n}', f'new{n}')
+    other_ways(machine, healthy)
     # The bug comes once more while the first copy is practised on, so the count moves and the first try must fail.
     again = [True]
 
@@ -132,8 +136,11 @@ def run(machine, healthy, sick, programs, at_once, more):
           [f'{word["was"]} -> {word["now"]}' for word in done.get('words', [])])
     say(f'     held for {done.get("held_us", 0) / 1000:.1f} ms')
     check('it serves again', waited(lambda: health(machine)[0] == 'healthy', 5) and all(health(machine)[0] == 'healthy' for _ in range(10)))
+    time.sleep(0.5)
+    room = tool(machine, 'room')
+    check('the count is exact again: with one client connected, 49 more are let in and no 50th', room == '49', room)
     check('the client connected since before the bug still is', tool(machine, 'held', 'PING') == '+PONG')
-    kept = sum(tool(machine, 'get', f'later{n}') == f'new{n}' for n in range(20))
+    kept = later_kept(machine)
     check('what was stored after the healthy point is there', kept == 20 and tool(machine, 'get', 'before') == 'kept', f'{kept} of 20')
     check('no program was restarted', tool(machine, 'ids') == programs, programs)
     result = {'pages': len(pages), 'words': len(words), 'found': [{'at': at, 'sick': number(s, at), 'healthy': number(h, at)} for at in found]}
@@ -143,6 +150,26 @@ def run(machine, healthy, sick, programs, at_once, more):
         check(f'{more} other words, each alone in a sick machine: none cures', seen['healthy'] == 0, dict(seen))
         result.update(other_words=dict(seen), heals=heal_often(machine, h, s, found, programs, more))
     return result
+
+
+def later_kept(machine):
+    return sum(tool(machine, 'get', f'later{n}') == f'new{n}' for n in range(20))
+
+
+def other_ways(machine, healthy):
+    """What a restart of Envoy and a return to the healthy point do, tried on copies."""
+    now = capture(machine, 'envoy-now')
+    try:
+        with Copy(now, 'envoy-restart') as copy:
+            took, client = tool(copy.id, 'restart'), tool(copy.id, 'held', 'PING')
+            check('a restart of Envoy cures it too, but ends the connection', health(copy.id)[0] == 'healthy' and client != '+PONG',
+                  f'{took} ms without service, the client gets {client}, {later_kept(copy.id)} of 20 later values are there')
+        with Copy(healthy, 'envoy-back') as copy:
+            kept = later_kept(copy.id)
+            check('the healthy point serves, but what was stored later is gone', health(copy.id)[0] == 'healthy' and kept == 0, f'{kept} of 20 later values are there')
+            check('a healthy machine with one client lets in 49 more, and no 50th', tool(copy.id, 'room') == '49', tool(copy.id, 'room'))
+    finally:
+        vx('point', 'remove', now)
 
 
 def heal_often(machine, h, s, found, programs, times):

@@ -20,7 +20,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from splinter_mix import DIRECTORY, WORD, Copy, Failed, differing, memory_of, vx
+from splinter_mix import DIRECTORY, WORD, Copy, Failed, differing, memory_of, start_id, vx
 
 OUTCOMES = ('healthy', 'sick', 'void')
 MOST_PIECES = 1 << 20     # virtax takes no more pieces than this in one mix
@@ -192,8 +192,9 @@ def judge(check, copy, limit):
     return outcome, str(why)
 
 
-def trouble(copy):
-    """What is wrong with a machine that did answer, or ''. A machine with a kernel oops proves nothing."""
+def trouble(copy, began):
+    """What is wrong with a machine that did answer, or ''. A machine with a kernel oops proves nothing, and one
+    whose Linux started again is not the copy any more: `began` is the start_id it should have."""
     try:
         phase = vx('machine', 'get', copy.id, wait=5).get('phase')
         if phase != 'running':
@@ -202,6 +203,8 @@ def trouble(copy):
                              capture_output=True, text=True, timeout=5)
         if int(ran.stdout) & OOPSED:
             return 'kernel oops'
+        if began is None or start_id(copy.id) != began:
+            return 'its Linux crashed and started again'
     except (Failed, ValueError, subprocess.TimeoutExpired) as error:
         return f'it answered, but then could not be looked at: {error}'
     return ''
@@ -214,6 +217,7 @@ class Mixer:
         self.points, self.memories, self.check = points, memories, check
         self.limit, self.net, self.begins = options.limit, options.net, begins
         self.count, self.lock = 0, threading.Lock()
+        self.began = None       # the start_id of both points, told by the first plain copy
 
     def trial(self, base, parts):
         """Starts `base` with `parts` put in, and gives its outcome and why."""
@@ -226,7 +230,9 @@ class Mixer:
             if not copy.running:
                 return 'void', 'did not start: ' + (copy.why or 'virtax did not say that the words were put in')
             outcome, why = judge(self.check, copy, self.limit)
-            wrong = trouble(copy) if outcome != 'void' else ''
+            if outcome != 'void' and not parts and self.began is None:
+                self.began = start_id(copy.id)
+            wrong = trouble(copy, self.began) if outcome != 'void' else ''
             return ('void', wrong) if wrong else (outcome, why)
         except Failed as failed:
             return 'void', f'runner: {failed}'

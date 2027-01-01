@@ -18,7 +18,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'mixed'))
-from splinter_mix import WORD, Failed, capture, vx
+from splinter_mix import WORD, Failed, capture, start_id, vx
 from virtax_runner import TidyCopy, clean_all, judge, load_check, log, stop, trouble, Stopped
 
 CONFLICT = 4      # how vx ends when a word did not hold what was expected
@@ -43,20 +43,20 @@ class Live:
         return ran.stdout.splitlines()
 
 
-def look(check, machine, limit):
-    """What the check says of a machine; void when its kernel had an oops or it stopped."""
+def look(check, machine, limit, began):
+    """What the check says of a machine; void when its Linux had an oops, or stopped or started again."""
     outcome, why = judge(check, machine, limit)
-    wrong = trouble(machine) if outcome != 'void' else ''
+    wrong = trouble(machine, began) if outcome != 'void' else ''
     return ('void', wrong) if wrong else (outcome, why)
 
 
-def stays(check, machine, limit, watch):
+def stays(check, machine, limit, began, watch):
     """Looks now, and again after `watch` seconds."""
-    first = look(check, machine, limit)
+    first = look(check, machine, limit, began)
     if first[0] != 'healthy':
         return first
     time.sleep(watch)
-    return look(check, machine, limit)
+    return look(check, machine, limit, began)
 
 
 def heal(machine, words, undo=None):
@@ -82,7 +82,7 @@ def value(memory, at):
     return f'{int.from_bytes(memory.read(WORD), "little"):016x}'
 
 
-def practise(machine, words, check, options, name):
+def practise(machine, words, check, options, name, began):
     """Heals a fresh copy. Gives the words with the values that the machine held just now."""
     point = capture(machine, name)
     try:
@@ -91,12 +91,12 @@ def practise(machine, words, check, options, name):
                 raise Refused(f'the copy did not start: {copy.why}')
             with open(copy._file('mem'), 'rb') as memory:
                 now = [(at, value(memory, at), write) for at, _, write in words]
-            outcome, why = look(check, copy, options.limit)
+            outcome, why = look(check, copy, options.limit, began)
             if outcome != 'sick':
                 raise Refused(f'a fresh copy is {outcome}, not sick: there is nothing to practise on {why}'.strip())
             if heal(copy.id, now) is None:
                 raise Refused('the words change all the time: even the copy held others a moment later')
-            outcome, why = stays(check, copy, options.limit, options.watch)
+            outcome, why = stays(check, copy, options.limit, began, options.watch)
             if outcome != 'healthy':
                 raise Refused(f'the heal did not cure the copy: it is {outcome} {why}'.strip())
             return now
@@ -108,12 +108,12 @@ def safe_heal(machine, words, check, options, name):
     """Gives what was done. Raises Refused when the machine was left as it was."""
     if os.path.exists(options.undo):
         raise Failed(f'{options.undo} is there already, and may be needed to take an earlier heal back')
-    live = Live(machine)
-    outcome, why = look(check, live, options.limit)
+    live, began = Live(machine), start_id(machine)
+    outcome, why = look(check, live, options.limit, began)
     if outcome != 'sick':
         raise Refused(f'the machine is {outcome}, not sick {why}'.strip())
     for attempt in range(1, options.tries + 1):
-        now = practise(machine, words, check, options, f'{name}{attempt}')
+        now = practise(machine, words, check, options, f'{name}{attempt}', began)
         changed = [at for (at, expect, _), (_, held, _) in zip(words, now) if expect != held]
         if changed:
             log(f'since the search these words changed: {[hex(at) for at in changed]}. The value to write is still the one the search found')
@@ -122,7 +122,7 @@ def safe_heal(machine, words, check, options, name):
         if held is None:
             log(f'try {attempt}: the machine changed a word since its copy was made. Nothing was written')
             continue
-        outcome, why = stays(check, live, options.limit, options.watch)
+        outcome, why = stays(check, live, options.limit, began, options.watch)
         if outcome != 'healthy':
             back = heal(machine, [(at, write, expect) for at, expect, write in now])
             if back is None:

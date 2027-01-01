@@ -17,7 +17,7 @@ import time
 from collections import Counter
 from types import SimpleNamespace
 
-from splinter_mix import DIRECTORY, Failed, capture, end, vx
+from splinter_mix import DIRECTORY, Failed, capture, end, start_id, vx
 from virtax_runner import Mixer, clean, judge, load_check, ours
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -92,8 +92,9 @@ def main():
         vx('machine', 'exec', source, '--', 'sh', '-c', SET)
         time.sleep(1)
         points.append(capture(source, SOURCE + '-sick'))
+        began = start_id(source)
         end(source)
-        test(points, folder)
+        test(points, folder, began)
     finally:
         clean(f'{NAME}-')
         for point in points:
@@ -105,7 +106,7 @@ def main():
     return bool(failures)
 
 
-def test(points, folder):
+def test(points, folder, began):
     healthy, sick = points
     common = ['--healthy', healthy, '--sick', sick, '--cache', folder, '--name', NAME]
     out = folder + '/pair.json'
@@ -140,7 +141,7 @@ def test(points, folder):
     values(runner, word, words, memories)
     code, extra, _ = runner.close()
     check('it ends by itself when the questions end', code == 0 and not extra)
-    broken(points, memories)
+    broken(points, memories, began)
     stops(common, word)
     files = [name for name in os.listdir(DIRECTORY) if name.split('.')[0] in used]
     check('no mix file of ours is left', not files, f'{len(used)} disks looked at')
@@ -199,7 +200,7 @@ def values(runner, word, words, memories):
           second == {'at': planted[0], 'sick': '0123456789abcdef', 'healthy': '30' * 8}, second)
 
 
-def broken(points, memories):
+def broken(points, memories, began):
     """A machine or a health check that does not work is void, never sick."""
     late = judge(lambda copy, limit: time.sleep(5), None, 0.2)
     raises = judge(lambda copy, limit: 1 / 0, None, 1)
@@ -207,9 +208,22 @@ def broken(points, memories):
     check('a health check that is late, fails or talks nonsense is void', {late[0], raises[0], nonsense[0]} == {'void'}, (late[1], raises[1], nonsense[1]))
     mixer = Mixer({'healthy': points[0], 'sick': points[1]}, memories, load_check(f'{HERE}/health_planted.py'),
                   SimpleNamespace(limit=4, net=None), f'{NAME}-{os.getpid()}-')
+    mixer.began = began
     wreck = [(page, b'\xff' * 64) for page in range(1 << 20, len(memories['sick']), 4096)]
     outcome, why = mixer.trial('sick', wreck)
     check('a wrecked machine is void', outcome == 'void', why)
+
+    def crashes(copy, limit):
+        # Linux is made to crash. virtax starts it again from its disk, where it is healthy.
+        subprocess.run(['vx', 'machine', 'exec', copy.id, '--', 'sh', '-c', 'echo 1 > /proc/sys/kernel/sysrq; echo c > /proc/sysrq-trigger'],
+                       capture_output=True, timeout=10)
+        time.sleep(3)
+        return planted(copy, limit - 4)
+    planted = load_check(f'{HERE}/health_planted.py')
+    mixer = Mixer({'healthy': points[0], 'sick': points[1]}, memories, crashes, SimpleNamespace(limit=12, net=None), f'{NAME}-{os.getpid()}-')
+    mixer.began = began
+    outcome, why = mixer.trial('sick', [])
+    check('a machine that crashed and started again healthy is void, not cured', (outcome, why) == ('void', 'its Linux crashed and started again'), (outcome, why))
 
 
 def stops(common, word):

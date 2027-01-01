@@ -12,7 +12,7 @@ import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from splinter_mix import Copy, Failed, WORD, capture, differing, end, memory_of, mix_file, vx, waited
+from splinter_mix import Copy, Failed, WORD, capture, differing, end, memory_of, mix_file, start_id, vx, waited
 
 IMAGE = 'docker.io/library/busybox:1.37'
 TIMES = 8
@@ -55,7 +55,7 @@ def main():
         time.sleep(1)
         sick = capture(source, 'mixed-sick')
         points.append(sick)
-        test(healthy, sick)
+        test(healthy, sick, start_id(source))
     finally:
         end(source)
         for point in points:
@@ -64,7 +64,7 @@ def main():
     return bool(failures)
 
 
-def test(healthy, sick):
+def test(healthy, sick, began):
     h, s, again = (memory_of(point, 'mixed-memory') for point in (healthy, sick, sick))
     check('a point read twice is the same', s == again)
     pages = differing(h, s)
@@ -86,7 +86,8 @@ def test(healthy, sick):
     def trial(numbered):
         number, (name, point, parts) = numbered
         with Copy(point, f'mixed-{number}', parts) as copy:
-            return name, said(copy)
+            letter = said(copy)
+            return name, letter if start_id(copy.id) == began else "started again"
 
     seen = {}
     with ThreadPoolExecutor(AT_ONCE) as pool:

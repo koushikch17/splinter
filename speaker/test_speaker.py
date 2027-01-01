@@ -15,13 +15,13 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for folder in ('envoy', 'heal'):
+for folder in ('search', 'heal'):
     sys.path.insert(0, os.path.join(HERE, '..', folder))
 import health_speaker
 from speaker_machine import health, make, pair, tool
 from safe_heal import Refused, options_of, safe_heal
 from search import pieces, search
-from splinter_mix import WORD, Copy, Failed, differing, end, memory_of, vx
+from splinter_mix import WORD, Copy, Failed, differing, end, memory_of, start_id, vx
 
 TIMES = 8
 failures = []
@@ -65,12 +65,14 @@ def run(machine, healthy, sick, programs, at_once):
     pages = differing(h, s)
     words = [at for page in pages.values() for at in page]
     say(f'{len(pages)} pages and {len(words)} words differ')
-    numbers = itertools.count()
+    numbers, began = itertools.count(), start_id(machine)
 
     def trial(point, memory, changed):
         try:
             with Copy(point, f'speaker-copy-{next(numbers)}', pieces(changed, memory), wait=10) as copy:
                 outcome, why = health(copy.id, 15) if copy.running else ('void', '')
+                if outcome != 'void' and start_id(copy.id) != began:
+                    return 'void'      # its Linux crashed and started again: that is no cure
                 return 'died' if 'programs run' in why else outcome
         except Failed:
             return 'void'

@@ -44,6 +44,17 @@ def capture(machine, name):
     return point
 
 
+def start_id(machine, wait=5):
+    """The number Linux gives itself each time it starts; None when the machine does not say. A copy has that of its
+    point. virtax starts a machine again when its Linux crashed, and that looks healthy but is no cure."""
+    try:
+        ran = subprocess.run(['vx', 'machine', 'fs', 'read', machine, '/proc/sys/kernel/random/boot_id'],
+                             capture_output=True, text=True, errors='replace', timeout=wait)
+    except subprocess.TimeoutExpired:
+        return None
+    return ran.stdout.strip() or None
+
+
 def end(machine):
     vx('machine', 'stop', machine, '--force', '--wait')
     vx('machine', 'remove', machine, '--disks', 'all')
