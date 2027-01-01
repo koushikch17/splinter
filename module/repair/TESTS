@@ -3,3 +3,6 @@
 module/repair/test_layers.py --times 200
 module/repair/test_by_itself.py --rounds 100
 module/repair/test_refuses.py --times 30
+module/repair/test_moments.py points --rounds 24
+module/repair/test_moments.py merges --rounds 24
+module/repair/test_moments.py away --rounds 6
