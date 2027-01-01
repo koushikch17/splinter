@@ -81,18 +81,17 @@ def frames(process, places):
     return found
 
 
-def busy():
-    """The monitors with much of a machine's memory mapped. virtax also keeps one ready, with little in it."""
-    found = []
-    for process, places in monitors().items():
-        with open(f'/proc/{process}/pagemap', 'rb') as file:
-            mapped = 0
-            for start, stop, _ in places:
-                file.seek(start // PAGE * 8)
-                mapped += sum(entry >> 63 for (entry,) in struct.iter_unpack('<Q', file.read((stop - start) // PAGE * 8)))
-        if mapped > 2000:
-            found.append(process)
-    return found
+def ours(maps):
+    """Our ten monitors, the busiest first: those that share frames. virtax also keeps one ready, which shares none."""
+    often = Counter((at, frame) for found in maps.values() for at, (frame, _) in found.items())
+    zeros = {frame for frame, times in Counter(frame for found in maps.values() for frame, _ in found.values()).items() if times > 1000}
+    own = {}
+    for process, found in maps.items():
+        alone = sum(often[at, frame] == 1 for at, (frame, _) in found.items())
+        if sum(often[at, frame] > 1 and frame not in zeros for at, (frame, _) in found.items()) > 1000:
+            own[process] = alone
+    print('     pages that nobody else has, by monitor:', sorted(own.values()), 'of', len(maps), 'monitors', flush=True)
+    return sorted(own, key=own.get, reverse=True)
 
 
 def started(point, name):
@@ -165,16 +164,13 @@ def measure(load):
         print('     what each copy has read:', done, flush=True)
         if not all(done):
             raise Failed('a copy did not finish its reading')
-        working = busy()
         copies += [started(points[0], f'copies-{load}-idle-{which}') for which in range(IDLE)]
         time.sleep(2)
-        places = {process: where for process, where in monitors().items() if process in busy()}
-        if len(working) != COPIES or len(places) != COPIES + IDLE or not set(working) <= set(places):
-            raise Failed(f'{len(working)} monitors were busy, and then {len(places)}')
+        places = monitors()
         for process in places:
             os.kill(process, signal.SIGSTOP)
         try:
-            return {'load': load, 'read': done, **counted(parent, places, working)}
+            return {'load': load, 'read': done, **counted(parent, places)}
         finally:
             for process in places:
                 os.kill(process, signal.SIGCONT)
@@ -186,8 +182,12 @@ def measure(load):
             vx('point', 'remove', point)
 
 
-def counted(parent, places, working):
+def counted(parent, places):
     maps = {process: frames(process, where) for process, where in places.items()}
+    found = ours(maps)
+    if len(found) != COPIES + IDLE:
+        raise Failed(f'{len(found)} monitors share memory, and there should be {COPIES + IDLE}')
+    maps, working = {process: maps[process] for process in found}, sorted(found[:COPIES])
     own, about = own_pages(parent, maps, working)
     about['own pages of each copy'] = [sum(any(one == which for one, _ in pages) for pages in own.values()) for which in range(COPIES)]
     about['of these still the same bytes'] = [sum(any(one == which and page == parent[at:at + PAGE] for one, page in pages) for at, pages in own.items())

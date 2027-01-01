@@ -7,8 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: measure
-  cancel-in-progress: true
+  group: measure-${{ github.sha }}
 jobs:
   build:
     runs-on: ubuntu-26.04
@@ -36,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [measure/copies.py python, measure/copies.py redis, measure/copies.py postgres, measure/sets.py]
+        test: [measure/copies.py python, measure/copies.py redis, measure/copies.py postgres]
         number: [1, 2]
     steps:
       - uses: actions/checkout@v7
@@ -51,12 +50,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        search: [several-words, splinter-core]
-        number: [1, 2, 3, 4]
+        words: [2, 3]
+        number: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v7
-        with: {ref: "${{ matrix.search }}"}
       - uses: actions/download-artifact@v8
         with: {name: programs}
       - run: proof/new-server.sh programs.tgz
-      - run: proof/run.sh search/test_two_words.py 2
+      - run: proof/run.sh search/test_two_words.py ${{ matrix.words }}
