@@ -169,7 +169,7 @@ Most copies die of old addresses, and a group that stays sick may still hide the
 | 8 pages in a random order, without addresses | 253 of 416 tries |
 | 4 pages in a random order, without addresses | 347 of 416 tries |
 
-Since then the test of the second bug was started 42 times on new servers. In 36 the word was found in steps 1 to 3, and the whole test took 12 minutes at most. The other six needed longer: the four of them that had ended when this was written took 18 to 35 minutes, and found and healed it too. So about one search in seven for this bug is still slow.
+Since step 3 was changed, the test of the second bug ran 42 times on new servers, and found, proved and healed it every time. In 36 runs the word was found in steps 1 to 3, and the whole test took 12 minutes at most. The other six took 18 to 35 minutes. So about one search in seven for this bug is still slow. Step 5 was changed twice during these runs; 14 of the 42 had the order above, and two of those were slow.
 
 `search/test_search.py` tests this without any machine.
 
