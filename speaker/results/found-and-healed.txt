@@ -1,0 +1,22 @@
+$ sudo -E env PATH=$PATH python3 speaker/test_speaker.py
+  48 s captured healthy, then sick: pnt_de8250d087325cdadf50 pnt_d0957a7869a085345143
+  52 s 1889 pages and 216016 words differ
+  62 s ok   plain copies of the healthy machine carry, 8 of 8 {'healthy': 8}
+  76 s ok   plain copies of the sick machine do not, 8 of 8 {'sick': 8}
+ 897 s 1889 pages, 4 together: {'sick': 272, 'void': 154, 'died': 47}
+1030 s 94 parts of those that killed a program: {'sick': 305, 'void': 154, 'died': 108} so far
+1202 s 122 parts of those that killed a program: {'sick': 353, 'void': 154, 'died': 182} so far
+1284 s 148 parts of those that killed a program: {'sick': 370, 'void': 154, 'died': 218, 'healthy': 1} so far
+1304 s 751 machines tried in all: {'sick': 374, 'void': 154, 'died': 218, 'healthy': 5}
+1304 s ok   the search finds a cure
+1304 s      word 0x85e9d80: sick 0000010100000008, healthy 0001010100000008
+1314 s ok   the healthy value cures the sick machine, 8 of 8 {'healthy': 8}
+1328 s ok   the sick value breaks the healthy machine, 8 of 8 {'sick': 8}
+1342 s ok   other words cure nothing {'sick': 8}
+1345 s ok   the running machine is still sick session 1 check 0 route 0 programs 4/4
+try 1: the heal cured a fresh copy
+1361 s ok   it is healed while it runs, after the same heal cured a fresh copy try 1, held for 4.1 ms
+1361 s ok   the route the switch told before is installed now session 1 check 0 route 1 programs 4/4
+1363 s ok   new routes are installed again
+1363 s ok   no program was restarted 436 68 119 70
+1363 s all good

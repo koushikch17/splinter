@@ -1,0 +1,66 @@
+#!/bin/bash
+# What is asked of the machine from outside, by `vx machine exec`.
+switch() { nsenter -t "$(cat /srv/switch.pid)" -n "$@"; }
+pids() { for name in "$@"; do pidof "$name"; done; }
+# bgpd is spoken to on its own terminal port: vtysh would write 13 MB of the machine's memory at each use.
+bgpd() {
+    switch bash -c 'exec 3<>/dev/tcp/127.0.0.1/2605
+        printf "%s\n" switch enable switch "terminal length 0" "$@" end exit >&3
+        timeout 5 cat <&3 | tr -d "\0"' bgpd "$@"
+}
+bfd() { bgpd 'configure terminal' 'router bgp 65201' "$1 neighbor sw-up bfd" >/dev/null; }
+session() { bgpd 'show bgp neighbors sw-up' | grep -c 'BGP state = Established'; }
+nap() { read -rt "$1" <>/srv/nap; }
+said() { [[ "$(</srv/speaker.log)" == *"$1"*"$2"*"$3"* ]]; }
+said_soon() { for _ in {1..60}; do said "$@" && return; nap 1; done; return 1; }
+checked() { grep 'check changed' /srv/speaker.log | tail -1 | grep -c 'change=Up'; }
+installed() { ip route show "$1" proto 158 | grep -c .; }
+gone() { [ -z "$(ip route show "$1" proto 158)" ] && echo 1; }
+soon() { # soon SECONDS COMMAND...: waits until COMMAND says 1
+    local until=$((SECONDS + $1)); shift
+    until [ "$("$@")" = 1 ]; do [ $SECONDS -lt $until ] || return 1; sleep 0.2; done
+}
+running() {
+    local count=0
+    kill -0 "$(cat /srv/speaker.pid)" 2>/dev/null && count=1
+    for name in zebra bgpd mgmtd; do pidof $name >/dev/null && count=$((count + 1)); done
+    echo $count
+}
+
+case "$1" in
+state) echo "session $(session) check $(checked) route $(installed 10.255.0.12) programs $(running)/4" ;;
+check) # the switch tells one route more: does the host install it?
+    new=10.255.7.7
+    switch ip addr add $new/32 dev lo
+    soon 3 installed $new && told=1 up=1
+    route=$(installed $new)
+    if [ "$route" = 0 ]; then
+        up=$(session)
+        told=$(bgpd 'show bgp ipv4 unicast neighbors sw-up advertised-routes' | grep -c "$new/32")
+    fi
+    echo "route $route told $told session $up programs $(running)/4"
+    switch ip addr del $new/32 dev lo
+    [ "$route" = 0 ] || soon 5 gone $new
+    ;;
+bfd-on) bfd '' ;;  # these two are not used by the test: with this FRR, turning BFD off brings the bug as well
+bfd-off) bfd no ;;
+bug) # as the issue tells it, in one go and with few programs started, so that little else changes in the memory
+    bfd ''
+    said_soon change=Up || exit 1
+    nap 2
+    # The switch says nothing at all, until the host has found it gone.
+    all=$(pids bgpd bfdd zebra mgmtd)
+    kill -STOP $all
+    said_soon change=Up change=Down ended=CheckFailed || exit 1
+    nap 1
+    # It comes back without BFD: its program does not run, and is not asked for.
+    kill -9 "$(pidof bfdd)"
+    kill -CONT $all 2>/dev/null
+    bfd no
+    said_soon change=Down 'a session is up' 'told all of EVPN' || exit 1
+    nap 2
+    echo done
+    ;;
+ids) echo "$(cat /srv/speaker.pid) $(pids zebra bgpd mgmtd | tr '\n' ' ')" ;;
+log) tail -"${2:-20}" /srv/speaker.log ;;
+esac

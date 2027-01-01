@@ -1,0 +1,12 @@
+[common]
+addresses = "10.64.0.0/10"
+
+[own]
+name = "n1"
+at = "192.0.2.11"
+keep = "/srv/keep"
+
+[own.evpn]
+as = 65011
+endpoint = "10.255.0.11"
+links = ["n1-up"]

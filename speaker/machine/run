@@ -1,0 +1,38 @@
+#!/bin/bash
+# The machine's main program: virtax's fabric speaker, and a switch (FRR) in a network namespace of its own.
+# They are joined by one cable, n1-up on the host's side and sw-up on the switch's.
+unshare -n sleep infinity &
+until [ "$(readlink /proc/$!/ns/net)" != "$(readlink /proc/$$/ns/net)" ]; do sleep 0.1; done
+echo $! >/srv/switch.pid
+switch() { nsenter -t "$(cat /srv/switch.pid)" -n "$@"; }
+
+ip link set lo up
+switch ip link set lo up
+ip link add n1-up type veth peer name sw-up netns "$(cat /srv/switch.pid)"
+for part in accept_ra_defrtr accept_ra_pinfo accept_ra_mtu; do echo 0 >/proc/sys/net/ipv6/conf/n1-up/$part; done
+switch ip link set sw-up up
+ip link set n1-up up
+ip addr add 10.255.0.11/32 dev lo
+switch ip addr add 10.255.1.1/32 dev lo
+switch ip addr add 10.255.0.12/32 dev lo
+mount -t bpf bpf /sys/fs/bpf
+mkdir -p /sys/fs/bpf/fab /srv/keep /run/frr /var/run/frr
+chown -R frr:frr /etc/frr /var/run/frr
+touch /etc/frr/vtysh.conf
+
+daemon() { switch /usr/lib/frr/"$1" -F traditional -u frr -g frr --log syslog -A 127.0.0.1 & }
+daemon mgmtd
+daemon zebra
+sleep 1
+daemon bfdd
+daemon bgpd
+sleep 2
+vtysh -f /srv/switch.conf
+sleep 1
+# glibc's own loader: the image is Alpine, and virtax's release is built for glibc.
+NO_COLOR=1 /srv/glibc/ld-linux-x86-64.so.2 --library-path /srv/glibc /srv/virtax-worker speaker \
+    --config /srv/speaker.toml --at /srv/speaker/speaker.sock --pins /sys/fs/bpf/fab >/srv/speaker.log 2>&1 &
+echo $! >/srv/speaker.pid
+mkfifo /srv/nap
+echo READY
+wait
