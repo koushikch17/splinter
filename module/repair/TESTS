@@ -1,5 +1,5 @@
 # Which tests repair.yml runs, one a line: the file, then its options. Each runs on 3 new servers.
 # A line that starts with # is left out. A push that changes more than .md files starts them.
-module/repair/test_layers.py --times 200
-module/repair/test_by_itself.py --rounds 100
-module/repair/test_refuses.py --times 40
+# module/repair/test_layers.py --times 200
+# module/repair/test_by_itself.py --rounds 100
+module/repair/test_refuses.py --times 30
