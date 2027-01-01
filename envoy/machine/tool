@@ -7,6 +7,8 @@
 #   tool get K        through Envoy
 #   tool held WORDS   on the connection that was open all along
 #   tool ids          the programs' process ids
+#   tool room         how many more connections are let in at the same time
+#   tool restart      Envoy is ended and started again: milliseconds until it serves
 ask() { # PORT WORDS: sends one line of Redis's protocol, prints the first line back
     exec 3<>"/dev/tcp/127.0.0.1/$1" || return 1
     printf '%s\r\n' "$2" >&3
@@ -28,5 +30,20 @@ visit) ask 11001 PING ;;
 set) ask 6379 "SET $2 $3" ;;
 get) exec 3<>/dev/tcp/127.0.0.1/11001; printf 'GET %s\r\n' "$2" >&3; read -r -t 2 _ <&3; IFS= read -r -t 2 line <&3; echo "${line%$'\r'}" ;;
 held) shift; echo "$*" >/srv/ask; IFS= read -r -t 5 line </srv/answer; echo "$line" ;;
+room)
+    trap '' PIPE
+    for ((room = 0; room < 60; room++)); do
+        exec {fd}<>/dev/tcp/127.0.0.1/11001 || break
+        printf 'PING\r\n' >&$fd
+        IFS= read -r -t 2 line <&$fd
+        [ "${line%$'\r'}" = +PONG ] || break
+    done 2>/dev/null
+    echo $room ;;
+restart)
+    touch /srv/again
+    begin=${EPOCHREALTIME/./}
+    kill "$("$0" ids | sed -n 's/.*envoy \([0-9]*\).*/\1/p')"
+    until [ "$(ask 11001 PING 2>/dev/null)" = +PONG ]; do sleep 0.02; done
+    echo $(((${EPOCHREALTIME/./} - begin) / 1000)) ;;
 ids) for p in /proc/[0-9]*; do IFS= read -r name 2>/dev/null <"$p/comm" && case $name in envoy | redis-server) echo "$name ${p#/proc/}" ;; esac; done | sort | tr '\n' ' ' ;;
 esac

@@ -1,7 +1,12 @@
 #!/bin/bash
 # The machine's main program: Redis, and Envoy in front of it.
 redis-server --save "" --loglevel warning &
-/srv/envoy -c /srv/envoy.yaml --concurrency 1 --disable-hot-restart -l error &
+# Envoy is started again only when `tool restart` asks for it: one that crashed must stay away.
+while :; do
+    /srv/envoy -c /srv/envoy.yaml --concurrency 1 --disable-hot-restart -l error
+    until [ -e /srv/again ]; do sleep 0.5; done
+    rm /srv/again
+done &
 until [ "$(/srv/tool visit 2>/dev/null)" = +PONG ]; do sleep 0.3; done
 # One client stays connected through Envoy, and says on it what `tool held` asks.
 mkfifo /srv/ask /srv/answer

@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Finds the few wrong bytes that keep a machine broken, and heals the machine while it runs.
+
+  splinter find HEALTHY SICK --health CHECK.py      two points of one machine -> certificate.json
+  splinter heal MACHINE --health CHECK.py           heals it with certificate.json, after practising on a copy
+  splinter demo                                     a real Envoy bug from start to end, about 8 minutes
+
+Run as root on a server with virtax and our changes: sudo -E env PATH=$PATH ./splinter demo     (after: . ~/splinter.env)"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+for folder in ('search', 'mixed', 'heal', 'envoy'):
+    sys.path.insert(0, os.path.join(HERE, folder))
+RUNNER = os.path.join(HERE, 'mixed', 'virtax_runner.py')
+SAFE_HEAL = os.path.join(HERE, 'heal', 'safe_heal.py')
+started = time.monotonic()
+
+
+def say(*words):
+    print(f'{time.monotonic() - started:4.0f} s ', *words, flush=True)
+
+
+def find(healthy, sick, health, case, out, parallel, limit):
+    """Writes the certificate. True when the words were found and the proof holds."""
+    from find import Runner, RunnerEnded, find as look
+    points = ['--healthy', healthy, '--sick', sick]
+    with tempfile.TemporaryDirectory(dir='/var/tmp') as folder:
+        points += ['--cache', folder]
+        if subprocess.run([sys.executable, RUNNER, 'pair', *points, '--case', case, '--out', f'{folder}/pair.json']).returncode:
+            return False
+        with open(f'{folder}/pair.json') as file:
+            pair = json.load(file)
+        runner = None
+        try:
+            runner = Runner([sys.executable, RUNNER, 'run', *points, '--health', health, '--parallel', str(parallel), '--limit', str(limit)])
+            certificate = look(pair, runner, say)
+        except RunnerEnded as ended:
+            say(ended)
+            return False
+        finally:
+            if runner:
+                runner.end()
+    with open(out, 'w') as file:
+        json.dump(certificate, file, indent=2)
+    proof = certificate['proof']
+    say(f'{certificate["verdict"]}: {len(certificate["words"])} of {sum(len(page["words"]) for page in pair["pages"])} words, {certificate["trials"]} machines tried')
+    for word in certificate['words']:
+        say(f'  {word["at"]:#x}: sick {word["sick"]}, healthy {word["healthy"]}')
+    say(f'  cures {proof["cure"][0]} of {proof["cure"][1]}, breaks a healthy machine {proof["reverse"][0]} of {proof["reverse"][1]}, other words cure {proof["random"][0]} of {proof["random"][1]}')
+    say(f'  written to {out}')
+    return certificate['verdict'] == 'found'
+
+
+def heal(machine, certificate, health, undo, limit):
+    """Hands the certificate's words to heal/safe_heal.py."""
+    with open(certificate) as file:
+        given = json.load(file)
+    if given['verdict'] != 'found':
+        sys.exit(f'splinter: {certificate} says {given["verdict"]}: there is nothing to heal with')
+    with tempfile.NamedTemporaryFile('w', suffix='.json') as order:
+        json.dump({'machine': machine, 'words': [{'at': word['at'], 'expect': word['sick'], 'write': word['healthy']} for word in given['words']]}, order)
+        order.flush()
+        more = ['--undo', undo] if undo else []
+        return subprocess.run([sys.executable, SAFE_HEAL, machine, '--words', order.name, '--health', health, '--limit', str(limit), *more]).returncode == 0
+
+
+def demo(parallel):
+    from envoy_machine import health, make, pair, tool
+    from splinter_mix import end, vx
+    check = os.path.join(HERE, 'envoy', 'health_envoy.py')
+    say('A machine with Envoy in front of Redis, and one client connected')
+    machine, points = make('splinter-demo'), []
+    try:
+        programs = tool(machine, 'ids')
+        points += pair(machine, 'splinter-demo')
+        say(f'Saved while healthy, then broken by Envoy issue 50320 and saved again. It is {health(machine)[0]} now')
+        for n in range(20):
+            tool(machine, 'set', f'later{n}', f'new{n}')
+        with tempfile.TemporaryDirectory() as folder:
+            good = find(*points, check, 'envoy', f'{folder}/certificate.json', parallel, 5) \
+                and heal(machine, f'{folder}/certificate.json', check, f'{folder}/undo.json', 5)
+        kept = sum(tool(machine, 'get', f'later{n}') == f'new{n}' for n in range(20)) if good else 0
+        say(f'The running machine is {health(machine)[0]}')
+        say(f'  the client that was connected all along gets {tool(machine, "held", "PING")}')
+        say(f'  {kept} of 20 values stored after the healthy save are there')
+        say(f'  programs restarted: {"none" if tool(machine, "ids") == programs else "yes"}')
+        return good and kept == 20
+    finally:
+        end(machine)
+        for point in points:
+            vx('point', 'remove', point)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest='command', required=True)
+    one = commands.add_parser('find')
+    one.add_argument('healthy')
+    one.add_argument('sick')
+    one.add_argument('--case', default='case')
+    one.add_argument('--out', default='certificate.json')
+    two = commands.add_parser('heal')
+    two.add_argument('machine')
+    two.add_argument('--certificate', default='certificate.json')
+    two.add_argument('--undo')
+    for command in (one, two):
+        command.add_argument('--health', required=True, help='a Python file with check(copy, limit)')
+        command.add_argument('--limit', type=float, default=10, help='seconds a health check may take')
+    for command in (one, commands.add_parser('demo')):
+        command.add_argument('--parallel', type=int, default=4, help='machines at a time')
+    options = parser.parse_args()
+    if options.command == 'find':
+        good = find(options.healthy, options.sick, options.health, options.case, options.out, options.parallel, options.limit)
+    elif options.command == 'heal':
+        good = heal(options.machine, options.certificate, options.health, options.undo, options.limit)
+    else:
+        good = demo(options.parallel)
+    return 0 if good else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
