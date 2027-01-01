@@ -20,9 +20,9 @@ import urllib.request
 
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'first'))
 import swap
-from common import check, failures, kernel_says, make, monitors, trouble
-from splinter_mix import capture, end, start_id, vx
-from test_fix import OLD_FROM, OLD_IS, Copies, goes_on
+from common import check, counted, failures, kernel_says, make, monitors, trouble
+from splinter_mix import capture, end, start_id, vx, waited
+from test_fix import OLD_FROM, OLD_IS, Copies
 from test_refuse import BRAINS, SOURCE, change
 from test_swap import files
 from test_trial import FAULTS
@@ -60,6 +60,21 @@ class Points:
         self.stop.set()
         self.thread.join(120)
         return self.thread.is_alive()
+
+
+def goes_on(machine):
+    """Whether it checks its memory again and again, and was never wrong. virtax 0.1.28 runs no command in a machine while it takes
+    a point, and here points are taken all the time: so a question without an answer is asked again, for 30 seconds."""
+    said = []
+
+    def more_than(count):
+        now = counted(machine)
+        said.append(now)
+        return now and now[0] > count
+    began = waited(lambda: more_than(-1), 30)
+    before = said[-1]
+    good = bool(began and waited(lambda: more_than(before[0] + 1), 60)) and said[-1][1] == 0
+    return good, f'{before} -> {said[-1]}, {said.count(None)} without an answer'
 
 
 def changed(to, name, file, old, new):
