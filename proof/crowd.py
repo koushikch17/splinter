@@ -142,6 +142,8 @@ class Failing(threading.Thread):
         while not self.stop:
             time.sleep(self.pause)
             with self.may:
+                if self.stop:      # it is over, and our module may be gone
+                    return
                 try:
                     self.one()
                 except OSError as error:      # a machine is refused a page, or has ended

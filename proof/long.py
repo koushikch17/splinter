@@ -240,6 +240,7 @@ def main():
         check('Linux reports no trouble', not bad, bad[:5])
         if not failures:
             tidy(crowd, envoy, control, options)
+        print('    ', json.dumps(result))
         if options.out:
             with open(options.out, 'w') as file:
                 json.dump({**result, 'minutes': round((time.monotonic() - began) / 60, 1), 'failed checks': failures}, file, indent=1)

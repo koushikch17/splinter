@@ -11,11 +11,14 @@ import sys
 import time
 
 END = 'splinter: the test is over'
-TROUBLE = re.compile(r'''\bBUG\b|WARNING|Oops|Call\ Trace|general\ protection|unable\ to\ handle|hung\ task|blocked\ for\ more\ than|lockup|deadlock
+TROUBLE = re.compile(r'''\bBUG\b|WARNING|Oops|Call\ Trace|general\ protection|unable\ to\ handle|hung\ task|blocked\ for\ more\ than|lockup|LOCKUP|deadlock
     |\bstall|rcu.*(detected|starved)|UBSAN|KASAN|KCSAN|KFENCE|refcount|[Bb]ad\ page|list_(add|del)\ corruption|scheduling\ while\ atomic
     |put-away\ file\ failed|livepatch.*(fail|error)|virtax.*(fail|error)|Out\ of\ memory|oom-kill|LINES\ LOST''', re.X)
 # Said by Linux itself on a healthy server, or asked for by a test.
-KNOWN = re.compile(r'Memory failure: 0x')
+KNOWN = re.compile(r'''Memory\ failure:\ 0x|virtax_\w+:\ module\ verification\ failed:\ signature
+    |Speculative\ Return\ Stack\ Overflow:\ WARNING:\ See\ https|virtax_host:\ brain\ virtax_brain_odd\d+\ gave\ an\ error\ for\ an\ answer''', re.X)
+# Left out when the whole log is printed, as there are thousands of them. They are searched all the same.
+MANY = re.compile(r'Unhandled WRMSR|unimpl_wrmsr|apparmor=|systemd-fstab-generator|Memory failure: 0x')
 
 
 def keep(file):
@@ -52,7 +55,10 @@ def search(file):
     print(f'{len(lines)} lines kept, {len(linux)} of them from Linux itself, {len(found)} with trouble')
     for number, _ in found[:5]:
         print('\n'.join(['--', *lines[max(0, number - 3):number + 40]]))
-    print(*(line for _, line in found[5:200]), sep='\n')
+    if found[5:]:
+        print('-- and', *(line for _, line in found[5:200]), sep='\n')
+    short = [line for line in lines if not MANY.search(line)]
+    print(f"::group::Linux's log, without {len(lines) - len(short)} lines that come again and again", *short, '::endgroup::', sep='\n')
     if not whole:
         print('FAIL the log was not followed to its end')
     return bool(found) or not whole

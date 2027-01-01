@@ -27,7 +27,10 @@ def faults(process):
 
 
 def looks(machine):
-    at = [float(line) for line in inside(machine, 'cat /m/times').split()]
+    said = inside(machine, 'cat /m/times')
+    if said is None and not waited(lambda: inside(machine, 'test -s /m/times && echo yes'), 30):
+        return []
+    at = [float(line) for line in (said or inside(machine, 'cat /m/times') or '').split()]
     return [after - before for before, after in zip(at, at[1:])]
 
 

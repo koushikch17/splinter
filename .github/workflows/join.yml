@@ -62,7 +62,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Keep Linux's log
-        run: sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
+        run: |
+          sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
+          # A processor that keeps RCU waiting is told of after 10 seconds, not after a minute.
+          echo 10 | sudo tee /sys/module/rcupdate/parameters/rcu_cpu_stall_timeout
       - run: attach/stock.sh
       - if: matrix.programs == 'ours'
         uses: actions/download-artifact@v8
