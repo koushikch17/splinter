@@ -6,13 +6,16 @@ struct xarray *virtax_repair_store(void *layer, u64 *pages);
 bool virtax_repair_steady(void *layer);
 /* The regions over a layer, in the order in which their locks are taken. At most 256 are written down. */
 u32 virtax_repair_regions(void *layer, void **into);
+/* In how many machines' memory the layer lies. */
+u32 virtax_repair_under(void *layer);
+/* Keeps the layer and its pages, also once virtax let go of it. The last put frees it, so that one goes without the lock. */
+void virtax_repair_hold(void *layer);
+void virtax_repair_put(void *layer);
 struct mutex *virtax_repair_buckets(void *region);
 u32 virtax_repair_bucket(u64 index);
 void virtax_repair_zap(void *region, u64 index);
 
-/* Called by virtax when a layer leaves its list, and when the module is unloaded. */
+/* Called by virtax once it is loaded, when a layer leaves its list, and before it is unloaded. */
+void virtax_repair_start(void);
 void virtax_repair_gone(void *layer);
 void virtax_repair_exit(void);
-
-/* Called for a failed page before Linux deals with it. 0 when it is rebuilt, -ENOENT when it is in no layer with spares. */
-int virtax_mend(unsigned long pfn);

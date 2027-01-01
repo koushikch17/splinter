@@ -25,6 +25,21 @@ uint32_t virtax_repair_regions(void *layer, void **into)
 	return SHARING(layer, (struct REGIONS *)into);
 }
 
+uint32_t virtax_repair_under(void *layer)
+{
+	return ((struct LAYER *)layer)->under;
+}
+
+void virtax_repair_hold(void *layer)
+{
+	HOLD(layer);
+}
+
+void virtax_repair_put(void *layer)
+{
+	PUT(layer);
+}
+
 void *virtax_repair_buckets(void *region)
 {
 	return ((struct REGION *)region)->table;

@@ -7,17 +7,24 @@
  * All that is remembered is in `table`, outside virtax's own records, and only touched under the module's lock. A layer
  * with spares is not held: virtax says when one leaves its list, and its entry goes at that moment.
  *
+ * Once a second a look at all layers finds those that machines use, whose pages never change again and that have no spares
+ * yet, and makes them, the layer under the most machines first. The lock is only held to find the layer and to enter it:
+ * meanwhile the layer is held, and its pages are read as virtax's own export reads them. Until then a layer has no protection.
+ *
  * The races. A fault looks a page up and maps it under its region's bucket lock, and a copy-up copies under it too: a
  * repair holds that lock in every region over the layer, from before it unmaps the page until the new one is in the store.
  * Eviction, freeze and the two ends of a merge hold the big lock. Lock order is that of evict() in Away.zig.
  *
- * Not done yet: spares are made when asked for, and the big lock is held while those of one layer are made. A page that a
- * merge left in two layers is refused. Not covered: a reader of the store that holds no lock (an upload of the point), and
+ * Linux is heard through a hook on memory_failure(). Not done yet: a page that a merge left in two layers is refused. Not covered: a reader of the store that holds no lock (an upload of the point), and
  * whoever holds a page by get_user_pages. `elsewhere` counts pages that somebody still held after the unmapping.
  */
+#include <linux/delay.h>
+#include <linux/ftrace.h>
 #include <linux/highmem.h>
 #include <linux/ktime.h>
 #include <linux/memory_hotplug.h>
+#include <linux/mm.h>
+#include <linux/rcupdate.h>
 #include <linux/slab.h>
 #include <linux/workqueue.h>
 
@@ -27,6 +34,14 @@
 #define MOST_REGIONS 256	/* as in Away.zig */
 #define PATTERN 0xdb
 
+static ulong limit_mib;
+module_param(limit_mib, ulong, 0600);
+MODULE_PARM_DESC(limit_mib, "the most memory all spares may take; a sixteenth of the server's memory unless it is set");
+static bool protect = true;
+static bool stopping;
+static uint linger_ms;
+module_param(linger_ms, uint, 0600);
+MODULE_PARM_DESC(linger_ms, "for the test: wait this long in the middle of making a layer's spares, so that the layer can leave meanwhile");
 static bool mend = true;
 module_param(mend, bool, 0600);
 MODULE_PARM_DESC(mend, "put a rebuilt page in place of a failed one; off only to see that the test notices");
@@ -38,6 +53,12 @@ MODULE_PARM_DESC(spoil, "for the test: overwrite a failed page before it is rebu
 TOLD(layers, "layers that have spares");
 TOLD(data_pages, "pages that the spares cover");
 TOLD(spare_pages, "pages the spares take");
+TOLD(waiting, "layers that machines use and that had no spares at the last look: not made yet, or over the limit");
+TOLD(made, "layers that got spares since the module was loaded");
+TOLD(given_up, "layers that left while their spares were made");
+TOLD(making, "1 while spares are made");
+TOLD(looks, "how often it was looked for such layers");
+TOLD(hooked, "1 when failures are heard of");
 TOLD(mended, "pages rebuilt and put back");
 TOLD(refused, "failed pages of these layers that could not be rebuilt");
 TOLD(elsewhere, "failed pages that somebody still held once they were unmapped");
@@ -48,7 +69,19 @@ TOLD(find_ns, "how long the last failed page was looked for");
 TOLD(mend_ns, "how long the last repair took from there, all of it");
 TOLD(wait_ns, "how long of that it waited for the regions' locks");
 TOLD(zap_ns, "how long of that the unmapping took");
-TOLD(longest_ns, "how long the spares of one layer took to make at most, with the big lock held");
+TOLD(longest_ns, "how long the spares of one layer took to make at most, in the background");
+TOLD(locked_ns, "how long the big lock was held at most for finding or entering a layer");
+
+/* Counted where pages are taken and given back, apart from the sums above, so that a spare left behind is seen. */
+static atomic_t alive = ATOMIC_INIT(0);
+
+static int alive_get(char *buffer, const struct kernel_param *param)
+{
+	return sysfs_emit(buffer, "%d\n", atomic_read(&alive));
+}
+static const struct kernel_param_ops alive_ops = { .get = alive_get };
+module_param_cb(alive, &alive_ops, NULL, 0400);
+MODULE_PARM_DESC(alive, "spare pages that exist now, those on their way out with them");
 
 struct protected {
 	struct protected *next;
@@ -56,12 +89,13 @@ struct protected {
 	struct xarray *store;
 	struct page **spares;
 	u64 groups, data, taken, number;
+	bool dropped;			/* its layer left while its spares were made */
 };
 
 static struct {
 	struct protected *first;
+	struct protected *making;	/* the one whose spares are being made, not in the list yet */
 	struct protected *gone;		/* their spares still to be freed, with the lock not held */
-	u64 made;
 	void *regions[MOST_REGIONS];
 } table;
 
@@ -87,33 +121,62 @@ static void xor_page(struct page *to, struct page *from)
 	kunmap_local(into);
 }
 
-/* XORs the group's pages into `to`, all but the one at `without`. How many there were, or an error when one cannot be read. */
+/* XORs the page at `index` into `to`. 1, or 0 when the layer has none there, or an error when it cannot be read. */
+static int xor_from(struct xarray *store, u64 index, struct page *to, struct page *bounce)
+{
+	struct page *page = virtax_store_get_ref(store, index);
+	int error = 0;
+	u64 away;
+
+	if (page) {
+		if (PageHWPoison(page))
+			error = -EHWPOISON;
+		else if (page != virtax_zero_page())
+			xor_page(to, page);
+		else
+			index = U64_MAX;
+		put_page(page);
+		return error ? error : index != U64_MAX;
+	}
+	if (virtax_store_absent(store, index) || (!virtax_store_look(store, index, &away) && !away))
+		return 0;
+	if (!virtax_store_read(store, index, bounce))	/* put away: this copies it, wherever it is by now */
+		return -EIO;
+	xor_page(to, bounce);
+	return 1;
+}
+
+/* XORs the group's pages into `to`, all but the one at `without`. How many there were, or an error. */
 static int xor_group(struct xarray *store, u64 group, u64 without, struct page *to, struct page *bounce)
 {
-	int found = 0;
+	int found = 0, one;
 	u32 at;
 
 	for (at = 0; at < 16; at++) {
-		u64 index = member(group, at), away;
-		struct page *page;
-
-		if (index == without)
+		if (member(group, at) == without)
 			continue;
-		page = virtax_store_look(store, index, &away);
-		if (!page && !(u32)away)
-			continue;	/* the layer has no page there */
-		if (!page)
-			page = virtax_store_read(store, index, bounce);
-		if (!page)
-			return -EIO;
-		if (PageHWPoison(page))
-			return -EHWPOISON;
-		if (page == virtax_zero_page())
-			continue;
-		xor_page(to, page);
-		found++;
+		one = xor_from(store, member(group, at), to, bounce);
+		if (one < 0)
+			return one;
+		found += one;
 	}
 	return found;
+}
+
+static struct page *spare_new(void)
+{
+	/* Spares never push out what others need: without easy memory the layer waits. */
+	struct page *page = alloc_page(GFP_HIGHUSER | __GFP_ZERO | __GFP_NORETRY | __GFP_NOWARN);
+
+	if (page)
+		atomic_inc(&alive);
+	return page;
+}
+
+static void spare_free(struct page *page)
+{
+	__free_page(page);
+	atomic_dec(&alive);
 }
 
 static void free_protected(struct protected *it)
@@ -122,7 +185,7 @@ static void free_protected(struct protected *it)
 
 	for (group = 0; group < it->groups; group++) {
 		if (it->spares[group])
-			__free_page(it->spares[group]);
+			spare_free(it->spares[group]);
 		cond_resched();
 	}
 	kvfree(it->spares);
@@ -163,6 +226,8 @@ void virtax_repair_gone(void *layer)
 {
 	struct protected **at;
 
+	if (table.making && table.making->layer == layer)
+		table.making->dropped = true;
 	for (at = &table.first; *at; at = &(*at)->next)
 		if ((*at)->layer == layer)
 			return leave(at);
@@ -177,82 +242,162 @@ static struct protected *entry_of(void *layer)
 	return it;
 }
 
+/* With no lock held. A group with a page that is lost already, or cannot be read, gets no spare. */
 static int make_spares(struct protected *it, struct page *bounce)
 {
 	u64 group;
 
 	for (group = 0; group < it->groups; group++) {
-		struct page *spare = virtax_page_new();
+		struct page *spare = spare_new();
 		int found = spare ? xor_group(it->store, group, U64_MAX, spare, bounce) : -ENOMEM;
 
+		if (!spare)
+			return -ENOMEM;
 		if (found > 0) {
 			it->spares[group] = spare;
 			it->taken++;
 			it->data += found;
-		} else if (spare) {
-			__free_page(spare);
+		} else {
+			spare_free(spare);
 		}
-		if (found < 0)
-			return found;
+		if (READ_ONCE(stopping) || READ_ONCE(it->dropped))
+			return -EINTR;
+		if (group == it->groups / 2 && linger_ms)
+			msleep(linger_ms);
 		cond_resched();
 	}
 	return 0;
 }
 
-static int protect_layer(void *layer, struct page *bounce)
+static u64 limit(void)
 {
-	struct protected *it = kzalloc(sizeof(*it), GFP_KERNEL);
-	u64 began = ktime_get_ns(), pages;
-	int error;
+	return limit_mib << (20 - PAGE_SHIFT);
+}
+
+/* Under the lock: the layer without spares that most machines use, of those whose spares fit under the limit. */
+static void *next_layer(void)
+{
+	void *layer = NULL, *best = NULL;
+	u32 most = 0;
+
+	waiting = 0;
+	while ((layer = virtax_repair_layers(layer))) {
+		u32 under = virtax_repair_under(layer);
+		u64 pages, held, away;
+
+		if (!under || !virtax_repair_steady(layer) || entry_of(layer))
+			continue;
+		waiting++;
+		virtax_store_counts(virtax_repair_store(layer, &pages), &held, &away);
+		if (under > most && spare_pages + min(DIV_ROUND_UP(pages, 64) * 4, held + away) <= limit()) {
+			best = layer;
+			most = under;
+		}
+	}
+	return best;
+}
+
+/* Under the lock: an entry for the next layer, with the layer held, or NULL when there is none or no memory. */
+static struct protected *begin(void)
+{
+	void *layer = next_layer();
+	struct protected *it = layer ? kzalloc(sizeof(*it), GFP_KERNEL) : NULL;
+	u64 pages;
 
 	if (!it)
-		return -ENOMEM;
+		return NULL;
 	it->layer = layer;
 	it->store = virtax_repair_store(layer, &pages);
 	it->groups = DIV_ROUND_UP(pages, 64) * 4;
 	it->spares = kvcalloc(it->groups, sizeof(*it->spares), GFP_KERNEL);
-	if (!it->spares)
-		it->groups = 0;
-	error = it->spares ? make_spares(it, bounce) : -ENOMEM;
-	if (error) {
-		free_protected(it);
-		return error;
+	if (!it->spares) {
+		kfree(it);
+		return NULL;
 	}
-	it->number = ++table.made;
+	virtax_repair_hold(layer);
+	table.making = it;
+	making = 1;
+	return it;
+}
+
+/* Under the lock. Whether it is in the list now. */
+static bool enter(struct protected *it, int error)
+{
+	table.making = NULL;
+	making = 0;
+	if (it->dropped)
+		given_up++;
+	if (error || it->dropped)
+		return false;
+	it->number = ++made;
 	it->next = table.first;
 	table.first = it;
 	layers++;
+	waiting--;
 	data_pages += it->data;
 	spare_pages += it->taken;
-	longest_ns = max_t(u64, longest_ns, ktime_get_ns() - began);
-	return 0;
+	return true;
 }
 
-/* Spares for every layer that has none and whose pages never change again. The lock is let go after each layer. */
-static int protect_all(void)
+static void unlock_since(u64 began)
+{
+	locked_ns = max_t(u64, locked_ns, ktime_get_ns() - began);
+	virtax_unlock();
+}
+
+static bool protect_next(struct page *bounce)
+{
+	struct protected *it;
+	u64 began, took;
+	bool entered;
+	void *layer;
+	int error;
+
+	virtax_lock();
+	began = ktime_get_ns();
+	while (table.first && spare_pages > limit())
+		leave(&table.first);
+	it = begin();
+	unlock_since(began);
+	if (!it)
+		return false;
+	layer = it->layer;
+	took = ktime_get_ns();
+	error = make_spares(it, bounce);
+	took = ktime_get_ns() - took;
+	virtax_lock();
+	began = ktime_get_ns();
+	entered = enter(it, error);
+	if (entered)
+		longest_ns = max_t(u64, longest_ns, took);
+	unlock_since(began);
+	if (!entered)
+		free_protected(it);
+	virtax_repair_put(layer);	/* frees it, if virtax let go of it meanwhile */
+	return error != -ENOMEM;
+}
+
+static void look(struct work_struct *unused);
+static DECLARE_DELAYED_WORK(looking, look);
+
+static void look(struct work_struct *unused)
 {
 	struct page *bounce = alloc_page(GFP_KERNEL);
-	void *layer;
-	int error = 0;
 
-	if (!bounce)
-		return -ENOMEM;
-	do {
-		virtax_lock();
-		for (layer = virtax_repair_layers(NULL); layer; layer = virtax_repair_layers(layer))
-			if (virtax_repair_steady(layer) && !entry_of(layer))
-				break;
-		if (layer)
-			error = protect_layer(layer, bounce);
-		virtax_unlock();
-	} while (layer && !error);
-	__free_page(bounce);
-	return error;
+	while (bounce && READ_ONCE(protect) && !READ_ONCE(stopping) && protect_next(bounce))
+		;
+	if (bounce)
+		__free_page(bounce);
+	looks++;
+	if (!READ_ONCE(stopping))
+		queue_delayed_work(system_unbound_wq, &looking, HZ);
 }
 
 static void protect_none(void)
 {
 	virtax_lock();
+	if (table.making)
+		table.making->dropped = true;
 	while (table.first)
 		leave(&table.first);
 	virtax_unlock();
@@ -260,20 +405,16 @@ static void protect_none(void)
 
 static int protect_set(const char *value, const struct kernel_param *param)
 {
-	bool on;
-	int error = kstrtobool(value, &on);
+	int error = param_set_bool(value, param);
 
-	if (error)
-		return error;
-	if (on)
-		return protect_all();
-	protect_none();
-	return 0;
+	if (!error && !protect)
+		protect_none();
+	return error;
 }
 
-static const struct kernel_param_ops protect_ops = { .set = protect_set };
-module_param_cb(protect, &protect_ops, NULL, 0200);
-MODULE_PARM_DESC(protect, "1 makes spares for every layer there is now, 0 lets them all go");
+static const struct kernel_param_ops protect_ops = { .set = protect_set, .get = param_get_bool };
+module_param_cb(protect, &protect_ops, &protect, 0600);
+MODULE_PARM_DESC(protect, "make spares for the layers that machines use; switched off, all spares go");
 
 static struct protected *find(struct page *page, unsigned long *index)
 {
@@ -344,7 +485,8 @@ static int repair(struct protected *it, struct page *lost, u64 index, struct pag
 	return error;
 }
 
-int virtax_mend(unsigned long pfn)
+/* A failed page, before Linux deals with it. 0 when it is rebuilt, -ENOENT when it is in no layer with spares. */
+static int mend_page(unsigned long pfn)
 {
 	struct page *lost = pfn_to_online_page(pfn), *fresh, *bounce;
 	u64 began, found;
@@ -388,10 +530,64 @@ out:
 		__free_page(bounce);
 	return error;
 }
-EXPORT_SYMBOL_GPL(virtax_mend);
+
+/* How many calls of memory_failure() are in our code. */
+static atomic_t answering = ATOMIC_INIT(0);
+
+static int answer_failure(unsigned long pfn, int flags)
+{
+	int answer = mend_page(pfn);
+
+	if (answer == -ENOENT)
+		answer = memory_failure(pfn, flags);
+	atomic_dec(&answering);	/* after the call, so that it is no jump and the hook sees that it comes from here */
+	return answer;
+}
+
+static void notrace hook(unsigned long ip, unsigned long parent, struct ftrace_ops *ops, struct ftrace_regs *registers)
+{
+	if (within_module(parent, THIS_MODULE))
+		return;
+	atomic_inc(&answering);
+	ftrace_regs_set_instruction_pointer(registers, (unsigned long)answer_failure);
+}
+
+static struct ftrace_ops hook_ops = {
+	.func = hook,
+#ifdef CONFIG_DYNAMIC_FTRACE_WITH_ARGS
+	.flags = FTRACE_OPS_FL_IPMODIFY,
+#else
+	.flags = FTRACE_OPS_FL_IPMODIFY | FTRACE_OPS_FL_SAVE_REGS,
+#endif
+};
+
+/* Without the hook virtax runs as it always did, and says so. */
+void virtax_repair_start(void)
+{
+	int error = ftrace_set_filter_ip(&hook_ops, (unsigned long)memory_failure, 0, 0);
+
+	if (!error)
+		error = register_ftrace_function(&hook_ops);
+	if (error) {
+		pr_err("virtax_host: failures of memory are not heard of (%d), so no page is repaired\n", error);
+		return;
+	}
+	hooked = 1;
+	if (!limit_mib)
+		limit_mib = totalram_pages() >> (20 - PAGE_SHIFT) >> 4;
+	queue_delayed_work(system_unbound_wq, &looking, HZ);
+}
 
 void virtax_repair_exit(void)
 {
+	WRITE_ONCE(stopping, true);
+	if (hooked) {
+		unregister_ftrace_function(&hook_ops);
+		while (atomic_read(&answering))
+			msleep(1);
+		synchronize_rcu_tasks();	/* the last of them has left our code */
+	}
+	cancel_delayed_work_sync(&looking);
 	protect_none();
 	flush_work(&freeing);
 }
