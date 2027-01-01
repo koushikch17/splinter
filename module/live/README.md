@@ -29,11 +29,12 @@ Only the shell can map a page for a machine. For each fault that a brain on tria
 - is open for writing and is not the machine's own, or is the page of zeros that all share,
 - is open for writing without its marks, so that the next point would miss what is written,
 - comes from a layer below without its mark, so that it would stay in sight after a write,
-- is given without its lock, or where the machine has no memory.
+- is given without its lock, or where the machine has no memory,
+- or takes away zeros that the machine has, so that it would see what lies below.
 
 An error for an answer counts as wrong too, unless the machine really has no memory there. So does a wrong new page that is left behind and not mapped.
 
-A wrong page is never mapped. The shell puts the machine's layer back as it was, the old brain returns, and the machine's next try goes there. The machine sees a slow memory access.
+A page that is found wrong is not mapped. The shell puts the page in the machine's own layer back as it was before the fault, the old brain returns, and the machine's next try goes there. The machine sees a slow memory access. The one exception is under [What it cannot do](#what-it-cannot-do): while a point is taken, the gate sometimes cannot tell.
 
 ### One machine first
 
@@ -59,7 +60,7 @@ With `first` set to the process of a machine's monitor, a new brain gets the fau
 - The compiler knows where a field is, not what it means. Whoever changes a meaning, the order of the locks or the states of a page must change `VIRTAX_RULES` in `layout.h` by hand.
 - The gate looks at faults. It does not see what a brain does in an order, a merge or while it puts memory away, and it cannot know whether bytes that come back from the disk are right.
 - While a point is taken the gate sometimes cannot tell. It counts such a page as unsure and lets it pass.
-- Undo brings the old code back. It takes back the page that was refused, and nothing else that the new code wrote.
+- Undo brings the old code back. It takes back the page that was refused, and nothing else that the new code wrote. Marks that say "this page was written" may stay: then the next point saves a page too many.
 - "One machine first" is about faults. To make room, the new brain may put away pages of other machines too.
 - After the time limit the old brain is back at once, but the swap is only over when the call that was stuck has ended. No other swap can start before.
 - The shell itself can only be replaced as before, with no machine running.

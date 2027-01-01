@@ -40,6 +40,8 @@ FAULTS = (
      r'\1virtax_page_put(\2); virtax_page_get(\3); \2 = \3;', 'a page of a layer below, open for writing'),
     ("leaves zeros in the machine's own layer after a read", 'host.c', SERVED + r'(t\d+ = Chain_below__\d+\(t\d+, a1,))',
      r'\1{ signed int f = 0; (void)virtax_store_offer(t9->store, a1, virtax_page_new(), &f); } \2', 'a new page in the machine'),
+    ('throws away the zeros that a machine has', 'host.c', SERVED + r'(t\d+ = Layer_lookup__\d+\((t\d+), a1\);))',
+     r'\1(void)virtax_store_drop(\3->store, a1, virtax_zero_page()); \2', 'machine has'),
     ('locks another page than it maps', 'host.c', r'^(static uint32_t Region_bucketOf__\d+\(uint64_t const a0\) \{\n(?:(?!^\}).*\n)*? return )(t\d+);', r'\1\2 ^ 1;', RACE),
 )
 failures = []
@@ -65,13 +67,16 @@ def answer(control, number, body, failure):
 
 class Machine:
     """A region on the layers given, in a memory of its own, and what each of its pages must hold."""
-    def __init__(self, control, layers, pages):
+    def __init__(self, control, layers, pages, zeros=()):
         global made
         made += 1
         self.control, self.pages, self.written = control, list(pages), set()
         self.own, memory = name(f'own{made}'), name(f'memory{made}')
         over = b''.join(layers).ljust(4096, b'\0')
         self.region = answer(control, 2, struct.pack('<Q2I', PAGES * PAGE, len(layers), 0) + over + self.own + bytes(64 + 80 + 64 * 72), 12)[4240:4304]
+        for page in zeros:      # the page of zeros, as virtax lays it for a point's empty pages
+            answer(control, 15, self.region + struct.pack('<4Q2I', page * PAGE, PAGE, 0, 0, 0, 0), 96)
+            self.pages[page] = bytes(PAGE)
         answer(control, 4, self.region + memory + bytes(16), 136)
         self.memory = memory
         self.file = self.take()
@@ -198,7 +203,7 @@ def pair(control):
     for view in (point.view, point.other):
         view.close()
     point.gone()
-    return layer, Machine(control, [layer], point.pages), Machine(control, [layer], point.pages)
+    return layer, *(Machine(control, [layer], point.pages, zeros=range(0, PAGES, 7)) for _ in range(2))
 
 
 def held(control):

@@ -27,13 +27,15 @@ from common import check, counted, failures, kernel_says, make, monitors, troubl
 from splinter_mix import Copy, Failed, capture, end, start_id, vx, waited
 from test_refuse import build
 from test_swap import MIB, Control, files
-from test_trial import FAULTS, counts
+from test_trial import FAULTS as ALL_FAULTS, counts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXED = 'virtax_brain_a'
 OLD = 'virtax_brain_0_1_27'
 OLD_FROM = 'https://github.com/boxd-sh/virtax/releases/download/v0.1.27/virtax-host-dkms_0.1.27_all.deb'
 OLD_IS = 'cb0b706a4294634ef830167a126220720a3298b44fffca3b0a7ceafcfe96b2f1'
+# A machine that runs has no zeros of its own kind in its layer, so the fault with these cannot show here. test_trial.py makes some.
+FAULTS = [fault for fault in ALL_FAULTS if 'zeros that a machine has' not in fault[0]]
 TOO_SMALL = 12        # what 0.1.28 answers to such an order
 AWAY = '/var/tmp/live-fix-away'
 
@@ -71,6 +73,18 @@ class Copies:
         self.stop.set()
         self.thread.join(300)
         return 'hangs' if self.thread.is_alive() else ''
+
+
+def monitor_of(processes):
+    """The machine's monitor. virtax's worker maps the memory of machines too, now and then."""
+    names = {}
+    for process in processes:
+        with open(f'/proc/{process}/comm') as file:
+            names[process] = file.read().strip()
+    print('     who has memory of a machine:', names)
+    found = [process for process, name in names.items() if name.startswith('virtax-vmm')]
+    assert len(found) == 1, names
+    return found[0]
 
 
 def goes_on(machine, seconds=60):
@@ -206,7 +220,7 @@ def main():
             print('== one machine first', flush=True)
             swap.to(swap.BUILT_IN)
             number = next(number for number, fault in enumerate(FAULTS) if fault[0] == 'forgets to copy')
-            one_first(machine, next(iter(before)), point, brains[number], os.path.basename(brains[number])[:-3])
+            one_first(machine, monitor_of(before), point, brains[number], os.path.basename(brains[number])[:-3])
             check('its files are right', files(machine) == 'same')
             check('it is the same machine in the same process', began is not None and start_id(machine, 20) == began and before and before <= set(monitors()))
         except BaseException:

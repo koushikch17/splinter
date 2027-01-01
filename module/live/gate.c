@@ -98,6 +98,7 @@ static void *seen_before(struct CHAIN *chain, uint64_t index, int own, uint32_t 
 	return page ? page : away ? NULL : virtax_zero_page();
 }
 
+static const char no_zeros[] = "nothing where the machine has zeros: it would see what lies below";
 static const char wrong_copy[] = "a new page in the machine's layer with other bytes than the machine had there";
 
 /*
@@ -176,6 +177,8 @@ const char *virtax_gate_after(void *memory, uint64_t offset, int own, void *pass
 		return NULL;
 	chain = __atomic_load_n(&region->chain, __ATOMIC_ACQUIRE);
 	page = virtax_store_get(chain->layers.array[chain->depth - 1]->store, index);
+	if (!page && own)
+		return __atomic_load_n(&region->freezing, __ATOMIC_ACQUIRE) ? NULL : no_zeros;
 	if (!page || page == passed)
 		return NULL;
 	expected = seen_before(chain, index, own, &level);
@@ -197,7 +200,7 @@ void virtax_gate_undo(void *memory, uint64_t offset, int own)
 	chain = __atomic_load_n(&region->chain, __ATOMIC_ACQUIRE);
 	store = chain->layers.array[chain->depth - 1]->store;
 	page = virtax_store_get(store, index);
-	if (!page || (own && page == virtax_zero_page()))
+	if (own ? page == virtax_zero_page() : !page)
 		return;
 	if (own)
 		virtax_store_set(store, index, virtax_zero_page());

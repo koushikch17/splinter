@@ -317,8 +317,8 @@ static vm_fault_t fault_in(struct vm_fault *vmf, enum way way)
 {
 	void *memory = virtax_taken_memory(vmf->vma->vm_file);
 	int reading = srcu_read_lock(&inside);
-	bool first = unlikely(smp_load_acquire(&first_memory)) && READ_ONCE(first_memory) == memory;
-	const struct seat *seat = first ? READ_ONCE(first_seat) : srcu_dereference(now, &inside);
+	void *chosen = smp_load_acquire(&first_memory);
+	const struct seat *seat = unlikely(chosen) && chosen == memory ? READ_ONCE(first_seat) : srcu_dereference(now, &inside);
 	const struct vm_operations_struct *faults = seat->brain->faults;
 	struct look look;
 	bool begun = look_begin(&look, vmf, seat, memory);
@@ -327,7 +327,7 @@ static vm_fault_t fault_in(struct vm_fault *vmf, enum way way)
 	this_cpu_inc(seat->calls[way]);
 	answer = way == FAULT ? faults->fault(vmf) : faults->page_mkwrite(vmf);
 	/* A machine does not survive an error for an answer. A brain on trial gets no second try, the machine does. */
-	if (unlikely(answer & VM_FAULT_SIGBUS) && on_trial(seat) && !virtax_gate_nowhere(memory, vmf->pgoff) &&
+	if (unlikely(answer & VM_FAULT_SIGBUS) && begun && on_trial(seat) && !(look.memory && virtax_gate_nowhere(memory, look.offset)) &&
 	    stopped(seat, "an error for an answer to the machine"))
 		answer = VM_FAULT_NOPAGE;
 	if (begun)
@@ -552,6 +552,7 @@ static void settle(void)
 	WRITE_ONCE(tried, NULL);
 	module_put(other->brain->owner);
 	other = NULL;
+	WRITE_ONCE(first_file, NULL);
 }
 
 /* A trial only waits for its end. Anything else is looked at once a tick. */
@@ -607,11 +608,12 @@ static void swap_step(struct work_struct *work)
 	mutex_unlock(&swapping);
 }
 
-/* The memory that a process, a machine's monitor, has mapped. It gives back a file that keeps it, or NULL. */
+/* The one memory that a process, a machine's monitor, has mapped. It gives back a file that keeps it. NULL: it has none, or more than one. */
 static struct file *memory_of(int process)
 {
 	struct task_struct *task = NULL;
 	struct file *found = NULL;
+	bool more = false;
 	struct vm_area_struct *vma;
 	struct mm_struct *mm;
 	struct pid *pid;
@@ -629,12 +631,21 @@ static struct file *memory_of(int process)
 	{
 		VMA_ITERATOR(at, mm, 0);
 
-		for_each_vma(at, vma)
-			if (!found && vma->vm_file && vma->vm_file->f_op == &memory_operations && virtax_taken_memory(vma->vm_file))
+		for_each_vma(at, vma) {
+			if (!vma->vm_file || vma->vm_file->f_op != &memory_operations || !virtax_taken_memory(vma->vm_file))
+				continue;
+			if (!found)
 				found = get_file(vma->vm_file);
+			else if (virtax_taken_memory(vma->vm_file) != virtax_taken_memory(found))
+				more = true;
+		}
 	}
 	mmap_read_unlock(mm);
 	mmput(mm);
+	if (found && more) {
+		fput(found);
+		return NULL;
+	}
 	return found;
 }
 
@@ -811,7 +822,7 @@ static int all_set(const char *value, const struct kernel_param *param)
 
 	mutex_lock(&swapping);
 	if (state == FIRST && sysfs_streq(value, "1")) {
-		error = READ_ONCE(caught) ? -EIO : 0;
+		error = READ_ONCE(caught) ? -EIO : READ_ONCE(first_memory) ? 0 : -ESRCH;
 		if (!error) {
 			widen();
 			look_again();
