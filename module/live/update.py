@@ -1,26 +1,36 @@
 #!/usr/bin/env python3
-"""Brings new code of virtax's module to the machines that run, in one command: builds it, tries it on one machine, then on all, and keeps it.
+"""Brings new code of virtax's module to the machines that run, in one command: builds it,
+tries it on memory of no machine, then on one machine, then on all, and keeps it.
 
 usage: sudo python3 module/live/update.py FOLDER SOURCE [--seconds N] [--pages N] [--most N] [--first PROCESS]
 FOLDER is the folder of build.sh, with its module loaded. SOURCE is the source of the new module, as virtax's installer lays it down.
 
-On each of its two trials the new code must run for --seconds and hand out --pages pages, and the gate looks at every one of them.
-If one is wrong, or there are too few within --most seconds, or this command is stopped, the old code comes back.
+First comes an exam on memory that belongs to no machine. Only code that passes gets a machine.
+On each of its two trials after that the new code must run for --seconds and hand out --pages pages, and the gate looks at every one of them.
+If one is wrong, if a fault hangs, if faults take far longer than in the old code, or if there are too few within --most seconds, or this command is stopped, the old code comes back.
 If this command is killed, the module brings the old code back by itself once the time is over.
 
 It ends with 0: the new code is in place, 1: the old code is back, 2: nothing was tried."""
 import argparse
+import fcntl
+import glob
 import hashlib
 import os
+import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import swap  # noqa: E402
+from exam import Exam  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+LOCK = '/run/virtax-update.lock'
+EXAM = 60      # seconds
+SLOW, SLOW_US = 10, 2000      # so many times the old code's time for a fault, and never less than this
 
 
 class Refused(Exception):
@@ -49,13 +59,21 @@ def name_for(source):
 
 
 def built(folder, source, name):
-    out = f'{folder}/{name}'
+    """In a folder of its own: when an earlier command was killed, its compiler may still be at work."""
+    for left in glob.glob(f'{folder}/building-*'):
+        shutil.rmtree(left, ignore_errors=True)
+    with tempfile.TemporaryDirectory(prefix='building-', dir=folder) as out:
+        made(folder, source, out, name)
+        os.replace(f'{out}/{name}.ko', f'{folder}/{name}.ko')
+    return f'{folder}/{name}.ko'
+
+
+def made(folder, source, out, name):
     for command in ([sys.executable, f'{HERE}/split.py', source, out, 'brain', name], ['make', '-s', '-C', out, f'SYMBOLS={folder}/host/Module.symvers']):
         ran = subprocess.run(command, capture_output=True, text=True, errors='replace')
         if ran.returncode:
             errors = [line for line in ran.stderr.splitlines() if 'error' in line.lower()] or ran.stderr.splitlines()[-5:]
             raise Refused('it does not build:\n' + '\n'.join(errors[:8]))
-    return f'{out}/{name}.ko'
 
 
 def load(file, name):
@@ -94,13 +112,72 @@ def order(name, first, most):
         swap.write('trial_ms', 0)
 
 
+def timed():
+    return int(swap.read('faults_timed')), int(swap.read('faults_ns'))
+
+
+def pace(options):
+    """How long a fault takes in the code that runs now, in microseconds. None when there were too few to say."""
+    was = swap.read('check_always')
+    try:
+        swap.write('check_always', 'Y')
+        start = timed()
+        time.sleep(min(options.seconds, 5))
+        faults, ns = (now - then for now, then in zip(timed(), start))
+    finally:
+        swap.write('check_always', was)
+    return ns / faults / 1000 if faults >= 20 else None
+
+
+def too_slow(before, options):
+    """Says so when the faults since `before` took far longer than in the old code."""
+    faults, ns = (now - then for now, then in zip(timed(), before))
+    if faults < 20 or ns / faults / 1000 <= max(SLOW * (options.pace or 0), SLOW_US):
+        return ''
+    return f'it is too slow: {ns / faults / 1000:.0f} us for a fault' + (f', and the old code takes {options.pace:.0f}' if options.pace else '')
+
+
+def examined(name):
+    """The new code serves memory that belongs to no machine. Back when it fails."""
+    exam = Exam()
+    say('no machine has the new code yet. First it has to pass an exam, on memory that belongs to none')
+    try:
+        order(name, exam.id, EXAM)
+        before, wrong, until, said = timed(), swap.read('pages_wrong'), time.monotonic() + EXAM, None
+        exam.start()
+        while said is None:
+            said = exam.result(0.1)
+            slow = too_slow(before, argparse.Namespace(pace=None))
+            if swap.read('state') != 'first':
+                raise Back('it failed the exam')
+            if slow:
+                raise Back(f'it failed the exam: {slow}')
+            if time.monotonic() > until:
+                raise Back('it failed the exam: it never came to the end')
+        if said != 'none':
+            raise Back(f'it failed the exam: {said}')
+        swap.undo()
+        if swap.read('pages_wrong') != wrong:      # found a moment before the undo, so the module did not say it that way
+            raise Back(f'it failed the exam: it gave {swap.read("wrong")}')
+        say(f'passed: {timed()[0] - before[0]} faults, and every byte was right')
+    finally:
+        if swap.read('state') == 'first':
+            swap.write('undo', 1)
+        if not exam.over():
+            say('the exam hangs in the new code')
+
+
 def watch(state, options):
     """Waits until the new code has done enough. Back when it went wrong, or did too little."""
     start, unsure, began = int(swap.read('pages_checked')), int(swap.read('pages_unsure')), time.monotonic()
+    before = timed()
     while True:
         now, pages, took = swap.read('state'), int(swap.read('pages_checked')) - start, time.monotonic() - began
+        slow = too_slow(before, options)
         if now != state:
             raise Back('the module went back')
+        if slow:
+            raise Back(slow)
         if took >= options.seconds and pages >= options.pages:
             return say(f'{pages} pages in {took:.0f} s, none was wrong. The gate could not tell for {int(swap.read("pages_unsure")) - unsure}')
         if took >= options.most:
@@ -130,7 +207,8 @@ def one_machine(name, first, options):
 
 
 def tried(name, options):
-    """Both trials. Comes back when the new code is kept."""
+    """The exam and both trials. Comes back when the new code is kept."""
+    examined(name)
     found = [options.first] if options.first else monitors()
     if not any(one_machine(name, first, options) for first in found):
         if options.first or monitors():
@@ -155,11 +233,18 @@ def back(old):
         swap.write('undo', 1)
     except OSError:
         pass      # the module has done it already
-    swap.settled(wait=120)
+    stuck = ''
+    try:
+        swap.settled(wait=15)
+    except swap.Stuck:      # the old code is in place, but the new one cannot be taken out
+        stuck = 'a call is stuck in the new code, and no other swap can start before this server does. Whoever made that call is lost'
     now, last = swap.read('brain'), swap.read('last')
+    if now != old and not stuck:
+        swap.to(old)
+        now = swap.read('brain')
     if now != old:
         raise swap.Stuck(f'the brain is {now}, not {old}')
-    return f'the new code gave {swap.read("wrong")}' if last == 'wrong' else last
+    return stuck or (f'the new code gave {swap.read("wrong")}' if last == 'wrong' else last)
 
 
 def stop(*_):
@@ -179,6 +264,12 @@ def main():
         signal.signal(number, stop)
     folder, source = os.path.abspath(options.folder), os.path.abspath(options.source)
     name = loaded = None
+    alone = open(LOCK, 'w')      # noqa: SIM115  held until this process ends, however it ends
+    try:
+        fcntl.flock(alone, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        say('NOTHING CHANGED: another update is under way')
+        return 2
     try:
         if swap.read('state') != 'idle':
             raise Refused('another swap is under way')
@@ -188,6 +279,7 @@ def main():
         say(f'the machines are on {old}. Building {name}')
         load(built(folder, source, name), name)
         loaded = True
+        options.pace = pace(options)
         began = time.monotonic()
         try:
             tried(name, options)

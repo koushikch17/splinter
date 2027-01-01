@@ -6,11 +6,13 @@ usage: sudo python3 module/live/test_hard.py FOLDER PART [--seed N] [--rounds N]
 storm     swaps without a break, each with a machine that goes first. At a random moment all follow, or it is undone, or the time ends, or that
           machine is killed. Every end must be true to what it says, and no machine may notice
 command   update.py two at a time, killed at random moments, and with the first machine killed under it
-bad       new code that is wrong only on the other machines, and code that is right but slow
-hang      new code that never comes back from a fault. One machine is lost, the others must not be
+bad       new code that is wrong only on the machines that do not go first, and code that is right but slow
+hang      new code that never comes back from a fault. No machine may be lost
 crash     new code that crashes in the kernel, the same
+hang1     new code that passes the exam and then hangs on a real machine. That one is lost, the others must not be
+crash1    the same with a crash
 
-hang and crash leave a server that must be started again. Use one that is thrown away."""
+the last four leave a server that must be started again. Use one that is thrown away."""
 import argparse
 import os
 import random
@@ -23,8 +25,8 @@ import traceback
 
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'first'))
 import swap
-from common import check, counted, failures, kernel_says, make, monitors, trouble
-from splinter_mix import Copy, capture, end, vx, waited
+from common import check, failures, kernel_says, make, monitors, trouble
+from splinter_mix import Copy, Failed, capture, end, vx, waited
 from test_fix import OLD_FROM, OLD_IS
 from test_refuse import SOURCE
 from test_trial import counts
@@ -32,6 +34,9 @@ from test_update import Points, changed, goes_on, released, start, update
 from update import name_for
 
 FAULT = r'^(static vm_fault_t virtax_memory_fault\(struct vm_fault \*vmf\)\n\{\n)'
+
+HANG = '\t\tfor (;;)\n\t\t\tschedule_timeout_uninterruptible(HZ);\n'
+CRASH = '\t\tBUG();\n'
 
 
 def vmms():
@@ -82,6 +87,18 @@ class Crowd:
             copy.end()
 
 
+def put_away(copy):
+    """Removes a machine whose monitor was killed. virtax needs a moment to let its disk go."""
+    def once():
+        try:
+            copy.end()
+            return True
+        except Failed as failed:
+            if 'has not let the disk go yet' not in str(failed):
+                raise
+    assert waited(once, 60), 'virtax keeps the disk of a machine that is gone'
+
+
 def storm(folder, to, machine, crowd, options):
     brains = ('virtax_brain_a', 'virtax_brain_b')
     for brain in brains:
@@ -128,11 +145,11 @@ def storm(folder, to, machine, crowd, options):
         seen[last] = seen.get(last, 0) + 1
         if killed and len(crowd.all) < crowd.size - 2:
             for copy in killed:
-                copy.end()
+                put_away(copy)
             killed.clear()
             crowd.fill()
     for copy in killed:
-        copy.end()
+        put_away(copy)
     swap.write('first', 0)
     swap.write('trial_ms', 0)
     total = {what: count - before[what] for what, count in counts().items()}
@@ -192,7 +209,7 @@ def command(folder, to, machine, crowd, options):
             time.sleep(random.uniform(0, 1.5))
             copy = crowd.kill(victim)
             said = ran.communicate(timeout=300)[0]
-            copy.end()
+            put_away(copy)
         finally:
             ran.kill()
         now = swap.read('brain')
@@ -210,9 +227,9 @@ def command(folder, to, machine, crowd, options):
 
 def bad(folder, to, machine, crowd, options):
     first = min(vmms(), key=lambda process: os.stat(f'/proc/{process}').st_ctime_ns)
-    before = swap.read('brain')
+    before, busy = swap.read('brain'), [Points(copy.id) for copy in list(crowd.all.values())[:3]]
     for what, body, says in (
-            ('right on the first machine and wrong on all others', f'\tif (current->tgid != {first} && (vmf->pgoff & 63) == 13)\n\t\treturn VM_FAULT_SIGBUS;\n', 'an error for an answer'),
+            ('right on the first machine and wrong on all others', f'\tif (current->tgid != {first} && !strncmp(current->group_leader->comm, "virtax-vmm", 10) && (vmf->pgoff & 63) == 13)\n\t\treturn VM_FAULT_SIGBUS;\n', 'an error for an answer'),
             ('right, but takes 50 ms for each fault', '\tschedule_timeout_uninterruptible(HZ / 20);\n', 'slow')):
         print(f'== code that is {what}', flush=True)
         source = changed(to, f'bad{len(body)}', 'c/fault.c', FAULT, r'\1' + body)
@@ -222,14 +239,17 @@ def bad(folder, to, machine, crowd, options):
             swap.to(before)
         wrong = crowd.wrong()
         check('no machine noticed', not wrong, wrong)
+    for points in busy:
+        points.ended()
 
 
-def lost(folder, to, machine, crowd, body, what):
+def lost(folder, to, machine, crowd, body, what, only=False):
     """New code that no undo can save the first machine from."""
     before, victim = swap.read('brain'), sorted(crowd.all)[0]
-    source = changed(to, 'lost', 'c/fault.c', FAULT, r'\1' + body)
+    busy = Points(crowd.all[victim].id)
+    source = changed(to, 'lost', 'c/fault.c', FAULT, r'\1\tif ((vmf->pgoff & 63) == 13' + (f' && current->tgid == {victim}' if only else '') + ')\n' + body)
     began = time.monotonic()
-    ran = start(folder, source, '--first', victim, '--seconds', 60, '--most', 90)
+    ran = start(folder, source, '--first', victim, '--seconds', 60, '--most', 120)
     try:
         said = ran.communicate(timeout=300)[0]
     except subprocess.TimeoutExpired:
@@ -238,8 +258,10 @@ def lost(folder, to, machine, crowd, body, what):
     print('    ' + said.strip().replace('\n', '\n    '), flush=True)
     check(f'{what}: the command sees it, goes back and says that a call is stuck', ran.returncode == 1 and 'WENT BACK' in said and 'stuck' in said and 'Traceback' not in said,
           f'{ran.returncode} after {time.monotonic() - began:.0f} s, {swap.read("state")}')
-    check('all other machines are on the old code', swap.read('brain') == before)
-    wrong = crowd.wrong(but=(victim,))
+    check('it was found in the exam, before any machine had it' if not only else 'it passed the exam, and one machine had it', only == ('one machine has' in said) and 'all machines have' not in said)
+    check('the machines are on the old code', swap.read('brain') == before)
+    busy.stop.set()
+    wrong = crowd.wrong(but=(victim,) if only else ())
     check('and go on with their memory right', not wrong, wrong)
     with Copy(crowd.point, 'live-hard-after', wait=60) as copy:
         good, more = goes_on(copy.id) if copy.running else (False, copy.why)
@@ -247,14 +269,22 @@ def lost(folder, to, machine, crowd, body, what):
 
 
 def hang(folder, to, machine, crowd, options):
-    lost(folder, to, machine, crowd, '\tif ((vmf->pgoff & 63) == 13)\n\t\tfor (;;)\n\t\t\tschedule_timeout_uninterruptible(HZ);\n', 'code that hangs')
+    lost(folder, to, machine, crowd, HANG, 'code that hangs')
 
 
 def crash(folder, to, machine, crowd, options):
-    lost(folder, to, machine, crowd, '\tif ((vmf->pgoff & 63) == 13)\n\t\tBUG();\n', 'code that crashes')
+    lost(folder, to, machine, crowd, CRASH, 'code that crashes')
 
 
-PARTS = {part.__name__: part for part in (storm, command, bad, hang, crash)}
+def hang1(folder, to, machine, crowd, options):
+    lost(folder, to, machine, crowd, HANG, 'code that hangs on one real machine', only=True)
+
+
+def crash1(folder, to, machine, crowd, options):
+    lost(folder, to, machine, crowd, CRASH, 'code that crashes on one real machine', only=True)
+
+
+PARTS = {part.__name__: part for part in (storm, command, bad, hang, crash, hang1, crash1)}
 
 
 def main():
@@ -267,7 +297,7 @@ def main():
     print(f'hard: {options.part}, --seed {options.seed}', flush=True)
     random.seed(options.seed)
     folder, machine, point, crowd, points = os.path.abspath(options.folder), None, None, None, None
-    ruins = options.part in ('hang', 'crash')
+    ruins = options.part in ('hang', 'crash', 'hang1', 'crash1')
     lines = len(kernel_says())
     with tempfile.TemporaryDirectory() as to:
         try:

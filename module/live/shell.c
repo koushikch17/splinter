@@ -151,6 +151,8 @@ bool virtax_gate_same(struct page *page, struct page *other)
 /*
  * A fault that is looked at. The locks are the shell's, so it sees when the
  * fault locks its page, and looks at what is there before the brain acts.
+ * It is not on the stack and it holds its task: when new code crashes in the
+ * middle of a fault, both are gone and this must stay.
  */
 struct look {
 	struct hlist_node node;
@@ -160,12 +162,14 @@ struct look {
 	void *table;				/* table and bucket: the lock it holds, or NULL */
 	struct page *passed;			/* the page that was found right */
 	u64 offset;
+	u64 began;
 	u32 bucket;
 	int own;
 };
 #define LOOKS 256
 static struct { spinlock_t lock; struct hlist_head list; } looks[LOOKS] = { [0 ... LOOKS - 1] = { .lock = __SPIN_LOCK_UNLOCKED(looks.lock) } };
 static atomic_t looking;
+static atomic64_t faults_timed, faults_ns;
 
 static struct look *look_of(struct task_struct *task)
 {
@@ -187,18 +191,21 @@ static bool on_trial(const struct seat *seat)
 	return seat == READ_ONCE(tried) && READ_ONCE(check_trial);
 }
 
-static bool look_begin(struct look *look, struct vm_fault *vmf, const struct seat *seat, void *memory)
+static struct look *look_begin(struct vm_fault *vmf, const struct seat *seat, void *memory)
 {
 	u32 at = hash_ptr(current, ilog2(LOOKS));
+	struct look *look;
 
 	if (likely(!READ_ONCE(check_always) && !on_trial(seat)) || look_of(current))
-		return false;
-	*look = (struct look){ .task = current, .seat = seat, .memory = memory, .offset = vmf->pgoff, .own = -1 };
+		return NULL;
+	look = kmalloc(sizeof(*look), GFP_KERNEL | __GFP_NOFAIL);
+	*look = (struct look){ .task = get_task_struct(current), .seat = seat, .memory = memory, .offset = vmf->pgoff, .own = -1,
+			       .began = ktime_get_ns() };
 	spin_lock(&looks[at].lock);
 	hlist_add_head(&look->node, &looks[at].list);
 	spin_unlock(&looks[at].lock);
 	atomic_inc(&looking);
-	return true;
+	return look;
 }
 
 static void look_end(struct look *look)
@@ -209,6 +216,28 @@ static void look_end(struct look *look)
 	spin_lock(&looks[at].lock);
 	hlist_del(&look->node);
 	spin_unlock(&looks[at].lock);
+	atomic64_inc(&faults_timed);
+	atomic64_add(ktime_get_ns() - look->began, &faults_ns);
+	put_task_struct(look->task);
+	kfree(look);
+}
+
+/* Whether a fault has been in this brain for longer than that. It hangs there, or it has crashed. */
+static bool stuck_in(const struct seat *seat, u64 ns)
+{
+	u64 before = ktime_get_ns() - ns;
+	struct look *look;
+	bool stuck = false;
+	u32 at;
+
+	for (at = 0; at < LOOKS && !stuck; at++) {
+		spin_lock(&looks[at].lock);
+		hlist_for_each_entry(look, &looks[at].list, node)
+			if (look->seat == seat && (s64)(look->began - before) < 0)
+				stuck = true;
+		spin_unlock(&looks[at].lock);
+	}
+	return stuck;
 }
 
 /* Whether the fault must end here, because the brain on trial did something wrong. */
@@ -320,19 +349,18 @@ static vm_fault_t fault_in(struct vm_fault *vmf, enum way way)
 	void *chosen = smp_load_acquire(&first_memory);
 	const struct seat *seat = unlikely(chosen) && chosen == memory ? READ_ONCE(first_seat) : srcu_dereference(now, &inside);
 	const struct vm_operations_struct *faults = seat->brain->faults;
-	struct look look;
-	bool begun = look_begin(&look, vmf, seat, memory);
+	struct look *look = look_begin(vmf, seat, memory);
 	vm_fault_t answer;
 
 	this_cpu_inc(seat->calls[way]);
 	answer = way == FAULT ? faults->fault(vmf) : faults->page_mkwrite(vmf);
 	/* A machine does not survive an error for an answer. A brain on trial gets no second try, the machine does. */
-	if (unlikely(answer & VM_FAULT_ERROR) && begun && on_trial(seat) &&
-	    !(answer & VM_FAULT_SIGBUS && look.memory && virtax_gate_nowhere(memory, look.offset)) &&
+	if (unlikely(answer & VM_FAULT_ERROR) && look && on_trial(seat) &&
+	    !(answer & VM_FAULT_SIGBUS && look->memory && virtax_gate_nowhere(memory, look->offset)) &&
 	    stopped(seat, "an error for an answer to the machine"))
 		answer = VM_FAULT_NOPAGE;
-	if (begun)
-		look_end(&look);
+	if (look)
+		look_end(look);
 	srcu_read_unlock(&inside, reading);
 	return answer;
 }
@@ -556,10 +584,10 @@ static void settle(void)
 	WRITE_ONCE(first_file, NULL);
 }
 
-/* A trial only waits for its end. Anything else is looked at once a tick. */
+/* On trial there is a look each second whether a fault is stuck. Anything else is looked at once a tick. */
 static void look_again(void)
 {
-	unsigned long wait = (state == TRIAL || state == FIRST) && time_before(jiffies, until) ? until - jiffies : 1;
+	unsigned long wait = (state == TRIAL || state == FIRST) && time_before(jiffies, until) ? min(until - jiffies, (unsigned long)HZ) : 1;
 
 	mod_delayed_work(system_unbound_wq, &stepping, wait);
 }
@@ -596,6 +624,8 @@ static void swap_step(struct work_struct *work)
 	case TRIAL:
 		if (time_after_eq(jiffies, until))
 			turn_back("expired");
+		else if (stuck_in(READ_ONCE(tried), (u64)READ_ONCE(limit_ms) * NSEC_PER_MSEC))
+			turn_back("stuck");
 		break;
 	case UNDOING:
 		if (poll_state_synchronize_srcu(&inside, empty))
@@ -870,7 +900,7 @@ static const struct kernel_param_ops text_ops = { .get = text_get };
 module_param_cb(state, &text_ops, NULL, 0444);
 MODULE_PARM_DESC(state, "idle, first, draining, trial or undoing");
 module_param_cb(last, &text_ops, &last, 0444);
-MODULE_PARM_DESC(last, "how the last swap ended: none, done, limit, undone, expired, wrong, or gone with the first machine");
+MODULE_PARM_DESC(last, "how the last swap ended: none, done, limit, undone, expired, wrong, stuck, or gone with the first machine");
 module_param_cb(wrong, &text_ops, &wrong, 0444);
 MODULE_PARM_DESC(wrong, "the last wrong thing a brain did that the gate saw");
 
@@ -900,6 +930,10 @@ static int pages_get(char *buffer, const struct kernel_param *param)
 static const struct kernel_param_ops pages_ops = { .get = pages_get };
 module_param_cb(pages_checked, &pages_ops, &pages_checked, 0444);
 MODULE_PARM_DESC(pages_checked, "how many pages the gate looked at");
+module_param_cb(faults_timed, &pages_ops, &faults_timed, 0444);
+MODULE_PARM_DESC(faults_timed, "how many faults the gate saw from begin to end");
+module_param_cb(faults_ns, &pages_ops, &faults_ns, 0444);
+MODULE_PARM_DESC(faults_ns, "and how long they took in all");
 module_param_cb(pages_unsure, &pages_ops, &pages_unsure, 0444);
 MODULE_PARM_DESC(pages_unsure, "for how many of them it could not tell");
 module_param_cb(pages_wrong, &pages_ops, &pages_wrong, 0444);
