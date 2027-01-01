@@ -1,0 +1,419 @@
+{
+ "what": "broken",
+ "victim": "",
+ "words": [
+  {
+   "at": 196460624,
+   "old": "be45edf1274f49de",
+   "new": "c73791d7d1c5554e"
+  },
+  {
+   "at": 196461192,
+   "old": "50ce8459116ac9b0",
+   "new": "e111e987d2b07466"
+  },
+  {
+   "at": 196461968,
+   "old": "12e96604329f7100",
+   "new": "2b1b4717b6ec46ad"
+  },
+  {
+   "at": 196462456,
+   "old": "bb6a4d6e006f796f",
+   "new": "0d2980f02de78985"
+  },
+  {
+   "at": 196462632,
+   "old": "bc33d0bd1f637e73",
+   "new": "e2ef1c7beceed960"
+  },
+  {
+   "at": 196463400,
+   "old": "1158e4d354747b5a",
+   "new": "ad4275b11f573f81"
+  },
+  {
+   "at": 196463736,
+   "old": "311b7486d4956d2d",
+   "new": "be44aa0a3d7c040c"
+  },
+  {
+   "at": 196464376,
+   "old": "7ba375e9ad365308",
+   "new": "346ae2f84d65f802"
+  },
+  {
+   "at": 196464744,
+   "old": "ac9ddd54ea3fc323",
+   "new": "0d38ae2a874864c7"
+  },
+  {
+   "at": 196465168,
+   "old": "e8c0d8ed3720c99a",
+   "new": "89161a33240bc3f7"
+  },
+  {
+   "at": 196465856,
+   "old": "9453dbca34519f92",
+   "new": "49d16f79d8f84ab5"
+  },
+  {
+   "at": 196466264,
+   "old": "1e4cb7de21005e55",
+   "new": "a5a87b2715bac79b"
+  },
+  {
+   "at": 196466848,
+   "old": "4322e14e026fc5e2",
+   "new": "b039002c6616f7f9"
+  },
+  {
+   "at": 196467392,
+   "old": "a3492fa3cdf015ab",
+   "new": "0516571d9efa553f"
+  },
+  {
+   "at": 196467968,
+   "old": "09ec83be4216bfa0",
+   "new": "db49fd5c105bd543"
+  },
+  {
+   "at": 196468248,
+   "old": "021e79a026d458f1",
+   "new": "5b288710701ab178"
+  },
+  {
+   "at": 196469104,
+   "old": "7c27537fdc726582",
+   "new": "f3d9259fa5ccb253"
+  },
+  {
+   "at": 196469656,
+   "old": "6730b06984b3e673",
+   "new": "4bac6dea2803e7d6"
+  },
+  {
+   "at": 196469912,
+   "old": "6474a2d7c50688b8",
+   "new": "acd02f23e65ec695"
+  },
+  {
+   "at": 196470744,
+   "old": "df4db08750ab7702",
+   "new": "9c74b995431b5ba9"
+  },
+  {
+   "at": 196470792,
+   "old": "906ffeb7e588634a",
+   "new": "ec9687988a666955"
+  },
+  {
+   "at": 196471392,
+   "old": "2d76370f5a6f01bc",
+   "new": "2eecfc7df5e7068f"
+  },
+  {
+   "at": 196472032,
+   "old": "da93a4999a1a255c",
+   "new": "f2e3afc6219e8d96"
+  },
+  {
+   "at": 196472696,
+   "old": "820eaa186d32d679",
+   "new": "79f9bb41a59817cd"
+  },
+  {
+   "at": 196472880,
+   "old": "5316bf7633dc6251",
+   "new": "0a8e42ca32c4c5ed"
+  },
+  {
+   "at": 196473504,
+   "old": "c7440abef34dc1fb",
+   "new": "f83d93e8902fcfaf"
+  },
+  {
+   "at": 196474136,
+   "old": "93444446460884b1",
+   "new": "1c78136f3a88a3bf"
+  },
+  {
+   "at": 196474552,
+   "old": "a957c543ea0ab8f5",
+   "new": "5eb452b0552af9ff"
+  },
+  {
+   "at": 196475200,
+   "old": "32ff47dc261adb9b",
+   "new": "273d5f0786ce8337"
+  },
+  {
+   "at": 196475840,
+   "old": "1cb9fc3e31f823ea",
+   "new": "93e18987412b97d8"
+  },
+  {
+   "at": 196475960,
+   "old": "14c5b16463e8f240",
+   "new": "aa286729e02863aa"
+  },
+  {
+   "at": 196476880,
+   "old": "65792b6e6b00c7af",
+   "new": "c7d5458fd3fd74d4"
+  },
+  {
+   "at": 196477096,
+   "old": "87ca1f0b14d45e39",
+   "new": "322ec43f1f06c0a6"
+  },
+  {
+   "at": 196477872,
+   "old": "debbd97d3a5938e1",
+   "new": "ebe16acfda286537"
+  },
+  {
+   "at": 196477992,
+   "old": "0c6be603c795ed10",
+   "new": "5f5779f6cc9e7b1e"
+  },
+  {
+   "at": 196478488,
+   "old": "8045e10785ed84cd",
+   "new": "5a97460d44dc0fdd"
+  },
+  {
+   "at": 196479104,
+   "old": "f16e6eee9ac108ae",
+   "new": "97066f1be68bd279"
+  },
+  {
+   "at": 196479816,
+   "old": "d12f059bacebd887",
+   "new": "7cd6d47048c0c8b2"
+  },
+  {
+   "at": 196480240,
+   "old": "1e7affc66c72f6e0",
+   "new": "58fa011dd03e84bc"
+  },
+  {
+   "at": 196480920,
+   "old": "fbdc98297fcbc446",
+   "new": "1c70bf40b1769326"
+  },
+  {
+   "at": 196481352,
+   "old": "6f3756e771974f6c",
+   "new": "d1d98fb1412e515e"
+  },
+  {
+   "at": 196481912,
+   "old": "4d5a400eb97515c3",
+   "new": "d769b8eb2fddc306"
+  },
+  {
+   "at": 196482528,
+   "old": "33c30048ebdede63",
+   "new": "0e59c90ffb8722a3"
+  },
+  {
+   "at": 196482800,
+   "old": "c6026821a92e39e5",
+   "new": "747072cf9369817c"
+  },
+  {
+   "at": 196483208,
+   "old": "ad05be2bbb2c7dc7",
+   "new": "a6b70651e48a46bc"
+  },
+  {
+   "at": 196483816,
+   "old": "4c30b07a18610ad0",
+   "new": "6fb2639b968cc589"
+  },
+  {
+   "at": 196484560,
+   "old": "d86ad334b9115e8f",
+   "new": "618b9ae98d6536df"
+  },
+  {
+   "at": 196484880,
+   "old": "7540374ac0e40d2c",
+   "new": "b0dfbd46bccc7ea9"
+  },
+  {
+   "at": 196485144,
+   "old": "688c41d940325ecc",
+   "new": "835488d1603427bb"
+  },
+  {
+   "at": 196485896,
+   "old": "9692b7a561f83e2d",
+   "new": "9516993fecb86aba"
+  },
+  {
+   "at": 196486520,
+   "old": "9f2e87b2a7ec7e80",
+   "new": "dd0ef2365ab85ed6"
+  },
+  {
+   "at": 196486904,
+   "old": "85d55e3f24817161",
+   "new": "ef9170708bd5d9b5"
+  },
+  {
+   "at": 196487624,
+   "old": "c6d8162efb19021a",
+   "new": "f2291b72df22548d"
+  },
+  {
+   "at": 196487880,
+   "old": "dda3365623b1cb1a",
+   "new": "badeae5f005dcd58"
+  },
+  {
+   "at": 196488432,
+   "old": "acd43b833c44a372",
+   "new": "7fddf6fb9738a77a"
+  },
+  {
+   "at": 196489072,
+   "old": "03f9debdef0098be",
+   "new": "f9482cbc23f1e276"
+  },
+  {
+   "at": 196489480,
+   "old": "c39cb94771e7ca51",
+   "new": "dfe410ce4e1773f0"
+  },
+  {
+   "at": 196489888,
+   "old": "66d95279521813f0",
+   "new": "a54322d09e859b52"
+  },
+  {
+   "at": 196490640,
+   "old": "418391118d676c28",
+   "new": "1b60d46ce543063d"
+  },
+  {
+   "at": 196490776,
+   "old": "a7a7a57a8113f6f0",
+   "new": "26fa5adcc7797c40"
+  },
+  {
+   "at": 196491648,
+   "old": "8ccc63cbc735c768",
+   "new": "35aa8b148cb7898b"
+  },
+  {
+   "at": 196491888,
+   "old": "1bb95f0e00c22ece",
+   "new": "4e44fb5d21239193"
+  },
+  {
+   "at": 196492560,
+   "old": "00bfaa97c5e890de",
+   "new": "901cb719e7c88d73"
+  },
+  {
+   "at": 194774816,
+   "old": "ffffffffffffffff",
+   "new": "0000000000000001"
+  }
+ ],
+ "seconds": 90,
+ "cases": [
+  {
+   "heal": "the real heal",
+   "cut_after_words": 64,
+   "memory": "new",
+   "seen_inside": "new",
+   "mixed_looks_of_the_watcher": 0,
+   "looks": 244
+  },
+  {
+   "heal": "the real heal",
+   "the_machine_changed_a_word_first": true,
+   "its_value_is_kept": true,
+   "memory": "mixed: 63 old, 0 new, 1 neither"
+  },
+  {
+   "heal": "one order for each word",
+   "cut_after_words": 1,
+   "memory": "mixed: 63 old, 1 new, 0 neither",
+   "seen_inside": "mixed",
+   "mixed_looks_of_the_watcher": 236,
+   "looks": 241
+  },
+  {
+   "heal": "one order for each word",
+   "cut_after_words": 32,
+   "memory": "mixed: 32 old, 32 new, 0 neither",
+   "seen_inside": "mixed",
+   "mixed_looks_of_the_watcher": 286,
+   "looks": 289
+  },
+  {
+   "heal": "one order for each word",
+   "cut_after_words": 63,
+   "memory": "mixed: 1 old, 63 new, 0 neither",
+   "seen_inside": "new",
+   "mixed_looks_of_the_watcher": 106,
+   "looks": 351
+  },
+  {
+   "heal": "one order for each word",
+   "cut_after_words": 64,
+   "memory": "new",
+   "seen_inside": "new",
+   "mixed_looks_of_the_watcher": 105,
+   "looks": 348
+  },
+  {
+   "heal": "one order for each word",
+   "the_machine_changed_a_word_first": true,
+   "its_value_is_kept": true,
+   "memory": "mixed: 0 old, 63 new, 1 neither"
+  },
+  {
+   "heal": "written from outside: no pause, no compare",
+   "cut_after_words": 1,
+   "memory": "mixed: 63 old, 1 new, 0 neither",
+   "seen_inside": "mixed",
+   "mixed_looks_of_the_watcher": 237,
+   "looks": 239
+  },
+  {
+   "heal": "written from outside: no pause, no compare",
+   "cut_after_words": 32,
+   "memory": "mixed: 32 old, 32 new, 0 neither",
+   "seen_inside": "mixed",
+   "mixed_looks_of_the_watcher": 266,
+   "looks": 269
+  },
+  {
+   "heal": "written from outside: no pause, no compare",
+   "cut_after_words": 63,
+   "memory": "mixed: 1 old, 63 new, 0 neither",
+   "seen_inside": "new",
+   "mixed_looks_of_the_watcher": 58,
+   "looks": 298
+  },
+  {
+   "heal": "written from outside: no pause, no compare",
+   "cut_after_words": 64,
+   "memory": "new",
+   "seen_inside": "new",
+   "mixed_looks_of_the_watcher": 58,
+   "looks": 298
+  },
+  {
+   "heal": "written from outside: no pause, no compare",
+   "the_machine_changed_a_word_first": true,
+   "its_value_is_kept": false,
+   "memory": "new"
+  }
+ ]
+}

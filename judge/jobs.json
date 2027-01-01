@@ -1,5 +1,5 @@
 [
- {"name": "record-speaker", "run": "judge/records/record.py speaker --out out/speaker"},
- {"name": "test-safe-heal", "run": "heal/test_safe_heal.py"},
- {"name": "chain-safe_heal", "run": "judge/cut/cut.py chain safe_heal --out out/chain-safe_heal.json"}
+ {"name": "order-control", "run": "judge/cut/cut.py order control --out out/order-control.json"},
+ {"name": "order-worker", "run": "judge/cut/cut.py order worker --out out/order-worker.json"},
+ {"name": "order-monitor", "run": "judge/cut/cut.py order monitor --out out/order-monitor.json"}
 ]

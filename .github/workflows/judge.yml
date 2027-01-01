@@ -15,7 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 search/test_search.py
-      - run: rustc -O -D warnings -o /tmp/recount judge/recount/recount.rs
+      - run: rustc -D warnings -O -o /tmp/recount judge/recount/recount.rs
+      - run: for run in judge/records/*/; do python3 judge/recount/test_recount.py /tmp/recount "$run" || exit 1; done
+      - run: |          # the same checker for the page
+          rustup target add wasm32-unknown-unknown
+          rustc -O -C strip=symbols --crate-type cdylib --target wasm32-unknown-unknown -o recount.wasm judge/recount/recount.rs
+      - uses: actions/upload-artifact@v7
+        with: {name: recount-wasm, path: recount.wasm}
       - id: list
         run: echo "jobs=$(python3 -c 'import json; print(json.dumps(json.load(open("judge/jobs.json"))))')" >>"$GITHUB_OUTPUT"
       - id: kept

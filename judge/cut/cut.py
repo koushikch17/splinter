@@ -409,7 +409,7 @@ def cut_order(case, victim, n, step, program, stop):
                 raise Failed(f'the step "{step}" was not reached: {told}')
             with open(plan['said'], errors='replace') as file:
                 said = file.read().strip()[-400:]
-            away = back(patient.id)
+            away = back(patient.id) if victim != 'monitor' else waited(lambda: vx('machine', 'get', patient.id)['phase'] == 'stopped', 15) and None
             at_cut = [sum(word[1] == now for word, now in zip(case.words, told['words'])), sum(word[2] == now for word, now in zip(case.words, told['words']))]
             found = {'step': step, 'victim': victim, 'held': program, 'reached': True, 'old_at_the_cut': at_cut[0], 'new_at_the_cut': at_cut[1],
                      'vx_said': said, 'seconds_until_it_answers': away, 'after': patient.all(), 'left': left(before, undo)}
