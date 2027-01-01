@@ -379,7 +379,7 @@ def cut_order(case, victim, n, step, program, stop):
             holder = subprocess.Popen(['gdb', '-n', '-batch', '-x', os.path.join(HERE, 'hold.py'), *attach], env={**os.environ, 'CUT_PLAN': f'{folder}/plan'},
                                       stdin=subprocess.DEVNULL, stdout=open(f'{folder}/gdb', 'w'), stderr=subprocess.STDOUT)
             try:
-                if not waited(lambda: os.path.exists(plan['told'] + '.ready') or holder.poll() is not None, 30) or holder.poll() is not None:
+                if not waited(lambda: os.path.exists(plan['told'] + '.ready') or holder.poll() is not None, 30) or not os.path.exists(plan['told'] + '.ready'):
                     with open(f'{folder}/gdb') as file:
                         raise Failed(f'gdb did not get ready: {file.read()[-500:]}')
                 if program != 'vx' and asking is None:

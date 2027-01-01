@@ -1,8 +1,9 @@
 [
- {"name": "order-monitor", "run": "judge/cut/cut.py order monitor --only '^(1|33|64) of|machine|worker' --out out/order-monitor.json"},
- {"name": "order-control", "run": "judge/cut/cut.py order control --only '^(1|33|64) of|machine|vx' --out out/order-control.json"},
- {"name": "order-worker", "run": "judge/cut/cut.py order worker --only '^(33|64) of|machine|vx|has' --out out/order-worker.json"},
- {"name": "order-vx", "run": "judge/cut/cut.py order vx --only '^(33|64) of|machine|vx|has' --out out/order-vx.json"},
- {"name": "record-envoy", "run": "judge/records/record.py envoy --no-more --out out/envoy"},
- {"name": "record-speaker", "run": "judge/records/record.py speaker --no-more --out out/speaker"}
+ {"name": "chain-control", "run": "judge/cut/cut.py chain control --out out/chain-control.json"},
+ {"name": "chain-worker", "run": "judge/cut/cut.py chain worker --out out/chain-worker.json"},
+ {"name": "chain-vx-after", "run": "judge/cut/cut.py chain vx-after --out out/chain-vx-after.json"},
+ {"name": "chain-splinter", "run": "judge/cut/cut.py chain splinter --out out/chain-splinter.json"},
+ {"name": "chain-monitor", "run": "judge/cut/cut.py chain monitor --out out/chain-monitor.json"},
+ {"name": "order-vx", "run": "judge/cut/cut.py order vx --out out/order-vx.json"},
+ {"name": "record-envoy", "run": "judge/records/record.py envoy --out out/envoy"}
 ]

@@ -29,6 +29,7 @@ from splinter_mix import end, start_id, vx
 
 RUNNER = os.path.join(TOP, 'mixed', 'virtax_runner.py')
 SPLINTER = os.path.join(TOP, 'splinter')
+LATER = 'values stored after the healthy point, and there'
 TILE = 8          # pages in the smallest block, as in the first round of the search
 began = time.monotonic()
 
@@ -40,15 +41,15 @@ def say(*words):
 def envoy():
     from envoy_machine import health, make, pair, tool
     return {'make': make, 'pair': pair, 'health': health, 'check': os.path.join(TOP, 'envoy', 'health_envoy.py'), 'limit': 5, 'tool': tool,
-            'later': lambda machine: [tool(machine, 'set', f'later{n}', f'new{n}') for n in range(20)],
+            'later': lambda machine: {LATER: sum(tool(machine, 'set', f'later{n}', f'new{n}') == '+OK' for n in range(20))},
             'kept': lambda machine: {'the client connected since before the bug gets': tool(machine, 'held', 'PING'),
-                                     'values stored after the healthy point that are there': sum(tool(machine, 'get', f'later{n}') == f'new{n}' for n in range(20))}}
+                                     LATER: sum(tool(machine, 'get', f'later{n}') == f'new{n}' for n in range(20))}}
 
 
 def speaker():
     from speaker_machine import health, make, pair, tool
     return {'make': make, 'pair': pair, 'health': health, 'check': os.path.join(TOP, 'speaker', 'health_speaker.py'), 'limit': 15, 'tool': tool,
-            'later': lambda machine: None,
+            'later': lambda machine: {},
             'kept': lambda machine: {'the session to the switch is up': 'session 1' in (tool(machine, 'state') or '')}}
 
 
@@ -122,8 +123,8 @@ def main():
         pages = words_of(f'{folder}/words.txt.gz')
         claim['differing'] = {'words': sum(map(len, pages.values())), 'pages': len(pages)}
 
-        case['later'](machine)
-        before, kept = look(case, machine), case['kept'](machine)
+        # The sick Envoy lets nobody in to read the values, so before the heal it is what Redis said it has stored.
+        before, kept = look(case, machine), {**case['kept'](machine), **case['later'](machine)}
         undo = f'{tempfile.mkdtemp()}/undo.json'
         healed = subprocess.run([sys.executable, SPLINTER, 'heal', machine, '--certificate', f'{folder}/certificate.json', '--health', case['check'],
                                  '--undo', undo, '--limit', str(case['limit'])], stdout=subprocess.PIPE, text=True)
