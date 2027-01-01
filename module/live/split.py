@@ -251,12 +251,17 @@ def split(source, out, kind, name):
             write('c/shell.c', file.read() + ('' if ATTACH else thread))
         if ATTACH:
             os.remove(f'{out}/c/main.c')
+            os.remove(f'{out}/c/parallel.c')        # stock's own is used
+            made_for = os.environ.get('MADE_FOR', '')        # the build ID that the virtax_host that runs must have: build.sh gives it
+            assert re.fullmatch('[0-9a-f]{40}', made_for), f'MADE_FOR is no build ID: {made_for!r}'
+            write('c/made_for.h', '#define VIRTAX_MADE_FOR ' + ', '.join(f'0x{made_for[at:at + 2]}' for at in range(0, 40, 2)) + '\n')
             change('c/lock.c', ('static DEFINE_MUTEX(virtax_mutex);\n', 'struct mutex *virtax_at_mutex;\n#define virtax_mutex (*virtax_at_mutex)\n'))
-            shutil.copy(f'{HERE}/../attach/attach.h', f'{out}/c/attach.h')
+            for file in ('attach.h', 'ways.h'):
+                shutil.copy(f'{HERE}/../attach/{file}', f'{out}/c/{file}')
             with open(f'{HERE}/../attach/attach.c') as file:
                 write('c/attach.c', file.read().replace('/*STATE*/', ''.join(f'\t{{ "{n}__{k}", &virtax_state_places[{i}] }},\n' for i, (n, k) in enumerate(STATE))))
             name = 'virtax_attach'
-            shell = tuple('attach' if file == 'main' else file for file in shell)
+            shell = tuple('attach' if file == 'main' else file for file in shell if file != 'parallel')
         else:
             change('c/main.c', ('\tvirtax_host_forget();\n', '\tvirtax_switch_exit();\n\tvirtax_host_forget();\n'))
         write('Kbuild', f'obj-m := {name}.o\n{name}-y := ' + ' '.join(f'c/{file}.o' for file in (*shell, 'shell')) + f' {parts}\n{flags}')
@@ -266,6 +271,8 @@ def split(source, out, kind, name):
         write('Kbuild', f'obj-m := {name}.o\n{name}-y := {parts}\nccflags-y += -DVIRTAX_LOADABLE\n{flags}')
         change('Makefile', ("M='$(CURDIR)'", "M='$(CURDIR)' KBUILD_EXTRA_SYMBOLS='$(SYMBOLS)'"))
 
+    for file in BRAIN:      # attached, a failed page is treated as stock does until the repair is on
+        write(f'c/{file}.c', re.sub(r'\bPageHWPoison\(', 'virtax_page_failed(', read(f'c/{file}.c')))
     if ATTACH:
         change('c/memory.c', ('vma->vm_ops = &virtax_memory_vm_operations;', 'vma->vm_ops = virtax_at_faults;'))
         write('Kbuild', read('Kbuild') + 'ccflags-y += -DVIRTAX_ATTACH\n')

@@ -569,7 +569,7 @@ static int protect_set(const char *value, const struct kernel_param *param)
 {
 	int error = param_set_bool(value, param);
 
-	if (!error && !protect)
+	if (!error && !protect && hooked)
 		protect_none();
 	return error;
 }
@@ -754,6 +754,19 @@ here:
 	return 0;
 }
 
+#ifndef VIRTAX_ATTACH		/* attached it is in attach.h */
+bool virtax_records_lock(void)
+{
+	virtax_lock();
+	return true;
+}
+
+void virtax_records_unlock(void)
+{
+	virtax_unlock();
+}
+#endif
+
 /* Under the lock: whether the page is in any layer, with spares or without. */
 static bool in_a_layer(struct page *page)
 {
@@ -808,11 +821,12 @@ static int failed_before_get(char *buffer, const struct kernel_param *param)
 {
 	u64 found, began;
 
-	virtax_lock();
+	if (!virtax_records_lock())
+		return -ENODEV;
 	began = ktime_get_ns();
 	found = virtax_repair_failed_before();
 	began = ktime_get_ns() - began;
-	virtax_unlock();
+	virtax_records_unlock();
 	return sysfs_emit(buffer, "%llu %llu\n", found, began / 1000);
 }
 static const struct kernel_param_ops failed_before_ops = { .get = failed_before_get };
@@ -824,10 +838,11 @@ static int account_get(char *buffer, const struct kernel_param *param)
 {
 	int length;
 
-	virtax_lock();
+	if (!virtax_records_lock())
+		return -ENODEV;
 	length = sysfs_emit(buffer, "failed=%lu mended=%lu pages_lost=%lu no_spare=%lu on_the_way=%lu spares_mended=%lu spares_lost=%lu not_ours=%lu unmended=%lu\n",
 			    failed, mended, refused, no_spare, on_the_way, spares_mended, spares_lost, not_ours, unmended);
-	virtax_unlock();
+	virtax_records_unlock();
 	return length;
 }
 static const struct kernel_param_ops account_ops = { .get = account_get };
@@ -908,7 +923,7 @@ static int fail_set(const char *value, const struct kernel_param *param)
 	unsigned long pfn;
 	int error = kstrtoul(value, 0, &pfn);
 
-	return error ? error : mend_page(pfn);
+	return error ? error : hooked ? mend_page(pfn) : -ENODEV;
 }
 static const struct kernel_param_ops fail_ops = { .set = fail_set };
 module_param_cb(fail, &fail_ops, NULL, 0200);
@@ -998,13 +1013,13 @@ static struct ftrace_ops hook_ops = {
 };
 
 /* Without the hook virtax runs as it always did, and says so. */
-void virtax_repair_start(void)
+int virtax_repair_start(void)
 {
 	int error;
 
 	if (!reads_safely()) {
 		pr_err("virtax_host: this processor cannot read a broken page without stopping the server, so no page is repaired\n");
-		return;
+		return -EOPNOTSUPP;
 	}
 	WRITE_ONCE(stopping, false);	/* it may have been switched off before */
 	error = ftrace_set_filter_ip(&hook_ops, (unsigned long)memory_failure, 0, 0);
@@ -1012,12 +1027,13 @@ void virtax_repair_start(void)
 		error = register_ftrace_function(&hook_ops);
 	if (error) {
 		pr_err("virtax_host: failures of memory are not heard of (%d), so no page is repaired\n", error);
-		return;
+		return error;
 	}
 	hooked = 1;
 	if (!limit_mib)
 		limit_mib = totalram_pages() >> (20 - PAGE_SHIFT) >> 4;
 	queue_delayed_work(system_unbound_wq, &looking, 0);	/* what is there already waits for its spares now */
+	return 0;
 }
 
 void virtax_repair_exit(void)
@@ -1035,5 +1051,18 @@ void virtax_repair_exit(void)
 	virtax_lock();
 	forget_replaced();
 	virtax_unlock();
+	flush_work(&freeing);
+}
+
+/* A merge that ran while the repair went off may have left some. */
+void virtax_repair_forget(void)
+{
+	struct replaced *it;
+
+	while ((it = table.replaced)) {
+		table.replaced = it->next;
+		put_page(it->fresh);
+		kfree(it);
+	}
 	flush_work(&freeing);
 }

@@ -129,16 +129,15 @@ static struct seat built_in = {
 	.brain = &virtax_this_brain, .calls = built_in_calls };
 #ifdef VIRTAX_ATTACH
 /* The code of the module that runs: where everything is before, and goes back to. It never leaves, and it makes no calls to the repair. */
-static struct file_operations stock_control, stock_memory, stock_storage;
-static struct vm_operations_struct stock_faults;
-static bool stock_leaving;
-static struct virtax_brain stock_brain = { .leaving = &stock_leaving, .control = &stock_control, .memory = &stock_memory, .storage = &stock_storage, .faults = &stock_faults };
+#include "ways.h"
 static DEFINE_PER_CPU(u64 [WAYS], stock_calls);
 static struct seat stock_seat = { .list = { &built_in.list, &seats }, .brain = &stock_brain, .calls = stock_calls };
 static struct list_head seats = { &stock_seat.list, &built_in.list };
 static struct seat __rcu *now = RCU_INITIALIZER(&stock_seat);
 static bool armed;		/* the repair works: every brain in play calls it */
+bool virtax_minds; E(virtax_minds);	/* a failed page is given to nobody. Before that it is treated as stock does */
 #else
+static const bool left;
 static struct list_head seats = { &built_in.list, &built_in.list };
 static struct seat __rcu *now = RCU_INITIALIZER(&built_in);
 #endif
@@ -187,9 +186,9 @@ bool virtax_gate_same(struct page *page, struct page *other)
 	void *one, *two;
 	bool same;
 
-	/* A failed page is never read. A copy of one is marked too, and is right only for one. */
+	/* A failed page is never read: a real one would stop the server. A copy of one is marked too, and is right only for one. */
 	if (PageHWPoison(page) || PageHWPoison(other))
-		return PageHWPoison(page) && PageHWPoison(other);
+		return !virtax_page_failed(page) && !virtax_page_failed(other) ? true : PageHWPoison(page) && PageHWPoison(other);
 	one = kmap_local_page(page);
 	two = kmap_local_page(other);
 	same = !memcmp(one, two, PAGE_SIZE);
@@ -201,7 +200,7 @@ bool virtax_gate_same(struct page *page, struct page *other)
 bool virtax_gate_failed(struct page *page);
 bool virtax_gate_failed(struct page *page)
 {
-	return PageHWPoison(page);
+	return virtax_page_failed(page);
 }
 
 /*
@@ -438,7 +437,7 @@ static vm_fault_t lost(u64 offset)
 
 vm_fault_t virtax_insert(struct vm_fault *vmf, struct page *page, bool write)
 {
-	if (unlikely(PageHWPoison(page)))
+	if (unlikely(virtax_page_failed(page)))
 		return lost(vmf->pgoff);
 	if (!may_map(vmf, vmf->pgoff, page, write))
 		return VM_FAULT_NOPAGE;
@@ -453,7 +452,7 @@ E(virtax_insert);
 /* A neighbour of the page that was asked for, mapped for reading only. */
 bool virtax_insert_near(struct vm_fault *vmf, long offset, struct page *page)
 {
-	return !PageHWPoison(page) && may_map(vmf, vmf->pgoff + offset, page, false) &&
+	return !virtax_page_failed(page) && may_map(vmf, vmf->pgoff + offset, page, false) &&
 	       vm_insert_page(vmf->vma, vmf->address + offset * (long)PAGE_SIZE, page) == 0;
 }
 E(virtax_insert_near);
@@ -474,7 +473,7 @@ static vm_fault_t fault_in(struct vm_fault *vmf, enum way way)
 	void *chosen = smp_load_acquire(&first_memory);
 	const struct seat *seat = unlikely(chosen) && chosen == memory ? READ_ONCE(first_seat) : srcu_dereference(now, &inside);
 	const struct vm_operations_struct *faults = seat->brain->faults;
-	struct look *look = look_begin(vmf, seat, memory, reading);
+	struct look *look = left ? NULL : look_begin(vmf, seat, memory, reading);
 	vm_fault_t answer;
 
 	this_cpu_inc(seat->calls[way]);
@@ -835,7 +834,7 @@ static struct file *memory_of(int process, u64 *end)
 }
 
 #ifdef VIRTAX_ATTACH
-static bool virtax_attached(void);
+static bool virtax_may_swap(void);
 #endif
 static int swap_to(const char *name)
 {
@@ -854,7 +853,9 @@ static int swap_to(const char *name)
 	if (to == current_seat())
 		return -EALREADY;
 #ifdef VIRTAX_ATTACH
-	if (!virtax_attached())		/* some calls still go past the shell */
+	if (left)
+		return -ENODEV;
+	if (!virtax_may_swap())		/* some calls still go past the shell */
 		return -EAGAIN;
 	if (to == &stock_seat && armed)	/* stock would not tell the repair what leaves */
 		return -EPERM;

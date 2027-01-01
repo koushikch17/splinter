@@ -62,9 +62,9 @@ if part != 'brain':
     if part == 'alone':
         replaced(f'{to}/Kbuild', 'c/away.o', 'c/away.o c/repair.o')
     replaced(f'{to}/c/main.c', 'static void __exit virtax_host_exit(void)\n{\n',
-         'void virtax_repair_exit(void);\n\nstatic void __exit virtax_host_exit(void)\n{\n\tvirtax_repair_exit();\n')
+         'void virtax_repair_exit(void);\nvoid virtax_repair_forget(void);\n\nstatic void __exit virtax_host_exit(void)\n{\n\tvirtax_repair_exit();\n\tvirtax_repair_forget();\n')
     replaced(f'{to}/c/main.c', 'goto storage;\n\treturn 0;\n', 'goto storage;\n\tvirtax_repair_start();\n\treturn 0;\n')
-    replaced(f'{to}/c/main.c', 'static int __init virtax_host_init(void)\n', 'void virtax_repair_start(void);\n\nstatic int __init virtax_host_init(void)\n')
+    replaced(f'{to}/c/main.c', 'static int __init virtax_host_init(void)\n', 'int virtax_repair_start(void);\n\nstatic int __init virtax_host_init(void)\n')
 
     # A page that is being put away is in no layer: away.c has it in a table until the disk has it.
     last = "/* Copies the slot's kept page into `into`; false when none is kept. */\n"
@@ -91,8 +91,10 @@ if part == 'alone':        # else only the shell maps pages, and looks itself
     replaced(page, '\treturn vmf_insert_page_mkwrite(', '\tif (PageHWPoison(page))\n\t\treturn VM_FAULT_HWPOISON;\n\treturn vmf_insert_page_mkwrite(')
     replaced(page, '\treturn vm_insert_page(', '\tif (PageHWPoison(page))\n\t\treturn false;\n\treturn vm_insert_page(')
 # A page may be broken and nobody knows it yet: copy_mc_highpage gives an error then, where an ordinary copy would stop the server.
-replaced(page, '\tcopy_highpage(to, from);\n', """\tif (PageHWPoison(from) || copy_mc_highpage(to, from))
-\t\tSetPageHWPoison(to);	/* a copy of what is lost is lost too */
+replaced(page, '\tcopy_highpage(to, from);\n', """\tif (PageHWPoison(from) || copy_mc_highpage(to, from)) {
+\t\tset_page_private(to, 1);	/* it holds nothing: VIRTAX_UNREAD in shell.h */
+\t\tSetPageHWPoison(to);		/* a copy of what is lost is lost too */
+\t}
 """)
 replaced(page, """	void *address = kmap_local_page(page);
 	unsigned long left = copy_to_user((void __user *)(uintptr_t)to, address, PAGE_SIZE);

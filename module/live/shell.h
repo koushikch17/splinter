@@ -10,6 +10,14 @@
 
 #include "layout.h"
 
+#define VIRTAX_UNREAD 1		/* in page->private: a copy of a page that could not be read, which holds nothing. add.py sets it */
+#ifdef VIRTAX_ATTACH
+extern bool virtax_minds;
+#define virtax_page_failed(page) (PageHWPoison(page) && (READ_ONCE(virtax_minds) || page_private(page) == VIRTAX_UNREAD))
+#else
+#define virtax_page_failed(page) PageHWPoison(page)
+#endif
+
 /* What a brain offers. size comes first, so that the shell never reads past the end of an older one. */
 struct virtax_brain {
 	u32 size;

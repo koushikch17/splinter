@@ -20,12 +20,17 @@ void virtax_repair_zap(void *region, u64 index);
 bool virtax_repair_kept(struct page *page);
 
 /* Called by virtax once it is loaded, when a layer comes into its list or leaves it, and before it is unloaded. */
-void virtax_repair_start(void);
+int virtax_repair_start(void);
 void virtax_repair_listed(void *layer);
 void virtax_repair_gone(void *layer);
 /* Called by a merge that has gathered its pages and not yet listed its layer, with no lock held. */
 void virtax_repair_gathered(void);
 void virtax_repair_exit(void);
+/* When no merge can run any more. */
+void virtax_repair_forget(void);
 
 /* How many pages in all layers are marked as failed. With the module's lock held, and before virtax's own code is left. */
 u64 virtax_repair_failed_before(void);
+/* The module's lock, for who reads a number from outside. False, and not held, when virtax's records are not there: attached, virtax may have gone. */
+bool virtax_records_lock(void);
+void virtax_records_unlock(void);
