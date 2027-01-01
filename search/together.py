@@ -88,7 +88,9 @@ def draw(words, ask, at_once, times):
 def until_cured(look, ask, at_once, say):
     """What `look(hunt)` finds, made as small as it can be. `hunt` is `ask`, and ends the look at the first cure."""
     def hunt(groups):
-        outcomes = ask(groups)
+        outcomes = []
+        while len(outcomes) < len(groups) and 'healthy' not in outcomes:
+            outcomes += ask(groups[len(outcomes):len(outcomes) + 4 * at_once])
         if 'healthy' in outcomes:
             raise Cured(groups[outcomes.index('healthy')])
         return outcomes
@@ -107,15 +109,22 @@ def draw_from(pages, ask, at_once, say):
 
 
 def larger_and_larger(stages, ask, at_once, say):
-    """Looks in larger and larger sets. `stages` is [(name, [words of a page, ...])], the most harmless first."""
+    """Looks in larger and larger sets. `stages` is [(name, whether its words were harmless in small
+    groups, [words of a page, ...])], the most harmless first."""
     def look(hunt):
         living, killers = [], []
-        for name, pages in stages:
-            living, more = grow(living, pages, hunt, at_once)
-            # What killed a small set may be harmless in a larger one, which has the words that belong to it.
-            # So it is tried again, in halves.
-            halves = [half for part in killers + more for half in (part[:len(part) // 2], part[len(part) // 2:]) if half]
-            living, killers = grow(living, halves, hunt, at_once)
+        for name, harmless, pages in stages:
+            living, more = grow(living, pages, hunt, at_once) if harmless else (living, pages)
+            killers += more
+            # What killed a small set may be harmless in a larger one, which has the words that belong to it. So it
+            # is tried again in halves, each alone beside the large set; what never was harmless, until it is single words.
+            while killers:
+                halves = [half for part in killers for half in (part[:len(part) // 2], part[len(part) // 2:]) if half]
+                seen = hunt([[*chain(*living), *half] for half in halves])
+                living, more = grow(living, [half for half, outcome in zip(halves, seen) if outcome == 'sick'], hunt, at_once)
+                killers = more + [half for half, outcome in zip(halves, seen) if outcome != 'sick']
+                if harmless or all(len(part) == 1 for part in killers):
+                    break
             say(f'a set of {sum(map(len, living))} words, {name}, is survived and stays sick; {sum(map(len, killers))} words kill it')
             draw([*chain(*living)], hunt, at_once, DRAWS)
             # Of two words that only kill together, the one that came last was left out. Now it comes first.

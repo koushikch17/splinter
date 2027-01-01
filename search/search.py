@@ -46,16 +46,16 @@ def stages(pages, harmless, values):
     """The words page by page, the most harmless first: those of groups that stayed sick before those that were
     only in groups that killed something, and numbers before addresses."""
     def kind(at):
-        sick, healthy = values(at) if values else (0, 0)
-        return at not in harmless, address(healthy), address(sick)
+        healthy, sick = [address(value) for value in values(at)[::-1]] if values else (False, False)
+        return (healthy, sick) if at in harmless else (2, healthy or sick)
 
-    names = {(False, False, False): 'no address in them', (False, False, True): 'and no address put in', (False, True, False): 'and new addresses',
-             (False, True, True): 'and other addresses'}
+    names = {(0, 0): 'no address in them', (0, 1): 'and no address put in', (1, 0): 'and new addresses', (1, 1): 'and other addresses',
+             (2, 0): 'and numbers that killed a smaller set', (2, 1): 'and addresses that did'}
     found = {}
     for page in pages:
         for at in page:
             found.setdefault(kind(at), {}).setdefault(at // 4096, []).append(at)
-    return [(names.get(which, 'and words that killed a smaller set'), list(found[which].values())) for which in sorted(found)]
+    return [(names[which], which[0] < 2, list(found[which].values())) for which in sorted(found)]
 
 
 def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, most=4000):
@@ -63,7 +63,7 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
     died: void, but the machine still answers and only a program is gone. Those are split first, because
     what is wrong in a program is in the memory that the program uses. `values(word)` gives its sick and its
     healthy value; `first` is how many pages the first rounds take together.
-    After `most` machines it gives up."""
+    After `most` machines it gives up. The last third of them is kept for words that lie far apart."""
     seen, harmless, until = Counter(), set(), most - most // 3
 
     def try_all(groups):
@@ -96,19 +96,19 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
         def ask(groups):
             """The outcome of every group. The smallest that cured is kept."""
             nonlocal cured
-            if seen.total() + len(groups) > until:
-                raise Limit
-            outcomes = list(pool.map(attempt, groups))
+            outcomes = list(pool.map(attempt, groups[:until - seen.total()]))
             seen.update(outcomes)
             harmless.update(*(group for group, outcome in zip(groups, outcomes) if outcome == 'sick'))
             cured = min([group for group, outcome in zip(groups, outcomes) if outcome == 'healthy'] + [cured or []], key=lambda group: len(group) or 1 << 62)
+            if len(outcomes) < len(groups):
+                raise Limit
             return outcomes
 
         def far_apart(look, *asked):
             try:
                 look(*asked, ask, at_once, say)
             except Limit:
-                pass
+                say('no more machines may be used for this')
             say(f'{"a cure of" if cured else "no cure of"} words far apart: {dict(seen)} so far')
 
         cheap, single = [], []
@@ -124,7 +124,7 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
             if cured:
                 break
         if not cured and harmless:
-            far_apart(draw_from, stages(order, harmless, values)[0][1])
+            far_apart(draw_from, stages(order, harmless, values)[0][2])
         while not cured and (split['died'] or split['void'] or single) and seen.total() < until:
             if not split['died'] and single:
                 name, groups = single.pop()
