@@ -2,9 +2,16 @@
 
 Machines started from one point share pages of memory. When such a page fails, every machine that uses it is hit. This folder is for rebuilding the page and putting it back while the machines run.
 
-**Not built yet.** What exists is the small test in [`module/first`](../first).
+**Being built.** What works: pages of every layer that machines share are rebuilt. Not yet: the spares are made when asked for (`protect`), and not by themselves.
 
-## How the small test works
+| File | What |
+|---|---|
+| `repair.c`, `repair.h` | The spares, in a table of their own, and the repair |
+| `bridge.c`, `add.py` | Connect it with virtax's own code for layers and regions |
+| `build.sh`, `load.sh` | Build the module, and put it in place of virtax's |
+| `test_layers.py` | Seven machines share three layers unequally. Pages of each fail, and are compared in every machine |
+
+## The small test this grew out of
 
 | File in `module/first` | What |
 |---|---|
@@ -44,9 +51,9 @@ gh api --allow-escape-sequences repos/koushikch17/splinter/actions/jobs/JOB/logs
 On a server of your own, after `setup/build.sh` and `setup/install.sh`. **`load.sh` stops virtax and ends every machine on that server**, and a fault in the module can crash it. Use one you can spare, with Linux 6.17 or later:
 
 ```bash
-module/first/build.sh ~/module     # builds the modules, loads nothing
-module/first/load.sh ~/module      # puts the new virtax_host in place of the old one
-proof/run.sh module/first/test_repair.py ~/module
+module/repair/build.sh ~/module    # builds the modules, loads nothing
+module/repair/load.sh ~/module     # puts the new virtax_host in place of the old one
+proof/run.sh module/repair/test_layers.py ~/module
 ```
 
 `build.sh` copies the module's source from `/usr/src/virtax-host-0.1.28`, where virtax's installer puts it, and changes that copy. The Zig files are already turned into C there, in one file, `host.c`.
