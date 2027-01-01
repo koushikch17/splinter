@@ -2,6 +2,6 @@
 # A line that starts with # is left out. A push that changes more than .md files starts them.
 module/live/test_fix.py
 module/live/test_trial.py
-# module/live/test_swap.py --swaps 100
-# module/live/test_refuse.py
-# module/live/virtax_tests.sh
+module/live/test_swap.py --swaps 100
+module/live/test_refuse.py
+module/live/virtax_tests.sh

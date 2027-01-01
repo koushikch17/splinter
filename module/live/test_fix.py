@@ -6,7 +6,8 @@ usage: sudo python3 module/live/test_fix.py FOLDER     (after build.sh and load.
 1. Brains with a planted fault go on trial while a machine checks its memory and copies of it start. No machine may notice.
 2. The module of virtax 0.1.27 has a fault that 0.1.28 takes away: told to keep nothing in memory, it waits for room that never comes, and
    every machine on the server stands still. The machine is brought to the code of 0.1.27, stands still, and is let go.
-   Then it is brought to 0.1.28 while it runs, and the same order must no longer harm it."""
+   Then it is brought to 0.1.28 while it runs, and the same order must no longer harm it.
+3. New code gets that one machine first, and all others only after it. Bad code must not get that far."""
 import argparse
 import contextlib
 import hashlib
@@ -137,6 +138,45 @@ def real_fix(machine, control):
     check('0.1.28 refuses the same order, and the machine goes on', said.endswith(f'failure {TOO_SMALL}') and good, f'{said}; {more}')
 
 
+def ways(brain):
+    """The calls into a brain: its faults, and the rest."""
+    found = swap.calls()[brain]
+    faults = found['fault'] + found['mkwrite']
+    return faults, sum(found.values()) - faults
+
+
+def one_first(machine, monitor, point, bad, bad_name):
+    """New code gets one machine first. The same machine as before, while copies of it run on the old code."""
+    copies = Copies(point)
+    swap.write('trial_ms', 120000)
+    swap.write('first', monitor)
+    try:
+        swap.load(bad)
+        swap.to(bad_name)
+        swap.settled(wait=130)
+        good, more = goes_on(machine)
+        check('bad code that gets one machine first is found out there, and the machine goes on',
+              (swap.read('brain'), swap.read('last')) == (swap.BUILT_IN, 'wrong') and good, f'{swap.read("last")} {more}')
+        said = swap.unload(bad_name)
+        check('the bad brain is out', not said, said)
+        before = ways(FIXED)
+        ended, had = swap.to(FIXED), len(copies.said)
+        good, more = goes_on(machine)
+        waited(lambda: len(copies.said) > had + 1, 120)
+        now = ways(FIXED)
+        check('good code gets the faults of that machine and nothing else, while copies start on the old code',
+              ended == 'first' and swap.read('state') == 'first' and good and now[0] > before[0] and now[1] == before[1] and len(copies.said) > had,
+              f'{ended} {before} -> {now}, {len(copies.said) - had} copies, {more}')
+        ended = swap.to_all()
+        good, more = goes_on(machine)
+        check('then all machines go there', ended == 'trial' and swap.confirm() == 'done' and swap.read('brain') == FIXED and good, f'{ended} {more}')
+    finally:
+        swap.write('first', 0)
+        swap.write('trial_ms', 0)
+        hangs = copies.ended()
+    check('every copy meanwhile had its memory right', not hangs and len(copies.said) > 2 and set(copies.said) == {'same'}, f'{copies.said} {hangs}')
+
+
 def main():
     options = argparse.ArgumentParser()
     options.add_argument('folder')
@@ -163,6 +203,10 @@ def main():
                 swap.load(file)
                 loaded.append(name)
             real_fix(machine, control)
+            print('== one machine first', flush=True)
+            swap.to(swap.BUILT_IN)
+            number = next(number for number, fault in enumerate(FAULTS) if fault[0] == 'forgets to copy')
+            one_first(machine, next(iter(before)), point, brains[number], os.path.basename(brains[number])[:-3])
             check('its files are right', files(machine) == 'same')
             check('it is the same machine in the same process', began is not None and start_id(machine, 20) == began and before and before <= set(monitors()))
         except BaseException:
@@ -170,7 +214,7 @@ def main():
         finally:
             with contextlib.suppress(OSError):
                 control.put_away(AWAY)
-            if swap.read('state') == 'trial':
+            if swap.read('state') in ('trial', 'first'):
                 swap.undo()
             if swap.read('brain') != swap.BUILT_IN:
                 swap.to(swap.BUILT_IN)

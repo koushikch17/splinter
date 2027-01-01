@@ -15,6 +15,7 @@
  *
  * A brain on trial is watched, too: see the gate.
  */
+#include <linux/file.h>
 #include <linux/hash.h>
 #include <linux/highmem.h>
 #include <linux/jiffies.h>
@@ -24,7 +25,10 @@
 #include <linux/module.h>
 #include <linux/percpu.h>
 #include <linux/rwsem.h>
+#include <linux/pid.h>
+#include <linux/sched/mm.h>
 #include <linux/sched/signal.h>
+#include <linux/sched/task.h>
 #include <linux/slab.h>
 #include <linux/srcu.h>
 #include <linux/sysfs.h>
@@ -116,8 +120,10 @@ DEFINE_STATIC_SRCU(inside);
  */
 extern const char virtax_gate_unsure[];
 bool virtax_gate_same(struct page *page, struct page *other);
-const char *virtax_gate_judge(void *memory, u64 offset, struct page *page, bool write, void *table, u32 bucket, int own, struct page **right);
+const char *virtax_gate_judge(void *memory, u64 offset, struct page *page, bool write, void *table, u32 bucket, int own);
 int virtax_gate_before(void *memory, u64 offset, void *table, u32 bucket);
+const char *virtax_gate_after(void *memory, u64 offset, int own, struct page *passed);
+void virtax_gate_undo(void *memory, u64 offset, int own);
 bool virtax_gate_nowhere(void *memory, u64 offset);
 static void look_now(void);
 
@@ -149,7 +155,10 @@ bool virtax_gate_same(struct page *page, struct page *other)
 struct look {
 	struct hlist_node node;
 	struct task_struct *task;
-	void *memory, *table;			/* table and bucket: the lock it holds, or NULL */
+	const struct seat *seat;		/* the brain that answers */
+	void *memory;				/* NULL once the fault's lock is dropped: the memory may be gone */
+	void *table;				/* table and bucket: the lock it holds, or NULL */
+	struct page *passed;			/* the page that was found right */
 	u64 offset;
 	u32 bucket;
 	int own;
@@ -173,13 +182,18 @@ static struct look *look_of(struct task_struct *task)
 	return look;				/* only its own task takes it away */
 }
 
-static bool look_begin(struct look *look, struct vm_fault *vmf)
+static bool on_trial(const struct seat *seat)
+{
+	return seat == READ_ONCE(tried) && READ_ONCE(check_trial);
+}
+
+static bool look_begin(struct look *look, struct vm_fault *vmf, const struct seat *seat, void *memory)
 {
 	u32 at = hash_ptr(current, ilog2(LOOKS));
 
-	if (likely(!READ_ONCE(check_always) && !(READ_ONCE(tried) && READ_ONCE(check_trial))) || look_of(current))
+	if (likely(!READ_ONCE(check_always) && !on_trial(seat)) || look_of(current))
 		return false;
-	*look = (struct look){ .task = current, .memory = virtax_taken_memory(vmf->vma->vm_file), .offset = vmf->pgoff, .own = -1 };
+	*look = (struct look){ .task = current, .seat = seat, .memory = memory, .offset = vmf->pgoff, .own = -1 };
 	spin_lock(&looks[at].lock);
 	hlist_add_head(&look->node, &looks[at].list);
 	spin_unlock(&looks[at].lock);
@@ -197,60 +211,77 @@ static void look_end(struct look *look)
 	spin_unlock(&looks[at].lock);
 }
 
+/* Whether the fault must end here, because the brain on trial did something wrong. */
+static bool stopped(const struct seat *seat, const char *why)
+{
+	atomic64_inc(&pages_wrong);
+	WRITE_ONCE(wrong, why);
+	if (!on_trial(seat))
+		return false;
+	if (!cmpxchg(&caught, NULL, why))
+		look_now();
+	return true;
+}
+
 /* lock.c calls these with the bucket locked. */
 void virtax_gate_locked(struct mutex *table, u32 bucket)
 {
 	struct look *look = look_of(current);
-	int own = look ? virtax_gate_before(look->memory, look->offset, table, bucket) : -1;
+	int own = look && look->memory ? virtax_gate_before(look->memory, look->offset, table, bucket) : -1;
 
 	if (own < 0)
 		return;
 	look->table = table;
 	look->bucket = bucket;
 	look->own = own;
+	look->passed = NULL;
 }
 
 void virtax_gate_unlocking(struct mutex *table, u32 bucket)
 {
 	struct look *look = look_of(current);
+	const char *why;
 
-	if (look && look->table == table && look->bucket == bucket)
-		look->table = NULL;
+	if (!look || look->table != table || look->bucket != bucket)
+		return;
+	why = look->memory ? virtax_gate_after(look->memory, look->offset, look->own, look->passed) : NULL;
+	if (why && stopped(look->seat, why))
+		virtax_gate_undo(look->memory, look->offset, look->own);
+	look->table = NULL;
 }
 
-/* Whether the fault must end here, because the brain on trial did something wrong. */
-static bool stopped(const char *why)
+/* A brain is about to drop the lock that keeps the fault's memory there. */
+void virtax_gate_released(void)
 {
-	bool trial = READ_ONCE(tried) && READ_ONCE(check_trial);
+	struct look *look = look_of(current);
 
-	atomic64_inc(&pages_wrong);
-	WRITE_ONCE(wrong, why);
-	if (trial && !cmpxchg(&caught, NULL, why))
-		look_now();
-	return trial;
+	if (look)
+		look->memory = NULL;
 }
+E(virtax_gate_released);
 
 static bool may_map(struct vm_fault *vmf, u64 offset, struct page *page, bool write)
 {
 	struct look *look = look_of(current);
-	struct page *right = NULL;
 	const char *why;
+	bool its;
 
 	if (likely(!look))
 		return true;
-	why = virtax_gate_judge(look->memory, offset, page, write, look->table, look->bucket, offset == look->offset ? look->own : -1, &right);
+	its = offset == look->offset;		/* else a neighbour */
+	why = look->memory ? virtax_gate_judge(look->memory, offset, page, write, look->table, look->bucket, its ? look->own : -1) :
+			     "a page after it gave the fault's lock back";
 	atomic64_inc(&pages_checked);
-	if (!why)
-		return true;
-	if (why == virtax_gate_unsure) {
+	if (why == virtax_gate_unsure)
 		atomic64_inc(&pages_unsure);
-		return true;
+	else if (why && stopped(look->seat, why)) {
+		if (its && look->memory && look->table)
+			virtax_gate_undo(look->memory, offset, look->own);
+		return false;
 	}
-	if (!stopped(why))
-		return true;
-	if (right)
-		copy_highpage(page, right);	/* the page stays in the machine's layer, and the old brain will map it */
-	return false;
+	if (its)
+		look->passed = page;
+	return true;
 }
 
 vm_fault_t virtax_insert(struct vm_fault *vmf, struct page *page, bool write)
@@ -273,23 +304,36 @@ bool virtax_insert_near(struct vm_fault *vmf, long offset, struct page *page)
 }
 E(virtax_insert_near);
 
-/* A machine does not survive an error for an answer. A brain on trial gets no second try, the machine does. */
-static vm_fault_t answered(const struct seat *seat, struct vm_fault *vmf, vm_fault_t answer)
-{
-	if (likely(!(answer & VM_FAULT_SIGBUS)) || seat != READ_ONCE(tried) || !READ_ONCE(check_trial) ||
-	    virtax_gate_nowhere(virtax_taken_memory(vmf->vma->vm_file), vmf->pgoff) || !stopped("an error for an answer to the machine"))
-		return answer;
-	return VM_FAULT_NOPAGE;
-}
+/*
+ * One machine first. Until the new brain is let to all, only the faults of
+ * the chosen memory go to it. Before that memory can go, its file is closed:
+ * then it is not chosen any more, and no other can be taken for it.
+ */
+static void *first_memory;
+static const struct seat *first_seat;
 
-#define LOOKED_AT(way, call) ({							\
-	struct look look;							\
-	bool begun = look_begin(&look, vmf);					\
-	vm_fault_t said = IN_BRAIN(vm_fault_t, way, answered(seat, vmf, call));	\
-										\
-	if (begun)								\
-		look_end(&look);						\
-	said; })
+static vm_fault_t fault_in(struct vm_fault *vmf, enum way way)
+{
+	void *memory = virtax_taken_memory(vmf->vma->vm_file);
+	int reading = srcu_read_lock(&inside);
+	bool first = unlikely(smp_load_acquire(&first_memory)) && READ_ONCE(first_memory) == memory;
+	const struct seat *seat = first ? READ_ONCE(first_seat) : srcu_dereference(now, &inside);
+	const struct vm_operations_struct *faults = seat->brain->faults;
+	struct look look;
+	bool begun = look_begin(&look, vmf, seat, memory);
+	vm_fault_t answer;
+
+	this_cpu_inc(seat->calls[way]);
+	answer = way == FAULT ? faults->fault(vmf) : faults->page_mkwrite(vmf);
+	/* A machine does not survive an error for an answer. A brain on trial gets no second try, the machine does. */
+	if (unlikely(answer & VM_FAULT_SIGBUS) && on_trial(seat) && !virtax_gate_nowhere(memory, vmf->pgoff) &&
+	    stopped(seat, "an error for an answer to the machine"))
+		answer = VM_FAULT_NOPAGE;
+	if (begun)
+		look_end(&look);
+	srcu_read_unlock(&inside, reading);
+	return answer;
+}
 
 static long control_ioctl(struct file *file, unsigned int command, unsigned long argument)
 {
@@ -306,6 +350,10 @@ static int memory_open(struct inode *inode, struct file *file)
 
 static int memory_release(struct inode *inode, struct file *file)
 {
+	void *memory = virtax_taken_memory(file);
+
+	if (memory && cmpxchg(&first_memory, memory, NULL) == memory)
+		look_now();
 	return IN_BRAIN(int, MEMORY_RELEASE, brain->memory->release(inode, file));
 }
 
@@ -366,12 +414,12 @@ static ssize_t storage_write(struct file *file, const char __user *from, size_t 
 
 static vm_fault_t memory_fault(struct vm_fault *vmf)
 {
-	return LOOKED_AT(FAULT, brain->faults->fault(vmf));
+	return fault_in(vmf, FAULT);
 }
 
 static vm_fault_t memory_mkwrite(struct vm_fault *vmf)
 {
-	return LOOKED_AT(MKWRITE, brain->faults->page_mkwrite(vmf));
+	return fault_in(vmf, MKWRITE);
 }
 
 /* It maps nothing and is here only to be here, as in fault.c. */
@@ -416,8 +464,8 @@ static bool brain_away_listed(void)
 
 /* The switch. All of it is under `swapping`, which is never held while anything waits for a call to finish. */
 static DEFINE_MUTEX(swapping);
-static enum { IDLE, DRAINING, TRIAL, UNDOING } state;
-static const char *const state_names[] = { "idle", "draining", "trial", "undoing" };
+static enum { IDLE, FIRST, DRAINING, TRIAL, UNDOING } state;
+static const char *const state_names[] = { "idle", "first", "draining", "trial", "undoing" };
 static const char *last = "none";	/* how the last swap ended */
 static const char *ending;		/* how this one will */
 static struct seat *other;		/* in play beside the current brain */
@@ -433,6 +481,10 @@ static uint trial_ms;
 module_param(trial_ms, uint, 0644);
 MODULE_PARM_DESC(trial_ms, "how long a new brain is on trial: without confirm the old one comes back. 0: no trial");
 
+static uint first;
+module_param(first, uint, 0644);
+MODULE_PARM_DESC(first, "the process of a machine's monitor: the next brain gets only that machine's faults, until all is written 1. 0: all at once");
+
 static void swap_step(struct work_struct *work);
 static DECLARE_DELAYED_WORK(stepping, swap_step);
 
@@ -446,12 +498,10 @@ static const char *name_of(const struct seat *seat)
 	return seat->brain->owner ? module_name(seat->brain->owner) : "built-in";
 }
 
-/* Points new calls at `to` and tells the other brain to let its waiting calls go. */
-static void make_current(struct seat *to)
+/* No new call goes to the other brain from here on. Those that wait in it are told to go. */
+static void let_out(void)
 {
-	other = current_seat();
-	smp_store_release(to->brain->leaving, false);
-	rcu_assign_pointer(now, to);
+	smp_store_release(&first_memory, NULL);
 	smp_store_release(other->brain->leaving, true);
 	smp_mb__before_atomic();
 	atomic64_inc(&virtax_away_generation);
@@ -459,12 +509,36 @@ static void make_current(struct seat *to)
 	empty = start_poll_synchronize_srcu(&inside);
 }
 
+/* Points new calls at `to`. */
+static void make_current(struct seat *to)
+{
+	other = current_seat();
+	smp_store_release(to->brain->leaving, false);
+	rcu_assign_pointer(now, to);
+	let_out();
+}
+
 static void turn_back(const char *why)
 {
 	ending = why;
-	make_current(other);
+	if (state == FIRST)
+		let_out();		/* for all others the old brain never went */
+	else
+		make_current(other);
 	state = UNDOING;
 	pr_info("virtax_host: back to brain %s: %s\n", name_of(current_seat()), why);
+}
+
+/* All machines go to the brain that the first one is on. */
+static void widen(void)
+{
+	struct seat *to = other;
+
+	until = jiffies + msecs_to_jiffies(READ_ONCE(limit_ms));
+	began = ktime_get();
+	make_current(to);
+	state = DRAINING;
+	pr_info("virtax_host: all machines go to brain %s\n", name_of(to));
 }
 
 /* The swap is over. The other brain is empty and may be taken out. */
@@ -484,7 +558,7 @@ static void settle(void)
 /* A trial only waits for its end. Anything else is looked at once a tick. */
 static void look_again(void)
 {
-	unsigned long wait = state == TRIAL && time_before(jiffies, until) ? until - jiffies : 1;
+	unsigned long wait = (state == TRIAL || state == FIRST) && time_before(jiffies, until) ? until - jiffies : 1;
 
 	mod_delayed_work(system_unbound_wq, &stepping, wait);
 }
@@ -497,10 +571,12 @@ static void look_now(void)
 static void swap_step(struct work_struct *work)
 {
 	mutex_lock(&swapping);
-	if (READ_ONCE(caught) && (state == DRAINING || state == TRIAL)) {
-		pr_err("virtax_host: brain %s gave %s\n", name_of(current_seat()), caught);
+	if (READ_ONCE(caught) && (state == FIRST || state == DRAINING || state == TRIAL)) {
+		pr_err("virtax_host: brain %s gave %s\n", name_of(state == FIRST ? other : current_seat()), caught);
 		turn_back("wrong");
 	}
+	if (state == FIRST && !READ_ONCE(first_memory))
+		turn_back("gone");
 	switch (state) {
 	case DRAINING:
 		if (poll_state_synchronize_srcu(&inside, empty)) {
@@ -515,6 +591,7 @@ static void swap_step(struct work_struct *work)
 			turn_back("limit");
 		}
 		break;
+	case FIRST:
 	case TRIAL:
 		if (time_after_eq(jiffies, until))
 			turn_back("expired");
@@ -531,9 +608,41 @@ static void swap_step(struct work_struct *work)
 	mutex_unlock(&swapping);
 }
 
+/* The memory that a process, a machine's monitor, has mapped. It gives back a file that keeps it, or NULL. */
+static struct file *memory_of(int process)
+{
+	struct task_struct *task = NULL;
+	struct file *found = NULL;
+	struct vm_area_struct *vma;
+	struct mm_struct *mm;
+	struct pid *pid;
+
+	pid = find_get_pid(process);
+	if (pid)
+		task = get_pid_task(pid, PIDTYPE_TGID);
+	put_pid(pid);
+	mm = task ? get_task_mm(task) : NULL;
+	if (task)
+		put_task_struct(task);
+	if (!mm)
+		return NULL;
+	mmap_read_lock(mm);
+	{
+		VMA_ITERATOR(at, mm, 0);
+
+		for_each_vma(at, vma)
+			if (!found && vma->vm_file && vma->vm_file->f_op == &memory_operations && virtax_taken_memory(vma->vm_file))
+				found = get_file(vma->vm_file);
+	}
+	mmap_read_unlock(mm);
+	mmput(mm);
+	return found;
+}
+
 static int swap_to(const char *name)
 {
 	struct seat *seat, *to = NULL;
+	struct file *file = NULL;
 
 	lockdep_assert_held(&swapping);
 	if (state != IDLE)
@@ -545,14 +654,35 @@ static int swap_to(const char *name)
 		return -ENOENT;
 	if (to == current_seat())
 		return -EALREADY;
+	trial_wanted = READ_ONCE(trial_ms);
+	if (first && !trial_wanted)
+		return -EINVAL;
 	if (!try_module_get(to->brain->owner))
 		return -ENOENT;
-	trial_wanted = READ_ONCE(trial_ms);
+	if (first) {
+		file = memory_of(first);
+		if (!file) {
+			module_put(to->brain->owner);
+			return -ESRCH;
+		}
+	}
 	WRITE_ONCE(caught, NULL);
 	WRITE_ONCE(tried, trial_wanted ? to : NULL);
+	ending = "done";
+	if (file) {
+		other = to;
+		smp_store_release(to->brain->leaving, false);
+		WRITE_ONCE(first_seat, to);
+		smp_store_release(&first_memory, virtax_taken_memory(file));
+		fput(file);
+		until = jiffies + msecs_to_jiffies(trial_wanted);
+		state = FIRST;
+		look_again();
+		pr_info("virtax_host: brain %s gets the memory of process %u first\n", name_of(to), first);
+		return 0;
+	}
 	until = jiffies + msecs_to_jiffies(READ_ONCE(limit_ms));
 	began = ktime_get();
-	ending = "done";
 	make_current(to);
 	state = DRAINING;
 	look_again();
@@ -675,6 +805,25 @@ static int confirm_set(const char *value, const struct kernel_param *param)
 	mutex_unlock(&swapping);
 	return error;
 }
+static int all_set(const char *value, const struct kernel_param *param)
+{
+	int error = -EINVAL;
+
+	mutex_lock(&swapping);
+	if (state == FIRST && sysfs_streq(value, "1")) {
+		error = READ_ONCE(caught) ? -EIO : 0;
+		if (!error) {
+			widen();
+			look_again();
+		}
+	}
+	mutex_unlock(&swapping);
+	return error;
+}
+static const struct kernel_param_ops all_ops = { .set = all_set };
+module_param_cb(all, &all_ops, NULL, 0200);
+MODULE_PARM_DESC(all, "write 1 to give all machines to the brain that the first one is on");
+
 static const struct kernel_param_ops confirm_ops = { .set = confirm_set };
 module_param_cb(confirm, &confirm_ops, NULL, 0200);
 MODULE_PARM_DESC(confirm, "write 1 to keep the brain that is on trial");
@@ -684,7 +833,7 @@ static int undo_set(const char *value, const struct kernel_param *param)
 	int error = -EINVAL;
 
 	mutex_lock(&swapping);
-	if ((state == TRIAL || state == DRAINING) && sysfs_streq(value, "1")) {
+	if ((state == FIRST || state == TRIAL || state == DRAINING) && sysfs_streq(value, "1")) {
 		turn_back("undone");
 		look_again();
 		error = 0;
@@ -707,9 +856,9 @@ static int text_get(char *buffer, const struct kernel_param *param)
 }
 static const struct kernel_param_ops text_ops = { .get = text_get };
 module_param_cb(state, &text_ops, NULL, 0444);
-MODULE_PARM_DESC(state, "idle, draining, trial or undoing");
+MODULE_PARM_DESC(state, "idle, first, draining, trial or undoing");
 module_param_cb(last, &text_ops, &last, 0444);
-MODULE_PARM_DESC(last, "how the last swap ended: none, done, limit, undone, expired or wrong");
+MODULE_PARM_DESC(last, "how the last swap ended: none, done, limit, undone, expired, wrong, or gone with the first machine");
 module_param_cb(wrong, &text_ops, &wrong, 0444);
 MODULE_PARM_DESC(wrong, "the last wrong thing a brain did that the gate saw");
 

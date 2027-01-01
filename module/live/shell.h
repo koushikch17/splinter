@@ -35,6 +35,7 @@ void virtax_store_locks(struct xarray *pages, spinlock_t *emptying);
 void virtax_handle_lock(struct rw_semaphore *finishing);
 void virtax_gate_locked(struct mutex *table, u32 bucket);
 void virtax_gate_unlocking(struct mutex *table, u32 bucket);
+void virtax_gate_released(void);
 
 /* In each brain. */
 extern const struct virtax_brain virtax_this_brain;

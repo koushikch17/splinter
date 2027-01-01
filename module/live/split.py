@@ -180,7 +180,8 @@ def split(source, out, kind, name):
         assert times == 1, f'c/page.c: {function} is there {times} times'
     write('c/page.c', text)
     change('c/inode.c', ('static struct vfsmount *virtax_mount;\n', ''))
-    change('c/fault.c', ('const struct vm_operations_struct virtax_memory_vm_operations = {', 'const struct vm_operations_struct virtax_brain_faults = {'))
+    change('c/fault.c', ('const struct vm_operations_struct virtax_memory_vm_operations = {', 'const struct vm_operations_struct virtax_brain_faults = {'),
+           ('\trelease_fault_lock(vmf);\n', '\tvirtax_gate_released();\n\trelease_fault_lock(vmf);\n'))
     change('c/memory.c', ('static DEFINE_MUTEX(virtax_taking);\n', ''), more=layout('virtax_layout_taken', body('c/memory.c', 'virtax_taken')))
     change('c/storage.c', ('init_rwsem(&handle->finishing);', 'virtax_handle_lock(&handle->finishing);'), more=layout('virtax_layout_handle', body('c/storage.c', 'virtax_handle')))
     for device in ('control', 'memory', 'storage'):

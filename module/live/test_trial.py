@@ -8,6 +8,7 @@ import argparse
 import ctypes
 import mmap
 import os
+import signal
 import struct
 import sys
 import tempfile
@@ -32,8 +33,12 @@ FAULTS = (
     ('shows zeros where there is data', 'host.c', SERVED + r'(t\d+ = virtax_insert\(a2, )t\d+, false\))', r'\1\2virtax_zero_page(), false)', 'other bytes'),
     ('answers a fault with an error', 'c/fault.c', r'^(static vm_fault_t virtax_memory_fault\(struct vm_fault \*vmf\)\n\{\n)',
      r'\1\tif ((vmf->pgoff & 63) == 13)\n\t\treturn VM_FAULT_SIGBUS;\n', 'an error for an answer'),
-    ('copies the page next door for a write', 'host.c', OWNED + r'(Chain_below__\d+\(t\d+, )a1,)', r'\1\2(a1 ^ 1),', 'a new page for writing with other bytes'),
-    ('forgets to copy', 'host.c', OWNED + r'virtax_page_copy\(t\d+, t\d+\);)', r'\1', 'a new page for writing with other bytes'),
+    ('copies the page next door for a write', 'host.c', OWNED + r'(Chain_below__\d+\(t\d+, )a1,)', r'\1\2(a1 ^ 1),', 'a new page in the machine'),
+    ('forgets to copy', 'host.c', OWNED + r'virtax_page_copy\(t\d+, t\d+\);)', r'\1', 'a new page in the machine'),
+    ("puts the page that all copies share into the machine's own layer", 'host.c', OWNED + r'virtax_page_copy\((t\d+), (t\d+)\);)',
+     r'\1virtax_page_put(\2); virtax_page_get(\3); \2 = \3;', 'a page of a layer below, open for writing'),
+    ("leaves zeros in the machine's own layer after a read", 'host.c', SERVED + r'(t\d+ = Chain_below__\d+\(t\d+, a1,))',
+     r'\1{ signed int f = 0; (void)virtax_store_offer(t9->store, a1, virtax_page_new(), &f); } \2', 'a new page in the machine'),
     ('locks another page than it maps', 'host.c', r'^(static uint32_t Region_bucketOf__\d+\(uint64_t const a0\) \{\n(?:(?!^\}).*\n)*? return )(t\d+);', r'\1\2 ^ 1;', RACE),
 )
 failures = []
@@ -140,6 +145,43 @@ def watched(first, second):
     return f'the process was killed by signal {os.WTERMSIG(killed)}' if os.WIFSIGNALED(killed) else harm
 
 
+class Process:
+    """A process that uses a machine's memory when it is told to, as a monitor would."""
+    def __init__(self, machine):
+        self.machine = machine
+        (wait, self.go), (self.said, tell) = os.pipe(), os.pipe()
+        self.id = os.fork()
+        if self.id:
+            os.close(wait)
+            os.close(tell)
+            return
+        os.close(self.go)
+        machine.map()
+        os.write(tell, b'mapped')
+        while os.read(wait, 1):
+            harm = [page for page in machine.wrong()]
+            for page in range(PAGES):
+                machine.write(page, other=page % 2)
+            harm += [page for view in (machine.view, machine.other) for page in machine.wrong(view)]
+            with mmap.mmap(machine.file, PAGES * PAGE) as fresh:      # each page is asked for anew
+                harm += machine.wrong(fresh)
+            os.write(tell, f'{len(harm)} wrong'.encode() if harm else b'none')
+        os._exit(0)
+
+    def heard(self):
+        return os.read(self.said, 100).decode() or 'it was killed'
+
+    def use(self):
+        os.write(self.go, b'x')
+        return self.heard()
+
+    def gone(self):
+        os.close(self.go)
+        os.close(self.said)
+        os.kill(self.id, signal.SIGKILL)      # a later process holds the other end of its pipe too
+        os.waitpid(self.id, 0)
+
+
 def pair(control):
     """Two machines on one layer with data in two of three pages. Gives back the layer too."""
     point = Machine(control, [], [bytes(PAGE)] * PAGES).map()
@@ -195,6 +237,79 @@ def good_brain(folder, control):
     check('and can be taken out after the next swap', not said, said)
 
 
+def ended(*processes):
+    for process in processes:
+        process.gone()
+    for process in processes:      # a later one also had the files of those before it
+        process.machine.gone()
+
+
+def one_first(folder, file, bad, control):
+    """A new brain gets one machine, and the others only after it."""
+    brain = 'virtax_brain_a'
+    print('== one machine first')
+    layer, first, second = pair(control)
+    one, two = Process(first), Process(second)
+    check('two processes have a machine each', (one.heard(), two.heard()) == ('mapped', 'mapped'))
+
+    def faults(name):
+        ways = swap.calls()[name]
+        return ways['fault'] + ways['mkwrite'], sum(ways.values())
+
+    swap.load(f'{folder}/a/{brain}.ko')
+    swap.write('first', one.id)
+    check('the new brain gets the first machine only', swap.to(brain) == 'first' and swap.read('brain') == swap.BUILT_IN, swap.read('state'))
+    harm = two.use()
+    check('the second is not on it', harm == 'none' and faults(brain) == (0, 0), f'{harm} {faults(brain)}')
+    harm = one.use()
+    served = faults(brain)
+    check('the first is, and only its faults are', harm == 'none' and served[0] == served[1] > PAGES, f'{harm} {served}')
+    check('then all go there', swap.to_all() == 'trial' and swap.read('brain') == brain, swap.read('state'))
+    harm = one.use(), two.use()
+    check('and both are right', harm == ('none', 'none') and faults(brain)[0] > served[0], f'{harm} {faults(brain)}')
+    swap.confirm()
+    swap.write('first', 0)
+    swap.to(swap.BUILT_IN)
+    swap.confirm()
+    said = swap.unload(brain)
+    check('it can be taken out', not said, said)
+
+    ended(one, two)
+    answer(control, 10, layer + bytes(8), 64)
+    swap.load(file)
+    for gate in 'NY':
+        layer, first, second = pair(control)
+        one, two = Process(first), Process(second)
+        one.heard(), two.heard()
+        swap.write('check_trial', gate)
+        swap.write('first', one.id)
+        swap.to(bad)
+        harm = two.use(), one.use(), two.use()
+        if gate == 'N':
+            check('without the gate a bad brain harms the first machine, and not the second', harm[1] != 'none' and harm[0] == harm[2] == 'none', harm)
+            swap.undo()
+        else:
+            swap.settled()
+            check('with the gate it harms none, and the old brain has the first machine back', harm == ('none',) * 3 and swap.read('last') == 'wrong', f'{harm} {swap.read("last")}')
+        ended(one, two)
+        answer(control, 10, layer + bytes(8), 64)
+    swap.write('check_trial', 'Y')
+    machine = Machine(control, [], [bytes(PAGE)] * PAGES)
+    one = Process(machine)
+    one.heard()
+    swap.write('first', one.id)
+    swap.to(bad)
+    os.close(machine.file)
+    machine.file = os.open('/dev/null', os.O_RDONLY)
+    one.gone()
+    swap.settled(wait=5)
+    check('when the first machine ends, the old brain stays', (swap.read('brain'), swap.read('last')) == (swap.BUILT_IN, 'gone'), swap.read('last'))
+    machine.gone()
+    swap.write('first', 0)
+    said = swap.unload(bad)
+    check('the bad brain can be taken out', not said, said)
+
+
 def bad_brain(file, brain, what, says, control):
     print(f'== a brain that {what}')
     swap.load(file)
@@ -233,9 +348,12 @@ def main():
                 brain = f'virtax_brain_odd{number}'
                 file = f'{options.built}/{brain}.ko' if options.built else build(f'{folder}/host', to, number, *how)[0]
                 bad_brain(file, brain, what, says, control)
+                if what == 'forgets to copy':
+                    one_first(folder, file, brain, control)
     finally:
         swap.write('trial_ms', 0)
-        if swap.read('state') == 'trial':
+        swap.write('first', 0)
+        if swap.read('state') in ('trial', 'first'):
             swap.undo()
     after = held(control)
     check('the module holds what it held before, so no bad brain left anything behind', after == before, f'{before} {after}')

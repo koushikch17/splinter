@@ -84,19 +84,35 @@ int virtax_gate_before(void *memory, uint64_t offset, void *table, uint32_t buck
 }
 
 /*
+ * What the machine must see at a page this fault found empty (own 0) or as
+ * zeros (own 1), whatever the brain has put there since. NULL: a layer has
+ * it, but not in memory.
+ */
+static void *seen_before(struct CHAIN *chain, uint64_t index, int own, uint32_t *level)
+{
+	void *page;
+	bool away;
+
+	*level = own ? 0 : chain->depth - 1;
+	page = page_of(chain, index, level, &away);
+	return page ? page : away ? NULL : virtax_zero_page();
+}
+
+static const char wrong_copy[] = "a new page in the machine's layer with other bytes than the machine had there";
+
+/*
  * NULL: the page is right. virtax_gate_unsure: a freeze is under way and this
  * look cannot tell. Anything else says what is wrong. `own` is what
- * virtax_gate_before said, or -1. `right` is set when the brain filled a new
- * page with the wrong bytes: nobody has seen it yet, and these are the right ones.
+ * virtax_gate_before said, or -1 when nobody knows.
  */
-const char *virtax_gate_judge(void *memory, uint64_t offset, void *page, bool write, void *table, uint32_t bucket, int own, void **right)
+const char *virtax_gate_judge(void *memory, uint64_t offset, void *page, bool write, void *table, uint32_t bucket, int own)
 {
 	uint64_t index;
 	struct REGION *region = region_at(memory, offset, &index);
+	const char *why = NULL;
 	struct CHAIN *chain;
 	uint32_t level;
 	void *expected;
-	bool away;
 
 	if (!region)
 		return "a page where the machine has no memory";
@@ -108,38 +124,83 @@ const char *virtax_gate_judge(void *memory, uint64_t offset, void *page, bool wr
 		if (page == virtax_zero_page())
 			return "the page of zeros that all machines share, open for writing";
 		if (virtax_store_get(chain->layers.array[chain->depth - 1]->store, index) != page)
-			/* During a freeze the fault may have begun before it, when the layer now under the top was the machine's own. */
-			return __atomic_load_n(&region->freezing, __ATOMIC_ACQUIRE) ? virtax_gate_unsure :
-			       "a page that is not the machine's own, open for writing";
-		if (own == 0 || own == 1) {
-			/* This fault made the page. Until it is mapped it must hold what the machine saw there before. */
-			level = own ? 0 : chain->depth - 1;
-			expected = page_of(chain, index, &level, &away);
-			if (away)
-				return put_away;
+			why = "a page that is not the machine's own, open for writing";
+		else if (own == 0 || own == 1) {
+			expected = seen_before(chain, index, own, &level);
 			if (!expected)
-				expected = virtax_zero_page();
-			if (!virtax_gate_same(page, expected)) {
-				*right = expected;
-				return "a new page for writing with other bytes than the machine had there";
-			}
+				why = put_away;
+			else if (page == expected)
+				why = "a page of a layer below, open for writing";
+			else if (!virtax_gate_same(page, expected))
+				why = wrong_copy;
 		}
+		/* During a freeze the fault may have begun before it, when the layer now under the top was the machine's own. */
+		if (why)
+			return __atomic_load_n(&region->freezing, __ATOMIC_ACQUIRE) ? virtax_gate_unsure : why;
 		if (!marked(region->written, index) || !marked(region->writable, index))
 			return "a page open for writing without its marks: the next point would miss what is written";
 		return NULL;
 	}
 
-	level = chain->depth;
-	expected = page_of(chain, index, &level, &away);
-	if (!expected)
-		expected = virtax_zero_page();
-	if (page != expected && (away || !virtax_gate_same(page, expected))) {
-		if (__atomic_load_n(&region->freezing, __ATOMIC_ACQUIRE) || __atomic_load_n(&region->chain, __ATOMIC_ACQUIRE) != chain)
-			return virtax_gate_unsure;
-		return away ? put_away : "a page with other bytes than the machine has there";
+	if (own == 0 || own == 1) {
+		expected = seen_before(chain, index, own, &level);
+	} else {
+		bool away;
+
+		level = chain->depth;
+		expected = page_of(chain, index, &level, &away);
+		if (!expected && !away)
+			expected = virtax_zero_page();
 	}
-	if (level != chain->depth && !marked(region->below, index))
-		return __atomic_load_n(&region->freezing, __ATOMIC_ACQUIRE) ? virtax_gate_unsure :
-		       "a page of a layer below without its mark: it would stay in sight after the machine writes there";
-	return NULL;
+	if (!expected)
+		why = put_away;
+	else if (page != expected && !virtax_gate_same(page, expected))
+		why = "a page with other bytes than the machine has there";
+	else if (own != 1 && level != chain->depth && !marked(region->below, index))
+		why = "a page of a layer below without its mark: it would stay in sight after the machine writes there";
+	if (why && (__atomic_load_n(&region->freezing, __ATOMIC_ACQUIRE) || __atomic_load_n(&region->chain, __ATOMIC_ACQUIRE) != chain))
+		return virtax_gate_unsure;
+	return why;
+}
+
+/* A fault is about to let its page's lock go. Whether it leaves a wrong page behind that it did not map. `passed` is the one it did. */
+const char *virtax_gate_after(void *memory, uint64_t offset, int own, void *passed)
+{
+	uint64_t index;
+	struct REGION *region = region_at(memory, offset, &index);
+	struct CHAIN *chain;
+	uint32_t level;
+	void *page, *expected;
+
+	if (!region || (own != 0 && own != 1))
+		return NULL;
+	chain = __atomic_load_n(&region->chain, __ATOMIC_ACQUIRE);
+	page = virtax_store_get(chain->layers.array[chain->depth - 1]->store, index);
+	if (!page || page == passed)
+		return NULL;
+	expected = seen_before(chain, index, own, &level);
+	if (!expected || page == expected || virtax_gate_same(page, expected) || __atomic_load_n(&region->freezing, __ATOMIC_ACQUIRE))
+		return NULL;
+	return wrong_copy;
+}
+
+/* A fault was refused. The machine's own layer gets back what it had there before it: nothing, or zeros. */
+void virtax_gate_undo(void *memory, uint64_t offset, int own)
+{
+	uint64_t index;
+	struct REGION *region = region_at(memory, offset, &index);
+	struct CHAIN *chain;
+	void *store, *page;
+
+	if (!region || (own != 0 && own != 1) || __atomic_load_n(&region->freezing, __ATOMIC_ACQUIRE))
+		return;
+	chain = __atomic_load_n(&region->chain, __ATOMIC_ACQUIRE);
+	store = chain->layers.array[chain->depth - 1]->store;
+	page = virtax_store_get(store, index);
+	if (!page || (own && page == virtax_zero_page()))
+		return;
+	if (own)
+		virtax_store_set(store, index, virtax_zero_page());
+	else
+		virtax_store_drop(store, index, page);
 }

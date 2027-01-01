@@ -103,5 +103,7 @@ fi
 echo built-in | sudo tee $says/brain >/dev/null || true
 for _ in $(seq 50); do [ "$(cat $says/state)" = idle ] && break; sleep 0.1; done
 sudo rmmod virtax_brain_a virtax_brain_b || { echo "FAIL the brains cannot be taken out"; bad=1; }
+echo "== what the split costs"
+sudo python3 "$here/cost.py" "$(dirname "$to")" "$test" || bad=1
 [ $bad = 0 ] && echo "virtax_tests: all right"
 exit $bad
