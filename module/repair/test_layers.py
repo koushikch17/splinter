@@ -160,6 +160,7 @@ def fail_many(machines, times):
     if failures:
         return
     random.shuffle(picked)      # so that one layer after the other is never the order
+    mended, refused = number('mended'), number('refused')
     for name, page in picked:
         fail_page(page, tallies[name], spent)
     for name, tally in tallies.items():
@@ -169,7 +170,7 @@ def fail_many(machines, times):
               and tally.right >= tally.failed * machines_with * 0.9,
               f'{tally.failed} failed, {tally.skipped} no longer shared, {tally.wrong} wrong, {tally.own} times a machine had written there')
     done = sum(tally.failed for tally in tallies.values())
-    check('the module counts the same', number('mended') == done and number('refused') == 0, f'{number("mended")} rebuilt, {number("refused")} refused')
+    check('the module counts the same', number('mended') - mended == done and number('refused') == refused, f'{number("mended") - mended} rebuilt, {number("refused") - refused} refused')
     numbers = [tally.layers for tally in tallies.values()]
     check('each file lies in a layer of its own', all(len(each) == 1 for each in numbers) and len(set.union(*numbers)) == 3, numbers)
     repairs = [each['mend'] for each in spent]
