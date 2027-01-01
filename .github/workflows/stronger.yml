@@ -33,8 +33,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [speaker/measure_groups.py]
-        number: [1, 2, 3, 4, 5, 6, 7, 8]
+        test: [mixed/test_names.py, splinter demo, faults/try_fault.py no-ports-left, faults/try_fault.py password-asked,
+               faults/try_fault.py became-a-replica, faults/try_fault.py no-open-files-left]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
