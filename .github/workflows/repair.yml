@@ -60,6 +60,7 @@ jobs:
           TEST: ${{ matrix.test }}
         run: |
           read -r file options <<<"$TEST"
-          proof/run.sh "$file" ~/module $options
+          proof/run.sh "$file" $options
+      - run: module/repair/load.sh ~/module     # it can be unloaded after all that, and loaded again
       - if: always()
         run: sudo dmesg | grep -v apparmor | tail -40

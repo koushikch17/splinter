@@ -6,14 +6,15 @@ copy of that writes a third. So each file's pages lie in a layer of their own, a
 
 The failures are simulated, as module/first/test_repair.py says, and a failed page is overwritten before it is rebuilt.
 
-usage: sudo python3 module/repair/test_layers.py FOLDER [--times 100]     (after build.sh and load.sh)"""
+Nothing is switched on: the module makes the spares by itself.
+
+usage: sudo python3 module/repair/test_layers.py [--times 100]     (after build.sh and load.sh)"""
 import argparse
 import os
 import random
 import statistics
 import subprocess
 import sys
-import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'first'))
 from common import check, counted, failures, inside, kernel_says, make, monitors, trouble, whole
@@ -39,6 +40,16 @@ def pages_of(machine, name):
     data = subprocess.run(['vx', 'machine', 'exec', machine, '--', 'cat', f'/m/{name}'], stdout=subprocess.PIPE, stdin=subprocess.DEVNULL, timeout=60).stdout
     check(f'the {name} file can be read', len(data) == SIZE << 20, len(data))
     return {data[at:at + PAGE] for at in range(0, len(data), PAGE)}
+
+
+def settled():
+    """Waits until the module has looked at all layers there are now, and every one has its spares."""
+    looks = number('looks')
+    return waited(lambda: number('looks') > looks + 1 and number('waiting') == 0, 30)
+
+
+def held():
+    return {name: number(name) for name in ('layers', 'data_pages', 'spare_pages', 'alive')}
 
 
 class Machines:
@@ -206,33 +217,30 @@ def broken_rule(machines):
 
 def main():
     options = argparse.ArgumentParser()
-    options.add_argument('folder')
     options.add_argument('--times', type=int, default=100, help='pages of each file')
     options = options.parse_args()
-    machines, loaded = Machines(), False
+    machines = Machines()
+    check('failures are heard of', number('hooked') == 1)
+    settled()
+    before = held()
     try:
         machines.build()
-        loaded = subprocess.run(['insmod', f'{options.folder}/catch/virtax_catch.ko']).returncode == 0
-        check('the hook is in place', loaded)
         if not failures:
             run(machines, options.times)
     finally:
-        if loaded:
-            subprocess.run(['rmmod', 'virtax_catch'], check=True)
-        told('protect', 0)
+        told('spoil', 0)
         machines.end()
-    check('nothing is left of the spares', number('layers') == number('spare_pages') == number('data_pages') == 0)
+    check('nothing is left of the spares', waited(lambda: held() == before, 30), f'{before} before and {held()} now')
     print(f'{len(failures)} failed: {failures}' if failures else 'all good')
     return bool(failures)
 
 
 def run(machines, times):
     said, began = len(kernel_says()), {each: start_id(each) for each in machines.has}
-    started = time.perf_counter()
-    told('protect', 1)
+    check('every layer gets its spares by itself', settled(), f'{number("waiting")} still wait')
     data, spare = number('data_pages'), number('spare_pages')
     print(f'     {number("layers")} layers have spares: {spare} pages ({spare * PAGE >> 20} MiB) for {data} pages ({data * PAGE >> 20} MiB), {spare / data:.1%} more; '
-          f'{(time.perf_counter() - started) * 1000:.0f} ms, one layer {number("longest_ns") / 1e6:.0f} ms at most')
+          f'one layer took {number("longest_ns") / 1e6:.0f} ms at most, with the big lock held {number("locked_ns") / 1e3:.0f} us at most')
     check('at least three layers have spares', number('layers') >= 3)
     told('spoil', 1)
     fail_many(machines, times)
