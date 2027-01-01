@@ -16,6 +16,8 @@ void virtax_repair_put(void *layer);
 struct mutex *virtax_repair_buckets(void *region);
 u32 virtax_repair_bucket(u64 index);
 void virtax_repair_zap(void *region, u64 index);
+/* Whether virtax keeps the page until the disk has it, as it is being put away. add.py puts this into away.c. */
+bool virtax_repair_kept(struct page *page);
 
 /* Called by virtax once it is loaded, when a layer comes into its list or leaves it, and before it is unloaded. */
 void virtax_repair_start(void);
@@ -24,3 +26,6 @@ void virtax_repair_gone(void *layer);
 /* Called by a merge that has gathered its pages and not yet listed its layer, with no lock held. */
 void virtax_repair_gathered(void);
 void virtax_repair_exit(void);
+
+/* How many pages in all layers are marked as failed. With the module's lock held, and before virtax's own code is left. */
+u64 virtax_repair_failed_before(void);

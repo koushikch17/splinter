@@ -40,7 +40,7 @@ names = {'LAYER': r'struct (Layer_\d+) \{', 'REGION': r'struct (Region_\d+) \{',
          'ZAP': r'static void (Region_zap__\d+)\([^)]*\) \{', 'BUCKET': r'static uint32_t (Region_bucketOf__\d+)\([^)]*\) \{',
          'HOLD': r'static void (Layer_hold__\d+)\([^)]*\) \{', 'PUT': r'static void (Layer_put__\d+)\([^)]*\) \{'}
 lines = [f'#define {name} {only(name, pattern)}\n' for name, pattern in names.items()]
-prototypes = re.sub(r'\bu(32|64)\b', r'uint\1_t', read(f'{here}/repair.h')).replace('struct xarray *', 'void *').replace('struct mutex *', 'void *')
+prototypes = re.sub(r'\bu(32|64)\b', r'uint\1_t', read(f'{here}/repair.h')).replace('struct xarray *', 'void *').replace('struct mutex *', 'void *').replace('struct page *', 'void *')
 if part != 'brain':
     write(f'{to}/zig.c', read(f'{to}/zig.c') + '\n' + ''.join(lines) + prototypes + read(f'{here}/bridge.c'))
 
@@ -65,6 +65,24 @@ if part != 'brain':
          'void virtax_repair_exit(void);\n\nstatic void __exit virtax_host_exit(void)\n{\n\tvirtax_repair_exit();\n')
     replaced(f'{to}/c/main.c', 'goto storage;\n\treturn 0;\n', 'goto storage;\n\tvirtax_repair_start();\n\treturn 0;\n')
     replaced(f'{to}/c/main.c', 'static int __init virtax_host_init(void)\n', 'void virtax_repair_start(void);\n\nstatic int __init virtax_host_init(void)\n')
+
+    # A page that is being put away is in no layer: away.c has it in a table until the disk has it.
+    last = "/* Copies the slot's kept page into `into`; false when none is kept. */\n"
+    replaced(f'{to}/c/away.c', last, """/* For the repair, under the module's lock, which everything that changes the table of kept pages holds. */
+bool virtax_repair_kept(struct page *page);
+bool virtax_repair_kept(struct page *page)
+{
+	bool kept = false;
+	u32 at;
+
+	spin_lock(&virtax_kept_lock);
+	for (at = 0; at < VIRTAX_KEPT && !kept; at++)
+		kept = virtax_kept[at].page == page;
+	spin_unlock(&virtax_kept_lock);
+	return kept;
+}
+
+""" + last)
 
 # A lost page is never read again. Whoever asks for it gets an error, as virtax does with a page put away that cannot be read.
 # Who reads with no lock looks at the mark after the copy too, as the page may have failed meanwhile, and tries again for a while.

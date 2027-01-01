@@ -92,6 +92,12 @@ TOLD(hooked, "1 when failures are heard of");
 TOLD(mended, "pages rebuilt and put back");
 TOLD(spares_mended, "spares that failed and were made anew");
 static ulong refused; module_param_named(pages_lost, refused, ulong, 0400); MODULE_PARM_DESC(pages_lost, "failed pages of these layers that could not be rebuilt");
+TOLD(failed, "failures heard of: the sum of mended, pages_lost, no_spare, on_the_way, spares_mended, spares_lost, not_ours and unmended");
+TOLD(no_spare, "failed pages of a layer that had no spares yet, or of a machine's own memory: lost, and left to Linux");
+TOLD(on_the_way, "failed pages on their way to the put-away file, which had their content already: nothing was lost");
+TOLD(spares_lost, "spares that failed and could not be made anew");
+TOLD(not_ours, "failed pages that virtax did not have, left to Linux");
+TOLD(unmended, "for the test: failed pages left as they were while mend was off");
 TOLD(shared, "pages put back into more than one layer, as a merge had just left them in several");
 TOLD(merges, "merged layers that virtax listed");
 TOLD(handed_over, "lost pages that a merge had gathered, replaced when its layer was listed");
@@ -739,7 +745,7 @@ here:
 	if (found <= 0) {
 		it->taken--;
 		spare_pages--;
-		refused++;
+		spares_lost++;
 		pr_err("virtax_host: a spare was lost and cannot be made anew (%d)\n", found);
 		return -EIO;
 	}
@@ -748,7 +754,87 @@ here:
 	return 0;
 }
 
-/* A failed page, before Linux deals with it. 0 when it is rebuilt, -ENOENT when it is in no layer with spares. */
+/* Under the lock: whether the page is in any layer, with spares or without. */
+static bool in_a_layer(struct page *page)
+{
+	void *layer = NULL, *entry;
+	unsigned long index;
+	u64 pages;
+
+	while ((layer = virtax_repair_layers(layer)))
+		xa_for_each(virtax_repair_store(layer, &pages), index, entry) {
+			if (entry == page)
+				return true;
+			cond_resched();
+		}
+	return false;
+}
+
+/* Under the lock. A page that is being put away is in no layer any more: virtax keeps it until the disk has it. Its content went
+ * into the file before that, so nothing is lost: once it is marked, who asks for it gets the file's copy (away.c, by add.py).
+ * Linux need not hear of it. It would say that the failure was ignored, and that ends a process that had read the page. */
+static bool leaves_for_the_file(struct page *page)
+{
+	if (!virtax_repair_kept(page))
+		return false;
+	SetPageHWPoison(page);		/* the kernel never hands it out again once virtax lets go of it */
+	if (spoil)
+		memset_page(page, 0, PATTERN, PAGE_SIZE);
+	on_the_way++;
+	return true;
+}
+
+/*
+ * Pages that failed before the repair was there. Linux marked them and left them in their layers, and virtax's own code goes on
+ * reading them. Code with the checks of add.py does not: a machine that asks for one ends. So whoever attaches looks first.
+ */
+u64 virtax_repair_failed_before(void)
+{
+	void *layer = NULL, *entry;
+	unsigned long index;
+	u64 found = 0, pages;
+
+	while ((layer = virtax_repair_layers(layer)))
+		xa_for_each(virtax_repair_store(layer, &pages), index, entry) {
+			if (!xa_is_value(entry) && PageHWPoison(entry))
+				found++;
+			if (!(index % 1024))
+				cond_resched();
+		}
+	return found;
+}
+
+static int failed_before_get(char *buffer, const struct kernel_param *param)
+{
+	u64 found, began;
+
+	virtax_lock();
+	began = ktime_get_ns();
+	found = virtax_repair_failed_before();
+	began = ktime_get_ns() - began;
+	virtax_unlock();
+	return sysfs_emit(buffer, "%llu %llu\n", found, began / 1000);
+}
+static const struct kernel_param_ops failed_before_ops = { .get = failed_before_get };
+module_param_cb(failed_before, &failed_before_ops, NULL, 0400);
+MODULE_PARM_DESC(failed_before, "looks now: how many pages in all layers are marked as failed, and how many microseconds the lock was held for that");
+
+/* All of them at one moment: read one by one, a failure may come between two. */
+static int account_get(char *buffer, const struct kernel_param *param)
+{
+	int length;
+
+	virtax_lock();
+	length = sysfs_emit(buffer, "failed=%lu mended=%lu pages_lost=%lu no_spare=%lu on_the_way=%lu spares_mended=%lu spares_lost=%lu not_ours=%lu unmended=%lu\n",
+			    failed, mended, refused, no_spare, on_the_way, spares_mended, spares_lost, not_ours, unmended);
+	virtax_unlock();
+	return length;
+}
+static const struct kernel_param_ops account_ops = { .get = account_get };
+module_param_cb(account, &account_ops, NULL, 0400);
+MODULE_PARM_DESC(account, "what became of every failure, all at one moment");
+
+/* A failed page, before Linux deals with it. 0 when it is rebuilt or not needed, -ENOENT when Linux must. */
 static int mend_page(unsigned long pfn)
 {
 	struct page *lost = pfn_to_online_page(pfn), *fresh, *bounce;
@@ -758,18 +844,30 @@ static int mend_page(unsigned long pfn)
 	unsigned long index;
 	int error = -ENOENT;
 
-	if (!lost || lost == virtax_zero_page())
+	if (!lost || lost == virtax_zero_page()) {
+		virtax_lock();
+		failed++;
+		not_ours++;
+		virtax_unlock();
 		return -ENOENT;
+	}
 	fresh = virtax_page_new();
 	bounce = alloc_page(GFP_KERNEL);
 	note = kmalloc(sizeof(*note), GFP_KERNEL);
 	virtax_lock();
 	began = ktime_get_ns();
+	failed++;
 	it = find(lost, &index);
 	if (!it) {
 		error = mend_spare(lost, fresh, bounce);
 		if (!error)
 			fresh = NULL;
+		if (error == -ENOENT && leaves_for_the_file(lost))
+			error = 0;
+		else if (error == -ENOENT && in_a_layer(lost))
+			no_spare++;
+		else if (error == -ENOENT)
+			not_ours++;
 		goto out;
 	}
 	found = ktime_get_ns();
@@ -792,6 +890,8 @@ static int mend_page(unsigned long pfn)
 			remember(note, lost, index, fresh);
 			note = NULL;
 		}
+	} else {
+		unmended++;
 	}
 out:
 	virtax_unlock();
@@ -906,6 +1006,7 @@ void virtax_repair_start(void)
 		pr_err("virtax_host: this processor cannot read a broken page without stopping the server, so no page is repaired\n");
 		return;
 	}
+	WRITE_ONCE(stopping, false);	/* it may have been switched off before */
 	error = ftrace_set_filter_ip(&hook_ops, (unsigned long)memory_failure, 0, 0);
 	if (!error)
 		error = register_ftrace_function(&hook_ops);
@@ -916,7 +1017,7 @@ void virtax_repair_start(void)
 	hooked = 1;
 	if (!limit_mib)
 		limit_mib = totalram_pages() >> (20 - PAGE_SHIFT) >> 4;
-	queue_delayed_work(system_unbound_wq, &looking, HZ);
+	queue_delayed_work(system_unbound_wq, &looking, 0);	/* what is there already waits for its spares now */
 }
 
 void virtax_repair_exit(void)
@@ -927,6 +1028,7 @@ void virtax_repair_exit(void)
 		while (atomic_read(&answering))
 			msleep(1);
 		synchronize_rcu_tasks();	/* the last of them has left our code */
+		hooked = 0;
 	}
 	cancel_delayed_work_sync(&looking);
 	protect_none();
