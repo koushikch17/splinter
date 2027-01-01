@@ -13,9 +13,6 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JUDGE = os.path.join(HERE, '..')
-sys.path.insert(0, os.path.join(JUDGE, '..', 'search'))
-sys.path.insert(0, os.path.join(JUDGE, '..', 'mixed'))
-from search import address
 
 CASES = ('envoy', 'speaker')
 TILE = 8
@@ -45,7 +42,11 @@ def case(name):
             pages[page] = []
         else:
             pages[page].append((page + int(part[0], 16), part[1], part[2]))
-    plain = {page: [one for one in words if not address(int(one[1], 16)) and not address(int(one[2], 16))] for page, words in pages.items()}
+    # The words that could be chosen are those in the blocks that were asked besides. The record says which, so a later
+    # change of what the search takes for an address does not move the blocks.
+    more = copies(folder, 'more.jsonl')
+    chosen = frozenset().union(*(put_in(one) for one in more if one['part'].startswith('block')))
+    plain = {page: [one for one in words if one[0] in chosen] for page, words in pages.items()}
     order = [page for page in plain if plain[page]]
     claim = json.loads(text(f'{folder}/certificate.json'))
     word = claim['words'][0]
@@ -53,7 +54,7 @@ def case(name):
 
     # The answers that were recorded for somebody who searches by hand.
     answers = {}
-    for one in copies(folder, 'more.jsonl'):
+    for one in more:
         if one['part'] == 'control':
             continue
         kind, size, first = one['part'].split()
