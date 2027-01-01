@@ -54,6 +54,23 @@ With `first` set to the process of a machine's monitor, a new brain gets the fau
 | `swaps`, `undos`, `refused`, `drain_us` | Counts, and how long the last swap waited at most |
 | `calls` | How often each brain was called, by way in |
 
+## A whole update in one command
+
+```bash
+sudo python3 module/live/update.py ~/module /usr/src/virtax-host-NEW
+```
+
+It builds the new code, loads it, gives it to one machine, then to all, and keeps it. On each of the two trials the gate must have looked at enough pages (`--pages`, 20) for long enough (`--seconds`, 20), and found none wrong. Otherwise the old code comes back. So it does when the command is stopped. If the command is killed, the module brings the old code back by itself when its time is over.
+
+`test_update.py` passed on [6 of 6 servers](https://github.com/koushikch17/splinter/actions/runs/53154757014) (commit `dc0f60f`). Under a machine in use, with copies starting and points being taken, the command
+
+- changed nothing for code that does not build, and for code whose records differ,
+- took back code with a planted fault after 0.2 s at most, and only one machine had ever had it,
+- went back when it saw too little, when it was stopped, and when it was killed,
+- brought all machines to the code of virtax 0.1.27 and then to 0.1.28, in about a minute each with the build.
+
+Nothing else here needs this command.
+
 ## Results
 
 All numbers are from new GitHub servers, six for each test. `test_fix.py` ran in [53151530064](https://github.com/koushikch17/splinter/actions/runs/53151530064), commit `1884fa8`. The others ran in [53148405955](https://github.com/koushikch17/splinter/actions/runs/53148405955), commit `928a37b`. Between the two only `test_fix.py` and the list of tests changed.
@@ -91,6 +108,7 @@ We ran the same 106 tests on virtax's own module too, with none of our code and 
 - "One machine first" is about faults. To make room, the new brain may put away pages of other machines too.
 - If the server really runs out of memory during a trial, the new brain is blamed for it and the old one comes back.
 - A trial only shows what machines do meanwhile. New code that is wrong in a way nobody meets before you confirm is not found.
+- New code that `update.py` put in place is gone when the server starts again or the shell is loaded anew. Then the built-in brain runs.
 - After the time limit the old brain is back at once, but the swap is only over when the call that was stuck has ended. No other swap can start before.
 - The shell itself can only be replaced as before, with no machine running.
 - virtax's 29 tests that need its test hooks do not run with a loaded brain.
@@ -105,6 +123,7 @@ We ran the same 106 tests on virtax's own module too, with none of our code and 
 | `brain.c`, `layout.h` | What a brain offers, and the form of its table of records |
 | `build.sh`, `load.sh` | Build the shell and two brains, and put the shell in place of virtax's module |
 | `swap.py` | Orders a swap and waits for its end |
+| `update.py`, `test_update.py` | A whole update in one command, and its test |
 | `test_swap.py` | Swaps while a machine checks its memory, copies start, points are taken, layers merge and memory is put away on the disk |
 | `hold.py` | Holds one call inside a brain: a swap must wait for it, give up at the limit, and undo |
 | `test_trial.py` | Brains with a planted fault. Each does harm without the gate, and none with it. And one machine first |
