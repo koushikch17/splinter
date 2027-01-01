@@ -3,7 +3,7 @@
 
   splinter find HEALTHY SICK --health CHECK.py      two points of one machine -> certificate.json
   splinter heal MACHINE --health CHECK.py           heals it with certificate.json, after practising on a copy
-  splinter demo                                     a real Envoy bug from start to end, about 8 minutes
+  splinter demo                                     a real Envoy bug from start to end, 2 to 5 minutes
 
 Run as root on a server with virtax and our changes: sudo -E env PATH=$PATH ./splinter demo     (after: . ~/splinter.env)"""
 import argparse

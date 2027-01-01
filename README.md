@@ -23,7 +23,7 @@ This repairs the machine's state. It does not fix the bug that caused it.
 | Envoy issue 50320 in QEMU | Found and checked both ways |
 | Practice on a fresh copy before the heal, and a new try when the machine changed | Works |
 | One command, `splinter demo`, for the whole Envoy bug | Works, tested on new GitHub servers |
-| Twelve other faults, planted in Redis | First round: eight healed, three refused because the proof did not hold, one without a result yet |
+| Twelve other faults, planted in Redis | Eight healed, three refused because the proof did not hold, one not solved |
 
 ## Files
 
@@ -73,7 +73,7 @@ sudo -E env PATH=$PATH ./splinter heal MACHINE --health CHECK.py          # prac
 Envoy 1.40.0 stands in front of Redis and lets in at most 50 connections. A connection that comes while that limit is switched off is not counted, but is taken off the count when it closes. The count goes below zero, which reads as the largest number there is, and Envoy lets nobody in any more. Both programs still run.
 
 ```bash
-sudo -E env PATH=$PATH python3 envoy/test_envoy.py     # about 8 minutes
+sudo -E env PATH=$PATH python3 envoy/test_envoy.py     # 2 to 5 minutes
 ```
 
 The test captures one machine while it is healthy and again once it is sick. The search gets those two points and a health check, and is not told what the bug is. Result on our server ([log](envoy/results/found-and-healed.txt)):
@@ -102,7 +102,7 @@ What this does not do:
 
 ```bash
 sudo bash speaker/get-speaker.sh
-sudo -E env PATH=$PATH python3 speaker/test_speaker.py     # about 23 minutes
+sudo -E env PATH=$PATH python3 speaker/test_speaker.py     # about 5 minutes
 ```
 
 One machine holds the speaker of the released 0.1.28, which we did not compile, and a switch (FRR 10.5.0) in a network namespace of its own. The health check makes the switch tell one new route and looks whether the host installs it. The search is the one used for Envoy, without a change ([log](speaker/results/found-and-healed.txt)):
@@ -122,12 +122,29 @@ By reading the code, that byte fits `checked` in the speaker's `LinkRoutes`. We 
 
 ## The search
 
-It starts with the words that hold no address, 8 pages at a time. Most copies die of old addresses, so this first round kills few. What it does not find is looked for among all words, 4 pages at a time, as before. With the first round, on our server, each one run:
+Most copies die of old addresses, and a group that stays sick may still hide the cure: another of its words can break the program in a way that looks just as sick. So the search first tries cheap rounds that leave addresses out, each time with other neighbours. Then it takes all words, then single pages. It splits the groups that killed something last, and gives up after 4000 machines.
 
-| Bug | Machines tried before | Now |
-|---|---|---|
-| Envoy 50320 | 356 to 402 | 82 |
-| virtax 3139 | 659 to 2238 | 95 |
+`search/test_search.py` tests this without any machine.
+
+## Proof on new servers
+
+Every round starts new GitHub servers that have never seen the bug. Ten of them each make their own machine, search on their own, try 100 other words and break and heal the running machine 100 times. Twelve more each get one planted fault, and the search is not told which. [Round 5](proof/results/round-5.md), with the search as it is now:
+
+| | |
+|---|---|
+| Envoy 50320 found, proved and healed | 10 of 10 servers |
+| Live heals | 1000 of 1000, held for 0.6 ms at the median and 1.5 ms at most |
+| The client that stayed connected | answered 1000 of 1000 times |
+| Other words, each alone in a sick machine | cured 0 of 1000 |
+| Planted faults | 8 healed, 3 refused, 1 not solved |
+
+"Refused" means that words were found but the proof did not hold: they cured, but the sick value did not break a healthy machine, or they did not cure every time. Then the running machine is not touched.
+
+What the rounds before taught us:
+
+- In round 1 one of the ten searches never found the word. It tried about 7000 machines in an hour. It had put the group with the cure aside because it stayed sick.
+- Round 4 lost one the same way, after a change that put more words into the first round.
+- So the order of the search was made on these same bugs. Other bugs may take longer.
 
 Known limits:
 
