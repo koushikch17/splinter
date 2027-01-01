@@ -70,6 +70,10 @@ static uint harm;
 module_param(harm, uint, 0600);
 MODULE_PARM_DESC(harm, "for the test: 1 turns a bit of the spare before a page is rebuilt, 2 turns one of what is read of its neighbours");
 
+static bool unreadable;
+module_param(unreadable, bool, 0600);
+MODULE_PARM_DESC(unreadable, "for the demo: a failed page that was not rebuilt cannot be read any more, as in a real broken chip. Otherwise a simulated failure leaves it readable");
+
 #define TOLD(name, what) static ulong name; module_param(name, ulong, 0400); MODULE_PARM_DESC(name, what)
 TOLD(layers, "layers that have spares");
 TOLD(data_pages, "pages that the spares cover");
@@ -781,12 +785,48 @@ MODULE_PARM_DESC(fail, "for the test: this page frame fails. Linux is not told w
 /* How many calls of memory_failure() are in our code. */
 static atomic_t answering = ATOMIC_INIT(0);
 
+/* What a broken chip does to a page that has no spare: whoever reaches for it is ended by Linux (SIGBUS). A simulated failure
+ * only marks the page, and virtax's machines would go on reading it, as the chip is well. */
+static void make_unreadable(struct page *lost)
+{
+	void *layer = NULL, *entry, *holders[MOST_HOLDERS];
+	int with_it, count, at;
+	unsigned long index;
+	u64 pages;
+
+	virtax_lock();
+	while ((layer = virtax_repair_layers(layer)))
+		xa_for_each(virtax_repair_store(layer, &pages), index, entry)
+			if (entry == lost)
+				goto found;
+	goto out;
+found:
+	with_it = holders_of(lost, index, holders);
+	count = with_it < 0 ? with_it : regions_over(holders, with_it);
+	if (count < 0) {
+		pr_err("virtax_host: frame %#lx stays readable (%d)\n", page_to_pfn(lost), count);
+		goto out;
+	}
+	for (at = 0; at < count; at++)
+		virtax_bucket_lock(virtax_repair_buckets(table.regions[at]), virtax_repair_bucket(index));
+	SetPageHWPoison(lost);
+	for (at = 0; at < count; at++)
+		virtax_repair_zap(table.regions[at], index);
+	for (at = count; at-- > 0;)
+		virtax_bucket_unlock(virtax_repair_buckets(table.regions[at]), virtax_repair_bucket(index));
+out:
+	virtax_unlock();
+}
+
 static int answer_failure(unsigned long pfn, int flags)
 {
 	int answer = mend_page(pfn);
 
-	if (answer == -ENOENT)
+	if (answer == -ENOENT) {
 		answer = memory_failure(pfn, flags);
+		if (unreadable && pfn_to_online_page(pfn))
+			make_unreadable(pfn_to_online_page(pfn));
+	}
 	atomic_dec(&answering);	/* after the call, so that it is no jump and the hook sees that it comes from here */
 	return answer;
 }
