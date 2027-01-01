@@ -12,8 +12,8 @@ A group that stays sick may still hold the cure: another of its words can break 
 looks just as sick. So words are tried several times, each time with other neighbours. Splitting the groups
 that killed something takes the most machines, and comes last.
 
-When no single place cures, together.py looks for words far apart that only cure together. A part of the
-machines is kept for that."""
+When no single place cures, together.py looks for words far apart that only cure together: for a short time before
+each part of the search that takes many machines, and at the end with the machines that are kept for that."""
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
@@ -130,6 +130,11 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
                 name, groups = single.pop()
                 cured, _ = try_all(groups)
                 say(f'{len(groups)} groups, {name}: {dict(seen)}')
+                if not cured:
+                    # By now it is known of nearly every page whether it kills. What is left takes the most machines.
+                    until = min(until, seen.total() + most // 10)
+                    far_apart(larger_and_larger, stages(order, harmless, values)[:1])
+                    until = most - most // 3
                 continue
             kind = 'died' if split['died'] else 'void'
             halves = [half for group in split.pop(kind) for half in (group[:len(group) // 2], group[len(group) // 2:])]
