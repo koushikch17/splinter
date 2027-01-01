@@ -22,7 +22,7 @@ This repairs the machine's state. It does not fix the bug that caused it.
 | Envoy issue 50320, a real bug | Found, proved and healed on 10 of 10 new GitHub servers; 1000 of 1000 heals of running machines; 0 of 1000 other words cured | [round 5](proof/results/round-5.md), [`envoy/`](envoy) |
 | virtax issue 3139, a real bug in virtax's own network program | Found, proved and healed | [log](speaker/results/found-and-healed.txt), [`speaker/`](speaker) |
 | nginx's `limit_conn` after a worker died, a third real program | Found, proved and healed on our server and on 3 of 3 new GitHub servers | [log](nginx/results/found-and-healed.txt), [`nginx/`](nginx) |
-| Two and three wrong words that only cure together, planted by us | Two words: found, proved and healed in 4 of 5 runs. Three words: in 1 of 4 | [below](#words-that-only-cure-together) |
+| Two and three wrong words that only cure together, planted by us | Two words: found, proved and healed in 4 of 5 runs. Three words: in 4 of 5 | [below](#words-that-only-cure-together) |
 | Twelve other faults, planted in Redis | 8 healed, 3 refused because the proof did not hold, 1 not solved | [round 5](proof/results/round-5.md), [`faults/`](faults) |
 | Machines with 2 and 4 processors | Envoy and three of the faults: found, proved and healed each time | [below](#machines-with-more-processors) |
 | The heal writes all words or none, can be undone, and never reaches the machine when the practice fails | Tested on a running machine | [`heal/`](heal) |
@@ -53,7 +53,7 @@ What was there before, and is not ours:
 - Clusters of more than one server are not tested. A machine that is moving to another server is refused.
 - It needs a point from when the machine was healthy, of the same start of its Linux.
 - Of twelve planted faults three were refused and one was not solved. All three real bugs and all eight healed faults needed one word.
-- Cures of several words were only tried with words that we planted. Two were found in 4 of 5 runs, three in 1 of 4.
+- Cures of several words were only tried with words that we planted. Two were found in 4 of 5 runs, three in 4 of 5.
 - The largest machine we tried had 512 MiB of memory and 4 processors.
 - A cure is only as good as the health check. Nobody looks at what the check does not ask.
 - The order of the search was made on these same bugs. Other bugs may take longer, or not be found.
@@ -222,24 +222,26 @@ Some cures need several words in different places, and none of them cures alone.
 3. When such a set cures, it leaves out part after part for as long as the rest still cures (delta debugging, after Zeller). A set that kills says nothing about the cure, so its part stays.
 4. What killed a set is tried again beside a larger one.
 
-The proof afterwards is the same as for one word.
+The proof afterwards is the same as for one word. When it does not hold, the words are left out and the search goes on with the machines that are left. That was added after a search for nginx's bug took a word that switches the limit off for a cure, and ended there. The proof had refused it.
 
 `search/test_two_words.py` plants a fault in two files of one machine. Both words must be right again. On new GitHub servers:
 
 | | |
 |---|---|
-| Two words | found, proved both ways and healed in 4 of 5 runs, with 463 to 549 machines in 4 to 8 minutes. The fifth did not end within 40 minutes |
-| Three words | found, proved and healed in 1 of 4 runs, with 2855 machines in 32 minutes. The other three did not end within 40 minutes |
+| Two words | found, proved both ways and healed in 4 of 5 runs, with 652 to 1326 machines in 6 to 11 minutes. The fifth did not end within 40 minutes |
+| Three words | found, proved and healed in 4 of 5 runs, with 716 to 1687 machines in 6 to 20 minutes. The fifth did not end within 40 minutes |
 | Two easy faults | found with 72 to 78 machines, 73 and 74 in round 5 |
 | Envoy | every check good in 4 of 4 runs, the word found with 90 to 99 machines |
 
-The search changed between these runs. With its last version, two words were found in 2 of 2 runs and three words in 1 of 2. All of them were made before steps 3 and 5 of the search were changed.
+The runs with two and three words are of the search as it is now. Before its last change, three words were found in 2 of 6 runs. It had left out every word of a group that killed its machine together, though most of them kill nothing alone. Now only what a page does alone counts, before the sets are made larger.
+
+The last two rows are older.
 
 Not solved: `redis-stopped`. The search gave up after 2000 machines, twice. A stopped program sleeps in another place inside Linux than one that waits for a client. We took the healthy words of that place by hand, knowing where to look: with the thread's record and its stack, the program stayed asleep. With the list that wakes it as well, the machine hung, 4 of 4 times on each of 5 servers. So we know of no set of healthy words that cures it, and did not show that there is none.
 
 Known limits:
 
-- Each further word makes it less likely that one set holds them all. Three words often take longer than 40 minutes.
+- Each further word makes it less likely that one set holds them all. One run in five took longer than 40 minutes, with two words and with three.
 - A cure that works only now and then is still taken, and then refused by the proof. That is what happens with `save-failed-once`.
 
 ## Proof on new servers
