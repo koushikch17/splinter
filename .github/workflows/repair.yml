@@ -54,8 +54,8 @@ jobs:
       - uses: actions/download-artifact@v8
         with: {name: programs}
       - run: proof/new-server.sh programs.tgz
-      - run: module/first/build.sh ~/module
-      - run: module/first/load.sh ~/module
+      - run: module/repair/build.sh ~/module
+      - run: module/repair/load.sh ~/module
       - env:
           TEST: ${{ matrix.test }}
         run: |
