@@ -82,7 +82,7 @@ The memory was never mixed. But `safe_heal` itself had faults, which its own tes
 | When one look at the healed machine gave no answer, it took a good heal back. The machine was sick again, but whole | 8 of 41 steps with `vx` killed before it told, 1 of 41 with the control node killed | It looks up to 4 times first |
 | A machine that had stopped was reported as "a word changed" | when the monitor was killed just before the heal | It says what virtax said |
 
-One fault is in our own change to virtax, and is **not** fixed, because this branch leaves `virtax/` alone. `vx machine heal AT:VALUE:VALUE`, an order that would change nothing, answers "already there" also when the machine holds another value ([`already.json`](cut/results/already.json)). Nothing is written, so no memory is harmed, and `safe_heal` never sends such an order. The fix would be in `virtax/patches/0004`: say "already" only when the word is not among those that differ.
+One fault is in our own change to virtax, and is **not** fixed, because this work left `virtax/` alone. `vx machine heal AT:VALUE:VALUE`, an order that would change nothing, answers "already there" also when the machine holds another value ([`already.json`](cut/results/already.json)). Nothing is written, so no memory is harmed, and `safe_heal` never sends such an order. The fix would be in `virtax/patches/0004`: say "already" only when the word is not among those that differ.
 
 ### Limits
 
