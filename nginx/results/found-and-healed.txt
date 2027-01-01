@@ -1,0 +1,24 @@
+  32 s captured healthy, then sick: pnt_65f4f8e150a0c264a726 pnt_17b35549236fd5aea7c5
+  34 s 1825 pages and 283069 words differ
+  41 s ok   plain copies of the healthy machine serve, 8 of 8 {'healthy': 8}
+  48 s ok   plain copies of the sick machine do not, 8 of 8 {'sick': 8}
+ 270 s 227 groups, no address in them: {'sick': 120, 'void': 105, 'died': 2}
+ 378 s 228 groups, no address put in: {'sick': 170, 'void': 155, 'died': 5, 'healthy': 1}
+ 391 s 345 machines tried in all: {'sick': 177, 'void': 155, 'died': 5, 'healthy': 8}
+ 391 s ok   the search finds a cure 
+ 391 s      word 0x5274060: sick 656c696600320500, healthy 656c696600010500
+ 398 s ok   the healthy value cures the sick machine, 8 of 8 {'healthy': 8}
+ 405 s ok   the sick value breaks the healthy machine, 8 of 8 {'sick': 8}
+ 412 s ok   other words cure nothing {'sick': 8}
+ 414 s ok   the running machine is still sick, and one client is connected connection 2 served
+ 418 s ok   a reload of nginx does not cure it got 503 503 503 programs 4
+ 426 s ok   a restart of nginx does, but cuts the client off connection 3 served
+try 1: the heal cured a fresh copy
+ 435 s ok   it is healed while it runs, after the same heal cured a fresh copy try 1, held for 1.3 ms
+ 435 s ok   new clients are served again 
+ 436 s ok   the limit still works: with the one client, 49 more are let in and the 51st gets 503 49, then 503
+ 436 s ok   when they have gone, a later client is let in 
+ 436 s ok   and the count is exact again: 49 more once more 49, then 503
+ 438 s ok   the client was connected all the time connection 2 served
+ 438 s ok   no process of nginx was restarted master 9 worker 42
+ 438 s all good
