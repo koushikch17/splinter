@@ -11,9 +11,11 @@ read the pattern and nobody would tell them.
 
 usage: sudo python3 module/first/test_repair.py FOLDER [--times 300]     (after build.sh and load.sh)"""
 import argparse
+import random
 import statistics
 import subprocess
 import sys
+import threading
 import time
 from collections import Counter
 
@@ -156,6 +158,8 @@ def run(times, point, machines, mine):
           f'{statistics.median(find):.0f} us; the whole call took {statistics.median(whole_call):.0f} us')
     print(f'     pages somebody still held when they were unmapped: {number("elsewhere")}')
 
+    while_starting(point, safe[:len(safe) // 2])
+
     counts = [counted(each) for each in machines]
     check('every machine checks its memory three more times', all(waited(lambda: (counted(each) or (0,))[0] >= count[0] + 3, 60)
                                                                   for each, count in zip(machines, counts)))
@@ -176,6 +180,29 @@ def run(times, point, machines, mine):
     check('Linux reports no trouble', not bad, bad[:3])
 
 
+def while_starting(point, pages):
+    """Pages fail without a pause while three new copies start, which fault on all they touch. So faults and repairs meet."""
+    good, done, answers, before = [], threading.Event(), Counter(), number('mended')
+
+    def start():
+        try:
+            for which in range(3):
+                with Copy(point, f'mem-during-{which}') as copy:
+                    good.append(copy.running and whole(copy.id))
+        finally:
+            done.set()
+
+    starting = threading.Thread(target=start)
+    starting.start()
+    while not done.is_set():
+        process, address = next(iter(random.choice(pages).places.items()))
+        content(process, address)      # maps it, if the last repair unmapped it
+        answers[fail(frame_at(process, address))] += 1
+    starting.join()
+    check('pages are rebuilt while new copies start', set(answers) == {0} and number('mended') - before == answers[0], dict(answers))
+    check('and the new copies have their memory right', good == [True] * 3, good)
+
+
 def two_lost(left):
     """Two pages of one group fail before either is rebuilt. The first is marked as failed and not repaired."""
     one, two = next((one, two) for one in left for two in left if one.at < two.at and group(one.at // PAGE) == group(two.at // PAGE))
@@ -188,8 +215,11 @@ def two_lost(left):
     check('of two lost pages of one group the second is not rebuilt, and it says so', second[0] != 0 and number('refused') == refused + 1
           and number('mended') == mended, f'error {second[0]}')
     print('\n'.join(f'     {line}' for line in kernel_says()[said:] if 'cannot be rebuilt' in line))
-    check('and nothing was put in their place', set(one.frames().values()) == {one.frame} and set(two.frames().values()) == {two.frame}
-          and number('last_frame') == 0)
+    contents = [*one.contents().values(), *two.contents().values()]      # this maps them again, after the repair unmapped them
+    frames_now = one.frames(), two.frames()
+    check('and nothing was put in their place', [set(now.values()) for now in frames_now] == [{one.frame}, {two.frame}] and number('last_frame') == 0,
+          f'{frames_now}, were {one.frame} and {two.frame}')
+    check('so what is there is the failed page, here its pattern', all(found == PATTERN * (PAGE // len(PATTERN)) for found in contents))
 
 
 def broken_rule(page, machines):
