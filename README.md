@@ -19,6 +19,7 @@ This repairs the machine's state. It does not fix the bug that caused it.
 | Compare-and-write in memory | Written, unit tests pass |
 | `vx machine heal`, from the command to the running machine | Works, tested on a real virtax |
 | Envoy issue 50320 on virtax | Found by a search, checked both ways, healed while it runs |
+| virtax issue 3139, in virtax's own network program | Found by the same search, checked both ways, healed while it runs |
 | Envoy issue 50320 in QEMU | Found and checked both ways |
 | Practice on a fresh copy before the heal, and a new try when the machine changed | Works |
 | One command for all steps | Not done yet |
@@ -32,7 +33,9 @@ This repairs the machine's state. It does not fix the bug that caused it.
 | `setup/` | Builds virtax with the changes and installs it on one server |
 | `mixed/` | Starts mixed machines, and tests them |
 | `envoy/` | A real Envoy bug, found and healed on virtax |
-| `heal/` | Tests the `Heal` order on a running machine |
+| `speaker/` | A bug of virtax itself, found and healed the same way |
+| `heal/` | Heals a machine after practising on a copy, and tests the `Heal` order on a running machine |
+| `proof/`, `.github/` | Runs our tests on new GitHub servers |
 | `qemu/` | The same questions answered with QEMU, and its results |
 
 ## Run it
@@ -75,6 +78,30 @@ What this does not do:
 - A restart of Envoy cures it too, but it drops the clients connected through it.
 - The search tried 4 pages at a time, and split first the groups that killed a program and not the machine. We added that order after a first run on this same bug, so other bugs may take longer.
 - A cure is only as good as the health check. Nobody looks at what the check does not ask.
+
+## A second bug: virtax issue 3139
+
+[Issue 3139](https://github.com/boxd-sh/virtax/issues/3139) was reported by LSUDOKO and is fixed after virtax 0.1.28. virtax's fabric speaker learns routes from a network switch and checks that the switch is there (BFD). When the switch falls silent, the routes are taken away. When it comes back without that check, it tells its routes again, but the speaker still counts the check as failed and installs none of them.
+
+```bash
+sudo bash speaker/get-speaker.sh
+sudo -E env PATH=$PATH python3 speaker/test_speaker.py     # about 23 minutes
+```
+
+One machine holds the speaker of the released 0.1.28, which we did not compile, and a switch (FRR 10.5.0) in a network namespace of its own. The health check makes the switch tell one new route and looks whether the host installs it. The search is the one used for Envoy, without a change ([log](speaker/results/found-and-healed.txt)):
+
+| Step | Result |
+|---|---|
+| Memory that differs | 1889 pages, 216016 words |
+| Search | 751 machines, one word found, in which one byte differs: `0000010100000008` in the sick machine, `0001010100000008` in the healthy one |
+| The healthy value in the sick machine | cured 8 of 8 |
+| The sick value in the healthy machine | broken 8 of 8 |
+| One other word in the sick machine | cured 0 of 8 |
+| Safe heal of the running machine | healed at the first try, held for 4.1 ms |
+| The route told before the heal | installed without being told again |
+| Programs | none was restarted |
+
+By reading the code, that byte fits `checked` in the speaker's `LinkRoutes`. We did not confirm it with debug symbols. Starting the speaker again should cure it too; we did not try that.
 
 ## Mixed machines
 
