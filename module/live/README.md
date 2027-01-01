@@ -32,7 +32,7 @@ Only the shell can map a page for a machine. For each fault that a brain on tria
 - is given without its lock, or where the machine has no memory,
 - or takes away zeros that the machine has, so that it would see what lies below.
 
-An error for an answer counts as wrong too, unless the machine really has no memory there. So does a wrong new page that is left behind and not mapped.
+An error for an answer counts as wrong too, also "out of memory", unless the machine really has no memory there. So does a wrong new page that is left behind and not mapped.
 
 A page that is found wrong is not mapped. The shell puts the page in the machine's own layer back as it was before the fault, the old brain returns, and the machine's next try goes there. The machine sees a slow memory access. The one exception is under [What it cannot do](#what-it-cannot-do): while a point is taken, the gate sometimes cannot tell.
 
@@ -56,25 +56,30 @@ With `first` set to the process of a machine's monitor, a new brain gets the fau
 
 ## Results
 
-All numbers are from one run of commit `23ed24d`, [53141947240](https://github.com/koushikch17/splinter/actions/runs/53141947240), on 30 new GitHub servers, six for each test. 29 of the 30 passed.
+All numbers are from new GitHub servers, six for each test. `test_fix.py` ran in [53151530064](https://github.com/koushikch17/splinter/actions/runs/53151530064), commit `1884fa8`. The others ran in [53148405955](https://github.com/koushikch17/splinter/actions/runs/53148405955), commit `928a37b`. Between the two only `test_fix.py` and the list of tests changed.
 
 | Test | Servers that passed | What was seen |
 |---|---|---|
-| `test_swap.py` | 6 of 6 | 606 of 606 swaps done while a machine checked its memory, copies started, points were taken, layers merged and memory went to the disk. No wrong byte. The same machine in the same process |
-| `test_trial.py` | 6 of 6 | 12 of 12 planted faults were stopped. 11 of them did harm without the gate; the last is a race that no test can order |
-| `test_fix.py` | 6 of 6 | Under a real machine all 11 faults tried were found within 0.14 s. The machine went from the code of virtax 0.1.27 to 0.1.28. One machine first worked |
+| `test_swap.py` | 6 of 6 | 1,001 swaps on each server, 6,006 in all, and each ended well. Meanwhile a machine checked its memory, 386 copies started, points were taken, layers merged and memory went to the disk. No wrong byte. The same machine in the same process |
+| `test_trial.py` | 6 of 6 | 15 of 15 planted faults were stopped. 14 of them did harm without the gate; the last is a race that no test can order |
+| `test_fix.py` | 6 of 6 | Under a real machine all 13 faults tried were found within 0.44 s. Good code on trial was not blamed while memory was short. The machine went from the code of virtax 0.1.27 to 0.1.28. One machine first worked |
 | `test_refuse.py` | 6 of 6 | Brains whose records differ are refused, and say where |
-| `virtax_tests.sh` | 5 of 6 | virtax's own 106 tests beside 44,418 swaps. One test failed on one server, see below |
+| `virtax_tests.sh` | 2 of 6 | virtax's own 106 tests beside 44,492 swaps. On four servers one of the 106 failed. They fail without our code too, see below |
 
 **The real fix.** In virtax 0.1.27, an order to keep no memory at all makes every machine on the server wait for room that never comes. 0.1.28 refuses such an order. The test brings a running machine to the old code, shows that it stands still, lets it go, and brings it to the new code. Then the same order is refused and the machine runs on.
 
-**False alarms.** With the gate looking at every page and only right brains at work, it looked at 757 million pages and called none wrong. For 0.4 % of them it could not tell.
+**False alarms.** With the gate looking at every page and only right brains at work, it looked at 701 million pages and called none wrong. For 0.3 % of them it could not tell.
 
-**What a swap costs.** New calls go to the new brain at once. The old brain was empty after 5 to 23 ms at the median, and after 0.9 s at most. No machine is stopped for that time.
+**What a swap costs.** New calls go to the new brain at once. The old brain was empty after 7 to 27 ms at the median, and after 2.8 s at most. No machine is stopped for that time.
 
-**What the split costs.** Memory faults are answered at 97 to 99 % of the speed of virtax's own module. With every page looked at, as on trial, it is 69 to 77 %. It is virtax's own measure, in turn on the same server.
+**What the split costs.** Memory faults are answered at 96 to 99 % of the speed of virtax's own module. With every page looked at, as on trial, it is 67 to 76 %. It is virtax's own measure, in turn on the same server.
 
-**The test that failed** is `removal::nothing_is_left_once_everything_is_removed`. It compares the free memory of the whole server before and after. We ran the same 106 tests on virtax's own module too, with none of our code and no swap: [there](https://github.com/koushikch17/splinter/actions/runs/53139523726) one test failed on 3 of 6 servers, this one on two of them, and on the third a test that needs a slower server. So we take it for noise of the servers. The module itself held nothing at the end.
+**The tests that failed.** Two of virtax's 106 tests depend on the server they run on.
+
+- `removal::nothing_is_left_once_everything_is_removed` failed on three servers. It compares the free memory of the whole server before and after, and allows 256 MiB. Just before that it asks the module what it holds, and the answer was nothing each time.
+- `giving_up::giving_up_a_large_layer_holds_up_no_other_machines_work_in_the_module` failed on one. It needs a server that is slow enough to measure.
+
+We ran the same 106 tests on virtax's own module too, with none of our code and no swap. [There](https://github.com/koushikch17/splinter/actions/runs/53139523726) one test failed on 3 of 6 servers: the first on two of them, and one of the same kind as the second on the third. Free memory went down by up to 499 MiB there, and by up to 521 MiB with our code. So we take both for noise of the servers. In two earlier runs with our code, 5 and 4 of 6 servers passed.
 
 ## What it cannot do
 
@@ -84,6 +89,8 @@ All numbers are from one run of commit `23ed24d`, [53141947240](https://github.c
 - While a point is taken the gate sometimes cannot tell. It counts such a page as unsure and lets it pass.
 - Undo brings the old code back. It takes back the page that was refused, and nothing else that the new code wrote. Marks that say "this page was written" may stay: then the next point saves a page too many.
 - "One machine first" is about faults. To make room, the new brain may put away pages of other machines too.
+- If the server really runs out of memory during a trial, the new brain is blamed for it and the old one comes back.
+- A trial only shows what machines do meanwhile. New code that is wrong in a way nobody meets before you confirm is not found.
 - After the time limit the old brain is back at once, but the swap is only over when the call that was stuck has ended. No other swap can start before.
 - The shell itself can only be replaced as before, with no machine running.
 - virtax's 29 tests that need its test hooks do not run with a loaded brain.
