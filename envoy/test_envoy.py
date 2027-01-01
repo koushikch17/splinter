@@ -167,7 +167,8 @@ def other_ways(machine, healthy):
         with Copy(healthy, 'envoy-back') as copy:
             kept = later_kept(copy.id)
             check('the healthy point serves, but what was stored later is gone', health(copy.id)[0] == 'healthy' and kept == 0, f'{kept} of 20 later values are there')
-            check('a healthy machine with one client lets in 49 more, and no 50th', tool(copy.id, 'room') == '49', tool(copy.id, 'room'))
+            room = tool(copy.id, 'room')
+            check('a healthy machine with one client lets in 49 more, and no 50th', room == '49', room)
     finally:
         vx('point', 'remove', now)
 

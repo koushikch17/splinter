@@ -17,7 +17,7 @@ import time
 from collections import Counter
 from types import SimpleNamespace
 
-from splinter_mix import DIRECTORY, Failed, capture, end, start_id, vx
+from splinter_mix import DIRECTORY, Failed, capture, end, start_id, vx, waited
 from virtax_runner import Mixer, clean, judge, load_check, ours
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -236,9 +236,10 @@ def stops(common, word):
         took = time.monotonic() - begun
         check(f'{parallel} at a time: all cured', all(answer['outcome'] == 'healthy' for answer in answers),
               f'{len(asked) / took:.1f} mixed machines a second')
-        runner.send(asked)
+        # Enough work that it cannot be done before the signal, however fast the server is.
+        runner.send([{'id': number, 'base': 'sick', 'take': [[word, 8]]} for number in range(parallel * 20)])
         time.sleep(1)
-        running = len(ours('machine', [runner.begins]))
+        running = waited(lambda: len(ours('machine', [runner.begins])), 5) or 0
         used.update(runner.disks())
         runner.process.send_signal(sign)
         runner.process.wait(60)
