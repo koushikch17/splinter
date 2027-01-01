@@ -1,0 +1,26 @@
+name: attach
+# Takes over virtax's module while machines run on it. Each job gets a new server with virtax as it is released.
+on:
+  push:
+    branches: [attach-test]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [take, attach]
+        number: [1]
+    steps:
+      - uses: actions/checkout@v7
+      - run: attach/stock.sh
+      - run: attach/build.sh ~/attach
+      - timeout-minutes: 30
+        run: proof/run.sh attach/test_attach.py ~/attach ${{ matrix.kind }}
+      - if: always()
+        run: |
+          sudo dmesg | grep -v -e apparmor -e WRMSR -e 'Memory failure' | tail -80
+          sudo journalctl -u virtax-worker --no-pager -n 30

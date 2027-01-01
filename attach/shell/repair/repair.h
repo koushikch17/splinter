@@ -1,0 +1,26 @@
+/* Between repair.c and virtax's own code for layers and regions, which bridge.c reaches. All of it under the module's lock. */
+/* The first layer, or the one after `before`. */
+void *virtax_repair_layers(void *before);
+struct xarray *virtax_repair_store(void *layer, u64 *pages);
+/* Whether the layer's pages never change again: no machine's own, all there, not read from a file bit by bit, not being merged. */
+bool virtax_repair_steady(void *layer);
+/* Whether a merge takes the layer's pages now. */
+bool virtax_repair_merging(void *layer);
+/* The regions over a layer, in the order in which their locks are taken. At most 256 are written down. */
+u32 virtax_repair_regions(void *layer, void **into);
+/* In how many machines' memory the layer lies. */
+u32 virtax_repair_under(void *layer);
+/* Keeps the layer and its pages, also once virtax let go of it. The last put frees it, so that one goes without the lock. */
+void virtax_repair_hold(void *layer);
+void virtax_repair_put(void *layer);
+struct mutex *virtax_repair_buckets(void *region);
+u32 virtax_repair_bucket(u64 index);
+void virtax_repair_zap(void *region, u64 index);
+
+/* Called by virtax once it is loaded, when a layer comes into its list or leaves it, and before it is unloaded. */
+void virtax_repair_start(void);
+void virtax_repair_listed(void *layer);
+void virtax_repair_gone(void *layer);
+/* Called by a merge that has gathered its pages and not yet listed its layer, with no lock held. */
+void virtax_repair_gathered(void);
+void virtax_repair_exit(void);
