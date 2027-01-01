@@ -26,20 +26,19 @@ jobs:
       - run: tar -czf programs.tgz -C ~/programs .
       - uses: actions/upload-artifact@v7
         with: {name: programs, path: programs.tgz, retention-days: 7}
-  repeat:
+  processors:      # machines with 2 and 4 processors. The server has 4, so fewer copies run at once
     needs: programs
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        test: [speaker/measure_groups.py]
-        number: [1, 2, 3, 4, 5, 6, 7, 8]
+        cpus: [2, 4]
+        test: [envoy/test_envoy.py --more 20 --at-once, faults/try_fault.py too-few-clients --parallel,
+               faults/try_fault.py no-memory-left --parallel, faults/try_fault.py password-asked --parallel]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with: {name: programs}
       - run: proof/new-server.sh programs.tgz
-      - if: startsWith(matrix.test, 'speaker')
-        run: sudo bash speaker/get-speaker.sh
-      - run: proof/run.sh ${{ matrix.test }}
+      - run: proof/run.sh ${{ matrix.test }} ${{ matrix.cpus == 2 && 2 || 1 }} --cpus ${{ matrix.cpus }}
