@@ -27,7 +27,7 @@ jobs:
           echo "packages: $(dpkg-query -Wf '${Package} ')"
       - name: The sudo of a plain Ubuntu 26.04 server
         run: |
-          # That is sudo-rs, and it has no -E. GitHub's servers have it too, but use the older sudo.
+          # That is sudo-rs, which ignores -E. GitHub's servers have the older sudo too, so this makes sure which one runs.
           sudo update-alternatives --set sudo /usr/lib/cargo/bin/sudo
           sudo --version | grep sudo-rs
       - run: proof/readme.py ${{ matrix.part }}
