@@ -24,7 +24,7 @@ repair      spare pages for shared memory                                  on
 machines    7 before, 7 now, the same processes
 ```
 
-(From run [53232329939](https://github.com/koushikch17/splinter/actions/runs/53232329939). That test had five machines. virtax keeps some of these processes ready for the next ones.)
+(From run [53232329939](https://github.com/koushikch17/splinter/actions/runs/53232329939). That test had five machines. virtax keeps some of these processes ready for the next ones. The line about the trial got clearer words after it.)
 
 ## Try it
 
