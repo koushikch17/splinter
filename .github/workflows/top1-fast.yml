@@ -27,7 +27,7 @@ jobs:
               if line and not line.startswith('#'):
                   servers, minutes, test = line.split(None, 2)
                   tests += [{'test': test, 'minutes': int(minutes), 'all': int(minutes) + 15, 'number': number + 1} for number in range(int(servers))]
-          assert 0 < len(tests) <= 5, f'{len(tests)} servers: the list may ask for 5 at most, others need some too'
+          assert 0 < len(tests) <= 9, f'{len(tests)} servers: the list may ask for 9 at most, others need some too'
           print('tests=' + json.dumps(tests))
           P
       - run: python3 search/test_search.py
@@ -62,3 +62,6 @@ jobs:
         env:
           TEST: ${{ matrix.test }}
         run: proof/run.sh $TEST
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "hard-${{ strategy.job-index }}", path: hard, if-no-files-found: ignore}
