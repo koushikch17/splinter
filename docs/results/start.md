@@ -34,7 +34,7 @@ Without a server: fork the repository, open Actions, choose "try" and press "Run
 ## What it does not show
 
 - The bad code is planted and the failed page is simulated.
-- It was tried on GitHub's servers only. Secure Boot was not switched on: the script was shown a Linux that says so.
+- It was tried on GitHub's servers only. The three runs above printed no version of sudo. A run with sudo-rs, the sudo of a plain Ubuntu 26.04, is prepared and has not run. Secure Boot was not switched on: the script was shown a Linux that says so.
 - The button works only once `try.yml` is on the default branch of the repository or the fork. We have not pressed it.
 - `--remove` leaves the packages that Ubuntu added, and names them.
 - It also leaves the lines in the server's own logs, and dumps of virtax's monitor from before `setup/try.sh` came.

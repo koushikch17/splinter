@@ -20,6 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
+      - name: The older sudo
+        run: |
+          sudo --version | sed -n 1p
+          update-alternatives --list sudo
+          sudo update-alternatives --set sudo "$(update-alternatives --list sudo | grep -v cargo)"
+          sudo --version | grep '^Sudo version'
       - name: A dump from before, which is not ours to take out
         run: |
           sudo mkdir -p /var/lib/systemd/coredump
@@ -54,7 +60,37 @@ jobs:
       - name: Search all of Linux's log for trouble
         if: always()
         run: sudo python3 proof/kernel_log.py search ~/kernel.log setup/try.sh
+  sudo-rs:
+    name: the whole way with the sudo of a plain Ubuntu 26.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
+      - name: sudo-rs in place of the older one, for everybody on this server
+        run: |
+          sudo --version | sed -n 1p
+          sudo update-alternatives --set sudo /usr/lib/cargo/bin/sudo
+          sudo --version | grep sudo-rs
+      - name: One command on a new server
+        run: |
+          time sudo setup/try.sh | tee ~/first.txt
+          grep '^good      sudo  *sudo-rs' ~/first.txt
+          grep 'All as expected' ~/first.txt
+      - name: Out again
+        run: |
+          time sudo setup/try.sh --remove
+          .github/nothing-left.sh
+          sudo --version | grep sudo-rs
+      - if: always()
+        run: |
+          cat /var/tmp/splinter-demo.log /var/log/splinter-try.log || true
+          sudo mount -o remount,hidepid=2 /proc
+      - name: Search all of Linux's log for trouble
+        if: always()
+        run: sudo python3 proof/kernel_log.py search ~/kernel.log setup/try.sh
   stopped:
+    if: contains(github.event.head_commit.message, '[killed]')     # only when the commit asks for it
     name: killed in the installation and in the demo
     runs-on: ubuntu-26.04
     timeout-minutes: 35

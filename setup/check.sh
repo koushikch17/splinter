@@ -20,6 +20,13 @@ else
     bad root "this is not root. Start it with sudo"
 fi
 
+# Ubuntu 26.04 comes with sudo-rs, and can have the older one too.
+if command -v sudo >/dev/null; then
+    good sudo "$(sudo --version | sed -n 1p)"
+else
+    bad sudo "there is none, and virtax's installer needs it: apt-get install sudo"
+fi
+
 if [ "$(uname -m)" = x86_64 ]; then
     good processor "x86-64"
 else
