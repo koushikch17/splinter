@@ -1,5 +1,5 @@
 name: result-all
-# Everything joined, on one commit and on new servers that are thrown away. What runs is in proof/lists/result-all, and setup/try.sh beside it.
+# Everything joined, on one commit and on new servers that are thrown away. What runs is in proof/lists/result-all, and two servers for setup/try.sh beside it.
 on:
   push:
     branches: ["top1/all"]
@@ -138,6 +138,51 @@ jobs:
           time sudo setup/try.sh --remove
           .github/nothing-left.sh
           sudo --version | grep sudo-rs
+      - if: always()
+        run: |
+          cat /var/tmp/splinter-demo.log /var/log/splinter-try.log || true
+          sudo mount -o remount,hidepid=2 /proc
+      - name: Search all of Linux's log for trouble
+        if: always()
+        run: sudo python3 proof/kernel_log.py search ~/kernel.log setup/try.sh
+  stopped:
+    name: killed in the installation and in the demo
+    needs: list
+    defaults: {run: {shell: bash}}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
+      - name: Killed while virtax is installed
+        run: |
+          sudo setsid -f setup/try.sh >~/one.txt 2>&1 </dev/null
+          for _ in $(seq 300); do pgrep -f '[v]irtax-install up' >/dev/null && break; sleep 1; done
+          pgrep -af '[v]irtax-install up'
+          sleep 10
+          sudo pkill -9 -f '[s]etup/try.sh|[a]ttach/stock.sh|[v]irtax-install up'
+          sleep 5
+          cat ~/one.txt
+          sudo test ! -e /var/lib/splinter-try/installed
+      - name: Killed while the demo is attached
+        run: |
+          sudo setsid -f setup/try.sh >~/two.txt 2>&1 </dev/null
+          for _ in $(seq 600); do [ -e /sys/module/virtax_attach ] && break; sleep 1; done
+          [ -e /sys/module/virtax_attach ]
+          sleep 15
+          sudo pkill -9 -f '[s]etup/try.sh|[p]roof/run.sh|[d]emo/attach.py|[a]ttach/attach.py'
+          sleep 2
+          cat ~/two.txt
+          sudo test -e /var/lib/splinter-try/installed
+          cat /sys/module/virtax_attach/parameters/{state,brain}
+      - name: The third time nobody stops it
+        run: |
+          time sudo setup/try.sh | tee ~/three.txt
+          grep 'All as expected' ~/three.txt
+      - name: Out again
+        run: |
+          sudo setup/try.sh --remove
+          .github/nothing-left.sh
       - if: always()
         run: |
           cat /var/tmp/splinter-demo.log /var/log/splinter-try.log || true

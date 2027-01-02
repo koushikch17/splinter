@@ -1,5 +1,5 @@
-# Everything joined, on one commit: each part once more with its shortest test. The workflow result-all runs setup/try.sh on one server more.
-at once 9
+# Everything joined, on one commit: each part once more with its shortest test. The workflow result-all runs setup/try.sh on two servers more.
+at once 8
 1 55 ours proof/large.py --memory 4096 --minutes 50
 1 40 ours proof/restart.py
 1 32 stock proof/watch.py watch
