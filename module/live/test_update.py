@@ -29,6 +29,8 @@ from test_swap import files
 from test_trial import FAULTS
 from update import name_for
 
+MIDDLE_FROM = 'https://github.com/boxd-sh/virtax/releases/download/v0.1.28/virtax-host-dkms_0.1.28_all.deb'
+MIDDLE_IS = '649e83f6a4f8b32aa6669e9eb3f0e1552c53cb81bec2ee7741b2d98445eb18e9'
 NEW_FROM = 'https://github.com/boxd-sh/virtax/releases/download/v0.1.30/virtax-host-dkms_0.1.30_all.deb'
 NEW_IS = 'ec9fa7310dab45c253788278a42e0efb323e403b8351ad69667b69b47c522339'
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -129,9 +131,10 @@ def tries(folder, to, machine):
     unchanged('failed the exam', machine, brain, name_for(source))
 
     print('== the same code and a copy of the command that has no exam', flush=True)
-    shutil.copytree(HERE, f'{to}/no-exam')
-    change(f'{to}/no-exam/update.py', r'^    examined\(name\)\n', '')
-    ended, said = update(folder, source, '--seconds', 60, command=f'{to}/no-exam/update.py')
+    for part in ('live', 'repair', 'attach'):      # a brain is made with files of all three
+        shutil.copytree(f'{HERE}/../{part}', f'{to}/no-exam/{part}')
+    change(f'{to}/no-exam/live/update.py', r'^    examined\(name\)\n', '')
+    ended, said = update(folder, source, '--seconds', 60, command=f'{to}/no-exam/live/update.py')
     check('now it does reach a machine, so it was the exam that stopped it. The gate stops it there', ended == 1 and 'failed the exam' not in said and 'one machine has' in said
           and 'all machines' not in said and says in said, what)
     unchanged('no exam', machine, brain, name_for(source))
@@ -165,7 +168,7 @@ def tries(folder, to, machine):
 
 
 def good_updates(folder, to, machine):
-    for version, source in (('0.1.27', f'{to}/old/usr/src/virtax-host-0.1.27'), ('0.1.28', SOURCE), ('0.1.30', f'{to}/new/usr/src/virtax-host-0.1.30')):
+    for version, source in (('0.1.27', f'{to}/old/usr/src/virtax-host-0.1.27'), ('0.1.28', f'{to}/middle/usr/src/virtax-host-0.1.28'), ('0.1.30', f'{to}/new/usr/src/virtax-host-0.1.30')):
         print(f'== to virtax {version}', flush=True)
         began = time.monotonic()
         ended, said = update(folder, source)
@@ -186,6 +189,7 @@ def main():
     with tempfile.TemporaryDirectory() as to:
         try:
             released(OLD_FROM, OLD_IS, f'{to}/old')
+            released(MIDDLE_FROM, MIDDLE_IS, f'{to}/middle')
             released(NEW_FROM, NEW_IS, f'{to}/new')
             machine = make('live-update')
             subprocess.run(['vx', 'machine', 'exec', machine, '--', 'sh', '-c', 'cp /m/a /m/cold; cp /m/want /m/cold.want'], check=True)
