@@ -30,6 +30,7 @@ WORLD, CARD = 'outside', 'outside0'
 HERE_AT, THERE_AT = '198.51.100.10', '198.51.100.1'      # addresses that are kept for examples: nobody has them
 SCRIPT = "return {ARGV[1], redis.call('INCR', 'asked'), redis.call('GET', 'mark')}"
 ASKS = 3            # how often a refused heal is asked for again
+RESTARTED = 30      # seconds that a new Envoy may take to be there
 TOTAL_RETRANS = 100      # where Linux's struct tcp_info has tcpi_total_retrans
 
 
@@ -154,6 +155,11 @@ class Client:
     def end(self):
         self.asks.kill()
         self.asks.wait()
+        for pipe in (self.asks.stdin, self.asks.stdout):
+            try:
+                pipe.close()
+            except OSError:      # an order that the client did not live to read
+                pass
 
 
 # ---- the test ----
@@ -194,12 +200,26 @@ class Machine:
         from envoy_machine import health
         return health(self.id)[0]
 
+    def envoy(self):
+        """(Envoy's process id, when it began in ticks since the machine's Linux started), or None when none is seen."""
+        from common import inside
+        ids = (self.tool(self.id, 'ids') or '').split()
+        if 'envoy' not in ids:
+            return None
+        number = ids[ids.index('envoy') + 1]
+        return began(inside(self.id, f'cat /proc/{number}/stat'), number)
+
     def bug(self):
         """Two connections are counted, the one of machine/run and the client's. So three uncounted ones must go for the count to be below zero."""
         for words in (('limit', 'false'), ('visit',), ('visit',), ('visit',), ('limit', 'true')):
             self.tool(self.id, *words)
             time.sleep(0.5)
         return self.health() == 'sick'
+
+
+def began(stat, number):
+    """From what /proc/NUMBER/stat says: the 22nd field is the start. None when the process was gone."""
+    return (int(number), int(stat.rsplit(')', 1)[1].split()[19])) if stat else None
 
 
 def heal(machine, words, name, refused):
@@ -258,7 +278,7 @@ def main():
 
 
 def test(machine, client, network, made, heals, check):
-    from splinter_mix import Copy
+    from splinter_mix import Copy, waited
     from test_quarantine import Watch
     first = client.says()
     check('a client outside is answered through the public port', first['answers'] and not first['wrong'], first['wrong'] or first['first'])
@@ -319,11 +339,16 @@ def test(machine, client, network, made, heals, check):
         other.end()
         check('control: a copy that can be reached answers with an older mark and a wrong count', said['first'] and said['first'][2] < machine.mark and said['miscounted'],
               said['first'] or said['wrong'])
-    before = client.says()      # it must still have its connection here, or losing it would show nothing
+    # `tool restart` ends at the first answer, and that can still be one of the old Envoy on its way out. So we wait for one that began later.
+    before, old = client.says(), machine.envoy()      # the connection must still be there, or losing it would show nothing
     machine.tool(machine.id, 'restart')
-    again, said = machine.tool(machine.id, 'ids'), client.says()
-    check('control: when Envoy is started again, the client loses the connection it had until then', not before['wrong'] and again and again != programs and said['wrong'].startswith('after '),
-          f'{said["wrong"] or "THE CONNECTION IS STILL THERE"}; programs {programs} then {again}')
+
+    def newer():
+        now = machine.envoy()
+        return now if now and old and now[1] > old[1] else None
+    new, said = waited(newer, RESTARTED), client.says()
+    check('control: when Envoy is started again, the client loses the connection it had until then', not before['wrong'] and new and said['wrong'].startswith('after '),
+          f'{said["wrong"] or "THE CONNECTION IS STILL THERE"}; Envoy (process, start) {old}, then {new or f"none that began later in {RESTARTED} s"}')
 
 
 def vx_port(machine, made):
