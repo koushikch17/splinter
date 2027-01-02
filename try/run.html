@@ -35,7 +35,7 @@
 <details><summary id="how-title"></summary><div id="how"></div></details>
 <section class="more" aria-labelledby="more">
   <h2 id="more">Splinter also repairs virtax's own side</h2>
-  <p>The run above is part 1. Parts 2 and 3 work in <code>virtax_host</code>, the kernel module that answers the page faults of every machine on the server. They are two separate builds of it for now, so only one of them can be loaded at a time.</p>
+  <p>The run above is part 1. Parts 2 and 3 work in <code>virtax_host</code>, the kernel module that answers the page faults of every machine on the server. <code>splinter attach</code> adds both to the released module while its machines run.</p>
   <article>
     <div><h3>Part 2: rebuild a failed page</h3>
       <p>Machines from one point share pages. The module keeps one XOR page for every 16 shared pages. When a page fails, it is rebuilt from the other 15 and the XOR page, compared with its checksum, and mapped again in every machine.</p>
