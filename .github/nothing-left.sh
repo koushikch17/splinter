@@ -4,6 +4,7 @@ set -uo pipefail
 work=$(dirname "$(cd "$(dirname "$0")/.." && pwd)")      # where GitHub puts the repository, in a folder of its name
 left=$(
     sudo find / \( -path /proc -o -path /sys -o -path "$work" \) -prune -o \( -iname '*virtax*' -o -name '*splinter*' \) -print 2>/dev/null
+    sudo find /sys/fs/bpf -name "*virtax*"
     grep -E '^virtax' /proc/modules
     grep -E '^splinter' /etc/passwd /etc/group
     ip -o link | grep -i virtax

@@ -124,7 +124,8 @@ remove() {
     ip -o link | awk -F': ' '$2 ~ /^virtax/ {sub(/@.*/, "", $2); print $2}' | while read -r link; do ip link delete "$link" 2>/dev/null || true; done
     # awk, as grep ends with 1 when there is no such place, and that is the usual case.
     findmnt -rno TARGET | awk '/^\/(var\/lib|run)\/virtax/' | sort -r | while read -r place; do umount "$place"; done
-    rm -rf --one-file-system /etc/virtax /var/lib/virtax /usr/share/virtax /run/virtax /var/lib/virtax-attach /run/virtax_attach.lock
+    rm -rf --one-file-system /etc/virtax /var/lib/virtax /usr/share/virtax /run/virtax /var/lib/virtax-attach /run/virtax_attach.lock \
+        /sys/fs/bpf/virtax-*      # what its network programs keep in Linux
     [ "$forward" != 0 ] || echo 0 >/proc/sys/net/ipv4/ip_forward
     # Only when nobody can have come in through it: then it was started for virtax's installer.
     [ "$ssh" = active ] || systemctl stop ssh.socket ssh.service 2>/dev/null || true
