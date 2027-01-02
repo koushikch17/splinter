@@ -25,6 +25,23 @@ class Sizes(unittest.TestCase):
         self.assertEqual(large.spread(0, 0), [])
 
 
+class Fits(unittest.TestCase):
+    def test_what_fits(self):
+        github = dict(give=15983, free=14154, processors=4)
+        self.assertEqual([large.copies_at_once(memory, memory // 128, **github) for memory in (512, 1024, 2048, 4096, 8192)], [2, 2, 2, 1, 0])
+        self.assertEqual(large.copies_at_once(8192, 64, 25088, 30000, 8), 1)
+        self.assertEqual(large.copies_at_once(8192, 64, 25087, 30000, 8), 0)
+        self.assertEqual(large.copies_at_once(8192, 64, 90000, 19583, 8), 0)      # virtax may give it, but it is not free
+        self.assertEqual(large.copies_at_once(2048, 16, 1 << 40, 30000, 8), 4)
+
+    def test_what_virtax_may_give(self):
+        node = {'kind': 'worker', 'memoryTotal': 1000 * large.MIB, 'memoryGiven': 300 * large.MIB}
+        for nodes, may in (({**node, 'overcommit': 1}, 700), ({**node, 'overcommit': 2.0}, 1700), ({**node, 'overcommit': 'disabled'}, 1 << 40),
+                           (node, 700), ({'kind': 'control'}, 900)):
+            with mock.patch.object(large, 'vx', lambda *_: {'nodes': [{'kind': 'control'}, nodes]}):
+                self.assertEqual(large.may_give(900), may)
+
+
 class Files(unittest.TestCase):
     def test_a_sparse_copy_is_the_same(self):
         for data in (b'', b'\0' * 3 * large.MIB, os.urandom(9) + b'\0' * 3 * large.MIB + b'x', b'\0' * large.MIB + b'y' + b'\0' * 2 * large.MIB):
@@ -80,7 +97,7 @@ class Flow(unittest.TestCase):
                 file.write(name[-1].encode() * 4096)
             return 1.0
         fakes = {
-            'server': lambda *_: {}, 'Room': lambda _: room, 'make': lambda *_, **__: 'mac', 'write': mock.Mock(), 'vx': vx, 'keep': keep, 'on_disk': os.path.getsize,
+            'server': lambda *_: {'copies_at_once': 2}, 'Room': lambda _: room, 'make': lambda *_, **__: 'mac', 'write': mock.Mock(), 'vx': vx, 'keep': keep, 'on_disk': os.path.getsize,
             'end': lambda machine: removed.append(machine), 'digest': lambda *_: ['same'], 'inside': lambda *_, **__: 'MemAvailable: 204800 kB',
             'trigger': lambda _: state.__setitem__(0, 'sick'), 'health': lambda _: (state[0], ''),
             'tool': lambda _, *words: {'get': words[-1].replace('later', 'new') if 'later' in words[-1] else 'kept', 'held': '+PONG'}.get(words[0], ''),

@@ -8,7 +8,7 @@ usage: proof/run.sh proof/large.py --memory 4096 [--change 32] [--parallel 2] [-
 3. The search and the proof, with the runner and the search of `splinter find`. Not `splinter find` itself: it reads both memories
    whole. Here they go from virtax to the disk in pieces, and the runner is given the files.
 4. `splinter heal`. When it gives up because a machine of this size takes longer than it waits, the same heal with longer waits.
-The last line says everything as JSON, also when it failed: then `stopped` names the step."""
+The last line says everything as JSON, also when it failed: then `stopped` names the step. It ends with 3 when the size does not fit here."""
 import argparse
 import json
 import mmap
@@ -160,18 +160,59 @@ def meminfo(text, name):
     return next(int(line.split()[1]) // 1024 for line in text.splitlines() if line.startswith(name + ':'))
 
 
-def server(memory, folder):
-    """What the server has. Refuses a size that cannot fit: two memories, and the points that virtax keeps on the same disk."""
+class TooLarge(Failed):
+    """A machine of this size does not fit on this server."""
+
+
+def members(answer):
+    """The workers in what `vx node list` says, wherever they are in it."""
+    if isinstance(answer, dict):
+        if 'memoryTotal' in answer:
+            return [answer]
+        answer = list(answer.values())
+    return [found for one in answer for found in members(one)] if isinstance(answer, list) else []
+
+
+def may_give(total):
+    """How many MiB virtax may still give to machines here. It gives all of the server's memory, times its overcommit, which is 1
+    for one server that puts no memory away. What it does not say is taken as 1 and as nothing given."""
+    here = members(vx('node', 'list'))
+    here = here[0] if len(here) == 1 else {}
+    times = here.get('overcommit', 1)
+    total = here['memoryTotal'] // MIB if here else total
+    return 1 << 40 if times == 'disabled' else int(total * times) - here.get('memoryGiven', 0) // MIB
+
+
+def copies_at_once(memory, change, give, free, processors):
+    """How many copies fit beside the machine, half the processors at most. 0 when none does.
+
+    virtax counts each machine with its whole memory, copies too, and the memory under them once: that of the points. So one copy
+    needs three times the memory (a sixteenth more here, for what changes). On GitHub's server of 15.6 GiB it refused the second
+    copy of 4 GiB, as 12 were given. Besides, the memory must be free: the points, as much again for a copy, and our own Python,
+    which needs about 30 MiB for each MiB that changed. A copy that runs writes to little of its memory: 512 MiB are allowed."""
+    given = (give - 2 * memory - memory // 16) // memory
+    fits = 1 + (free - 2 * memory - 30 * change - 1280) // 512
+    return int(max(0, min(given, fits, max(1, processors // 2))))
+
+
+def server(memory, change, folder, wanted=None):
+    """What the server has, and how many copies run at once. Refuses a size that cannot fit, before anything is made."""
     with open('/proc/meminfo') as file:
         said = file.read()
     total, free, disk = meminfo(said, 'MemTotal'), meminfo(said, 'MemAvailable'), shutil.disk_usage(folder).free // MIB
-    say(f'the server: {os.cpu_count()} processors, {total} MiB of memory, {free} free, {disk} MiB of disk free')
-    # The machine itself, and a copy whose memory is written to /run, which is memory too.
-    if free < 2 * memory + 1024:
-        raise Failed(f'{memory} MiB do not fit: {2 * memory + 1024} MiB of free memory are needed')
+    give = may_give(total)
+    say(f'the server: {os.cpu_count()} processors, {total} MiB of memory, {free} free, virtax may give {give}, {disk} MiB of disk free')
+    copies = copies_at_once(memory, change, give, free, os.cpu_count())
+    if copies < 1:
+        raise TooLarge(f'a machine of {memory} MiB with one copy does not fit here: virtax must be able to give {3 * memory + memory // 16} MiB '
+                       f'and may give {give}, and {2 * memory + 30 * change + 1280} MiB must be free and {free} are')
     if disk < 3.5 * memory + 2048:
-        raise Failed(f'{memory} MiB do not fit: {3.5 * memory + 2048:.0f} MiB of free disk are needed')
-    return {'server_processors': os.cpu_count(), 'server_memory_mib': total, 'server_disk_free_mib': disk}
+        raise TooLarge(f'a machine of {memory} MiB does not fit here: {3.5 * memory + 2048:.0f} MiB of disk must be free and {disk} are')
+    if wanted and wanted > copies:
+        raise TooLarge(f'{wanted} copies of {memory} MiB at once do not fit here: {copies} do')
+    say(f'{wanted or copies} copies at once')
+    return {'server_processors': os.cpu_count(), 'server_memory_mib': total, 'server_free_mib': free, 'server_disk_free_mib': disk,
+            'copies_at_once': wanted or copies}
 
 
 class Timed(Runner):
@@ -208,7 +249,8 @@ class Test:
     def run(self):
         folder, machine, points, room = tempfile.mkdtemp(dir='/var/tmp', prefix='large-'), None, [], None
         try:
-            self.seen.update(server(self.options.memory, folder))
+            self.step = 'does it fit'
+            self.seen.update(server(self.options.memory, self.change, folder, self.options.parallel))
             room = Room(self.options.memory)
             self.at('the machine')
             machine = make('large', memory=f'{self.options.memory}M')
@@ -275,7 +317,7 @@ class Test:
         pair = {'case': 'envoy', 'pages': [{'at': at, 'words': words} for at, words in pages.items()]}
         try:
             self.runner = Timed([sys.executable, RUNNER, 'run', '--healthy', points[0], '--sick', points[1], '--cache', folder,
-                                 '--health', CHECK, '--parallel', str(self.options.parallel), '--limit', '5'])
+                                 '--health', CHECK, '--parallel', str(self.seen['copies_at_once']), '--limit', '5'])
             certificate = find(pair, self.runner, say, self.options.most)
         finally:
             runner, self.runner = self.runner, None
@@ -351,7 +393,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--memory', type=int, required=True, help='MiB')
     parser.add_argument('--change', type=int, help='how many MiB change between the points (default: 1/128 of the memory)')
-    parser.add_argument('--parallel', type=int, default=2, help='machines at a time')
+    parser.add_argument('--parallel', type=int, help='copies at a time (default: what fits, half the processors at most)')
     parser.add_argument('--most', type=int, default=4000, help='machines to try before it gives up')
     parser.add_argument('--minutes', type=int, default=50, help='it stops itself after so many, and says where it was')
     test = Test(parser.parse_args())
@@ -363,8 +405,11 @@ def main():
     except (Failed, Late, RunnerEnded, OSError, subprocess.SubprocessError) as wrong:
         test.seen.update(stopped=test.step, why=str(wrong))
         say(f'FAIL {test.step}: {wrong}')
+        test.seen['too_large'] = isinstance(wrong, TooLarge)
     test.seen['minutes'] = round((time.monotonic() - started) / 60, 1)
     print('LARGE ' + json.dumps(test.seen), flush=True)
+    if test.seen.get('too_large'):
+        return 3
     return 0 if test.seen['healed'] and 'left' not in test.seen else 1
 
 
