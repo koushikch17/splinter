@@ -95,11 +95,13 @@ Attach refuses, and changes nothing, when it does not know the module that runs.
 
 ```bash
 git clone https://github.com/koushikch17/splinter && cd splinter
-setup/build.sh                  # builds virtax with our patches: 13 minutes on 8 processors
+setup/build.sh                  # builds virtax with our patches: 15 minutes on 4 processors
 setup/install.sh                # installs it as system services. ENDS every machine on this server
 . ~/splinter.env
-proof/run.sh splinter demo      # the Envoy bug, found, proved and healed in 2 to 5 minutes
+proof/run.sh splinter demo      # the Envoy bug, found, proved and healed in 1 to 5 minutes
 ```
+
+All these commands ran [word for word on new GitHub servers](https://github.com/koushikch17/splinter/actions/runs/53281648033), taken from this page.
 
 For your own machine, use `splinter find` and `splinter heal`: [`splinter`](splinter) shows how.
 
