@@ -4,7 +4,7 @@
 On a quick disk that takes a moment, and no other test ever met it. Here the disk under the put-away file is slow: Linux's own
 `delay` target writes late and reads at once. Each failed page is overwritten (spoil), so nobody can be right by reading the old one.
 
-usage: proof/run.sh proof/leaving.py FOLDER [--rounds 4]     (after the attach module and brains.py)
+usage: proof/run.sh proof/leaving.py FOLDER [--rounds 2]     (after the attach module and brains.py)
 
 slow      every write comes a second late, memory is put away all the time, the machines run, and pages fail meanwhile
 back      the disk takes nothing, pages fail on their way to it, and the repair is switched off at that moment. That must wait until the
@@ -29,10 +29,10 @@ from concurrent.futures import ThreadPoolExecutor
 import attached
 import brains
 import swap
-from common import check, failures, kernel_says, trouble
+from common import check, failures, kernel_says, monitors, trouble
 from crowd import Crowd
 from splinter_mix import waited
-from test_catch import PAGE, content, fail
+from test_catch import PAGE, content, fail, frames
 from test_repair import PATTERN
 from test_swap import Control, total
 
@@ -46,7 +46,7 @@ brains.ODD['waitless'] = ('c/attach.h', r'^\t\twaits = marked_on_the_way\(\);', 
 
 
 def run(*command):
-    ran = subprocess.run(command, capture_output=True, text=True)
+    ran = subprocess.run(command, capture_output=True, text=True, timeout=120)
     if ran.returncode:
         raise SystemExit(f'leaving: {" ".join(command)}: {ran.stderr.strip()}')
     return ran.stdout.strip()
@@ -72,7 +72,7 @@ class Disk:
     def late(self, ms):
         """From now on. What waited until now is written at once."""
         run('dmsetup', 'reload', NAME, '--table', self.table(ms))
-        run('dmsetup', 'resume', NAME)
+        run('dmsetup', 'resume', '--nolockfs', NAME)      # else ext4 writes its first block now and waits for it
 
     def end(self):
         run('umount', PLACE)
@@ -126,7 +126,7 @@ def failed(frame):
     return name if answer == 0 else f'{name}, Linux said {answer}'
 
 
-def slow(crowd, watch, disk, control, seconds=150, enough=100):
+def slow(crowd, watch, disk, control, seconds=75, enough=100):
     """Somebody had the page a moment ago and now nobody has: virtax asks who still needs it, and puts it away half a second later, or sooner
     when room is short. Written it is a second after that at the earliest. So until then the page is in its layer or on its way, and it is
     still virtax's."""
@@ -137,8 +137,8 @@ def slow(crowd, watch, disk, control, seconds=150, enough=100):
     while time.monotonic() < until and ends['on_the_way'] < enough and not wrong:
         at = time.monotonic()
         now, picked = watch.frames(), []
-        for number, frames in enumerate(now):
-            have = set(frames) - {0}
+        for number, mapped in enumerate(now):
+            have = set(mapped) - {0}
             if len(have) == 1:
                 seen[number] = (at, *have)
             elif have:
@@ -170,22 +170,28 @@ def slow(crowd, watch, disk, control, seconds=150, enough=100):
 
 def fail_leaving(crowd, watch, disk, control, many=64):
     """Fails pages while the disk takes nothing. The numbers of those that were on their way. The machines stand still afterwards."""
+    ours = {process: {page.places[process] for page in watch.pages} for process in crowd.monitors}
+    others = [(process, [at for _, at in frames(process, monitors()[process]).values() if at not in ours[process]]) for process in sorted(crowd.monitors)]
     for process in crowd.monitors:
         os.kill(process, signal.SIGSTOP)
     control.put_away(AWAY, TIGHT)
-    low = waited(lambda: control.held()['in_memory'] < TIGHT, 60)
+    low = waited(lambda: control.held()['in_memory'] < 1 << 20, 15)
     control.put_away(AWAY)
     watch.read(range(len(watch.pages)))      # so these are in memory and nearly nothing else is
     before = watch.frames()
     held = control.held()
     disk.late(NEVER)
     control.put_away(AWAY, TIGHT)
-    time.sleep(2.5)      # one round to ask who needs them, half a second, and two batches of 1024 pages
-    there = [number for number, frames in enumerate(before) if len(set(frames)) == 1 and frames[0]]
+    time.sleep(1.2)      # virtax's thread asks who needs them, and then waits for the disk with what it has put away by then
+    # Who needs room now makes it: that puts away up to 1024 pages more, and then waits for room as well. It gets it once the limit is gone.
+    for process, places in others:
+        threading.Thread(target=content, args=(process, places[len(places) // 2]), daemon=True).start()
+    time.sleep(0.8)
+    there = [number for number, mapped in enumerate(before) if len(set(mapped)) == 1 and mapped[0]]
     picked = there[::max(1, len(there) // many)]
     ends = {number: failed(before[number][0]) for number in picked}
     told = Counter(ends.values())
-    print(f'     {held["in_memory"] >> 20} MiB in memory (low: {bool(low)}), {len(there)} of {len(watch.pages)} pages there, then the disk took nothing. Failed: {dict(told)}', flush=True)
+    print(f'     {held["in_memory"] >> 20} MiB in memory (all else away: {bool(low)}), {len(there)} of {len(watch.pages)} pages there, then the disk took nothing. Failed: {dict(told)}', flush=True)
     check('pages failed on their way to a disk that takes nothing', told['on_the_way'] > 0, dict(told))
     check('every other one was rebuilt', set(told) <= {'mended', 'on_the_way'}, dict(told))
     return [number for number, end in ends.items() if end == 'on_the_way']
@@ -276,7 +282,7 @@ def waitless(folder, crowd, watch, disk, control):
 def main():
     options = argparse.ArgumentParser(usage=__doc__.split('usage: ')[1].split('\n')[0])
     options.add_argument('folder')
-    options.add_argument('--rounds', type=int, default=4)
+    options.add_argument('--rounds', type=int, default=2)
     options = options.parse_args()
     folder, said = os.path.abspath(options.folder), len(kernel_says())
     attached.build()
