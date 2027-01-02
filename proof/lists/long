@@ -1,4 +1,4 @@
-# The long test: one hour, with memory put away in every second life and the repair on in all of them.
+# The long test, one hour on each of six servers. Memory is put away in every second life, and the repair stays on in all of them.
 at once 6
 4 80 stock proof/long.py --minutes 60 --away both
 2 90 ours proof/long.py --minutes 60 --away both --heal
