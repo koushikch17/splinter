@@ -54,8 +54,8 @@ def seen(page):
 
 def still_pages(crowd):
     data = subprocess.run(['vx', 'machine', 'exec', crowd.first, '--', 'cat', '/m/still'], stdout=subprocess.PIPE, stdin=subprocess.DEVNULL, timeout=60).stdout
-    for each in crowd.machines:      # each reads them once, so that they are mapped everywhere
-        inside(each, 'cat /m/still >/dev/null', 60)
+    for each in crowd.machines:      # each reads them once, so that they are mapped everywhere. cat would hand them on unread
+        inside(each, 'md5sum </m/still', 60)
     places = {data[at:at + PAGE]: at for at in range(0, len(data), PAGE)}
     groups = {}
     for page in crowd.shared(places):
