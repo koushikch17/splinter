@@ -872,6 +872,16 @@ static int mend_page(unsigned long pfn)
 	virtax_lock();
 	began = ktime_get_ns();
 	failed++;
+#ifdef VIRTAX_ATTACH
+	/* The repair goes on or off at this moment, and code that does not look at the mark may read the page: it stays as it is. */
+	if (!READ_ONCE(virtax_minds)) {
+		if (in_a_layer(lost))
+			no_spare++;
+		else
+			not_ours++;
+		goto out;
+	}
+#endif
 	it = find(lost, &index);
 	if (!it) {
 		error = mend_spare(lost, fresh, bounce);

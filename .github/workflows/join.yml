@@ -100,7 +100,7 @@ jobs:
           # A test may leave a process that hangs in the kernel for ever. GitHub's own cleanup would look at it and hang too, so it is hidden.
           sudo mount -o remount,hidepid=2 /proc
       - name: Search all of Linux's log for trouble
-        if: always()
+        if: ${{ always() && !contains(matrix.test, '--plain') }}     # that one crashes on purpose
         env:
           TEST: ${{ matrix.test }}
         run: sudo python3 proof/kernel_log.py search ~/kernel.log "$TEST"

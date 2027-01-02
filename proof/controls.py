@@ -14,6 +14,8 @@ during    pages fail during the trial of our code, when nobody hears of failures
           the start: that new machine must not get through
 going     pages fail all the time while it is given back, and machines start and end. Some of the pages are rebuilt, those after that
           stay as virtax's own code leaves them, and nobody may notice
+switch    somebody takes our live patch off with Linux's own switch while the repair is on, without attach.py. The repair must let go by
+          itself. Pages that fail then are virtax's own business, our module can leave, and it can be attached again
 build     virtax_host is another build than the source gives, or than the module was made for. Each must be refused before anything is changed
 
 Each ends with an error when the harm does not come, or when it comes where it must not."""
@@ -230,6 +232,31 @@ def going(folder, crowd):
         crowd = None
 
 
+def switch(folder, crowd):
+    attached.on()
+    pages = crowd.shared(crowd.compared())
+    check('the repair is on', fail(pages[0].frame) == 0 and attached.number('mended') == 1)
+    with open(f'{attached.PATCH}/enabled', 'w') as file:
+        file.write('0')
+    check('THE REPAIR IS OFF, THOUGH NOBODY ASKED IT TO', swap.read('arm') == 'N' and attached.number('spare_pages') == 0,
+          f'{swap.read("arm")}, {attached.number("spare_pages")} spares')
+    check('every task is back in virtax\'s own code', waited(lambda: not os.path.exists(attached.PATCH), 60))
+    # Linux holds on to it for a moment longer than its folder is there.
+    check('our module leaves', waited(lambda: subprocess.run(['rmmod', attached.NAME], capture_output=True).returncode == 0, 15))
+    answers = [fail(page.frame) for page in pages[1:8]]
+    check('pages that fail now are not touched by us', all(poisoned(page.frame) for page in pages[1:8]), answers)
+    check('the machines go on', not (wrong := crowd.wrong()), wrong)
+    crowd.end()
+    again = Crowd('switched')
+    try:
+        attached.on()
+        check('it can be attached again, and repairs', fail(again.shared(again.compared())[0].frame) == 0 and attached.number('mended') == 1)
+        attached.off()
+        check('the new machines go on', not (wrong := again.wrong()), wrong)
+    finally:
+        again.end()
+
+
 def build(folder, crowd):
     with tempfile.TemporaryDirectory() as to:
         # A source that gives another build: the same one with a word more.
@@ -253,7 +280,7 @@ def build(folder, crowd):
     check('the one for this build is taken', attached.loaded())
 
 
-MODES = {'gate': gate, 'byte': byte, 'no-repair': no_repair, 'deaf': deaf, 'before': before, 'during': during, 'going': going, 'build': build}
+MODES = {'gate': gate, 'byte': byte, 'no-repair': no_repair, 'deaf': deaf, 'before': before, 'during': during, 'going': going, 'switch': switch, 'build': build}
 
 
 def main():

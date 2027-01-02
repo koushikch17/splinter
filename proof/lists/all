@@ -1,0 +1,12 @@
+at once 12
+2 25 stock proof/long.py --minutes 12 --lives 4 --bad 90 --away both
+1 12 stock proof/reads.py --times 20
+1 10 stock proof/reads.py --plain
+1 12 stock proof/controls.py during
+1 12 stock proof/controls.py switch
+1 12 stock proof/controls.py going
+1 10 stock proof/controls.py gate
+1 10 stock proof/controls.py build
+1 20 stock proof/faults.py
+1 30 stock module/attach/test_attach.py
+1 30 ours proof/long.py --minutes 12 --lives 2 --bad 90 --heal --away both
