@@ -144,6 +144,7 @@ Part 1:
 - It needs a point from when the machine was healthy, of the same start of its Linux.
 - Of twelve planted faults three were refused and one was not solved. All three real bugs and all eight healed faults needed one word.
 - Cures of several words were only tried with words that we planted. Two were found in 6 of 7 runs, and so were three.
+- A machine with a network card is copied with its card, but each copy is alone on an empty network. So the health check must not need a neighbour. What virtax offers on the host itself, such as its name server, still hears the copies.
 - The largest machine we tried had 512 MiB of memory and 4 processors.
 - A cure is only as good as the health check. Nobody looks at what the check does not ask. [nginx showed us](#a-third-bug-nginxs-limit_conn-after-a-worker-died) twice what that means.
 - The order of the search was made on these same bugs. Other bugs may take longer, or not be found.
@@ -475,7 +476,7 @@ sudo -E env PATH=$PATH python3 heal/safe_heal.py MACHINE --words order.json --he
 
 Known limits:
 
-- The copy has no network unless you give it one with `--net`, so that it cannot reach anybody. A bug that needs the network may not show in it.
+- The copy of a machine with a network card gets an empty network of its own, and egress `none`. So it cannot reach the machine's neighbours or the world, and a bug or a health check that needs them does not work in it. `--net` puts it on a network you name. On the real one it talks to the neighbours as if it were the machine.
 - When a word has changed since the search, the value written is still the one the search found. The practice shows that it cures. It does not show that it is the exact value the program would have had.
 - If the program was restarted since the search, its memory is elsewhere. The practice then fails and the machine is left alone: search again.
 - The copy is watched for seconds, not for hours.
