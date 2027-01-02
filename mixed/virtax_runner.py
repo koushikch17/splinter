@@ -18,6 +18,7 @@ import subprocess
 import sys
 import threading
 import time
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 
 from splinter_mix import DIRECTORY, WORD, Copy, Failed, cards_of, differing, memory_of, start_id, vx
@@ -292,6 +293,29 @@ class Mixer:
             {'at': at, 'sick': number(self.memories['sick'], at), 'healthy': number(self.memories['healthy'], at)} for at in asked]}
 
 
+class Places:
+    """So many may work at a time. Who came first is first: a threading.Semaphore lets others overtake, again and again."""
+
+    def __init__(self, count):
+        self.free, self.line, self.lock = count, deque(), threading.Lock()
+
+    def take(self):
+        with self.lock:
+            if self.free:
+                self.free -= 1
+                return
+            turn = threading.Event()
+            self.line.append(turn)
+        turn.wait()
+
+    def give(self):
+        with self.lock:
+            if self.line:
+                self.line.popleft().set()      # the place goes over to this one and is never free
+            else:
+                self.free += 1
+
+
 class QuickMixer(Mixer):
     """Asks the same and judges the same, but does not stand still for copies that are dead. Most of a search is spent
     waiting until the health check gives up on them. Here a copy that says nothing for SILENT seconds gives its place to
@@ -299,7 +323,7 @@ class QuickMixer(Mixer):
 
     def __init__(self, points, memories, check, options, begins):
         super().__init__(points, memories, check, options, begins)
-        self.places = threading.Semaphore(options.parallel)
+        self.places = Places(options.parallel)
         self.dropped = -1       # questions up to this number need no answer any more; the first may have number 0
         self.untidy = False     # a copy did not start or end as it should, so a file may still come
 
@@ -315,13 +339,14 @@ class QuickMixer(Mixer):
 
         def needed():
             return not isinstance(asked, int) or asked > self.dropped
-        self.places.acquire()
+        came = time.monotonic()
+        self.places.take()
         holds, started, steps = [True], time.monotonic(), {}
 
         def give_place():
             if holds:
                 holds.clear()
-                self.places.release()
+                self.places.give()
 
         def after(step):
             steps[step] = round((time.monotonic() - started) * 1000) - sum(steps.values())
@@ -356,7 +381,7 @@ class QuickMixer(Mixer):
             except Failed as failed:
                 self.untidy, outcome, why = True, 'void', f'runner: {failed}'
             answer = {'outcome': outcome, 'why': why, 'ms': round((time.monotonic() - started) * 1000)}
-            self.write(asked, question['base'], question['take'], question.get('part', 'search'), {**answer, **seen, 'steps': steps})
+            self.write(asked, question['base'], question['take'], question.get('part', 'search'), {**answer, **seen, 'steps': steps, 'queued': round((started - came) * 1000)})
             tell({'id': asked, **answer})
         finally:
             try:
