@@ -106,7 +106,7 @@ On GitHub: write it into [`TESTS`](TESTS), one line for each test, and push to `
 ```bash
 gh run list --branch memory-repair
 gh run view RUN                 # its jobs, with their numbers
-gh api --allow-escape-sequences repos/koushikch17/splinter/actions/jobs/JOB/logs     # once the job has ended
+gh api repos/koushikch17/splinter/actions/jobs/JOB/logs     # once the job has ended
 ```
 
 On a server of your own, build and load the module as above, then for example:

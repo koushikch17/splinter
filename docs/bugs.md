@@ -7,7 +7,7 @@ Each was found without telling the search what the bug is. How it works: [the se
 Envoy 1.40.0 stands in front of Redis and lets in at most 50 connections. A connection that comes while that limit is switched off is not counted, but is taken off the count when it closes. The count goes below zero, which reads as the largest number there is, and Envoy lets nobody in any more. Both programs still run.
 
 ```bash
-proof/run.sh envoy/test_envoy.py     # 2 to 5 minutes
+proof/run.sh envoy/test_envoy.py     # mostly about 2 minutes, sometimes 6
 ```
 
 The test captures one machine while it is healthy and again once it is sick. The search gets those two points and a health check, and is not told what the bug is. Result on our server ([log](../envoy/results/found-and-healed.txt)):

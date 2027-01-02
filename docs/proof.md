@@ -2,7 +2,7 @@
 
 Every result with its run on GitHub, and what was not green in the runs named here. Other red runs, from while we built and tested, are in the [Actions tab](https://github.com/koushikch17/splinter/actions). The short version is in the [README](../README.md).
 
-All of this ran on new GitHub servers, unless it says "our server". Each number has its run. "Real machines" are virtax machines; "processes" are ordinary programs that use virtax's memory as a machine does.
+All of this ran on new GitHub servers, unless it says "our server". Each number has its run. "Real machines" are virtax machines; "processes" are ordinary programs that use virtax's memory as a machine does. A "point" is virtax's snapshot of a machine with its memory.
 
 ### All of it at once
 
@@ -62,8 +62,8 @@ No machine ended and no Linux started again. Why the runs before the last one ar
 | Envoy issue 50320, a real bug | Found, proved and healed on 10 of 10 servers; 1000 of 1000 heals of running machines; 0 of 1000 other words cured | [53213161486](https://github.com/koushikch17/splinter/actions/runs/53213161486), [`envoy/`](../envoy) |
 | virtax issue 3139, a real bug in virtax's own network program | Found, proved and healed on 6 of 6 servers, and on 6 of 6 once more | [53213161204](https://github.com/koushikch17/splinter/actions/runs/53213161204), [53194031556](https://github.com/koushikch17/splinter/actions/runs/53194031556), [`speaker/`](../speaker) |
 | nginx's `limit_conn` after a worker died, a third real program | Found, proved and healed on 6 of 6 servers, with a health check that we had to [make stricter](bugs.md#a-third-bug-nginxs-limit_conn-after-a-worker-died) | [53218300841](https://github.com/koushikch17/splinter/actions/runs/53218300841), [53218853549](https://github.com/koushikch17/splinter/actions/runs/53218853549), [`nginx/`](../nginx) |
-| Two and three wrong words that only cure together, planted by us | Two words in 6 of 7 runs, three words in 6 of 7 | [53213161198](https://github.com/koushikch17/splinter/actions/runs/53213161198), [53206067648](https://github.com/koushikch17/splinter/actions/runs/53206067648), [below](search.md#words-that-only-cure-together) |
-| Twelve other faults, planted in Redis | 10 healed, 1 refused because the proof did not hold, 1 not solved. Two of the ten were refused until the search [proved such words together](search.md#words-that-only-cure-together) | [53232659372](https://github.com/koushikch17/splinter/actions/runs/53232659372), one server for each fault, [`faults/`](../faults) |
+| Two and three wrong words that only cure together, planted by us | Two words in 6 of 7 runs, three words in 6 of 7 | [53213161198](https://github.com/koushikch17/splinter/actions/runs/53213161198), [53206067648](https://github.com/koushikch17/splinter/actions/runs/53206067648), [how](search.md#words-that-only-cure-together) |
+| Twelve other faults, planted in Redis | 10 healed, 1 refused because the proof did not hold, 1 not solved. A green job there only means that the test ran: what came out is in its log. Two of the ten were refused until the search [proved such words together](search.md#words-that-only-cure-together) | [53232659372](https://github.com/koushikch17/splinter/actions/runs/53232659372), one server for each fault, [`faults/`](../faults) |
 | The heal cut off at each of its steps, on our server | 860 cuts. 678 left the monitor alive, and none of these left a mix of old and new words. In the other 182 the monitor was killed, and the machine ended with it | records in [`judge/cut/results`](../judge/cut/results) |
 | A second program works the results out again from the raw records | It notices 30 kinds of changes in each of two records, and misses 6 known ones | [`judge/`](../judge) |
 
@@ -73,7 +73,7 @@ Of the runs on the finished version:
 
 - [53245883018](https://github.com/koushikch17/splinter/actions/runs/53245883018), the first hour: our own settings were wrong. Bad code was due after five minutes, but each takeover lasted less. So none came, and the test fails when it has caught none. All its other checks passed on all 6 servers.
 - [53252375767](https://github.com/koushikch17/splinter/actions/runs/53252375767), the second hour: 5 of 6 servers passed. On the sixth, the 18th heal of Envoy was refused. Splinter heals a fresh copy first, and in that copy the word changed once more before it could be written. So it left the machine alone. The test stopped at the first such thing. We know now what wrote to it: our own test client. It runs in the machine through `vx machine exec`. In the copy that command has lost its other end, and when it ends there before the heal, Envoy counts one connection less. A test of this set the bug off 634 times with such a client: 13 heals were refused, each time because the count was one lower, and each went well when asked again. Without the client it was 0 of 554 ([53271360358](https://github.com/koushikch17/splinter/actions/runs/53271360358), `proof/heals.py`).
-- [53271405773](https://github.com/koushikch17/splinter/actions/runs/53271405773), an hour on 6 servers after that: everything went as in the last hour, with 120 of 120 bad versions caught and 39 of 39 heals, one of them asked for twice. Then the test's own last step asked for a name that did not exist, so its last checks never ran and it counts for nothing.
+- [53271405773](https://github.com/koushikch17/splinter/actions/runs/53271405773), an hour on 6 servers after that: everything went as in the last hour, with 120 of 120 bad versions caught and 39 of 39 heals, one of them asked for twice. The client's longest wait was 1010 ms, with our code and memory put away. On that server virtax's own code took 363 ms at most. Then the test's own last step asked for a name that did not exist, so its last checks never ran and it counts for nothing.
 - [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772): one control shows that reading a broken page in the ordinary way crashes Linux. It did, and the crashed server then never ended its job.
 - [53240742267](https://github.com/koushikch17/splinter/actions/runs/53240742267): the test that heals Envoy while the module is attached stopped before it began. It took over with no machine running, and waited for spares that nobody needed. The test starts a machine first now, and passed in [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141).
 - [53244194345](https://github.com/koushikch17/splinter/actions/runs/53244194345) and [53244980918](https://github.com/koushikch17/splinter/actions/runs/53244980918): in 3 of 6 jobs no page failed at the moment when it was on its way to the disk, so there was nothing to show and the test said so. The other 3 are the servers in the table. The test tries more often now.
@@ -104,7 +104,7 @@ What the rounds before taught us:
 
 Known limits:
 
-- A cure that needs words from different groups is often missed: every group stays sick alone, and they must be found together.
+- A cure that needs words from different groups takes longer to find: every group stays sick alone, and they must be found together. With two or three such words, 2 of 14 runs did not end within 40 minutes.
 - A copy whose Linux crashed is started again by virtax and looks healthy. Our first version could count that as a cure. Now a machine that started again is void. We tell it by the address where Linux put its first program.
 
 ### Names
