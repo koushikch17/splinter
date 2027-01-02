@@ -18,7 +18,7 @@ usage: proof/run.sh proof/restart.py [FOLDER] [--times 3] [--search 18] [--out r
 
 --times   how often each way is measured. The search is done once
 --search  minutes after which the search is stopped
-It fails only when something could not be measured. A heal that is refused is a result, and is printed as one."""
+It fails only when something could not be measured, also when what answered after a restart cannot be shown to be new. A heal that is refused is a result, and is printed as one."""
 import argparse
 import json
 import os
@@ -59,6 +59,13 @@ while IFS= read -r _; do
     echo "$opened -"
   fi
 done'''
+
+
+# In the machine: what /proc says of each Envoy and Redis that runs, and how long its Linux has run.
+SEEN = r'''for p in /proc/[0-9]*; do
+  IFS= read -r name 2>/dev/null <"$p/comm" && case $name in envoy | redis-server) cat "$p/stat" ;; esac
+done
+echo "up $(cat /proc/uptime)"'''
 
 
 def say(*words):
@@ -146,6 +153,41 @@ class Healthy(threading.Thread):
         self.join(wait)
         self.stop = True
         return self.after
+
+
+def running(said):
+    """From what SEEN says: {program: [(process id, start)]} and the time now, both in seconds since the machine's Linux started."""
+    found, now = {'envoy': [], 'redis-server': []}, None
+    for line in said.splitlines():
+        if line.startswith('up '):
+            now = float(line.split()[1])
+        elif ')' in line:      # the 22nd field is the start, in hundredths of a second
+            head, rest = line.rsplit(')', 1)
+            number, name = head.split(' (', 1)
+            found[name].append((int(number), int(rest.split()[19]) / 100))
+    return found, now
+
+
+def programs(machine):
+    """The same of a machine, and when it was asked: (found, now, host's clock before, and after)."""
+    before = time.monotonic()
+    said = subprocess.run(['vx', 'machine', 'exec', machine, '--', 'bash', '-c', SEEN], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=20).stdout
+    return *running(said), before, time.monotonic()
+
+
+def new_envoy(old, seen, answered):
+    """How many seconds the Envoy that runs now had been there, at the least, when the answer came that was counted. Raises when that answer may be an old one's."""
+    was, (found, now, before, after) = old[0]['envoy'], seen
+    envoys = found['envoy']
+    if len(was) != 1 or len(envoys) != 1 or now is None:
+        raise RuntimeError(f'void: one Envoy before and one after were expected, not {was} and {envoys}')
+    began = envoys[0][1]
+    if began <= was[0][1]:
+        raise RuntimeError(f'void: the Envoy that runs is not a new one: (process, start) {was[0]} before, {envoys[0]} now')
+    # `now` was read in the machine somewhere between `before` and `after`.
+    if now - began - (before - answered) < 0:
+        raise RuntimeError(f'void: the new Envoy began after the answer that was counted: {envoys[0]}, {now} s')
+    return now - began - (after - answered)
 
 
 def program(order, minutes):
@@ -268,14 +310,23 @@ class Test:
         self.healed('certificate', time.monotonic())
 
     def restart_envoy(self):
+        """The old Envoy is stuck and lets nobody in, so the first new connection that is served is the new one's. That is also proved, after the clock."""
         self.fault()
+        old = programs(self.machine)
         start = time.monotonic()
         looks = Healthy(self.machine, start, 0.05)
         away = self.tool('restart')      # it asks each 20 ms whether Envoy serves, so nothing is waited for in vain
         done = time.monotonic() - start
         after = looks.seconds()
+        if after is None:
+            raise RuntimeError('Envoy does not serve after its restart')
+        seen = programs(self.machine)
+        there = new_envoy(old, seen, start + min(after, done))
+        if old[0]['redis-server'] != seen[0]['redis-server']:
+            raise RuntimeError(f'void: Redis was started again too: {old[0]}, then {seen[0]}')
         self.client.answered(time.monotonic())
-        self.row('restart Envoy', after, done, self.client, self.same(), self.kept(), f'Envoy was away for {away} ms')
+        self.row('restart Envoy', after, done, self.client, self.same(), self.kept(),
+                 f'Envoy was away for {away} ms. A new one: (process, start) {old[0]["envoy"][0]}, then {seen[0]["envoy"][0]}, there for {there * 1000:.0f} ms or more at the answer. Redis is the same')
 
     def after_restart(self):
         """Is the certificate still good when Envoy was started again? Its memory is elsewhere then."""
@@ -288,6 +339,8 @@ class Test:
         self.client.mark()
         start = time.monotonic()
         with Copy(self.healthy, f'restart-new-{number}') as copy:
+            if copy.id == self.machine:
+                raise RuntimeError('void: this is not a new machine')
             if not copy.running:
                 raise RuntimeError(f'the new machine did not start: {copy.why}')
             after = Healthy(copy.id, start, 0.05).seconds()
@@ -295,13 +348,14 @@ class Test:
             client = client_of(copy.id, self.client)
             try:
                 client.answered(start + done)
-                self.row('new machine', after, done, client, False, self.kept(copy.id), 'The client has to go to the new machine')
+                self.row('new machine', after, done, client, False, self.kept(copy.id), f'The client has to go to the new machine {copy.id}, from {self.machine}')
             finally:
                 client.end()
 
     def restart_machine(self):
-        from splinter_mix import vx
+        from splinter_mix import start_id, vx
         self.fault()
+        was = start_id(self.machine)
         start = time.monotonic()
         vx('machine', 'stop', self.machine, '--force', '--wait', wait=60)
         vx('machine', 'start', self.machine, '--wait', wait=60)
@@ -310,10 +364,13 @@ class Test:
         if after is None:
             shown = subprocess.run(['vx', 'machine', 'logs', self.machine], capture_output=True, text=True, errors='replace', timeout=20).stdout
             raise RuntimeError(f'it is {vx("machine", "get", self.machine).get("phase")} and not healthy {done:.0f} s after it was stopped. It said: {shown[-1500:]}')
+        now = start_id(self.machine)
+        if not was or not now or was == now:
+            raise RuntimeError(f'void: the Linux of the machine did not start anew: {was}, then {now}')
         old, self.client = self.client, client_of(self.machine, self.client)
         old.end()
         self.client.answered(start + done)
-        self.row('restart machine', after, done, self.client, False, self.kept(), "The client's program ended too")
+        self.row('restart machine', after, done, self.client, False, self.kept(), f"The client's program ended too. A new start of Linux: {was}, then {now}")
 
     def end(self):
         from splinter_mix import Failed, end, vx
