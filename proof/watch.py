@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""Does `attach --watch` catch rare bad code that the trial of ten seconds lets through? One mode, one new server.
+
+The code of our attach module is made wrong in one place: once in 100,000 pages that it looks up for reading it takes the page next
+door. That is the third fault of module/live/test_trial.py, made rare. It is planted, and goes in through attach.py as ours does.
+Five machines compare their memory all the time, and copies of them start, are compared and end. When the first ten seconds
+catch the code already, it is attached again: only code that got through them says something about what comes after.
+
+usage: proof/run.sh proof/watch.py FOLDER watch|alone|control [--minutes 8]     (after ATTACH=1 module/live/build.sh FOLDER)
+
+watch      with --watch. The old code must come back by itself, and no machine may find a wrong byte. Then the right code is watched
+           for two minutes: it must be kept, and the repair must start
+alone      the same, but attach.py is killed once it watches. The module must go back with nobody there
+control    without --watch. The code is kept, and machines must find wrong bytes: else the two others show nothing"""
+import argparse
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+import time
+
+import attached
+import brains
+import swap
+from crowd import Busy, Crowd
+from common import check, failures, kernel_says, trouble
+from splinter_mix import waited
+from test_trial import FAULTS
+
+ONCE_IN = 100000
+TRIES = 8       # times that the first ten seconds may catch it
+NEXT_DOOR = FAULTS[2]
+RARE = (NEXT_DOOR[1], NEXT_DOOR[2], rf'uint64_t virtax_random(void);\n\1\2(a1 ^ (virtax_random() % {ONCE_IN} == 7)),')
+
+
+def bad_module(folder):
+    """Our module with the rare fault, where attach.py looks for what it has built. What to tell it, so that it takes this one."""
+    right = attached.build()
+    out, kept = f'{folder}/rare', f'{folder}/rare-builds'
+    for old in (out, kept):
+        shutil.rmtree(old, ignore_errors=True)
+    shutil.copytree(f'{folder}/host', out)
+    os.remove(f'{out}/{attached.NAME}.ko')
+    os.remove(f'{out}/zig.o')
+    brains.change(f'{out}/{RARE[0]}', *RARE[1:])
+    brains.run('make', '-s', '-C', out)
+    to = f'{kept}/{os.path.basename(os.path.dirname(right))}'
+    os.makedirs(to)
+    shutil.copy(f'{out}/{attached.NAME}.ko', to)
+    return {'VIRTAX_ATTACH_BUILDS': kept}
+
+
+def parameter(name):
+    try:
+        return swap.read(name)
+    except OSError:     # the module is not there, or not any more
+        return ''
+
+
+def faults():
+    """How many faults our code has answered since the module was loaded."""
+    try:
+        ways = swap.calls()[attached.BUILT_IN]
+        return ways['fault'] + ways['mkwrite']
+    except (OSError, KeyError):
+        return 0
+
+
+class Attach:
+    """attach.py at work, and what is seen of the module meanwhile."""
+    def __init__(self, *words, **environment):
+        self.words, self.lines, self.began = words, [], time.monotonic()
+        self.tool = subprocess.Popen([sys.executable, attached.TOOL, 'on', *words], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                     env={**os.environ, **environment, 'PYTHONUNBUFFERED': '1'})
+        self.reader = threading.Thread(target=self.read, daemon=True)
+        self.reader.start()
+
+    def read(self):
+        for line in self.tool.stdout:
+            self.lines.append(line.rstrip())
+            print(f'       | {time.monotonic() - self.began:5.1f} s  {line.rstrip()}', flush=True)
+
+    def watching(self):
+        return any(line.startswith('watching') and 'more' in line for line in self.lines)
+
+    def ended(self, wait=120):
+        code = self.tool.wait(wait)
+        self.reader.join(10)
+        print(f'     attach.py on {" ".join(self.words)} ended with {code}', flush=True)
+        return code
+
+
+def got_through(crowd, environment, *words):
+    """Attaches the bad code until it is past the first ten seconds. The one that is, or None."""
+    for number in range(TRIES):
+        attach = Attach(*words, **environment)
+        if words:
+            waited(lambda: attach.watching() or attach.tool.poll() is not None, 180)
+            through = attach.watching()
+        else:
+            through = attach.ended(180) == 0
+        if through:
+            print(f'     past the first ten seconds at try {number + 1}', flush=True)
+            return attach
+        attach.ended()
+        if attached.loaded():
+            check('what the first ten seconds catch is taken back', False, parameter('last'))
+            return None
+        print(f'     try {number + 1}: the first ten seconds caught it', flush=True)
+    check('the bad code gets through the first ten seconds', False, f'not in {TRIES} tries')
+    return None
+
+
+def status():
+    ran = subprocess.run([sys.executable, attached.TOOL, 'status'], capture_output=True, text=True)
+    print('     attach.py status:', *ran.stdout.splitlines(), sep='\n       | ', flush=True)
+    return ran.stdout
+
+
+def went_back(attach, seconds):
+    """Follows the module until virtax's own code answers. Our faults until then, how the trial ended and after how long. None: it did not."""
+    began, last = time.monotonic(), 0
+    while time.monotonic() - began < seconds:
+        last = max(last, faults())
+        if parameter('brain') == attached.STOCK:
+            waited(lambda: parameter('state') in ('idle', ''), 10)
+            return last, time.monotonic() - attach.began
+        if not attached.loaded():
+            return None
+        time.sleep(0.02)
+    return None
+
+
+def quiet(crowd, busy):
+    """Ends the copies. What any machine found wrong, the copies too."""
+    ended = busy.ended()
+    return crowd.wrong() + busy.bad + ([] if ended else ['the copies do not end'])
+
+
+def looks(crowd, seconds=30):
+    """How often the five machines compare their 16 MiB, each minute."""
+    before, began = sum(count[0] for count in crowd.counts() if count), time.monotonic()
+    time.sleep(seconds)
+    return (sum(count[0] for count in crowd.counts() if count) - before) * 60 / (time.monotonic() - began)
+
+
+def watch(crowd, environment, minutes, alone=False):
+    said, busy = len(kernel_says()), Busy(crowd)
+    attach = got_through(crowd, environment, '--watch', str(minutes))
+    if not attach:
+        busy.ended()
+        return 'nothing was shown: the code never got past the first ten seconds'
+    if alone:
+        attach.tool.send_signal(signal.SIGKILL)
+        attach.ended()
+        check('attach.py is gone, and the bad code answers', parameter('brain') == attached.BUILT_IN and parameter('state') == 'trial')
+    found = went_back(attach, minutes * 60 + 90)
+    log = [line.split('] ', 1)[-1] for line in kernel_says()[said:] if 'virtax_host: ' in line and ('back to brain' in line or ' gave ' in line)]
+    print('     Linux\'s log:', *log[-2:], sep='\n       | ', flush=True)
+    wrong = bool(found) and bool(log) and log[-1].endswith('back to brain stock: wrong')
+    check('THE OLD CODE CAME BACK BY ITSELF AT A WRONG PAGE', wrong, log[-1:])
+    if not alone:
+        check('attach.py says so, with 3, and our module is out', attach.ended() == 3 and not attached.loaded())
+    shown = status()
+    check('status says why', 'came back by itself' in shown and 'other bytes' in shown)
+    bad = quiet(crowd, busy)
+    check('no machine found a wrong byte', not bad, bad[:5])
+    if attached.loaded():
+        attached.off()
+    count, seconds = found or (0, 0)
+    return (f'{"caught" if wrong else "NOT caught"} after {count} faults and {seconds:.0f} s, old code back by itself: {"yes" if wrong else "no"}, '
+            f'machines that found wrong bytes: {len(bad)}, {busy.copies} copies compared')
+
+
+def right_code(crowd):
+    """Right code under the same watch is kept. And what the watch costs the machines."""
+    alone = looks(crowd)
+    attach = Attach('--watch', '2')
+    if not waited(attach.watching, 60):
+        check('the right code is watched', False)
+        return
+    watched = looks(crowd)
+    check('RIGHT CODE IS KEPT AFTER THE WATCH', attach.ended(240) == 0 and (parameter('brain'), parameter('arm')) == (attached.BUILT_IN, 'Y'))
+    check('status says that none was wrong', 'none was wrong' in status())
+    print(f'     looks of the five machines each minute: {alone:.0f} on virtax\'s own code, {watched:.0f} while watched, {looks(crowd):.0f} with the repair on', flush=True)
+    attached.off()
+    bad = crowd.wrong()
+    check('and no machine noticed', not bad, bad)
+
+
+def control(crowd, environment, minutes):
+    busy = Busy(crowd)
+    attach = got_through(crowd, environment)
+    if not attach:
+        busy.ended()
+        return 'nothing was shown: the code never got past the first ten seconds'
+    def harm():
+        return [f'machine {which}: {count}' for which, count in enumerate(crowd.counts()) if count and count[1]] + busy.bad
+    found = waited(harm, minutes * 60)
+    count, seconds = faults(), time.monotonic() - attach.began
+    check('WITHOUT --watch A MACHINE FINDS WRONG BYTES', bool(found), (found or [])[:3])
+    stays = parameter('brain') == attached.BUILT_IN and parameter('state') == 'idle'
+    check('and the bad code goes on answering', stays)
+    busy.ended()
+    attached.off()
+    return f'kept after the first ten seconds, {count} faults and {seconds:.0f} s until a machine {"found wrong bytes" if found else "should have found wrong bytes, and none did"}, old code back by itself: {"no" if stays else "yes"}'
+
+
+def main():
+    options = argparse.ArgumentParser(usage=__doc__.split('usage: ')[1])
+    options.add_argument('folder')
+    options.add_argument('mode', choices=('watch', 'alone', 'control'))
+    options.add_argument('--minutes', type=int, default=8)
+    options = options.parse_args()
+    environment = bad_module(os.path.abspath(options.folder))
+    said, crowd = len(kernel_says()), Crowd()
+    if options.mode == 'control':
+        line = control(crowd, environment, options.minutes)
+    else:
+        line = watch(crowd, environment, options.minutes, options.mode == 'alone')
+        if options.mode == 'watch' and not failures:
+            right_code(crowd)
+    bad = trouble(kernel_says()[said:])
+    check('Linux reports no trouble', not bad, bad[:5])
+    print(f'watch, {options.mode}: {line}')
+    print(f'watch: {len(failures)} checks failed: {failures}' if failures else 'watch: all right')
+    return bool(failures)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
