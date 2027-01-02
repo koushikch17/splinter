@@ -1,4 +1,4 @@
+1 50 ours proof/long.py --minutes 25 --lives 3 --heal --every-heal 180
 1 12 stock proof/controls.py during
-1 12 stock proof/controls.py going
-1 10 stock proof/controls.py no-repair
+1 10 stock proof/controls.py build
 1 25 stock proof/long.py --minutes 12 --lives 4 --bad 90 --away both

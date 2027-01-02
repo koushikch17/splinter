@@ -63,6 +63,7 @@ class Lives:
         self.on, self.off, self.late = [], [], []
         self.swaps = self.caught = self.heals = self.turn = self.bad = 0
         self.module, self.account = Counter(), Counter()
+        self.away = []      # of each life with memory put away: the most bytes that were on the disk at one time
 
     def brains(self):
         for name in ('a', 'b'):
@@ -77,7 +78,7 @@ class Lives:
         said = attached.to(new, trial=20000)
         if said == 'trial':
             time.sleep(3)
-            said = swap.confirm() if swap.read('state') == 'trial' else swap.read('last')
+            said = attached.confirm() if swap.read('state') == 'trial' else swap.read('last')
         self.swaps += said == 'done'
         if said != 'done' or swap.read('brain') != new:
             check(f'right code is kept: {new}', False, f'{said}: {swap.read("wrong")}')
@@ -163,6 +164,7 @@ def life(number, lives, until, envoy, failing, control):
     client.phase = 'ours, put away' if away else 'ours'
     if away:
         control.put_away(AWAY, total(control.held()) * 2 // 3)
+        lives.away.append(0)
     if repair:
         failing.on()
     started = time.monotonic()
@@ -170,6 +172,8 @@ def life(number, lives, until, envoy, failing, control):
     try:
         while time.monotonic() < until and not failures:
             now = time.monotonic()
+            if away:
+                lives.away[-1] = max(lives.away[-1], control.held()['put_away'])
             if now >= next_bad:
                 lives.bad_code()
                 next_bad += options.bad
@@ -271,13 +275,15 @@ def judge(lives, crowd, busy, failing, envoy):
     # In each life the module also counts the swap from virtax's own code to ours.
     check('the swaps add up', module['swaps'] == lives.swaps + len(lives.on) and module['undos'] == lives.bad, f'{module["swaps"]} {module["undos"]}')
     check('it was taken over and given back each time', len(lives.on) == len(lives.off) == lives.options.lives, f'{len(lives.on)} {len(lives.off)}')
+    if lives.options.away != 'no':
+        check('memory was put away in every second life', len(lives.away) == lives.options.lives // 2 > 0 and min(lives.away) > 16 << 20, f'{[most >> 20 for most in lives.away]} MiB at most')
     check('the client was answered on its one connection all the time, and no answer was missing or twice', client.ended() and client.answers > 1000, f'{client.answers} answers {client.wrong}')
     check("Envoy's programs are the same", envoy.tool(envoy.machine, 'ids') == envoy.programs, envoy.programs)
     print('     the gate:', lives.gate())
     print(f'     taken over in {min(lives.on):.1f} to {max(lives.on):.1f} s, given back in {min(lives.off):.1f} to {max(lives.off):.1f} s')
     print(f'     the gaps between two answers, and the longest in ms: {client.told()}')
     return {'machine looks': counts, 'pages': {'failed': failing.failed, **failing.ends, **{name: getattr(failing, name) for name in ('skipped', 'right', 'own')}},
-            'module': module, 'account': lives.account, 'swaps': lives.swaps, 'bad code': [lives.caught, lives.bad], 'heals': lives.heals, 'held_us': envoy.held,
+            'put away': lives.away, 'module': module, 'account': lives.account, 'swaps': lives.swaps, 'bad code': [lives.caught, lives.bad], 'heals': lives.heals, 'held_us': envoy.held,
             'lives': [[round(on, 1), round(off, 1)] for on, off in zip(lives.on, lives.off)], 'copies': busy.copies, 'points': busy.points,
             'answers': client.answers, 'gaps': {phase: [client.gaps[phase], round(client.longest[phase], 1)] for phase in client.gaps}}
 

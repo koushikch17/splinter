@@ -1,6 +1,7 @@
 """The attach module as the tests in proof/ see it. Every file of it that they read or write is named here and nowhere else.
 
 It goes in and out through module/attach/attach.py, as on anybody's server. The tests turn its switches themselves only for what that tool never does."""
+import errno
 import importlib.util
 import os
 import subprocess
@@ -79,6 +80,18 @@ def to(brain, trial=0, wait=60):
         return swap.to(brain, wait)
     finally:
         swap.write('trial_ms', 0)
+
+
+def confirm(wait=10):
+    """Keeps the code on trial. The module says EAGAIN while a call has been in it for more than a second, and is then asked again, as attach.py does."""
+    until = time.monotonic() + wait
+    while True:
+        try:
+            return swap.confirm()
+        except OSError as error:
+            if error.errno != errno.EAGAIN or time.monotonic() > until:
+                raise
+            time.sleep(0.05)
 
 
 def spares(wait=60):
