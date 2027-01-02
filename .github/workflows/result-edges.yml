@@ -1,0 +1,26 @@
+name: result-edges
+# The edges of setup/try.sh and attach --watch on one new server that is thrown away.
+on:
+  workflow_dispatch:     # only when somebody starts it
+permissions:
+  contents: read
+concurrency:
+  group: result-edges-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  edges:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
+      - timeout-minutes: 25
+        run: sudo bash proof/edges/edges.sh "$PWD"
+      - if: always()
+        run: |
+          for log in /var/tmp/splinter-demo.log /var/log/splinter-try.log; do sudo tail -n 50 "$log" || true; done
+          sudo mount -o remount,hidepid=2 /proc
+      - name: Search all of Linux's log for trouble
+        if: always()
+        run: sudo python3 proof/kernel_log.py search ~/kernel.log edges

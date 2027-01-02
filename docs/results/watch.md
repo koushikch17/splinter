@@ -2,7 +2,7 @@
 
 `attach --watch MINUTES` lets the new code answer on trial for MINUTES more, with every page it hands out compared. At a wrong page the old code comes back by itself. The repair of failed pages starts only when the watch has ended. Without `--watch` attach is as before: a trial of ten seconds.
 
-The bad code in these tests is planted. In one place our module takes the page next door, once in so many pages that it looks up for reading. Five machines compare their memory all the time, and copies of them start, are compared and end. When the first ten seconds catch the code, it is attached again, up to eight times. So every case below that goes past ten seconds is a chosen one, and the table says how many were caught before. The test is `proof/watch.py`. It calls `module/attach/attach.py on --watch` directly. `splinter attach --watch` only passes the option on to that, and neither of the two runs below used it.
+The bad code in these tests is planted. In one place our module takes the page next door, once in so many pages that it looks up for reading. Five machines compare their memory all the time, and copies of them start, are compared and end. When the first ten seconds catch the code, it is attached again, up to eight times. So every case below that goes past ten seconds is a chosen one, and the table says how many were caught before. The test is `proof/watch.py`. It calls `module/attach/attach.py on --watch` directly. `splinter attach --watch` only passes the option on to that, and neither of the two runs below used it. It ran once by itself since, with right code, on one server of run [53287811875](https://github.com/koushikch17/splinter/actions/runs/53287811875) ([`proof/command.py`](../../proof/command.py)): `splinter attach --watch 1` compared 161,602 pages, none was wrong, `status` said so, `splinter detach` took it out, and no machine noticed.
 
 ## Both runs
 
@@ -29,6 +29,10 @@ New servers with virtax as it is released. Run 1 is [53275450013](https://github
 - **Attach without `--watch`** is as before: `module/attach/test_attach.py` was all good in both runs, 23 times on, 21 times off, 200 of 200 failed pages rebuilt in each.
 
 The rate for run 2 was chosen before it, from the two jobs of run 1 that were back by then, and not changed after it: ten catches in 71 seconds on trial, so ten times as rare should be one in about 71 seconds. It came to six catches in about 995 seconds on trial, one in about 166. That counts all ten attaches: 955 seconds in the six that ended with a catch, and ten in each of the four that did not. The six compared 22.1 million pages, so there was one catch in about 3.7 million. The other four are not in that number: one of them compared 306,318 pages, and for three the test did not print it. A page that holds the same bytes as its neighbour is no mistake when the two are mixed up, and pages for writing are not touched, so the code was wrong less often than it was planted to be.
+
+## Two repairs since
+
+`nohup` did not keep a watch alive when the connection broke, although the text of attach.py said so. The first run of [`proof/edges/edges.sh`](../../proof/edges/edges.sh) on a server showed it, and is red: [53286874149](https://github.com/koushikch17/splinter/actions/runs/53286874149). And, as we read in the code, `--watch` on a server where our code was kept before watched nothing and did not say so. Now `nohup` holds, and in the other case it refuses and says why: [53287967565](https://github.com/koushikch17/splinter/actions/runs/53287967565). That run also killed attach.py with `kill -9` while right code was watched. Nobody was there to confirm the code, and virtax's own came back by itself 120 s after the start, as it should with one minute of watching.
 
 ## What it does not show
 
