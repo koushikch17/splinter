@@ -7,7 +7,7 @@
 #
 # All that it does not do as root it does as a user of its own, splinter-try, who may use sudo without a password and whose
 # key opens this server only to itself. virtax's installer comes in over SSH, and so it needs no key and no password of yours.
-set -euo pipefail
+set -Eeuo pipefail     # E: the trap below also hears of what fails inside a function
 here=$(cd "$(dirname "$0")/.." && pwd)
 user=splinter-try
 kept=/var/lib/$user
@@ -15,8 +15,14 @@ rights=/etc/sudoers.d/$user
 log=/var/log/$user.log
 units="virtax-console virtax-control virtax-ingress virtax-worker virtax-storage virtax-unanswered virtax-single-node"
 
-say() { printf '\n== %s\n' "$*"; }
-stop() { echo "try: $1" >&2; exit "${2:-1}"; }
+step="the start"
+say() { step=$*; printf '\n== %s\n' "$*"; }
+stop() { trap - ERR; echo "try: $1" >&2; exit "${2:-1}"; }
+# No step ends without a word: whatever fails and is not dealt with where it stands is named here.
+failed() { stop "failed in \"$step\", line $2, with $1: $3
+try: start the same again, or take out what is there: sudo setup/try.sh --remove" "$1"; }
+trap 'failed $? $LINENO "$BASH_COMMAND"' ERR
+trap 'stop "stopped in \"$step\". Start the same again, or take out what is there: sudo setup/try.sh --remove" 130' INT TERM HUP
 as_user() { (cd "$kept" && sudo -u "$user" -H -- "$@"); }
 # One of our programs or vx, as root and with what it needs to reach virtax.
 with_virtax() { as_user bash -c '. ~/splinter.env && sudo env PATH="$PATH" VIRTAX_API="$VIRTAX_API" VIRTAX_API_KEY="$VIRTAX_API_KEY" "$@"' - "$@"; }
@@ -92,6 +98,8 @@ remove() {
         python3 "$kept/splinter/module/attach/attach.py" off --lost
     fi
     say "Taking virtax out"
+    # From here on virtax is not whole: without these two, the next start puts a new one here.
+    rm -rf "$kept/installed" "$kept/virtax-one"
     # virtax has no command for this. It is what its installer says to take off a host, and what else it puts there.
     for unit in $units; do
         [ ! -e "/etc/systemd/system/$unit.service" ] || systemctl disable --now "$unit.service" 2>/dev/null || echo "$unit did not stop well"
@@ -114,7 +122,8 @@ remove() {
         nft list tables | awk '$3 ~ /^virtax/ {print $2, $3}' | while read -r family table; do nft delete table "$family" "$table"; done
     fi
     ip -o link | awk -F': ' '$2 ~ /^virtax/ {sub(/@.*/, "", $2); print $2}' | while read -r link; do ip link delete "$link" 2>/dev/null || true; done
-    findmnt -rno TARGET | grep '^/\(var/lib\|run\)/virtax' | sort -r | while read -r place; do umount "$place"; done
+    # awk, as grep ends with 1 when there is no such place, and that is the usual case.
+    findmnt -rno TARGET | awk '/^\/(var\/lib|run)\/virtax/' | sort -r | while read -r place; do umount "$place"; done
     rm -rf --one-file-system /etc/virtax /var/lib/virtax /usr/share/virtax /run/virtax /var/lib/virtax-attach /run/virtax_attach.lock
     [ "$forward" != 0 ] || echo 0 >/proc/sys/net/ipv4/ip_forward
     # Only when nobody can have come in through it: then it was started for virtax's installer.
