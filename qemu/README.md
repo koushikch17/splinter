@@ -2,7 +2,7 @@
 
 Answers the search's questions with real Envoy machines in QEMU, so the search can be built and tested without a virtax server.
 
-It needs the QEMU test kit (`lib.py`, `cases.py`, `setup.sh`, `t0.py`, `mk.py`), which is not in this repository yet.
+It needs the QEMU test kit (`lib.py`, `cases.py`, `setup.sh`, `t0.py`, `mk.py`), which is not in this repository. So this folder is a record: its results can be read, but not made again from here.
 
 1. Run the kit's `setup.sh` with sudo, then in `/tmp/g3`: `python3 t0.py && G3_WORKERS=2 python3 mk.py ev`.
    If it stops with "Permission denied: System.map", run `sudo chmod a+r /boot/System.map-6.8.0-163-generic`.

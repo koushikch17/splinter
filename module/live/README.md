@@ -168,7 +168,7 @@ In the same run `test_update.py` failed on all 6 servers and `command` on 1. The
 - Undo brings the old code back. It takes back the page that was refused, and nothing else that the new code wrote. Marks that say "this page was written" may stay: then the next point saves a page too many.
 - "One machine first" is about faults. To make room, the new brain may put away pages of other machines too.
 - If the server really runs out of memory during a trial, the new brain is blamed for it and the old one comes back.
-- A trial only shows what machines do meanwhile. New code that is wrong in a way nobody meets before you confirm is not found. Code that was wrong once in 100,000 faults was kept half of the times.
+- A trial only shows what machines do meanwhile. New code that is wrong in a way nobody meets before you confirm is not found. Code that was wrong once in 100,000 faults was kept 6 of 12 times.
 - New code that `update.py` put in place is gone when the server starts again or the shell is loaded anew. Then the built-in brain runs.
 - After the time limit the old brain is back at once, but the swap is only over when the call that was stuck has ended. No other swap can start before. When a fault hangs for ever, that means a new start of the server.
 - Who meets a hang or a crash in new code is lost. The exam is there so that it is no machine, but code can pass the exam and hang later.

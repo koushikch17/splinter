@@ -40,6 +40,6 @@ What Splinter does not do, and what we did not test.
 - A heal is taken back when the machine is not healthy after it. It is not taken back if one of its words has changed since, or if virtax does not answer. Then the command fails and keeps the undo file, and `vx machine heal MACHINE --words undo.json` tries again. While a word differs, that changes nothing and names the value it found. What is left is to search again, or to restart the program. We have no test for a word that changes after the heal.
 - Taking back changes those words and nothing else. What the program did in between stays. Take a point before the heal if you may want to go back.
 - Of twelve planted faults one was refused and one was not solved. All three real bugs and eight of the ten healed faults needed one word, the other two needed two. Cures of several words were only tried with faults that we planted.
-- The largest machine we tried had 512 MiB of memory and 4 processors.
+- The largest machine in which we found and healed a bug had 4 GB of memory. That was done once, and the search took 14 minutes ([larger machines](results/large.md)). `splinter find` itself was not used above 512 MiB. The most processors we tried is 4.
 - A cure is only as good as the health check. Nobody looks at what the check does not ask. [nginx showed us](bugs.md#a-third-bug-nginxs-limit_conn-after-a-worker-died) twice what that means.
 - The order of the search was made on these same bugs. Other bugs may take longer, or not be found.
