@@ -2,22 +2,24 @@
 
 **Only for a server made for this.** `setup/try.sh` makes a user of its own (`splinter-try`, who may use sudo without a password), installs virtax, and runs our code in the kernel. `--remove` takes virtax out of the server, with every machine on it.
 
-Run three times on new GitHub servers with 4 processors, three servers each time. The first two runs are red, the third is green:
+Run four times on new GitHub servers with 4 processors, three servers each time. The first two runs are red, the last two are green:
 
 | Run | Servers that cannot do it | The demo | `--remove` |
 |---|---|---|---|
 | [53275596367](https://github.com/koushikch17/splinter/actions/runs/53275596367) | refused, not changed | as expected, 3 of 3 times | **failed** on 2 of 2 servers: it ended at the first step that had nothing to do, and did not say so |
 | [53276669904](https://github.com/koushikch17/splinter/actions/runs/53276669904) | refused, not changed | as expected, 3 of 3 times | came to its end, but **left files** on 2 of 2 servers: Linux's dumps of the machines that the demo ends, and on one a folder in `/tmp` of virtax's installer, which we had killed |
 | [53277761970](https://github.com/koushikch17/splinter/actions/runs/53277761970) | refused, not changed | as expected, 3 of 3 times | **nothing left** on 2 of 2 servers |
+| [53283810565](https://github.com/koushikch17/splinter/actions/runs/53283810565), with both kinds of sudo | refused, not changed | as expected, 3 of 3 times | **nothing left** on 2 of 2 servers |
 
-| In the green run | Time |
-|---|---|
-| `setup/try.sh` on a new server, with the installation of virtax | 3 min 0 s (4 min 2 s and 3 min 23 s in the runs before) |
-| `setup/try.sh` the second time | 1 min 14 s |
-| `setup/try.sh --remove` | 5 s |
+| In the green runs | 53277761970 | 53283810565, sudo-rs 0.2.13 | 53283810565, sudo 1.9.17p2 |
+|---|---|---|---|
+| `setup/try.sh` on a new server, with the installation of virtax | 3 min 0 s | 3 min 44 s | 3 min 34 s |
+| `setup/try.sh` the second time | 1 min 14 s | not tried | 1 min 33 s |
+| `setup/try.sh --remove` | 5 s | 8 s | 7 s |
 
-- **With Splinter 0 of 5 machines got a wrong byte, each of the 3 times.** Without the check it was 2, 2 and 4 of 5. With the repair 5 of 5 machines went on, without it 5 of 5 ended.
-- On one server `setup/try.sh` was killed with `kill -9` during the installation, and again while the demo was attached. The third start went through, in 2 min 6 s.
+- **With Splinter 0 of 5 machines got a wrong byte, each of the 6 times in the green runs.** Without the check it was 2, 2, 4, 3, 3 and 3 of 5. With the repair 5 of 5 machines went on, without it 5 of 5 ended.
+- A plain Ubuntu 26.04 has sudo-rs as its sudo, and it can have the older one too. The whole way went through with each of them.
+- In run 53277761970 `setup/try.sh` was killed on one server with `kill -9` during the installation, and again while the demo was attached. The third start went through, in 2 min 6 s. Run 53283810565 left this test out.
 - Refused were: no KVM, a Linux that takes signed modules only, a start without root, Debian in a container, and a server with somebody else's virtax. For the first three, files, packages and modules were compared before and after: the same, line for line.
 - "Nothing left" is a search for virtax's and our names in files, kernel modules, users, network, services, processes and packages.
 
@@ -34,7 +36,7 @@ Without a server: fork the repository, open Actions, choose "try" and press "Run
 ## What it does not show
 
 - The bad code is planted and the failed page is simulated.
-- It was tried on GitHub's servers only. They have the older sudo beside sudo-rs, the one that Ubuntu 26.04 brings, and the log does not say which one ran. Secure Boot was not switched on: the script was shown a Linux that says so.
+- It was tried on GitHub's servers only. The first three runs did not print which sudo they used. Secure Boot was not switched on: the script was shown a Linux that says so.
 - The button works only once `try.yml` is on the default branch of the repository or the fork. We have not pressed it.
 - `--remove` leaves the packages that Ubuntu added, and names them.
 - It also leaves the lines in the server's own logs, and dumps of virtax's monitor from before `setup/try.sh` came.
