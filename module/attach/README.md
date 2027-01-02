@@ -42,21 +42,21 @@ The test needs a server that may be thrown away: `module/attach/stock.sh`, then 
 1. **Is it the code we know?** The places of virtax's records are fixed when a module is compiled. So virtax's source is built again on this server, and its build ID must be the one of the module that runs. The module looks at the ID itself too. Any other build is refused.
 2. **The records are used where they are.** virtax's variables are found by name. Nothing is copied and nothing is converted, and our code takes virtax's own locks.
 3. **Linux's live patching sends virtax's 17 ways in to our shell.** The shell calls virtax's own code for now, just past the place where Linux put the jump. Linux changes one task after the other, each when it is not inside one of these functions.
-4. **Our build of the code answers on trial.** Each page that it gives to a machine is compared first. virtax's own code is still there, on the same records, so going back means only that the next call goes there. When no machine asks for a page, the first 64 MiB of one machine are taken out of sight once, so that it asks.
+4. **Our build of the code answers on trial.** Each page that it gives to a machine is compared first, except when the machine writes to a page that it already owns ([limits of the check](../live/README.md#what-it-cannot-do)). virtax's own code is still there, on the same records, so going back means only that the next call goes there. When no machine asks for a page, the first 64 MiB of one machine are taken out of sight once, so that it asks.
 5. **The repair goes on last.** First it hears of failures. Then, under virtax's big lock, it counts the pages that failed before. With one of those it refuses: virtax lets a machine read such a page, and our code would end the machine.
 
 `off` goes the same way back: the repair, the code, the patch, the module.
 
 These end the repair first, before the memory is touched by code that does not know it: the patch is taken off by hand, virtax unloads its module, or another live patch is loaded.
 
-When the repair goes off, a failed page may still be on its way to virtax's put-away file. The repair then waits until the disk has it, as virtax's own code would read the page and not the file.
+When the repair goes off, a failed page may still be on its way to virtax's put-away file. The repair then waits until the disk has it, as virtax's own code would read the page and not the file. On three servers with a disk that took nothing for a while, it waited and nobody read a wrong byte; without the wait every look was wrong (runs [53244194345](https://github.com/koushikch17/splinter/actions/runs/53244194345) and [53244980918](https://github.com/koushikch17/splinter/actions/runs/53244980918)).
 
 ## What it cannot do
 
 - **Only what machines share is protected**, and only once it has spares: not a machine's own memory, and not the first seconds of a new layer. Spares take at most a sixteenth of the server's memory. Layers over that have none. `status` counts the layers without.
 - **A page that fails at the very moment when the repair is switched on** may be missed: Linux had begun with it before we heard. `on` looks for such pages and says how many there are. They are not protected.
 - **It lasts until the server starts again**, or until `off`.
-- **Another live patch that replaces all others**, as Canonical Livepatch uses, takes ours off. The repair lets go before that patch begins, and virtax's own code answers. `on` is refused while another live patch is there.
+- **Another live patch that replaces all others**, as Canonical Livepatch uses, takes ours off. The repair lets go before that patch begins, and virtax's own code answers. `on` is refused while another live patch is there. We tried this with a small patch of our own (run [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772)), not with Canonical's.
 - **After somebody wrote to `force`** (we only read the code for this, and did not run it) of a live patch nobody knows which code a task runs. Then neither the repair nor other code can be switched on. `off` and `on` again put it right. After a `force` on the way out, our module stays loaded until the server starts again.
 - **Code that hangs or crashes** in the middle of a call: see above. When it holds virtax's big lock, all calls that need that lock wait, as they would with virtax's own code.
 - **Detach before you update virtax.** If a virtax_host is loaded while we are attached and misses one of the 17 functions, Linux refuses to load it.
