@@ -1,4 +1,4 @@
-What ran on GitHub before the parts were joined in main. One list for each branch join-NAME: proof/lists/NAME. Each line: SERVERS MINUTES PROGRAMS TEST OPTIONS
+What runs on GitHub, on new servers. A branch join-NAME runs proof/lists/NAME, and a workflow result-NAME runs proof/lists/result-NAME. Each line: SERVERS MINUTES PROGRAMS TEST OPTIONS
 SERVERS   how many new servers run it
 MINUTES   the test is stopped after so many
 PROGRAMS  stock: virtax as it is released. ours: its programs have our changes. The kernel module is virtax's own in both
