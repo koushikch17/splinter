@@ -1,0 +1,14 @@
+Programs on this page that are not ours
+
+v86/libv86.mjs, v86/v86.wasm
+  The emulator v86, 0.5.554. BSD-2-Clause, see v86/LICENSE. https://github.com/copy/v86
+
+v86/seabios.bin, v86/vgabios.bin
+  The start program and the screen program of the machine, as v86 ships them. LGPL.
+  https://www.seabios.org and https://www.nongnu.org/vgabios/
+
+linux/linux.bin
+  Linux 6.8.12 with BusyBox and Lua 5.4, built with Buildroot by the author of v86, unchanged from
+  https://i.copy.sh/buildroot-bzimage68.bin
+  Linux and BusyBox: GPL-2.0, https://kernel.org and https://busybox.net. Lua: MIT, https://www.lua.org
+  Buildroot: https://buildroot.org

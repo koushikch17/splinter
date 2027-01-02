@@ -7,5 +7,7 @@ onmessage = async ({data}) => {
   if (data.states) { ({states, lists} = data); return; }
   const values = data.base === 'sick' ? lists.healthy : lists.sick;
   await machine.become(states[data.base], data.words.map(n => [lists.at[n], values[n]]));
-  postMessage(await machine.health(data.patience));
+  const start = performance.now(), came = await machine.health(data.patience), took = performance.now() - start;
+  await machine.v86.stop(); // a copy that hangs would go on using the processor
+  postMessage({came, took});
 };

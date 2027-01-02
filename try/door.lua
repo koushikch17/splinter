@@ -7,7 +7,7 @@ function come(who)
   if not door.open or (door.limited and door.count >= door.limit) then return "no" end
   if door.limited then door.count = (door.count + 1) & 0xffffffff end
   inside[who] = true
-  door.served = door.served + 1
+  if who:sub(1, 5) ~= "check" then door.served = door.served + 1 end -- our own checks are no visitors
   return "in " .. door.served
 end
 function go(who)
@@ -22,6 +22,7 @@ for line in io.lines() do
     if what == "count" then return door.count end
     return "what?"
   end)
-  io.write("<", good and tostring(answer) or "error " .. tostring(answer), ">\n")
+  answer = (good and "" or "error ") .. tostring(answer):gsub("[<>%c]", " "):sub(1, 200)
+  io.write("<", answer, ">\n")
   io.flush()
 end
