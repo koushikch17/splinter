@@ -218,8 +218,9 @@ def fail_leaving(crowd, watch, disk, control, many=64):
         there = [number for number, mapped in enumerate(before) if len(set(mapped)) == 1 and mapped[0]]
         picked = there[::max(1, len(there) // many)]
         ends = {number: failed(before[number][0]) for number in picked}
-        told = Counter(ends.values())
-        print(f'     {held["in_memory"] >> 20} MiB in memory (all else away: {bool(low)}), {len(there)} of {len(watch.pages)} pages there, then the disk took nothing. Failed: {dict(told)}', flush=True)
+        now = Counter(ends.values())
+        told += now
+        print(f'     {held["in_memory"] >> 20} MiB in memory (all else away: {bool(low)}), {len(there)} of {len(watch.pages)} pages there, then the disk took nothing. Failed: {dict(now)}', flush=True)
         if told['on_the_way']:
             break
         # virtax goes round all memory and puts away 1024 pages or a few more before it waits for the disk. They were all somebody else's.
