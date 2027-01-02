@@ -136,7 +136,7 @@ class Failing(threading.Thread):
         self.may.acquire()      # not before the repair is on
         self.failed = 0
         self.ends = dict.fromkeys((*self.ENDS.values(), 'left'), 0)
-        self.skipped = self.right = self.own = 0
+        self.skipped = self.none = self.right = self.own = 0
         self.wrong, self.pages, self.read = [], [], 0.0
         self.start()
 
@@ -155,8 +155,8 @@ class Failing(threading.Thread):
                     return
                 try:
                     self.one()
-                except OSError as error:      # a machine is refused a page, or has ended
-                    self.wrong.append(f'not readable: {error}')
+                except Exception as error:      # a machine is refused a page, or has ended. Anything else is a fault of this test, and as bad
+                    self.wrong.append(f'not readable: {error!r}')
 
     def bad(self):
         """How many had an end that is not good."""
@@ -168,6 +168,9 @@ class Failing(threading.Thread):
     def one(self):
         if not self.pages or time.monotonic() - self.read > 30:
             self.pages, self.read = self.crowd.shared(), time.monotonic()
+        if not self.pages:      # all of it was just put away to disk. The machines ask for it again soon
+            self.none += 1
+            return
         page = random.choice(self.pages)
         was = page.contents()      # this also maps it, where the last repair took it away
         now = set(page.frames().values())

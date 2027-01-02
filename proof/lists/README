@@ -3,4 +3,5 @@ SERVERS   how many new servers run it
 MINUTES   the test is stopped after so many
 PROGRAMS  stock: virtax as it is released. ours: its programs have our changes. The kernel module is virtax's own in both
 TEST      a file, run as root with the folder of the built modules in front of its options. A .sh file is run as it is
+A line "at once N" lets no more than N servers run at the same time; the others of the list wait.
 A line that starts with # is left out. A push to a branch stops that branch's run before it, and no other.

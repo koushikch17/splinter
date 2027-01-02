@@ -142,13 +142,13 @@ def refusal(**more):
 
 def fail_in_trial(crowd, name):
     """Takes over, and lets seven pages fail while our code is on trial. Then a machine starts that asks for them.
-    What attach.py said, and whether that machine got the memory of the point."""
+    What attach.py said, whether that machine got the memory of the point, and how many pages the gate says it did not compare."""
     pages, said = crowd.shared(crowd.compared())[:7], []
     was = [page.contents() for page in pages]
     order = threading.Thread(target=lambda: said.append(refusal()))
     order.start()
     on_trial = waited(lambda: attached.loaded() and swap.read('state') == 'trial', 60)
-    answers, new = [fail(page.frame) for page in pages], None
+    answers, new, unsure = [fail(page.frame) for page in pages], None, attached.number('pages_unsure')
     try:
         new = copy_of(crowd.point, name)
         through = bool(waited(lambda: whole(new), 6))
@@ -156,6 +156,7 @@ def fail_in_trial(crowd, name):
         through = False
         print('     the new machine:', failed)
     in_time = attached.loaded() and swap.read('state') == 'trial'
+    unsure = attached.number('pages_unsure') - unsure if in_time else 0
     order.join()
     check(f'{name}: all that was during the trial', on_trial and in_time and len(pages) == 7 and all(answers) and all(poisoned(page.frame) for page in pages),
           f'Linux said {answers}')
@@ -163,13 +164,14 @@ def fail_in_trial(crowd, name):
     check(f'{name}: those who had the pages still read the same there', same)
     if new:
         end(new)
-    return said[0], through
+    return said[0], through, unsure
 
 
 def during(folder, crowd):
     attached.build()
-    why, through = fail_in_trial(crowd, 'during')
+    why, through, unsure = fail_in_trial(crowd, 'during')
     check('A MACHINE THAT ASKS FOR PAGES THAT FAILED IN THE TRIAL GETS THEM, AS FROM VIRTAX', through)
+    check('the gate says that it compared none of them', unsure >= 7, f'{unsure} not compared')
     check('the takeover is refused, as those pages would not be protected', bool(why) and 'failed' in str(why), why)
     check('attach.py ends with 3: all was taken back', why and why.code == 3 and not attached.loaded(), why and why.code)
     wrong = crowd.wrong()
@@ -180,7 +182,7 @@ def during(folder, crowd):
     attached.insmod(f'{folder}/minds/{attached.NAME}.ko')
     attached.patched()
     check('the failed pages went with their machines', waited(lambda: attached.failed_before() == 0, 60), attached.failed_before())
-    why, through = fail_in_trial(Crowd('proof-minds'), 'minds')
+    why, through, _ = fail_in_trial(Crowd('proof-minds'), 'minds')
     check('WITH A MODULE THAT GIVES THEM TO NOBODY THAT MACHINE DOES NOT GET THROUGH', not through)
     check('and it is taken back too', bool(why) and not attached.loaded(), why)
 

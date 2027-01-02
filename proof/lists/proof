@@ -1,4 +1,8 @@
-1 50 ours proof/long.py --minutes 25 --lives 3 --heal --every-heal 180
+at once 4
+2 25 stock proof/long.py --minutes 12 --lives 4 --bad 90 --away both
 1 12 stock proof/controls.py during
-1 10 stock proof/controls.py build
-1 25 stock proof/long.py --minutes 12 --lives 4 --bad 90 --away both
+2 12 stock proof/controls.py going
+1 10 stock proof/controls.py gate
+1 10 stock proof/controls.py byte
+1 10 stock proof/controls.py before
+1 10 stock proof/controls.py deaf
