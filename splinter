@@ -43,28 +43,35 @@ def run(order):
         raise
 
 
-def find(healthy, sick, health, case, out, parallel, limit, most=4000, record=None):
+def find(healthy, sick, health, case, out, parallel, limit, most=4000, record=None, quick=False):
     """Writes the certificate. True when the words were found and the proof holds."""
-    from find import Runner, RunnerEnded, find as look
+    from find import Runner, RunnerEnded, find as look, find_quickly
     from names import fill
     from virtax_runner import point_id
-    points = ['--healthy', healthy, '--sick', sick]
-    with tempfile.TemporaryDirectory(dir='/var/tmp') as folder:
-        points += ['--cache', folder]
-        if run([RUNNER, 'pair', *points, '--case', case, '--out', f'{folder}/pair.json']):
-            return False
-        with open(f'{folder}/pair.json') as file:
-            pair = json.load(file)
-        runner = None
+    if quick:
         try:
-            runner = Runner([sys.executable, RUNNER, 'run', *points, '--health', health, '--parallel', str(parallel), '--limit', str(limit), *(['--record', record] if record else [])])
-            certificate = look(pair, runner, say, most)
+            certificate, pair = find_quickly(healthy, sick, health, case, parallel, limit, most, record, say=say)
         except RunnerEnded as ended:
             say(ended)
             return False
-        finally:
-            if runner:
-                runner.end()
+    else:
+        points = ['--healthy', healthy, '--sick', sick]
+        with tempfile.TemporaryDirectory(dir='/var/tmp') as folder:
+            points += ['--cache', folder]
+            if run([RUNNER, 'pair', *points, '--case', case, '--out', f'{folder}/pair.json']):
+                return False
+            with open(f'{folder}/pair.json') as file:
+                pair = json.load(file)
+            runner = None
+            try:
+                runner = Runner([sys.executable, RUNNER, 'run', *points, '--health', health, '--parallel', str(parallel), '--limit', str(limit), *(['--record', record] if record else [])])
+                certificate = look(pair, runner, say, most)
+            except RunnerEnded as ended:
+                say(ended)
+                return False
+            finally:
+                if runner:
+                    runner.end()
     fill(certificate, point_id(sick))
     with open(out, 'w') as file:
         json.dump(certificate, file, indent=2)
@@ -92,7 +99,7 @@ def heal(machine, certificate, health, undo, limit):
         return run([SAFE_HEAL, machine, '--words', order.name, '--health', health, '--limit', str(limit), *more]) == 0
 
 
-def demo(parallel):
+def demo(parallel, quick=False):
     from envoy_machine import health, make, pair, tool
     from splinter_mix import end, vx
     check = os.path.join(HERE, 'envoy', 'health_envoy.py')
@@ -105,7 +112,7 @@ def demo(parallel):
         for n in range(20):
             tool(machine, 'set', f'later{n}', f'new{n}')
         with tempfile.TemporaryDirectory() as folder:
-            good = find(*points, check, 'envoy', f'{folder}/certificate.json', parallel, 5) \
+            good = find(*points, check, 'envoy', f'{folder}/certificate.json', parallel, 5, quick=quick) \
                 and heal(machine, f'{folder}/certificate.json', check, f'{folder}/undo.json', 5)
         kept = sum(tool(machine, 'get', f'later{n}') == f'new{n}' for n in range(20)) if good else 0
         say(f'The running machine is {health(machine)[0]}')
@@ -163,6 +170,7 @@ def main():
     one.add_argument('--record', help='a folder for the words that differ and every copy tried, as judge/recount reads them')
     for command in (one, commands.add_parser('demo')):
         command.add_argument('--parallel', type=int, default=4, help='machines at a time')
+        command.add_argument('--quick', action='store_true', help='other copies go on while a silent one is waited for. The proof is the same. Up to three times as many copies exist at once, and Ctrl-C waits while the two memories are read')
     take, give = commands.add_parser('attach'), commands.add_parser('detach')
     commands.add_parser('status')
     take.add_argument('--watch', type=int, default=0, metavar='MINUTES', help='the new code is on trial for so much longer, with every page it hands out compared. At a wrong one the old code comes back by itself. Failed pages are repaired only after that')
@@ -187,11 +195,11 @@ def main():
     if options.command == 'heal' and not os.path.exists(options.certificate):
         sys.exit(f'splinter: there is no {options.certificate}. splinter find writes it')
     if options.command == 'find':
-        good = find(options.healthy, options.sick, options.health, options.case, options.out, options.parallel, options.limit, options.most, options.record)
+        good = find(options.healthy, options.sick, options.health, options.case, options.out, options.parallel, options.limit, options.most, options.record, options.quick)
     elif options.command == 'heal':
         good = heal(options.machine, options.certificate, options.health, options.undo, options.limit)
     else:
-        good = demo(options.parallel)
+        good = demo(options.parallel, options.quick)
     return 0 if good else 1
 
 

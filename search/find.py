@@ -38,7 +38,12 @@ class Runner:
     def __init__(self, command, wait=300):
         self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         self.numbers, self.lock, self.waiting, self.wait = itertools.count(1), threading.Lock(), {}, wait
-        first = self.process.stdout.readline()
+        try:
+            first = self.process.stdout.readline()
+        except KeyboardInterrupt:
+            if '--quick' in command:      # it reads the memories now, in the folder that is removed after this. Ctrl-C reached it too
+                self.process.wait()
+            raise
         if not first:
             raise RunnerEnded(f'the runner did not start: it ended with {self.process.wait()}')
         self.ready = json.loads(first)
