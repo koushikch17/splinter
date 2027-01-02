@@ -13,10 +13,12 @@ Each page tells of one question: what was done, what came out, every run with th
 
 ## All parts on one commit
 
-Run [53287811875](https://github.com/koushikch17/splinter/actions/runs/53287811875), commit c4eccab, had 13 tests of the joined parts, each on a new server. 12 are green. **The run is red:** the long test with heals (`proof/long.py --minutes 12 --lives 2 --heal`) failed in two checks.
+Run [53290918785](https://github.com/koushikch17/splinter/actions/runs/53290918785), commit c83ada5, is **green**, all 6 tests, each on a new server: the long test with heals, `proof/restart.py`, `proof/attach_heal.py`, `proof/command.py`, `splinter demo` and `setup/try.sh`. In the 12 minutes of the long test 508 of 508 failed pages were rebuilt, 4 of 4 heals of Envoy succeeded, 4 of 4 bad versions were caught, no machine found a wrong byte, and the client got 63,204 answers, none missing and none twice.
+
+It is the shorter second run. The one before it, [53287811875](https://github.com/koushikch17/splinter/actions/runs/53287811875), commit c4eccab, had 13 tests of the joined parts. 12 are green. **That run is red:** the long test with heals (`proof/long.py --minutes 12 --lives 2 --heal`) failed in two checks.
 
 - **No heal was made.** That was a mistake in our list: the first heal comes after 600 seconds, and the module was attached for less than 300 each time.
-- **"A Linux started again".** None did, as the counts of the five machines show. Each counts from 0 when its Linux starts, and compares bytes that are made anew then. All five went on counting to the end (1355 to 1500, 2569 to 2859, 2563 to 2853, 2566 to 2856, 2558 to 2847 in the last 75 seconds), found no wrong byte, and ran in the same processes. The test asks each machine once which start of Linux it is, waits 5 seconds, and took no answer for another start. Now it asks again for up to a minute. Another start is still red at once, and a machine that never answers is red too, in words that say so. That was tried with made-up answers only, and not yet in a run of this test.
+- **"A Linux started again".** None did, as the counts of the five machines show. Each counts from 0 when its Linux starts, and compares bytes that are made anew then. All five went on counting to the end (1355 to 1500, 2569 to 2859, 2563 to 2853, 2566 to 2856, 2558 to 2847 in the last 75 seconds), found no wrong byte, and ran in the same processes. The test asks each machine once which start of Linux it is, waits 5 seconds, and took no answer for another start. Now it asks again for up to a minute. Another start is still red at once, and a machine that never answers is red too, in words that say so. That was tried with made-up answers, and the long test with it in is the green one above. Its log does not say whether a machine had to be asked twice there.
 
 ## Run one again
 
