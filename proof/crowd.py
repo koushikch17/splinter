@@ -29,6 +29,14 @@ def copy_of(point, name):
     return machine
 
 
+def start_of(machine, seconds=60):
+    """start_id, asked again while the machine does not say: a busy server can take longer than one question waits. None when it never said."""
+    until = time.monotonic() + seconds
+    while not (found := start_id(machine, wait=20)) and time.monotonic() < until:
+        time.sleep(1)
+    return found
+
+
 class Crowd:
     """One machine that compares 16 MiB again and again, and four copies of it."""
     def __init__(self, name='proof', program=CALM):
@@ -45,7 +53,9 @@ class Crowd:
         self.monitors = {process for process, places in monitors().items() if process not in known and len(frames(process, places)) > 4096}
         if len(self.monitors) != COPIES + 1:
             raise Failed(f'{len(self.monitors)} monitors, not {COPIES + 1}')
-        self.starts = [start_id(each) for each in self.machines]
+        self.starts = [start_of(each) for each in self.machines]
+        if None in self.starts:
+            raise Failed(f'machine {self.starts.index(None)} does not say which start of Linux it is, so a new start could not be seen later')
 
     def counts(self):
         return [counted(each) for each in self.machines]
@@ -63,8 +73,12 @@ class Crowd:
             found.append('the 16 MiB are not what they were')
         if not self.monitors <= set(monitors()):
             found.append('a monitor is gone')
-        if [start_id(each) for each in self.machines] != self.starts:
-            found.append('a Linux started again')
+        for which, (each, old) in enumerate(zip(self.machines, self.starts)):
+            new = start_of(each)
+            if new is None:
+                found.append(f'machine {which} does not say which start of Linux it is')
+            elif new != old:
+                found.append(f'machine {which}: its Linux started again ({old}, {new})')
         return found
 
     def shared(self, only=None):

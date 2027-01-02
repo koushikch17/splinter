@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Takes over the virtax_host that runs on this server, with the machines on it, and gives it back.
 
-usage: sudo attach.py on [--wait SECONDS]    takes over: memory is repaired and the module's code can be replaced
+usage: sudo attach.py on [--wait SECONDS] [--watch MINUTES]      takes over: memory is repaired and the module's code can be replaced
        sudo attach.py off [--wait SECONDS] [--lost]      gives it back to virtax's own code
        sudo attach.py status                 how things are
 
 `on` may be asked again at any time: it goes on from where things stand. Ctrl-C while it waits takes everything back.
+With --watch our code stays on trial for so many minutes more: each page is compared, and at the first wrong one virtax's own code
+comes back by itself. The repair starts after that time. It ends when the time is over, so keep the connection, or start it with nohup.
 It ends with 0: done. 3: refused, and nothing is changed. 1: it failed on the way, and the text says how things are.
 status ends with 0 only when the module is attached and the repair is on."""
 import argparse
@@ -13,6 +15,7 @@ import errno
 import fcntl
 import glob
 import hashlib
+import itertools
 import os
 import signal
 import subprocess
@@ -26,11 +29,13 @@ PLACE = f'/sys/module/{NAME}'
 PATCH = f'/sys/kernel/livepatch/{NAME}'
 HOST = '/sys/module/virtax_host'
 LOCK = '/run/virtax_attach.lock'
+WATCH = '/run/virtax_attach.watch'       # what `status` says of the last --watch. Gone when the server starts again
 KEPT = os.environ.get('VIRTAX_ATTACH_BUILDS', '/var/lib/virtax-attach')       # what was built here, by kernel and build ID
 TRIAL = 10                        # seconds that our code answers and the pages it gives are compared
 SPARES, PAUSE = 30, 6             # seconds to wait for spares at most, and without a new layer that has them
 LEAVE = 60                        # seconds that virtax's own code gets to let go of its calls: it does not hear that it should
 SELF_UNDO = 60                    # seconds after which the module itself goes back, when nobody keeps the code
+KEPT_BEFORE = 'our code was kept before, so nothing is watched: `off` first, then `on --watch`'
 
 
 class Refused(Exception):
@@ -306,9 +311,11 @@ def take_back(why, wait):
     raise Refused(why)
 
 
-def on(wait):
+def on(wait, watch=0):
     check()
     here = stands()
+    if watch and here in ('attached', 'over', 'back') and (read('arm') == 'Y' or read('state') == 'idle' and read('brain') != 'stock'):
+        raise Refused(KEPT_BEFORE)
     before = machines()
     if here == 'back':                  # some tasks have left already. They can come back at once
         write('enabled', 1, PATCH)
@@ -339,7 +346,7 @@ def on(wait):
         if read('whole') != 'Y':
             raise Refused('Linux does not say of every task that it comes to us: somebody has written to `force`, or has taken the patch off')
         say('taking over', 'the ways into the module', 'done')
-        keep_ours()
+        keep_ours(watch)
         arm()
     except (Refused, KeyboardInterrupt, OSError) as error:
         if stands() == 'off':
@@ -357,14 +364,58 @@ def show_one():
             pass
 
 
-def keep_ours():
+def note(what):
+    with open(WATCH, 'w') as file:
+        file.write(what + '\n')
+
+
+def clock(more=0):
+    return time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(time.time() + more))
+
+
+def pieces():
+    """Takes 64 MiB of one machine after the other out of sight, one piece each time it is asked. Machines that run for long ask for few pages by themselves."""
+    while True:
+        shown = False
+        for process in machines():
+            for piece in itertools.count():
+                try:
+                    write('show', f'{process} {piece}')
+                except OSError:         # the end of its memory, or it has just ended, or the trial is over
+                    break
+                shown = True
+                yield
+        if not shown:
+            yield
+
+
+def watch_on(minutes):
+    """The trial goes on. The module itself goes back at a wrong page, also when this program is gone."""
+    end = time.monotonic() + minutes * 60
+    say('watching', f'each page for {many(minutes, "minute")} more. Until then there is no repair')
+    note(f'since {clock()}, until {clock(minutes * 60)}')
+    show = pieces()
+    try:
+        while read('state') == 'trial' and (left := end - time.monotonic()) > 0:
+            next(show)
+            time.sleep(min(left, 1))
+    except KeyboardInterrupt:
+        note(f'stopped by hand {clock()}')
+        raise
+
+
+def keep_ours(watch=0):
     settle()
     if read('brain') != 'stock':
+        if watch:                       # a swap between two of ours was under way, and has ended
+            raise Refused(KEPT_BEFORE)
         return
+    forget()
     write('first', 0)
-    write('trial_ms', SELF_UNDO * 1000)
+    write('trial_ms', (watch * 60 + SELF_UNDO) * 1000)     # the module reads it once, at the swap. It cannot be made longer later
     write('limit_ms', LEAVE * 1000)
     checked, unsure = number('pages_checked'), number('pages_unsure')
+    began = time.monotonic()
     write('brain', 'built-in')
     if not until(lambda: read('state') in ('trial', 'idle'), LEAVE + 5):
         raise Refused(hangs(f'after {LEAVE} s some calls are still inside virtax\'s own code:'))
@@ -372,6 +423,8 @@ def keep_ours():
     if number('pages_checked') == checked:
         show_one()
     until(lambda: read('state') != 'trial', TRIAL / 2)
+    if watch and read('state') == 'trial':
+        watch_on(watch)
 
     def kept():
         try:
@@ -381,12 +434,16 @@ def keep_ours():
         return 'yes'
     if until(kept, TRIAL) != 'yes':
         until(lambda: read('state') == 'idle', SELF_UNDO + 10)
+        if watch:
+            note(f'virtax\'s own code came back by itself, seen {clock()}, {time.monotonic() - began:.0f} s after ours began: {read("last")}' + (f', {read("wrong")}' if read('last') == 'wrong' else ''))
         raise Refused(f'our code was not kept. The trial ended with: {read("last")}' + (f', {read("wrong")}' if read('last') == 'wrong' else ''))
     write('trial_ms', 0)
     checked, unsure = number('pages_checked') - checked, number('pages_unsure') - unsure
+    if watch:
+        note(f'ended {clock()}: {many(watch, "minute")}, {many(checked, "page")} compared, none was wrong')
     say('trial', 'our code answers, and its pages are compared', 'kept')
     print('            ' + (f'{many(checked, "page")} compared, none was wrong' + (f'; for {unsure} the look could not tell' if unsure else '') if checked else
-          f'no machine asked for a page in {TRIAL} s, so NOTHING was compared'), flush=True)
+          f'no machine asked for a page in {watch * 60 + TRIAL} s, so NOTHING was compared'), flush=True)
 
 
 def arm():
@@ -456,7 +513,24 @@ def off(wait, lost):
     if not take_out(wait):
         raise Failed(f'{explain(late(), wait)}\nNothing is harmed: virtax\'s own code answers, through us. `off` again waits on, `on` takes over again')
     say('giving back', 'our module is out of Linux', 'done')
+    forget()
     say_machines(before)
+
+
+def forget():
+    if os.path.exists(WATCH):
+        os.remove(WATCH)
+
+
+def watched(here):
+    """What `status` says of --watch. When the program that watched was ended, only the module knows how it went on."""
+    if not (said := text(WATCH)):
+        return
+    say('watch', said)
+    if said.startswith('since') and here == 'attached' and read('state') == 'trial':
+        print(f'            {many(number("pages_checked"), "page")} compared, {number("pages_wrong")} wrong', flush=True)
+    elif said.startswith('since') and here == 'attached' and read('brain') == 'stock':
+        print(f'            virtax\'s own code came back by itself: {read("last")}' + (f', {read("wrong")}' if read('last') == 'wrong' else '') + '. dmesg says when', flush=True)
 
 
 def status():
@@ -485,6 +559,7 @@ def status():
             say('careful', 'Linux does not say of every task that it comes to us. Was something written to `force`?')
     if others:
         say('careful', f'another live patch is on: {", ".join(others)}')
+    watched(here)
     say('machines', str(len(machines())))
     return not whole
 
@@ -498,20 +573,24 @@ def main():
     options.add_argument('what', choices=('on', 'off', 'status'))
     options.add_argument('--wait', type=int, default=60)
     options.add_argument('--lost', action='store_true')
+    options.add_argument('--watch', type=int, default=0)
     options = options.parse_args()
+    if not 0 <= options.watch <= 1440:
+        sys.exit('attach: --watch takes 0 to 1440 minutes')
     try:
         if os.geteuid():
             raise Refused('this needs root')
         if options.what == 'status':
             return status()
         for each in (signal.SIGTERM, signal.SIGHUP):        # as Ctrl-C: also when the connection to the server breaks
-            signal.signal(each, stop)
+            if not (options.watch and each == signal.SIGHUP and signal.getsignal(each) == signal.SIG_IGN):        # nohup, for a watch that outlives the connection
+                signal.signal(each, stop)
         with open(LOCK, 'a+') as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except OSError:
                 raise Refused('another attach is at work')
-            on(options.wait) if options.what == 'on' else off(options.wait, options.lost)
+            on(options.wait, options.watch) if options.what == 'on' else off(options.wait, options.lost)
     except Refused as why:
         print(f'attach: {"refused" if why.code == 3 else "failed"}. {why}', file=sys.stderr)
         return why.code
