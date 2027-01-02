@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Damages what a page is rebuilt from, and sees that a wrong page is never used and a lost one never read.
+"""Damages what a page is rebuilt from, and checks that no wrong page is used and no lost one is read.
 
 The pages that fail are of a file that no machine reads meanwhile. So all machines run on, and one of them reads the
 file in the end: it may fail or end, but may never get something else than what was there.

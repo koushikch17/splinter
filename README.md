@@ -30,7 +30,7 @@ repair      spare pages for shared memory                                  on
 machines    7 before, 7 now, the same processes
 ```
 
-*Run [53232329939](https://github.com/koushikch17/splinter/actions/runs/53232329939); the trial line was reworded since. A layer is a set of pages that machines share.*
+*Run [53232329939](https://github.com/koushikch17/splinter/actions/runs/53232329939); made with an earlier version of our module. The trial line was reworded since. A layer is a set of pages that machines share.*
 
 ## Results
 
@@ -42,22 +42,22 @@ All on real virtax machines, on new GitHub servers.
 | A shared page fails (simulated), five machines | 5 of 5 end | **5 of 5 go on** | [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141) |
 | Envoy lets nobody in, a real bug | Stuck until a restart, which drops its clients | **Healed on 10 of 10 servers.** Then 1000 of 1000 heals of running machines, each held for 1.1 ms at most | [53213161486](https://github.com/koushikch17/splinter/actions/runs/53213161486) |
 
-The 3 of 5 varies: in [another run](https://github.com/koushikch17/splinter/actions/runs/53240742267) it was 5 of 5.
+The 3 of 5 varies. In other tests with the same kind of bad code it was [2 of 5](https://github.com/koushikch17/splinter/actions/runs/53235472238) to [5 of 5](https://github.com/koushikch17/splinter/actions/runs/53240742267). With the check it was 0 of 5 each time. The Envoy row was made with virtax 0.1.28, before the kernel module was part of this code.
 
 **One hour on 6 servers, twice** ([53245883018](https://github.com/koushikch17/splinter/actions/runs/53245883018), [53252375767](https://github.com/koushikch17/splinter/actions/runs/53252375767)), while machines worked, copies started, pages failed and the code changed:
 
 - 30,140 of 30,140 failed pages were rebuilt. The released module was taken over and given back 120 of 120 times.
 - Machines compared their memory 703,886 times and found 0 wrong bytes.
 - In the second hour, 119 of 119 bad versions were caught. On the two servers with our patches, 36 of 37 heals of Envoy succeeded. The other was refused, and the machine was left as it was.
-- Envoy's clients, one inside each machine, got 3,059,244 answers, and none was missing.
+- Envoy's clients, one on each server and inside the machine that runs Envoy, got 3,059,244 answers, and none was missing.
 
-**Both runs are red on GitHub.** In the first, our settings let no bad code in, and the test fails when it catches none. In the second, the refused heal ended the test on one server a few minutes early. [Every number and every red run](docs/proof.md).
+**Both runs are red on GitHub.** In the first, our settings let no bad code in, and the test fails when it catches none. In the second, the refused heal ended the test on one server a few minutes early. [Every number, and what was red in these runs](docs/proof.md).
 
 **What it costs**
 
 - **Speed:** with the repair on, memory faults (a machine asks for a page) are answered at 95.3 % and 93.7 % of the speed of virtax's own module, on [two servers](https://github.com/koushikch17/splinter/actions/runs/53240742267). The slowest of 16 kinds was at 74 %. With every page looked at, as on trial, it is 68 %.
-- **Memory:** 6.3 % more for a full shared layer.
-- **Waiting:** in the two hours, a client of Envoy once waited 961 ms, in the part of the test that puts memory away to the disk. On [the same server](https://github.com/koushikch17/splinter/actions/runs/53252375767), virtax's own code took 183 ms at most.
+- **Memory:** 6.3 % more for a full shared layer, [measured](https://github.com/koushikch17/splinter/actions/runs/53208684029) with an earlier version of the repair.
+- **Waiting:** in the two hours, a client of Envoy once waited 961 ms, while the test also put memory away to the disk. We do not know why. Without that, and apart from heals, our code took 246 ms at most on [the same server](https://github.com/koushikch17/splinter/actions/runs/53252375767), and virtax's own code 183 ms, and 204 ms once while the test began. We did not measure virtax's own code while it puts memory away.
 
 ## Run it
 
@@ -176,7 +176,7 @@ The main ones. [All of them](docs/limits.md).
 - **Platform:** x86-64, one server. Attach works with virtax 0.1.30 on Ubuntu 26.04, with Secure Boot off.
 - **The check does not see everything that bad code can do.** When a machine writes to a page that it already owns, there is nothing to compare with. Code that was wrong once in 100,000 faults was kept 6 of 12 times.
 - **New code that hangs or crashes** takes the machine that met it. If it crashes while it holds the module's big lock, every machine on the server stops. Any crash in the kernel can harm Linux itself.
-- **Going back** to the old code happens by itself during the trial, not later. What bad code wrote elsewhere stays.
+- **Going back** to the old code happens by itself during the trial, which lasts about ten seconds, and not later. What bad code wrote elsewhere stays.
 - **The repair** covers only memory that machines share, not what one machine wrote for itself.
 - **Attach** lasts until `detach` or until the server starts again. It does not bring a server to another virtax release for good.
 - **A stuck program** needs a healthy snapshot, our patches and a good health check. Of twelve planted faults ten were healed, one was refused and one was not solved.
