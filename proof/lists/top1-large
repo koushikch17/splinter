@@ -3,3 +3,4 @@
 at once 4
 1 30 ours proof/large.py --memory 1024 --minutes 26
 3 40 ours proof/large.py --memory 2048 --minutes 36
+1 55 ours proof/large.py --memory 4096 --minutes 50
