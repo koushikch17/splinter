@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""A client outside the machine keeps its one TCP connection while the machine is healed again and again.
+"""A client outside the machine, in another network namespace of the same server, keeps its one TCP connection through a public port of
+virtax while the machine is healed again and again.
 
 usage: sudo python3 proof/outside.py world                     before virtax is installed
        proof/run.sh proof/outside.py [FOLDER] [--heals 6]      (virtax's programs must have our changes)
 
 `world` makes a network namespace that stands for the world outside, behind a card of this server. The installers take the
 card that leads to 1.1.1.1, so a route for that one address makes it virtax's card. A call to a public port then takes virtax's
-whole way: the card, the ingress node, the worker, the machine's own card. It is a second computer in all but the cable.
+whole way: the card, the ingress node, the worker, the machine's own card. There is no other Linux and no cable on that way.
 
 The machine has Envoy in front of Redis, as in envoy/, and a public port. The client is a process of this server in that world.
 It opens one connection and asks the next question 1 ms after each answer. An answer holds the question's number, Redis's own
@@ -294,10 +295,10 @@ def test(machine, client, network, made, heals, check):
     once = not seen['wrong'] and seen['opened'] == 1 and ends == [seen['from']]
     print('     by phase, the answers and the longest wait in ms:', json.dumps(seen['phases']))
     print(f'     TCP segments the client sent again: {seen.get("sent_again")}; heals refused: {len(refused)} {refused}')
-    print(f'outside client: {seen["answers"]} answers over one connection, {seen["missing"]} missing, {seen["twice"]} twice, '
+    print(f'outside client (another network namespace of the same server): {seen["answers"]} answers over one connection, {seen["missing"]} missing, {seen["twice"]} twice, '
           f'{"connection never opened again" if once else "THE CONNECTION WAS LOST: " + seen["wrong"]}, '
           f'longest wait {max(longest for _, longest in seen["phases"].values())} ms, {healed} heals in that time', flush=True)
-    check(f'the running machine was healed {heals} times', healed == heals, f'{healed}')
+    check('the running machine was healed each time, and 5 times or more', healed == heals >= 5, f'{healed} of {heals}')
     check('the client has the connection it opened first, and Linux knows of no other', once, ends)
     check('no answer is missing or came twice, and Redis counted each question once', seen['answers'] > 1000 and not seen['missing'] + seen['twice'] + seen['miscounted'],
           f'{seen["miscounted"]} counted wrong')
@@ -318,9 +319,11 @@ def test(machine, client, network, made, heals, check):
         other.end()
         check('control: a copy that can be reached answers with an older mark and a wrong count', said['first'] and said['first'][2] < machine.mark and said['miscounted'],
               said['first'] or said['wrong'])
+    before = client.says()      # it must still have its connection here, or losing it would show nothing
     machine.tool(machine.id, 'restart')
-    said = client.says()
-    check('control: when Envoy is started again, the client loses its connection and says so', said['wrong'], said['wrong'])
+    again, said = machine.tool(machine.id, 'ids'), client.says()
+    check('control: when Envoy is started again, the client loses the connection it had until then', not before['wrong'] and again and again != programs and said['wrong'].startswith('after '),
+          f'{said["wrong"] or "THE CONNECTION IS STILL THERE"}; programs {programs} then {again}')
 
 
 def vx_port(machine, made):

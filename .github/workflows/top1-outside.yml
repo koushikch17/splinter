@@ -1,5 +1,5 @@
 name: top1-outside
-# A client outside the machine keeps its connection through many heals. What runs is in proof/lists/top1-outside.
+# A client outside the machine, in another network namespace of the same server, keeps its connection through many heals. What runs is in proof/lists/top1-outside.
 on:
   push:
     branches: ["top1/outside"]
@@ -69,7 +69,7 @@ jobs:
           sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
           # A processor that keeps RCU waiting is told of after 10 seconds, not after a minute.
           echo 10 | sudo tee /sys/module/rcupdate/parameters/rcu_cpu_stall_timeout
-      - name: Make a world outside behind a card of this server, and let virtax take that card
+      - name: Make another network namespace behind a card of this server, and let virtax take that card
         run: sudo python3 proof/outside.py world
       - run: module/attach/stock.sh
       - if: matrix.programs == 'ours'
