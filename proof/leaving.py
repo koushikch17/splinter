@@ -254,6 +254,15 @@ def waits_inside():
     return False
 
 
+def arm_off():
+    """Asks once. After a refusal swap.write() asks a second time, as Python writes again what it could not write when it closes the file."""
+    file = os.open(f'{swap.PLACE}/arm', os.O_WRONLY)
+    try:
+        os.write(file, b'0')
+    finally:
+        os.close(file)
+
+
 class Order(threading.Thread):
     """Switches the repair off, or gives all back with attach.py, and notes when that was done."""
     def __init__(self, tool):
@@ -263,7 +272,7 @@ class Order(threading.Thread):
 
     def run(self):
         try:
-            attached.off() if self.tool else swap.write('arm', 0)
+            attached.off() if self.tool else arm_off()
         except (OSError, attached.Refused) as error:
             self.error = error
         self.ended = time.monotonic()
@@ -306,7 +315,7 @@ def held(crowd, watch, disk, control):
     go_on(crowd)
     order.join(WAIT + 20)
     took = (order.ended or time.monotonic()) - order.began
-    check('THE DISK TOOK NOTHING FOR OVER 10 S: arm=0 IS REFUSED', inside and order.ended and took >= WAIT and getattr(order.error, 'errno', None) == errno.EBUSY,
+    check('THE DISK TOOK NOTHING FOR OVER 10 S: arm=0 IS REFUSED', inside and order.ended and WAIT <= took < WAIT + 5 and getattr(order.error, 'errno', None) == errno.EBUSY,
           f'{took:.1f} s, {order.error or "no error"}')
     check('the repair stays on', swap.read('arm') == 'Y' and attached.number('hooked') == 1, f'arm {swap.read("arm")}, hooked {swap.read("hooked")}')
     more, _ = watch.read(going)      # still not on the disk
