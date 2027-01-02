@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does a longer trial, `attach --watch`, catch rare bad code that the trial of ten seconds lets through? One mode, one new server.
 
-The code of our attach module is made wrong in one place: once in 100,000 pages that it looks up for reading it takes the page next
+The code of our attach module is made wrong in one place: once in a million pages that it looks up for reading it takes the page next
 door. That is the third fault of module/live/test_trial.py, made rare. It is planted, and goes in through attach.py as ours does.
 Five machines compare their memory all the time, and copies of them start, are compared and end. When the first ten seconds
 catch the code already, it is attached again, eight times at most: only code that got through them says something about what comes after.
@@ -11,7 +11,7 @@ A quiet machine asks for few pages. So attach.py takes 64 MiB of a machine out o
 machine asks again. That is part of the result. `watch` and `control` have this same traffic. `alone` and `today` have not: nobody is there to make it, and the
 module allows it only during a trial.
 
-usage: proof/run.sh proof/watch.py FOLDER watch|alone|control|today [--minutes 8]     (after ATTACH=1 module/live/build.sh FOLDER)
+usage: proof/run.sh proof/watch.py FOLDER watch|alone|control|today [--minutes 12]     (after ATTACH=1 module/live/build.sh FOLDER)
 
 watch      with --watch. The old code must come back by itself, and no machine may find a wrong byte. Then the right code is watched
            for two minutes: it must be kept, and the repair must start
@@ -35,7 +35,9 @@ from common import check, failures, kernel_says, trouble
 from splinter_mix import waited
 from test_trial import FAULTS
 
-ONCE_IN = 100000
+# Chosen before the run, from the first one (53275450013). There it was once in 100,000, and ten catches came in 71 s on trial: one in 7 s, and the
+# first ten seconds caught it 8 of 8 times on one server. Ten times as rare is one in about 71 s: most attaches get through ten seconds, few through 12 minutes.
+ONCE_IN = 1000000
 TRIES = 8       # times that the first ten seconds may catch it
 NEXT_DOOR = FAULTS[2]
 RARE = (NEXT_DOOR[1], NEXT_DOOR[2], rf'uint64_t virtax_random(void);\n\1\2(a1 ^ (virtax_random() % {ONCE_IN} == 7)),')
@@ -82,10 +84,18 @@ class Attach:
     """attach.py at work, and what is seen of the module meanwhile."""
     def __init__(self, *words, **environment):
         self.words, self.lines, self.began, self.before = words, [], time.monotonic(), 0
+        self.pages = self.faults = 0
         self.tool = subprocess.Popen([sys.executable, attached.TOOL, 'on', *words], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                      env={**os.environ, **environment, 'PYTHONUNBUFFERED': '1'})
         self.reader = threading.Thread(target=self.read, daemon=True)
         self.reader.start()
+        threading.Thread(target=self.look, daemon=True).start()
+
+    def look(self):
+        """The module's own counts, which are gone when it is taken out."""
+        while self.tool.poll() is None:
+            self.pages, self.faults = max(self.pages, int(parameter('pages_checked') or 0)), max(self.faults, faults())
+            time.sleep(0.05)
 
     def read(self):
         for line in self.tool.stdout:
@@ -119,7 +129,7 @@ def got_through(crowd, environment, *words):
         if attached.loaded() or not any('The trial ended with: wrong' in line for line in attach.lines):
             check('what the first ten seconds catch is a wrong page, and is taken back', False, attach.lines[-3:])
             return None
-        print(f'     try {number + 1}: the first ten seconds caught it', flush=True)
+        print(f'     try {number + 1}: the first ten seconds caught it, after {attach.pages} pages compared and {attach.faults} faults', flush=True)
     raise NoCase(f'the first ten seconds caught it {TRIES} of {TRIES} times')
 
 
@@ -236,7 +246,7 @@ def main():
     options = argparse.ArgumentParser(usage=__doc__.split('usage: ')[1])
     options.add_argument('folder')
     options.add_argument('mode', choices=('watch', 'alone', 'control', 'today'))
-    options.add_argument('--minutes', type=int, default=8)
+    options.add_argument('--minutes', type=int, default=12)
     options = options.parse_args()
     environment = bad_module(os.path.abspath(options.folder))
     said, crowd = len(kernel_says()), Crowd()
