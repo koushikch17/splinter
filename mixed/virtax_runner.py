@@ -300,7 +300,7 @@ class QuickMixer(Mixer):
     def __init__(self, points, memories, check, options, begins):
         super().__init__(points, memories, check, options, begins)
         self.places = threading.Semaphore(options.parallel)
-        self.dropped = 0        # questions up to this number need no answer any more
+        self.dropped = -1       # questions up to this number need no answer any more; the first may have number 0
         self.untidy = False     # a copy did not start or end as it should, so a file may still come
 
     def drop(self, number):

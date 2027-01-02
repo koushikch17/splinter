@@ -148,11 +148,16 @@ def test(points, folder, began):
     check('no mix file of ours is left', not files, f'{len(used)} disks looked at')
 
 
+def told(answers):
+    """How often each outcome came, and why."""
+    return dict(Counter(f'{answer["outcome"]}: {answer["why"]}'.strip(': ') for answer in answers))
+
+
 def questions(runner, word, others):
     # Each other word alone. One of them can wreck a machine, which is void, but none may cure.
     alone = runner.ask([{'id': number, 'base': 'sick', 'take': [[at, 8]]} for number, at in enumerate(others)])
     seen = Counter(answer['outcome'] for answer in alone)
-    check('sick with one other word: never cured', len(alone) == TIMES and seen['healthy'] == 0, dict(seen))
+    check('sick with one other word: never cured', len(alone) == TIMES and seen['healthy'] == 0, told(alone))
     # Half of the suspects at a time, as a search does it: only the half with the planted word cures.
     # A word that wrecks a machine alone would make its half void, so it is not in either half.
     harmless = [others[answer['id']] for answer in alone if answer['outcome'] == 'sick']
@@ -174,7 +179,8 @@ def questions(runner, word, others):
     for answer in answers:
         seen.setdefault(asked[answer['id']][0], Counter())[answer['outcome']] += 1
     for name, _, _, outcome, times in wanted:
-        check(f'{name}: {outcome}, {times} of {times}', seen[name] == {outcome: times}, dict(seen[name]))
+        check(f'{name}: {outcome}, {times} of {times}', seen[name] == {outcome: times},
+              told([answer for answer in answers if asked[answer['id']][0] == name]))
 
 
 def wrong_questions(runner, word, size):
@@ -236,7 +242,7 @@ def stops(common, word):
         answers = runner.ask(asked)
         took = time.monotonic() - begun
         check(f'{parallel} at a time: all cured', all(answer['outcome'] == 'healthy' for answer in answers),
-              f'{len(asked) / took:.1f} mixed machines a second')
+              f'{len(asked) / took:.1f} mixed machines a second, {told(answers)}')
         # Enough work that it cannot be done before the signal, however fast the server is.
         runner.send([{'id': number, 'base': 'sick', 'take': [[word, 8]]} for number in range(parallel * 20)])
         time.sleep(1)

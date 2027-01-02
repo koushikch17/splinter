@@ -250,7 +250,7 @@ def without_standing_still():
     looks, runner.trouble = runner.trouble, lambda copy, began, seen=None: ''
     silent, runner.SILENT = runner.SILENT, 0.1
     try:
-        questions = [{'id': n + 1, 'base': 'sick', 'take': [[8 * (n % 4), 8]]} for n in range(32)]
+        questions = [{'id': n, 'base': 'sick', 'take': [[8 * (n % 4), 8]]} for n in range(32)]
         options = SimpleNamespace(limit=1, net=None, parallel=2, waiting=8)
         seen, took = {}, {}
         for kind, team in ((runner.Mixer, 2), (runner.QuickMixer, 10)):
