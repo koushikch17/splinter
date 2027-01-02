@@ -2,9 +2,24 @@
 
 **Only for a server made for this.** `setup/try.sh` makes a user of its own (`splinter-try`, who may use sudo without a password), installs virtax, and runs our code in the kernel. `--remove` takes virtax out of the server, with every machine on it.
 
-Not green yet. The first run ([53275596367](https://github.com/koushikch17/splinter/actions/runs/53275596367)): servers that cannot do it were refused and not changed. On two servers the demo went through, also after it had been killed half way, and then `--remove` failed on both. It ended at the first step that had nothing to do, and did not say so.
+Run three times on new GitHub servers with 4 processors, three servers each time. The first two runs are red, the third is green:
 
-The second run ([53276669904](https://github.com/koushikch17/splinter/actions/runs/53276669904)) is red too. The demo went through again on both servers and `--remove` came to its end in 7 seconds, but the search after it found files: the dumps that Linux had made of the machines that the demo ends (they hold the memory of those machines), and a folder in `/tmp` of virtax's installer, which we had killed. `--remove` takes both out now. This has not run yet.
+| Run | Servers that cannot do it | The demo | `--remove` |
+|---|---|---|---|
+| [53275596367](https://github.com/koushikch17/splinter/actions/runs/53275596367) | refused, not changed | as expected, 3 of 3 times | **failed** on 2 of 2 servers: it ended at the first step that had nothing to do, and did not say so |
+| [53276669904](https://github.com/koushikch17/splinter/actions/runs/53276669904) | refused, not changed | as expected, 3 of 3 times | came to its end, but **left files** on 2 of 2 servers: Linux's dumps of the machines that the demo ends, and on one a folder in `/tmp` of virtax's installer, which we had killed |
+| [53277761970](https://github.com/koushikch17/splinter/actions/runs/53277761970) | refused, not changed | as expected, 3 of 3 times | **nothing left** on 2 of 2 servers |
+
+| In the green run | Time |
+|---|---|
+| `setup/try.sh` on a new server, with the installation of virtax | 3 min 0 s (4 min 2 s and 3 min 23 s in the runs before) |
+| `setup/try.sh` the second time | 1 min 14 s |
+| `setup/try.sh --remove` | 5 s |
+
+- **With Splinter 0 of 5 machines got a wrong byte, each of the 3 times.** Without the check it was 2, 2 and 4 of 5. With the repair 5 of 5 machines went on, without it 5 of 5 ended.
+- On one server `setup/try.sh` was killed with `kill -9` during the installation, and again while the demo was attached. The third start went through, in 2 min 6 s.
+- Refused were: no KVM, a Linux that takes signed modules only, a start without root, Debian in a container, and a server with somebody else's virtax. For the first three, files, packages and modules were compared before and after: the same, line for line.
+- "Nothing left" is a search for virtax's and our names in files, kernel modules, users, network, services, processes and packages.
 
 ## For the README
 
