@@ -1,0 +1,4 @@
+# The tests of both parts on the module that is used in place of virtax's own.
+1 60 ours module/live/old_tests.sh test_trial.py + test_refuse.py + test_swap.py --swaps 200
+1 60 ours module/live/old_tests.sh test_layers.py --times 200 + test_moments.py away --rounds 6
+1 75 ours module/live/old_tests.sh virtax_tests.sh

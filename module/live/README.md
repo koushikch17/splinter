@@ -34,7 +34,9 @@ Only the shell can map a page for a machine. For each fault that a brain on tria
 
 An error for an answer counts as wrong too, also "out of memory", unless the machine really has no memory there. So does a wrong new page that is left behind and not mapped.
 
-A page that is found wrong is not mapped. The shell puts the page in the machine's own layer back as it was before the fault, the old brain returns, and the machine's next try goes there. The machine sees a slow memory access. The one exception is under [What it cannot do](#what-it-cannot-do): while a point is taken, the gate sometimes cannot tell.
+A page that is found wrong is not mapped. The shell puts the page in the machine's own layer back as it was before the fault, the old brain returns, and the machine's next try goes there. The machine sees a slow memory access.
+
+A point that is taken meanwhile gives the machine a new top layer, and a merge fewer layers. Both wait for every fault under way before the old list of layers goes. So a fault has the list from when it locked its page or the one that is there now, and the gate looks at both. It does not have to wait for the point, and it does not guess.
 
 ### One machine first
 
@@ -154,7 +156,7 @@ In the same run `test_update.py` failed on all 6 servers and `command` on 1. The
 - It replaces code, not records. A brain that needs other records is refused.
 - The compiler knows where a field is, not what it means. Whoever changes a meaning, the order of the locks or the states of a page must change `VIRTAX_RULES` in `layout.h` by hand.
 - The gate looks at faults. It does not see what a brain does in an order, a merge or while it puts memory away, and it cannot know whether bytes that come back from the disk are right.
-- While a point is taken the gate sometimes cannot tell. It counts such a page as unsure and lets it pass.
+- A failed page is not read. While the repair is off, which is only so before `arm` of the attached module, the gate cannot tell for such a page. It counts it as unsure and lets it pass as virtax does, and `update.py` then does not keep the new code.
 - Undo brings the old code back. It takes back the page that was refused, and nothing else that the new code wrote. Marks that say "this page was written" may stay: then the next point saves a page too many.
 - "One machine first" is about faults. To make room, the new brain may put away pages of other machines too.
 - If the server really runs out of memory during a trial, the new brain is blamed for it and the old one comes back.

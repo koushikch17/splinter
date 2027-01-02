@@ -15,9 +15,9 @@ import sys
 import threading
 import time
 
-A, B = 'virtax_brain_a', 'virtax_brain_b'
+A, B = os.environ.get('BRAINS', 'virtax_brain_a virtax_brain_b').split()      # when attached also: stock built-in
 ATTACHED = '/sys/module/virtax_attach/parameters/'
-SAYS = ATTACHED if os.path.isdir(ATTACHED) else '/sys/module/virtax_host/parameters/'
+SAYS = os.environ.get('VIRTAX_HOST', ATTACHED if os.path.isdir(ATTACHED) else '/sys/module/virtax_host/parameters').rstrip('/') + '/'
 PAGE, PAGES = 4096, 256
 LONG = 60000
 failures = []
