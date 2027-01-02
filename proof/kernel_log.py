@@ -18,7 +18,8 @@ TROUBLE = re.compile(r'''\bBUG\b|WARNING|Oops|Call\ Trace|general\ protection|un
 KNOWN = re.compile(r'''Memory\ failure:\ 0x|virtax_\w+:\ module\ verification\ failed:\ signature
     |Speculative\ Return\ Stack\ Overflow:\ WARNING:\ See\ https|virtax_host:\ brain\ virtax_brain_(odd\d+|[0-9a-f]{10})\ gave\ an\ error\ for\ an\ answer''', re.X)
 # Said by our module because the test asks for it, and trouble in every other test.
-ASKED = {'proof/controls.py during': re.compile(r"virtax_attach: 7 pages of the machines' memory failed before\. They are not protected")}
+ASKED = {'proof/controls.py during': re.compile(r"virtax_attach: 7 pages of the machines' memory failed before\. They are not protected"),
+         'proof/leaving.py': re.compile(r'virtax_attach: the disk does not take a page that failed on its way there\. The repair stays on')}
 # Left out when the whole log is printed, as there are thousands of them. They are searched all the same.
 MANY = re.compile(r'Unhandled WRMSR|unimpl_wrmsr|apparmor=|systemd-fstab-generator|Memory failure: 0x')
 

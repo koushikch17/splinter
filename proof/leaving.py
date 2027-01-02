@@ -6,16 +6,20 @@ On a quick disk that takes a moment, and no other test ever met it. Here the dis
 
 usage: proof/run.sh proof/leaving.py FOLDER [--rounds 2]     (after the attach module and brains.py)
 
-slow      every write comes three seconds late, memory is put away all the time, the machines run, and pages fail meanwhile
 back      the disk takes nothing, pages fail on their way to it, and the repair is switched off at that moment. That must wait until the
           disk has them, and then virtax's own code answers. In every second round attach.py does all of it
 waitless  the same with a module that leaves the wait out. Somebody must read a wrong byte
+held      the disk takes nothing for longer than the repair waits. The order to switch it off must be refused (EBUSY), the repair stays on, and
+          nobody reads a wrong byte. Once the disk is free it goes off
+slow      every write comes three seconds late, memory is put away again and again, the machines run, and pages fail meanwhile
 
-The disk, the put-away and the machines are real. The failures are simulated. For `back` and `waitless` the machines' processes are
+The disk, the put-away and the machines are real. The failures are simulated. For `back`, `waitless` and `held` the machines' processes are
 stopped for a few seconds, so that what is put away is what the test asks for; they run on before the repair is off."""
 import argparse
+import errno
 import glob
 import os
+import random
 import signal
 import subprocess
 import sys
@@ -40,6 +44,8 @@ NAME = 'proof-leaving'
 IMAGE, PLACE = f'/var/tmp/{NAME}.img', f'/mnt/{NAME}'
 AWAY = f'{PLACE}/away'
 LATE = 3000           # ms that a write takes in `slow`
+WAIT = 10             # s that the repair waits for the disk when it is switched off, as ON_THE_WAY_MS in module/attach/attach.h
+STAYS = 'virtax_attach: the disk does not take a page that failed on its way there. The repair stays on'
 NEVER = 600_000       # ms: so late that it only comes when the test lets it
 TIGHT = 8 << 20       # with this limit virtax puts away all that nobody asks for
 brains.ODD['waitless'] = ('c/attach.h', r'^\t\twaits = marked_on_the_way\(\);', '\t\twaits = marked_on_the_way() && false;')
@@ -126,46 +132,65 @@ def failed(frame):
     return name if answer == 0 else f'{name}, Linux said {answer}'
 
 
-def slow(crowd, watch, disk, control, seconds=120, enough=100):
-    """Somebody had the page a moment ago and now nobody has: virtax asks who still needs it, and puts it away half a second later, or sooner
+def slow(crowd, watch, disk, control, seconds=300):
+    """Until the first round in which a page failed on its way, for `seconds` at most.
+
+    virtax only puts away while more is in memory than the limit. Under a limit that stays, it does so for a moment, and then what the machines
+    use fits and it rests for good. So each round first lets them have all they ask for, and then sets the limit to half of what is there.
+
+    Somebody had the page a moment ago and now nobody has: virtax asks who still needs it, and puts it away half a second later, or sooner
     when room is short. Written it is three seconds after that at the earliest. So until then the page is in its layer or on its way, and it is
     still virtax's."""
     disk.late(LATE)
-    control.put_away(AWAY, total(control.held()) // 2)
-    ends, wrong, looks = Counter(), [], 0
-    seen, until = {}, time.monotonic() + seconds
-    while time.monotonic() < until and ends['on_the_way'] < enough and not wrong:
-        at = time.monotonic()
-        now, picked = watch.frames(), []
-        for number, mapped in enumerate(now):
-            have = set(mapped) - {0}
-            if len(have) == 1:
-                seen[number] = (at, *have)
-            elif have:
-                seen.pop(number, None)
-            elif number in seen and time.monotonic() - seen[number][0] > LATE / 1000 - 0.1:
-                del seen[number]      # it may be written by now, and the page somebody else's
-            elif number in seen and time.monotonic() - seen[number][0] > LATE / 2000 and len(picked) < 8:
-                picked.append(number)
-        done = []
-        for number in picked:
-            last, frame = seen.pop(number)
-            if time.monotonic() - last < LATE / 1000 - 0.05:
-                ends[failed(frame)] += 1
-                done.append(number)
-        if done:
-            more, _ = watch.read(done)
-            wrong += more
-            looks += len(done) * len(crowd.monitors)
-        time.sleep(0.01)
-    away = control.held()['put_away']
+    ends, wrong, looks, rounds = Counter(), [], 0, 0
+    until = time.monotonic() + seconds
+    while time.monotonic() < until and not ends['on_the_way'] and not wrong:
+        rounds += 1
+        control.put_away(AWAY)
+        time.sleep(2.5)
+        there, turns, before = control.held(), away_turns(), ends.copy()
+        control.put_away(AWAY, there['in_memory'] // 2)
+        seen, most, over = {}, 0, time.monotonic() + 5
+        while time.monotonic() < over and not wrong:
+            at = time.monotonic()
+            now, free = watch.frames(), []
+            for number, mapped in enumerate(now):
+                have = set(mapped) - {0}
+                if len(have) == 1:
+                    seen[number] = (at, *have)
+                elif have:
+                    seen.pop(number, None)
+                elif number in seen and time.monotonic() - seen[number][0] > LATE / 1000 - 0.1:
+                    del seen[number]      # it may be written by now, and the page somebody else's
+                elif number in seen and time.monotonic() - seen[number][0] > 0.7:
+                    free.append(number)
+            most = max(most, len(free))
+            done = []
+            for number in random.sample(free, min(len(free), 8)):      # those put away lie side by side, so the first ones would not do
+                last, frame = seen.pop(number)
+                if time.monotonic() - last < LATE / 1000 - 0.05:
+                    ends[failed(frame)] += 1
+                    done.append(number)
+            if done:
+                more, _ = watch.read(done)
+                wrong += more
+                looks += len(done) * len(crowd.monitors)
+            time.sleep(0.1)
+        print(f'     round {rounds}: {there["in_memory"] >> 20} MiB in memory, limit {there["in_memory"] >> 21}; virtax put away in {away_turns() - turns} turns; '
+              f'up to {most} of our pages with nobody; failed: {dict(ends - before)}', flush=True)
     control.put_away(AWAY)
     disk.late(0)
-    print('     slow:', dict(ends), f'{looks} looks right after, {away >> 20} MiB on the disk', flush=True)
+    print('     slow:', dict(ends), f'{looks} looks right after, {rounds} rounds', flush=True)
     check('PAGES FAILED ON THEIR WAY TO THE DISK', ends['on_the_way'] > 0, dict(ends))
     check('every failed page was rebuilt or on its way', set(ends) <= {'mended', 'on_the_way'}, dict(ends))
     check('each was right in every machine right afterwards', looks and not wrong, wrong[:5])
     check('the machines go on', not (bad := crowd.wrong()), bad)
+    attached.off()
+
+
+def away_turns():
+    """How often virtax's own thread was called to put memory away, in our code."""
+    return swap.calls()[attached.BUILT_IN]['away_work']
 
 
 def fail_leaving(crowd, watch, disk, control, many=64):
@@ -260,6 +285,39 @@ def back(crowd, watch, disk, control, tool):
     check('the machines go on', not (bad := crowd.wrong()), bad)
 
 
+def held(crowd, watch, disk, control):
+    going = fail_leaving(crowd, watch, disk, control)
+    order = Order(False)
+    inside = waited(waits_inside, 5)
+    control.put_away(AWAY)      # no limit, so that who asks gets room
+    wrong, _ = watch.read(going[::2])
+    go_on(crowd)
+    order.join(WAIT + 20)
+    took = (order.ended or time.monotonic()) - order.began
+    check('THE DISK TOOK NOTHING FOR OVER 10 S: arm=0 IS REFUSED', inside and order.ended and took >= WAIT and getattr(order.error, 'errno', None) == errno.EBUSY,
+          f'{took:.1f} s, {order.error or "no error"}')
+    check('the repair stays on', swap.read('arm') == 'Y' and attached.number('hooked') == 1, f'arm {swap.read("arm")}, hooked {swap.read("hooked")}')
+    more, _ = watch.read(going)      # still not on the disk
+    check('nobody read a wrong byte while the disk took nothing', going and not wrong + more, (wrong + more)[:5])
+    now = watch.frames()
+    other = next((number for number, mapped in enumerate(now) if number not in going and len(set(mapped)) == 1 and mapped[0]), None)
+    end = None if other is None else failed(now[other][0])
+    more, _ = watch.read([] if other is None else [other])
+    check('and it still works: one more page failed, was rebuilt and is right', end == 'mended' and not more, f'{end} {more[:5]}')
+    said = [line for line in kernel_says() if STAYS in line]
+    check('Linux was told once why', len(said) == 1, said)
+    disk.late(0)
+    order = Order(False)
+    order.join(WAIT + 20)
+    check('once the disk is free the repair goes off', order.ended and not order.error and swap.read('arm') == 'N', f'{(order.ended or 0) - order.began:.2f} s {order.error or ""}')
+    after, _ = watch.read(range(len(watch.pages)))
+    check('nobody reads a wrong byte then', not after, after[:5])
+    attached.off()
+    later, _ = watch.read(range(len(watch.pages)))
+    check("nor from virtax's own code: all of the 16 MiB", not later and not attached.loaded(), later[:5])
+    check('the machines go on', not (bad := crowd.wrong()), bad)
+
+
 def waitless(folder, crowd, watch, disk, control):
     attached.insmod(f'{folder}/waitless/{attached.NAME}.ko')
     attached.patched()
@@ -294,15 +352,22 @@ def main():
         for number in range(options.rounds):
             attached.on()
             swap.write('spoil', 1)
-            if number == 0:
-                slow(crowd, watch, disk, control)
-            if not failures:
-                back(crowd, watch, disk, control, tool=number % 2 == 1)
+            back(crowd, watch, disk, control, tool=number % 2 == 1)
             if failures:
                 break
         if not failures:
             waitless(folder, crowd, watch, disk, control)
         watch.end()
+        if not failures:      # those machines have read wrong bytes, so others take their place
+            crowd.end()
+            crowd = Crowd('proof-again')
+            watch = Watch(crowd)
+            for part in (held, slow):      # `slow` is last, as it needs luck
+                if not failures:
+                    attached.on()
+                    swap.write('spoil', 1)
+                    part(crowd, watch, disk, control)
+            watch.end()
     except BaseException:
         check('the test came to its end', False, traceback.format_exc())
     finally:
