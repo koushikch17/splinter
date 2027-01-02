@@ -28,7 +28,7 @@ New servers with virtax as it is released. Run 1 is [53275450013](https://github
 - **Right code** was watched for two minutes on five servers, one in run 1 and four in run 2. It was kept each time, with 326,208 to 335,211 pages compared and none wrong.
 - **Attach without `--watch`** is as before: `module/attach/test_attach.py` was all good in both runs, 23 times on, 21 times off, 200 of 200 failed pages rebuilt in each.
 
-The rate for run 2 was chosen before it, from run 1, and not changed after it: ten catches in 71 seconds on trial, so ten times as rare should be one in about 71 seconds. It came to six catches in 955 seconds, one in about 160. A page that holds the same bytes as its neighbour is no mistake when the two are mixed up, and pages for writing are not touched, so the code was wrong less often than once in a million faults.
+The rate for run 2 was chosen before it, from the two jobs of run 1 that were back by then, and not changed after it: ten catches in 71 seconds on trial, so ten times as rare should be one in about 71 seconds. It came to six catches in 955 seconds, one in about 160. A page that holds the same bytes as its neighbour is no mistake when the two are mixed up, and pages for writing are not touched, so the code was wrong less often than once in a million faults.
 
 ## What it does not show
 

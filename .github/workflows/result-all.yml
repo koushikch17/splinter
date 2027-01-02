@@ -1,13 +1,14 @@
-name: top1-watch
-# Takes over virtax's kernel module as it is released, on new servers that are thrown away. What runs is in proof/lists.
+name: result-all
+# Everything joined, on one commit and on new servers that are thrown away. What runs is in proof/lists/result-all, and setup/try.sh beside it.
 on:
   push:
-    branches: ["top1/watch"]
+    branches: ["top1/all"]
     paths-ignore: ["**.md"]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: top1-watch-${{ github.ref }}
+  group: result-all-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   list:
@@ -18,10 +19,11 @@ jobs:
       most: ${{ steps.list.outputs.most }}
     steps:
       - uses: actions/checkout@v7
+      - run: python3 search/test_search.py && python3 memcached/test_draws.py     # need no machines
       - id: list
         shell: bash     # so that a fault in the list stops the run
         run: |
-          python3 - proof/lists/top1-watch <<'P' | tee -a "$GITHUB_OUTPUT"
+          python3 - proof/lists/result-all <<'P' | tee -a "$GITHUB_OUTPUT"
           import json, sys
           tests, most = [], 12
           for line in map(str.strip, open(sys.argv[1])):
@@ -69,16 +71,20 @@ jobs:
           sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
           # A processor that keeps RCU waiting is told of after 10 seconds, not after a minute.
           echo 10 | sudo tee /sys/module/rcupdate/parameters/rcu_cpu_stall_timeout
+      - if: startsWith(matrix.test, 'proof/outside.py')
+        name: Make another network namespace behind a card of this server, and let virtax take that card
+        run: sudo python3 proof/outside.py world
       - run: module/attach/stock.sh
       - if: matrix.programs == 'ours'
         uses: actions/download-artifact@v8
         with: {name: programs}
       - if: matrix.programs == 'ours'
         run: proof/our-programs.sh programs.tgz
-      - name: Build the attach module
+      - name: Build the attach module and the code to swap to
         run: |
           runs=$(sudo od -An -v -tx1 -j16 -N20 /sys/module/virtax_host/notes/.note.gnu.build-id | tr -d ' \n')
           ATTACH=1 BRAINS="" MADE_FOR=$runs module/live/build.sh ~/attach
+          proof/brains.py ~/attach
       - timeout-minutes: ${{ matrix.minutes }}
         env:
           TEST: ${{ matrix.test }}
@@ -86,7 +92,7 @@ jobs:
           read -r file options <<<"$TEST"
           case "$file" in
             *.sh) "$file" ~/attach $options ;;
-            *) proof/run.sh "$file" ~/attach $options ;;
+            *) proof/run.sh "$file" ~/attach $options $([ "$file" != proof/long.py ] || echo --out long.json) ;;
           esac
       - if: always()
         run: |
@@ -104,3 +110,37 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with: {name: "kernel-${{ strategy.job-index }}", path: ~/kernel.log, if-no-files-found: error}
+      - if: always() && startsWith(matrix.test, 'proof/long.py')
+        uses: actions/upload-artifact@v7
+        with: {name: "long-${{ strategy.job-index }}", path: long.json, if-no-files-found: ignore}
+  start:
+    name: setup/try.sh and out again, with the sudo of a plain Ubuntu 26.04
+    needs: list     # so that a fault in the tests without machines stops this too
+    runs-on: ubuntu-26.04
+    defaults: {run: {shell: bash}}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
+      - name: sudo-rs in place of the older one, for everybody on this server
+        run: |
+          sudo --version | sed -n 1p
+          sudo update-alternatives --set sudo /usr/lib/cargo/bin/sudo
+          sudo --version | grep sudo-rs
+      - name: One command on a new server
+        run: |
+          time sudo setup/try.sh | tee ~/first.txt
+          grep '^good      sudo  *sudo-rs' ~/first.txt
+          grep 'All as expected' ~/first.txt
+      - name: Out again
+        run: |
+          time sudo setup/try.sh --remove
+          .github/nothing-left.sh
+          sudo --version | grep sudo-rs
+      - if: always()
+        run: |
+          cat /var/tmp/splinter-demo.log /var/log/splinter-try.log || true
+          sudo mount -o remount,hidepid=2 /proc
+      - name: Search all of Linux's log for trouble
+        if: always()
+        run: sudo python3 proof/kernel_log.py search ~/kernel.log setup/try.sh

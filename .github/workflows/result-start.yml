@@ -88,7 +88,6 @@ jobs:
         if: always()
         run: sudo python3 proof/kernel_log.py search ~/kernel.log setup/try.sh
   stopped:
-    if: contains(github.event.head_commit.message, '[killed]')     # only when the commit asks for it
     name: killed in the installation and in the demo
     runs-on: ubuntu-26.04
     timeout-minutes: 35
