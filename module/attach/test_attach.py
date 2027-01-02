@@ -116,14 +116,14 @@ def killed_in_the_trial(test):
 
 def killed_on_the_way_in(test):
     check('killed while tasks change over to us', hit('on', lambda: changing('1'), signal.SIGKILL) == -signal.SIGKILL)
-    check('status says that it is not attached yet, or virtax\'s own code answers', code('status') == 1 or parameter('brain') == attached.STOCK)
+    check('status does not call that attached', code('status') == 1)
     test.on()
 
 
 def killed_on_the_way_out(test):
     test.on()
     check('killed while tasks change back', hit('off', lambda: changing('0'), signal.SIGKILL) == -signal.SIGKILL)
-    code('status')
+    check('status does not call that attached either', code('status') == 1)
     test.on()
 
 

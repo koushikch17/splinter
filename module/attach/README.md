@@ -29,9 +29,9 @@ sudo module/attach/attach.py off
 
 | Ends with | It means |
 |---|---|
-| 0 | Done. For `status`: attached |
+| 0 | Done. For `status`: attached, and the repair is on |
 | 3 | Refused. Nothing is changed, or all was taken back |
-| 1 | It failed on the way, and something of ours is still there. The text says what, and `off` goes on with it. For `status`: not attached |
+| 1 | It failed on the way, and something of ours is still there. The text says what, and `off` goes on with it. For `status`: not attached, or only half way |
 
 `on` says what it found and not more: how many pages were compared in the trial, also when it was none, and which layers have no spares yet. The number of machines is the number of processes named `virtax-vmm`. virtax may keep one of them ready that has no machine yet.
 

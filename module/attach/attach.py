@@ -7,7 +7,7 @@ usage: sudo attach.py on [--wait SECONDS]    takes over: memory is repaired and 
 
 `on` may be asked again at any time: it goes on from where things stand. Ctrl-C while it waits takes everything back.
 It ends with 0: done. 3: refused, and nothing is changed. 1: it failed on the way, and the text says how things are.
-status ends with 0 only when the module is attached."""
+status ends with 0 only when the module is attached and the repair is on."""
 import argparse
 import errno
 import fcntl
@@ -28,7 +28,7 @@ HOST = '/sys/module/virtax_host'
 LOCK = '/run/virtax_attach.lock'
 KEPT = os.environ.get('VIRTAX_ATTACH_BUILDS', '/var/lib/virtax-attach')       # what was built here, by kernel and build ID
 TRIAL = 10                        # seconds that our code answers and every page is compared
-SPARES, PAUSE = 30, 4             # seconds to wait for spares at most, and without a new layer that has them
+SPARES, PAUSE = 30, 6             # seconds to wait for spares at most, and without a new layer that has them
 LEAVE = 60                        # seconds that virtax's own code gets to let go of its calls: it does not hear that it should
 SELF_UNDO = 60                    # seconds after which the module itself goes back, when nobody keeps the code
 
@@ -70,7 +70,7 @@ def write(name, value, place=f'{PLACE}/parameters'):
 
 
 def say(part, what, answer=''):
-    print(f'{part:<11} {what:<62} {answer}'.rstrip(), flush=True)
+    print(f'{part:<12}{what:<62} {answer}'.rstrip(), flush=True)
 
 
 def until(true, seconds):
@@ -425,7 +425,7 @@ def told():
 def protected():
     """What the repair covers now. Said as it is: a layer without spares has no protection."""
     layers, waiting = number('layers'), number('waiting')
-    say('repair', 'spare pages for shared memory', 'on' if layers else 'on, but nothing to protect yet')
+    say('repair', 'spare pages for shared memory', 'on' if layers else 'on, but none are made yet' if waiting else 'on, but no machine shares memory yet')
     if layers:
         print(f'            {many(layers, "shared layer")}, {many(number("data_pages"), "page")} protected', flush=True)
     if waiting:
@@ -462,9 +462,10 @@ def off(wait, lost):
 def status():
     here = stands()
     others = other_patches() if here != 'off' else []
+    whole = here == 'attached' and read('arm') == 'Y' and read('brain') != 'stock'
     say('attached', {'off': 'no', 'loaded': 'no. The patch is off and our module is still loaded: `off` takes it out', 'over': 'not yet: tasks change over to us',
                      'back': 'not any more: tasks change back', 'gone': 'no. virtax loaded another virtax_host, which runs its own code: `off`, then `on`',
-                     'attached': 'yes'}[here])
+                     'attached': 'yes' if whole else 'half way: every call comes through us, and no more. `on` goes on, `off` takes it back'}[here])
     if here in ('over', 'back') and (found := late()):
         print(*listed(found), sep='\n')
     if here == 'attached':
@@ -483,7 +484,7 @@ def status():
     if others:
         say('careful', f'another live patch is on: {", ".join(others)}')
     say('machines', str(len(machines())))
-    return here != 'attached'
+    return not whole
 
 
 def stop(number, frame):
