@@ -45,7 +45,7 @@ def remove(point):
 
 
 def draw(machine, seed, part, at_once):
-    """The first fault of this server that lasts, and how many were drawn for it. None when the time is over."""
+    """The first fault of this server that lasts, and what came of all that were tried. None when the time is over."""
     listed = variables(machine)
     say(f'{len(listed)} variables of memcached can be written, {sum(size for *_, size in listed)} bytes')
     asked, numbers, seen = draws(listed, seed, part, PARTS), itertools.count(1), {}
@@ -67,8 +67,8 @@ def draw(machine, seed, part, at_once):
             for fault, outcome in zip(faults, outcomes):
                 seen[outcome] = seen.get(outcome, 0) + 1
                 say(f'  draw {fault["draw"]}: {fault["variable"]} {fault["old"]} -> {fault["new"]} ({fault["change"]}): {outcome}')
-                if outcome == 'sick':
-                    return fault, seen
+            if 'sick' in outcomes:
+                return faults[outcomes.index('sick')], seen
         return None, seen
     finally:
         remove(point)
@@ -132,7 +132,8 @@ def sealed(seed, part):
     result = {'seed': seed, 'server': part, 'result': 'no valid fault', 'why': 'none was drawn in time'}
     machine, points = make(f'blind-{os.getpid()}'), []
     try:
-        fault, result['draws'] = draw(machine, seed, part, 4)
+        fault, seen = draw(machine, seed, part, 4)
+        result['draws'] = {'tried': sum(seen.values()), 'valid': seen.get('sick', 0), 'taken': fault and fault['draw'], 'outcomes': seen}
         if not fault:
             return result
         result['fault'] = fault
@@ -174,6 +175,8 @@ def smoke():
         check('a healthy machine is healthy, 20 of 20', seen == [('healthy', '')] * 20, [one for one in seen if one[0] != 'healthy'] or tool(machine, 'check'))
         points.append(capture(machine, 'blind-plain'))
         connections = next(at for name, at, _ in variables(machine) if name == 'settings') + 8      # settings.maxconns
+
+        check('its limit of clients is where the test looks for it', tool(machine, 'peek', connections, 4) == '3c000000', tool(machine, 'peek', connections, 4))
 
         def after(name, what, wanted, order):
             with Copy(points[0], f'blind-{name}') as copy:
