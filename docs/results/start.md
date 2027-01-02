@@ -1,6 +1,6 @@
 # One command to start
 
-**Only for a server made for this.** `setup/try.sh` makes a user of its own (`splinter-try`, who may use sudo without a password), installs virtax, and runs our code in the kernel. `--remove` takes virtax out of the server, with every machine on it.
+**Only for a server made for this.** `setup/try.sh` makes a user of its own (`splinter-try`, who may use sudo without a password), installs virtax, and runs our code in the kernel. `--remove` takes virtax out of the server, with all that is in it. It refuses when a machine or a point is there that the demo does not name; `--remove --all` does not look and deletes them too.
 
 Run four times on new GitHub servers with 4 processors, three servers each time. The first two runs are red, the last two are green:
 
@@ -20,7 +20,7 @@ Run four times on new GitHub servers with 4 processors, three servers each time.
 - **With Splinter 0 of 5 machines got a wrong byte, each of the 6 times in the green runs.** Without the check it was 2, 2, 4, 3, 3 and 3 of 5. With the repair 5 of 5 machines went on, without it 5 of 5 ended.
 - A plain Ubuntu 26.04 has sudo-rs as its sudo, and it can have the older one too. The whole way went through with each of them.
 - In run 53277761970 `setup/try.sh` was killed on one server with `kill -9` during the installation, and again while the demo was attached. The third start went through, in 2 min 6 s. Run 53283810565 left this test out.
-- A tester read the script after these runs and found two faults. Started again on a server with a machine of one's own and Splinter attached, it refused and said that nothing was done, but had taken Splinter off before. And killed in its first moment it left a folder that `--remove` did not see. Both are repaired: it looks at everything that can make it refuse before it changes anything, and it never takes off a Splinter that somebody else attached. These repairs were tried with stand-ins for the programs only, not on a server yet.
+- A tester read the script after these runs and found three faults. Started again on a server with a machine of one's own and Splinter attached, it refused and said that nothing was done, but had taken Splinter off before. And killed in its first moment it left a folder that `--remove` did not see. Started again, it also removed every restore point whose name begins with `demo-`, whoever had made it. All three are repaired: it removes no points, it looks at everything that can make it refuse before it changes anything, and it never takes off a Splinter that somebody else attached. These repairs were tried with stand-ins for the programs only, not on a server yet.
 - Refused were: no KVM, a Linux that takes signed modules only, a start without root, Debian in a container, and a server with somebody else's virtax. For the first three, files, packages and modules were compared before and after: the same, line for line.
 - "Nothing left" is a search for virtax's and our names in files, kernel modules, users, network, services, processes and packages.
 
@@ -29,7 +29,7 @@ Run four times on new GitHub servers with 4 processors, three servers each time.
 ```bash
 sudo setup/check.sh             # only looks: KVM, Linux, Secure Boot, memory, disk. Changes nothing
 sudo setup/try.sh               # installs virtax 0.1.30 as it is released, and shows both harms without Splinter and with it
-sudo setup/try.sh --remove      # takes all of it out again. ENDS every machine on this server
+sudo setup/try.sh --remove      # takes all of it out again. Refuses when a machine or a point of yours is in virtax
 ```
 
 Without a server: fork the repository, open Actions, choose "try" and press "Run workflow".
@@ -40,5 +40,6 @@ Without a server: fork the repository, open Actions, choose "try" and press "Run
 - It was tried on GitHub's servers only. The first three runs did not print which sudo they used. Secure Boot was not switched on: the script was shown a Linux that says so.
 - The button works only once `try.yml` is on the default branch of the repository or the fork. We have not pressed it.
 - `--remove` leaves the packages that Ubuntu added, and names them.
+- `--remove` knows the demo's machines and points by their exact names (`demo-code`, `demo-page` and their copies `-0` to `-3`): one of yours with such a name is deleted with them. It does not look at disks that belong to no machine, and it takes Splinter off whoever attached it.
 - It also leaves the lines in the server's own logs, and dumps of virtax's monitor from before `setup/try.sh` came.
 - virtax has no command that takes it out. `--remove` follows what its installer says to take off a host, for release 0.1.30.
