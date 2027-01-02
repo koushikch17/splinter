@@ -11,49 +11,52 @@ export function differing(healthy, sick) {
   return found;
 }
 
+// Page by page. Pages of which more than half is new come last: they are mostly data that was just written.
 export function pagesOf(at) {
   const pages = new Map();
   at.forEach((where, n) => { const page = where >>> 12; pages.has(page) ? pages.get(page).push(n) : pages.set(page, [n]); });
-  return [...pages.values()];
+  const all = [...pages.values()];
+  return [...all.filter(page => page.length <= 512), ...all.filter(page => page.length > 512)];
 }
 
 const halves = words => [words.slice(0, words.length >> 1), words.slice(words.length >> 1)];
 
-// Asks for several groups at once, and gives the first that cures, and those that say nothing because the machine died.
-async function round(groups, trial, atOnce, cleared = () => {}) {
+// Asks for several groups at once, and gives the first that cures, and those to ask again in halves: the machine died, or it
+// is sick in another way than before. Then a cure may be hidden behind another old value.
+async function round(groups, trial, atOnce, over, cleared = () => {}) {
   const died = [];
   let cured = null, next = 0;
   await Promise.all(Array.from({length: atOnce}, async () => {
-    while (!cured && next < groups.length) {
+    while (!cured && next < groups.length && !over()) {
       const group = groups[next++], came = await trial(group, 'sick');
       if (came === 'healthy') cured = cured || group;
-      if (came === 'void' && group.length > 1) died.push(group); else if (came !== 'healthy') cleared(group);
+      if (came !== 'sick' && came !== 'healthy' && group.length > 1) died.push(group); else if (came !== 'healthy') cleared(group);
     }
   }));
   return {cured, died};
 }
 
-// `say` is told which words are cleared, and, once one group cures, which are left.
-export async function search(at, trial, atOnce, most = 600, say = () => {}) {
-  let groups = pagesOf(at), count = 0; // page by page: a few pages kill a copy, and would hide a cure in the same group
-  const counted = (words, base) => { count++; return trial(words, base); };
-  while (groups.length && count < most) {
-    const {cured, died} = await round(groups, counted, atOnce, group => say('cleared', group));
-    if (cured) return shrink(cured, counted, atOnce, say);
+// `over` says when to give up. `say` is told which words are cleared, and, once one group cures, which are left.
+export async function search(at, trial, atOnce, over = () => false, say = () => {}) {
+  let groups = pagesOf(at); // page by page: a few pages kill a copy, and would hide a cure in the same group
+  while (groups.length && !over()) {
+    const {cured, died} = await round(groups, trial, atOnce, over, group => say('cleared', group));
+    if (cured) return shrink(cured, trial, atOnce, over, say);
     groups = died.flatMap(halves);
   }
   return null;
 }
 
 // Leaves out part after part, as long as the rest still cures.
-async function shrink(words, trial, atOnce, say) {
+async function shrink(words, trial, atOnce, over, say) {
   let parts = 2;
   while (words.length > 1) {
+    if (over()) return null;
     say('left', words);
     const size = Math.ceil(words.length / parts), cut = [];
     for (let n = 0; n < words.length; n += size) cut.push(words.slice(n, n + size));
     const tries = parts === 2 ? cut : cut.map(part => words.filter(word => !part.includes(word)));
-    const {cured} = await round(tries, trial, atOnce);
+    const {cured} = await round(tries, trial, atOnce, over);
     if (cured) { words = cured; parts = 2; } else if (size === 1) break; else parts = Math.min(words.length, parts * 2);
   }
   return words;

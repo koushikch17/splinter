@@ -1,0 +1,35 @@
+name: break the page's Linux
+on:
+  push:
+    branches: [top1/page]
+permissions:
+  contents: read
+jobs:
+  break:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node try/test/break.mjs "$PWD/try" try/test/faults.json ${{ matrix.part }} 10 part-${{ matrix.part }}.jsonl
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: part-*.jsonl
+  sum:
+    needs: break
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - run: python3 try/test/sum.py part-*.jsonl
