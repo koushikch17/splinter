@@ -1,6 +1,6 @@
 # Splinter
 
-**Splinter repairs a virtax server while its machines run. It trusts nothing until it is checked: not the new code, not the rebuilt page, not the cure.**
+**Splinter repairs a virtax server while its machines run. It checks before it acts: the pages of new kernel code, the rebuilt memory, the cure.**
 
 Team V's entry for the virtax holiday hackathon. [Try it in your browser](https://koushikch17.github.io/splinter/try/) · [Run it](#run-it) · [Results](#results) · [How it works](#how-it-works) · [Limits](#limits) · [What is new](#what-is-new)
 
@@ -8,7 +8,7 @@ Team V's entry for the virtax holiday hackathon. [Try it in your browser](https:
 
 *A recorded run with Envoy on virtax, sped up. In the browser you can watch it again, or break and heal a small Linux machine yourself.*
 
-Today each of these three problems can cost you running machines or their connections:
+Three things that go wrong on a server, and that cost you running machines or their connections:
 
 | What goes wrong | What Splinter does | What it checks first |
 |---|---|---|
@@ -30,11 +30,13 @@ repair      spare pages for shared memory                                  on
 machines    7 before, 7 now, the same processes
 ```
 
+(From run [53232329939](https://github.com/koushikch17/splinter/actions/runs/53232329939), with five machines. virtax keeps some processes ready for the next ones. The line about the trial got clearer words after it.)
+
 ## Results
 
-All on real virtax machines, on new GitHub servers. We planted the bad code, and the failed pages are simulated.
+All on real virtax machines, on new GitHub servers that we had never used before. We planted the bad code, and the failed pages are simulated.
 
-| Test | Without Splinter | With Splinter | Run |
+| Test | Without the check, the repair or the heal | With it | Run |
 |---|---|---|---|
 | The same bad code goes into virtax's kernel module, five machines | 3 of 5 machines got wrong bytes | **0 of 5.** 20 wrong pages refused, and the old code was back by itself | [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141) |
 | A page fails that five machines share | 5 of 5 machines end | **5 of 5 go on** | [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141) |
@@ -48,12 +50,17 @@ All on real virtax machines, on new GitHub servers. We planted the bad code, and
 | Bad versions caught | 119 of 119 |
 | Takeovers of the released module, each given back | 120 of 120 |
 | Times that machines compared their memory | 703,886, with 0 wrong bytes |
-| Answers to one client of Envoy, which ran inside the machine | 3,059,244, none missing |
+| Answers to Envoy's clients, one on each server, each running inside its machine | 3,059,244, none missing |
 | Envoy's bug set off and healed | 36 of 37. The other heal was refused, and the machine was left as it was |
 
-Both runs show red on GitHub. In the first hour our settings let no bad code in, and that test fails when it has caught none. In the second, the one refused heal stopped one of the six servers. [Every number, every run and everything that was not green](docs/proof.md).
+Both runs show red on GitHub. In the first hour our settings let no bad code in, and that test fails when it has caught none. In the second, the one refused heal ended the test on one of the six servers a few minutes early. [Every number, every run and everything that was not green](docs/proof.md).
 
-**What it costs.** With the repair on, memory faults are answered at about 94 to 95 % of the speed of virtax's own module (the slowest of 16 kinds of fault at 74 %). Spares take 6.3 % more memory for a shared layer.
+**What it costs:**
+
+- With the repair on, memory faults are answered at 95.3 % and 93.7 % of the speed of virtax's own module, on two servers. The slowest of 16 kinds of fault was at 74 %.
+- While new code is on trial and every page is looked at, it is 68 %.
+- Spares take 6.3 % more memory for a full shared layer.
+- In the two hours, Envoy's clients once waited 961 ms, with memory put away to the disk. On virtax's own code the longest wait was 429 ms.
 
 ## Run it
 
@@ -81,7 +88,7 @@ proof/run.sh demo/attach.py     # both scenes below. ENDS its own five machines:
 
 (From run [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141). In the run before it, [53240742267](https://github.com/koushikch17/splinter/actions/runs/53240742267), 5 of 5 machines got wrong bytes without the check.)
 
-On your own running machines:
+On your own running machines, with `detach` at the end. Without a machine there is nothing to compare and nothing to protect, and `attach` says so:
 
 ```bash
 sudo ./splinter attach          # takes the running module over. 10 to 20 seconds: the first time it builds our module too
@@ -94,7 +101,8 @@ Attach refuses, and changes nothing, when it does not know the module that runs.
 **The stuck program** needs virtax with our four patches. Take another new server:
 
 ```bash
-setup/build.sh                  # in a clone of this repository. Builds virtax with our patches: 13 minutes on 8 processors
+git clone https://github.com/koushikch17/splinter && cd splinter
+setup/build.sh                  # builds virtax with our patches: 13 minutes on 8 processors
 setup/install.sh                # installs it as system services. ENDS every machine on this server
 . ~/splinter.env
 sudo -E env PATH=$PATH ./splinter demo      # a real bug of Envoy, found, proved and healed in 2 to 5 minutes
@@ -111,7 +119,7 @@ sudo -E env PATH=$PATH ./splinter heal MACHINE --health CHECK.py          # prac
 
 ### 1. New code is not trusted
 
-`virtax_host` is the kernel module that answers when a machine touches its memory. Linux does not let it go while machines run.
+`virtax_host` is the kernel module that answers when a machine touches its memory. It cannot be unloaded while machines use it. Splinter changes its code under them, and checks the new code while it answers.
 
 ```mermaid
 flowchart LR
@@ -126,14 +134,17 @@ flowchart LR
 ```
 
 - **Nothing is copied.** Old and new code work on virtax's own records, under virtax's own locks. So going back only means that the next call goes to the old code.
-- **The check is code of its own.** It works out which page is right without asking the new code. A machine that met a wrong page tries again and gets the right one from the old code. It sees one slow memory access.
+- **What the new code is.** During attach it is our own build of virtax's source. After that, [other code can go on trial the same way](module/live/README.md).
+- **The check is code of its own.** It uses none of the new code. It reads virtax's records itself and works out which page is right. A machine that met a wrong page tries again and gets the right one from the old code. It sees one slow memory access.
 - **Attach knows what it takes over.** It builds virtax's module again from its source, and goes on only when the build ID is the one of the module that runs.
+
+A plain Linux live patch is enough for one small fix, but it does not judge the new code and does not go back by itself.
 
 [The takeover](module/attach/README.md), [the check and the way back](module/live/README.md).
 
 ### 2. A failed page is rebuilt
 
-For every 16 shared pages there is one spare, and each page has a checksum. When a page fails, it is rebuilt from the others, compared with its checksum, and put in its place in every machine. A page whose checksum doesn't match is never used. This goes on while points are taken, copies start, layers merge and memory is put away to the disk. [More](module/repair/README.md).
+For every 16 shared pages there is one spare, and each page has a checksum. When a page fails, it is rebuilt from the others, compared with its checksum, and put in its place in every machine. A page whose checksum doesn't match is never used. What cannot be rebuilt is given to nobody: a machine that asks for it ends, and the others go on. All this works while points are taken, copies start, layers merge and memory is put away to the disk. [More](module/repair/README.md).
 
 ### 3. A stuck program is healed
 
@@ -149,7 +160,9 @@ flowchart LR
   C --> H["Heal the running machine:<br/>all bytes or none"]
 ```
 
-It found and healed three real bugs, and each needed one word of 8 bytes:
+**An example:** Envoy's count of connections fell below zero, and then it let nobody in. Splinter tried 361 copies and found one word, `ffffffffffffffff` where the healthy machine has `1`. The healthy value cured 8 of 8 sick copies, and the sick value broke 8 of 8 healthy ones.
+
+Splinter found and healed three real bugs, and each needed one word of 8 bytes:
 
 | Bug | Words that differed, in one run | Healed on |
 |---|---|---|
@@ -162,15 +175,15 @@ This repairs the machine's state, not the bug that caused it. [How the search wo
 ## What it does with virtax
 
 - **The kernel module:** takes over `virtax_host` under its machines, checks each page it gives on trial, rebuilds its shared pages, and gives it back.
-- **Points and copies:** each search starts about a hundred or more copies of one machine, each with other memory.
+- **Points and copies:** each search starts a hundred to several hundred copies of one machine, each with other memory.
 - **The monitor, the worker, the control node and `vx`:** a new order, `vx machine heal`, goes through all four. It pauses the machine, compares up to 64 words, and writes all of them or none.
 - **The fabric speaker:** a real bug of virtax itself, found and healed.
 
 ## What was hard
 
-- **Changing code that Linux does not let go.** Each fault of each machine goes through that module. The takeover happens in the middle of them, and a task may still be inside the old code. So each task moves over on its own, and both codes must be right together.
+- **Changing code that cannot be unloaded.** Each fault of each machine goes through that module. The takeover happens in the middle of them, and a task may still be inside the old code. Linux moves the tasks over one by one, so both codes must be right together.
 - **Judging a page without trusting who gives it.** While virtax takes a point or merges layers, two answers can be right at the same moment. The check has to know both, or it blames good code.
-- **Reading memory that may be broken.** Reading a broken page in the ordinary way crashes Linux. We saw it happen in our own control test. Each read of the repair and of the check has to survive it.
+- **Reading memory that may be broken.** Reading a broken page in the ordinary way crashes Linux. We saw it happen in our own control test. So the repair and the check read such pages in a way that survives it, and attach refuses on a processor that cannot do that.
 - **Giving the module back.** A failed page can be on its way to the disk at that moment. Detach waits for the disk. In the test without that wait, every look was wrong.
 - **Finding one word in 169,157.** Most mixed machines die of old addresses, and another wrong word can hide the cure. The order of the search is what makes it end.
 
@@ -230,7 +243,7 @@ What was there before, and is not ours:
 | `proof/`, `.github/` | Runs our tests on new GitHub servers |
 | `qemu/` | The same questions answered with QEMU, and its results |
 
-To check our numbers yourself: each one has its run on GitHub, [`proof/`](proof) has the tests, and [`judge/`](judge) has a second program that works the results out again from the raw records.
+To check our numbers yourself: each one has its run on GitHub or the log of our own server, [`proof/`](proof) has the tests, and [`judge/`](judge) has a second program that works the results out again from the raw records.
 
 ## Licenses
 

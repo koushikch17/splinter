@@ -84,7 +84,7 @@ Every round starts new GitHub servers that have never seen the bug. Ten of them 
 |---|---|
 | Envoy 50320 found, proved and healed | 10 of 10 servers |
 | Live heals | 1000 of 1000, held for 0.6 ms at the median and 1.1 ms at most |
-| The client that stayed connected | answered 1000 of 1000 times |
+| The client that stayed connected, which ran inside the machine | answered 1000 of 1000 times |
 | Other words, each alone in a sick machine | cured 0 of 1000 |
 | Planted faults | 8 healed, 3 refused, 1 not solved. With the search as it is now: 10, 1 and 1 ([53232659372](https://github.com/koushikch17/splinter/actions/runs/53232659372)) |
 
