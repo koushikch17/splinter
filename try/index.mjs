@@ -1,9 +1,10 @@
-// The recorded run in eleven seconds: a wall of real words from the machine's memory, and the one that was wrong.
+// First what happened, then the recorded run in fifteen seconds: a wall of real words from the machine's memory, and the one that was wrong.
 import run from './words.js';
 
 const canvas = document.getElementById('wall'), pen = canvas.getContext('2d'), caption = document.getElementById('caption');
+const intro = document.getElementById('intro'), show = document.getElementById('show');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, many = value => value.toLocaleString('en');
-const SEARCH = 2600, FOUND = 7200, FIXED = 9400, END = 10200;
+const SEARCH = 3800, FOUND = 9000, FIXED = 14000, END = 14800;
 const ease = part => { const x = Math.min(1, Math.max(0, part)); return x * x * (3 - 2 * x); };
 let wall, start = 0, frame = 0;
 
@@ -43,13 +44,25 @@ function draw(now) {
   write(well ? run.healthy : run.sick, go(home.x, wide / 2), go(home.y, high / 2), go(size, big), well ? '#3ddc97' : now > FOUND - 500 ? '#ff6a3d' : '#aeb8b1');
 }
 
+function put(id, text) {
+  const place = document.getElementById(id);
+  if (place.textContent !== text) place.textContent = text;
+}
+
+// What is seen, in one line above the picture and two below it.
 function tell(now) {
-  const copies = Math.min(run.search, Math.max(0, Math.ceil((now - SEARCH) / (FOUND - SEARCH) * run.search)));
-  const text = now < SEARCH ? `Envoy is stuck. ${many(run.differ)} words in its machine's memory have changed.`
-    : now < FOUND ? `Testing old values in copies of the machine: ${copies}`
-      : now < FIXED ? 'One word is wrong.' : `Fixed. Paused for ${(run.held_us / 1000).toFixed(1)} ms, no restart.`;
-  if (caption.textContent !== text) caption.textContent = text;
-  caption.setAttribute('aria-live', now >= SEARCH && now < FOUND ? 'off' : 'polite');
+  const copies = Math.min(run.search, Math.max(1, Math.ceil((now - SEARCH) / (FOUND - SEARCH) * run.search)));
+  const [what, title, why] = now < SEARCH
+    ? ['Real memory of the stuck machine. Each number is one word.', `${many(run.differ)} words have changed. Which one is wrong?`, 'You see a few of them. Most changed because the machine was working, and that is fine.']
+    : now < FOUND
+      ? ['Yellow: put back to its old value in a copy.', `Trying copy ${copies} of ${run.search}`, 'If clients still cannot connect to that copy, the words it put back were not enough.']
+      : now < FIXED
+        ? ['The wrong word', 'Found: this one word keeps Envoy stuck.', 'It fits Envoy\u2019s count of open connections. It fell below zero, which reads as the largest number there is. So Envoy thinks it is full.']
+        : ['The same word, put right', 'Fixed. New clients can connect again.', `Splinter wrote the healthy value into the running machine. It paused for ${(run.held_us / 1000).toFixed(1)} ms and was not restarted.`];
+  put('what', what);
+  put('caption', title);
+  put('why', why);
+  caption.parentElement.setAttribute('aria-live', now >= SEARCH && now < FOUND ? 'off' : 'polite');
 }
 
 function tick(time) {
@@ -61,12 +74,35 @@ function tick(time) {
 
 function play() {
   cancelAnimationFrame(frame);
+  intro.hidden = true;
+  show.hidden = false;
+  lay();
+  scrollTo(0, 0);
   start = performance.now();
   frame = requestAnimationFrame(tick);
 }
 
-addEventListener('resize', () => { lay(); if (performance.now() - start > END || calm) draw(END); });
+function back() {
+  cancelAnimationFrame(frame);
+  show.hidden = true;
+  intro.hidden = false;
+  document.getElementById('start').focus();
+}
+
+addEventListener('resize', () => {
+  if (show.hidden) return;
+  lay();
+  if (performance.now() - start > END || calm) draw(END);
+});
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !show.hidden) back();
+  if (event.key !== ' ' || event.repeat || event.target.closest('a, button')) return;
+  if (!intro.hidden) {
+    event.preventDefault();
+    play();
+  }
+});
+document.getElementById('start').onclick = play;
+document.getElementById('back').onclick = back;
 document.getElementById('again').onclick = play;
 document.getElementById('again').hidden = calm;
-lay();
-play();

@@ -2,6 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #0e1110; color: #f3f5f2; font: 18px/1.45 system-ui, "Segoe UI", sans-serif; padding: 20px clamp(18px, 4vw, 56px); }
 header { display: flex; justify-content: space-between; } header b { font-size: 20px; } a { color: inherit; text-underline-offset: 4px; }
+[hidden] { display: none !important; }
 main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 h1 { font-size: clamp(36px, 6.2vw, 76px); line-height: 1.04; letter-spacing: -.035em; font-weight: 750; margin: 14px 0 18px; }
 canvas { display: block; width: 100%; height: clamp(190px, 39vh, 420px); }
@@ -12,3 +13,11 @@ ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, mi
 li > * { display: block; } li strong { font-size: 20px; } li span { color: #d2d8d3; } li em { font-style: normal; color: var(--well); }
 footer { color: var(--soft); font-size: 16px; } footer a { margin-left: 16px; }
 @media (max-height: 720px) { body { padding-block: 14px; } h1 { font-size: clamp(34px, 5vw, 56px); margin: 6px 0 10px; } .line { min-height: 50px; margin: 4px 0 10px; } ul { padding: 12px 0; } }
+#intro h1 { text-wrap: balance; max-width: 17ch; margin-bottom: 30px; }
+dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; max-width: 1120px; } dt { font-weight: 700; font-size: 20px; } dd { margin: 4px 0 0; color: #d2d8d3; max-width: 52ch; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 36px 0 10px; color: var(--soft); } #start { background: #f3f5f2; color: #0e1110; border: 0; font-weight: 650; font-size: 20px; padding: 13px 24px; }
+kbd { font: inherit; border: 1px solid currentColor; border-radius: 5px; padding: 1px 9px; margin: 0 3px; }
+.label { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 6px 0 8px; color: var(--soft); } .label button { border: 0; padding: 9px 0; text-decoration: underline; text-underline-offset: 4px; flex: none; }
+.line { min-height: 104px; } #why { margin: 5px 0 0; color: #d2d8d3; max-width: 78ch; } #again { flex: none; }
+@media (max-width: 760px) { dl { grid-template-columns: 1fr; gap: 16px; } #intro h1 { margin-bottom: 20px; } .line { min-height: 210px; align-items: flex-start; } .go { margin-top: 24px; } }
+@media (max-height: 720px) and (min-width: 761px) { #intro h1 { margin-bottom: 20px; max-width: none; } .go { margin-top: 24px; } .line { min-height: 88px; } canvas { height: 35vh; } }
