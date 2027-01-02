@@ -2,14 +2,16 @@
 """Heal against restart, measured. One Envoy machine gets its real bug (issue 50320) again and again, and each time another way back is taken.
 
 search           a point of the sick machine, `splinter find`, `splinter heal`
-certificate      the same bug once more: `splinter heal` with the certificate that is there, no search
-restart Envoy    Envoy alone is ended and started again inside the machine, Redis beside it stays
+certificate      the same bug once more in the same process: `splinter heal` with the certificate that is there, no search
+restart Envoy    Envoy alone is ended and started again inside the machine. Redis is another program and goes on, so it keeps its values by design
+old certificate  the same bug after that restart: Envoy is another process now, and its memory is elsewhere
 new machine      a new machine from the point that was taken while all was well
 restart machine  the machine is stopped and started: Envoy, Redis and Linux
 
 The clock starts when the machine is known to be sick, for all of them. Nobody has to notice or decide anything.
 The health check is the same for all. The client runs inside the machine and holds one connection through Envoy. When that
 ends it opens another one. So the time it needs is the shortest a client can need.
+The first two and the new machine need a point from when all was well. What that one took is printed, and is in no other number.
 Redis keeps nothing on the disk here, as in many caches. One that does would keep more in a restart of the machine.
 
 usage: proof/run.sh proof/restart.py [FOLDER] [--times 3] [--search 18] [--out restart.json]     (needs virtax's programs with our changes)
@@ -32,7 +34,11 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path[1:1] = [os.path.join(ROOT, 'envoy'), os.path.join(ROOT, 'mixed')]
 CHECK = os.path.join(ROOT, 'envoy', 'health_envoy.py')
 VALUES = 20
-WAYS = ('search', 'certificate', 'restart Envoy', 'new machine', 'restart machine')
+HEALS = ('search', 'certificate')
+RESTARTS = ('restart Envoy', 'new machine', 'restart machine')
+OLD = 'old certificate'
+WAYS = (*HEALS, 'restart Envoy', OLD, 'new machine', 'restart machine')
+NAMES = {'certificate': 'certificate, no search (same process only)', OLD: 'the same certificate after a restart of Envoy'}
 began = time.monotonic()
 missing = []
 
@@ -177,12 +183,22 @@ class Test:
             raise RuntimeError('the client gets no answer')
         subprocess.run(['vx', 'machine', 'exec', self.machine, '--', 'sync'], check=True, timeout=60)
         time.sleep(1)
+        self.client.mark()
+        start = time.monotonic()
         self.healthy = self.capture('healthy')
+        took = time.monotonic() - start
+        self.client.answered(time.monotonic())
+        self.standing = {'healthy_point_s': round(took, 2), 'client_waited_ms': round(self.client.longest * 1000)}
+        say(f'the healthy point took {took:.2f} s, and the client waited {self.standing["client_waited_ms"]} ms at most meanwhile. A heal and a new machine need it beforehand')
 
     def fault(self):
         """New values, and then the bug. Two clients are counted, the one of machine/run and ours: three uncounted ones must go for the count to be below zero."""
         from envoy_machine import health
         self.round += 1
+        if health(self.machine)[0] != 'healthy':      # the way before did not cure it, as the old certificate. Envoy is started again, and that is not counted
+            self.tool('restart')
+            if not Healthy(self.machine, time.monotonic()).seconds() or not self.client.answered(time.monotonic()):
+                raise RuntimeError(f'the machine is {health(self.machine)} before the bug is set off')
         for n in range(VALUES):
             self.tool('set', f'later{n}', f'{self.round}-{n}')
         if self.kept() != VALUES:
@@ -200,10 +216,10 @@ class Test:
 
     def row(self, way, healthy, done, client, same, kept, note=''):
         """same: the client has the connection it had before the bug."""
-        one = {'way': way, 'healthy_s': healthy and round(healthy, 2), 'done_s': round(done, 2), 'kept': kept, 'same_connection': same,
+        one = {'way': way, 'healthy_s': None if healthy is None else round(healthy, 2), 'done_s': round(done, 2), 'kept': kept, 'same_connection': same,
                'missed': client.missed, 'longest_ms': round(client.longest * 1000), 'undone': client.back, 'note': note}
         self.rows.append(one)
-        say(f'{way}: ' + (f'healthy after {healthy:.2f} s' if healthy else 'NOT healthy') + f', all done after {done:.2f} s. {kept} of {VALUES} values kept. '
+        say(f'{way}: ' + (f'healthy after {healthy:.2f} s' if healthy is not None else 'NOT healthy') + f', all done after {done:.2f} s. {kept} of {VALUES} values kept. '
             f'The client: {"the same connection" if same else "its connection ended"}, {client.missed} questions without an answer, '
             f'waited {one["longest_ms"]} ms at most, {client.back} of its answers undone. {note}')
 
@@ -216,12 +232,12 @@ class Test:
         return program(['heal', self.machine, '--certificate', self.certificate, '--health', CHECK, '--limit', '5',
                         '--undo', os.path.join(self.folder, f'undo{self.orders}.json')], 5)
 
-    def healed(self, way, start, note=''):
-        """Heals, and once more when that was refused. The clock goes on meanwhile."""
+    def healed(self, way, start, note='', most=2):
+        """Heals, and once more when that was refused, unless `most` is 1. The clock goes on meanwhile."""
         from envoy_machine import health
         looks, asked = Healthy(self.machine, start, 0.3), 1
         ended = self.heal()
-        if ended:
+        if ended and most > 1:
             asked, ended = 2, self.heal()
         done = time.monotonic() - start
         good = ended == 0 and health(self.machine)[0] == 'healthy'
@@ -263,15 +279,11 @@ class Test:
 
     def after_restart(self):
         """Is the certificate still good when Envoy was started again? Its memory is elsewhere then."""
-        from envoy_machine import health
         self.fault()
-        start, ended = time.monotonic(), self.heal()
-        say(f'the certificate after a restart of Envoy: splinter heal ended with {ended} after {time.monotonic() - start:.1f} s. '
-            f'The machine is {health(self.machine)[0]}, {self.kept() if ended == 0 else "-"} values kept')
-        return {'ended': ended, 'machine': health(self.machine)[0]}
+        self.healed(OLD, time.monotonic(), most=1)
 
     def new_machine(self, number):
-        """The machine that is sick goes on meanwhile. Only one of the two may be used after that, and ending the old one is not counted."""
+        """The old machine goes on meanwhile. Only one of the two may be used after that, and ending the old one is not counted."""
         from splinter_mix import Copy
         self.client.mark()
         start = time.monotonic()
@@ -295,6 +307,9 @@ class Test:
         vx('machine', 'start', self.machine, '--wait', wait=60)
         after = Healthy(self.machine, start, 0.05).seconds(60)
         done = time.monotonic() - start
+        if after is None:
+            shown = subprocess.run(['vx', 'machine', 'logs', self.machine], capture_output=True, text=True, errors='replace', timeout=20).stdout
+            raise RuntimeError(f'it is {vx("machine", "get", self.machine).get("phase")} and not healthy {done:.0f} s after it was stopped. It said: {shown[-1500:]}')
         old, self.client = self.client, client_of(self.machine, self.client)
         old.end()
         self.client.answered(start + done)
@@ -327,20 +342,24 @@ def table(rows):
         mine = [row for row in rows if row['way'] == way]
         good = [row for row in mine if row['healthy_s'] is not None]
         if mine:
-            lines.append(f'| {way} | {len(good)} of {len(mine)} | {middle([row["healthy_s"] for row in good])} | {middle([row["done_s"] for row in mine])} | '
+            lines.append(f'| {NAMES.get(way, way)} | {len(good)} of {len(mine)} | {middle([row["healthy_s"] for row in good])} | {middle([row["done_s"] for row in mine])} | '
                          f'{middle([row["kept"] for row in good], "{:.0f}")} | {sum(row["same_connection"] for row in mine)} of {len(mine)} | '
                          f'{middle([row["missed"] for row in mine], "{:.0f}")} | {middle([row["longest_ms"] for row in mine], "{:.0f}")} | {middle([row["undone"] for row in mine], "{:.0f}")} |')
     return lines
 
 
 def faster(rows):
-    """Where a restart is faster than a heal, said as plainly as the rest."""
+    """Where a restart is faster than a heal, said as plainly as the rest, and which ways kept the connection."""
     half = {way: statistics.median(times) for way in WAYS if (times := [row['healthy_s'] for row in rows if row['way'] == way and row['healthy_s'] is not None])}
-    for heal in WAYS[:2]:
-        for other in WAYS[2:]:
+    for heal in HEALS:
+        for other in RESTARTS:
             if heal in half and other in half:
                 first, last = sorted((heal, other), key=half.get)
                 yield f'{first} is faster than {last}: {half[first]:.1f} s against {half[last]:.1f} s'
+    for way in WAYS:
+        mine = [row for row in rows if row['way'] == way and row['healthy_s'] is not None]
+        if mine:
+            yield f'{way}: cured, and the client kept its connection {sum(row["same_connection"] for row in mine)} of {len(mine)} times'
 
 
 def measured(what, ask):
@@ -359,7 +378,7 @@ def main():
     options.add_argument('--search', type=float, default=18)
     options.add_argument('--out')
     options = options.parse_args()
-    test = certificate = None
+    test = None
     with tempfile.TemporaryDirectory() as folder:
         try:
             test = Test(options, folder)
@@ -372,7 +391,7 @@ def main():
             for number in range(options.times):
                 measured(f'restart Envoy {number + 1}', test.restart_envoy)
             if os.path.exists(test.certificate):
-                certificate = measured('the certificate after a restart', test.after_restart)
+                measured(OLD, test.after_restart)
             for number in range(options.times):
                 measured(f'new machine {number + 1}', lambda: test.new_machine(number))
             for number in range(options.times):
@@ -386,7 +405,7 @@ def main():
     rows = test.rows if test else []
     missing.extend(way for way in WAYS if not any(row['way'] == way for row in rows))
     print('\n'.join(['', *table(rows), '', *faster(rows), '']))
-    result = {'rows': rows, 'certificate after a restart': certificate, 'not measured': missing}
+    result = {'rows': rows, 'standing': getattr(test, 'standing', None), 'not measured': missing}
     print(json.dumps(result))
     if options.out:
         with open(options.out, 'w') as file:
