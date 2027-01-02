@@ -45,7 +45,8 @@ def write(name, what):
 
 def unload():
     if os.path.exists(f'{SAYS}/brain'):
-        write('brain', 'built-in')
+        if read('brain') != 'built-in':
+            write('brain', 'built-in')
         until = time.monotonic() + 30
         while read('state') != 'idle' and time.monotonic() < until:
             time.sleep(0.05)

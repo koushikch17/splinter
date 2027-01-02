@@ -31,7 +31,7 @@ words=()
 for word in "$@" +; do
     if [ "$word" != + ]; then words+=("$word"); continue; fi
     began=$SECONDS
-    case "${words[*]}" in "test_hard.py hang"|"test_hard.py hang "*) hangs=1 ;; esac
+    case "${words[*]} " in "test_hard.py hang "*|"test_hard.py hang1 "*|"test_hard.py late "*) hangs=1 ;; esac
     if (run "${words[@]}"); then how=passed; else how=FAILED; bad+=("${words[*]}"); fi
     echo "== $how after $((SECONDS - began)) s: ${words[*]}"
     sudo grep -s . $says/{state,last,wrong,swaps,undos,refused,pages_checked,pages_unsure,pages_wrong,account,layers,alive} | sed 's/.*parameters.//' || true

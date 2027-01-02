@@ -1,5 +1,4 @@
-# Does our module keep memory, or is it the server? And the two tests that leave a server with new code that crashed or hangs.
+# Does our module keep memory, or is it the server? And a hang on a real machine, after which the module is not loaded again.
 at once 4
-2 40 ours module/live/old_tests.sh free_memory.sh
-1 30 ours module/live/old_tests.sh test_hard.py hang
-1 30 ours module/live/old_tests.sh test_hard.py crash
+3 40 ours module/live/old_tests.sh free_memory.sh
+1 30 ours module/live/old_tests.sh test_hard.py late
