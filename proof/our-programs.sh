@@ -1,6 +1,6 @@
 #!/bin/bash
 # Puts virtax's programs with our changes on a server that has virtax as it is released. The kernel module is not touched.
-# Usage: proof/our-programs.sh PROGRAMS.tgz, after attach/stock.sh. It ends every machine.
+# Usage: proof/our-programs.sh PROGRAMS.tgz, after module/attach/stock.sh. It ends every machine.
 set -euo pipefail
 id() { sudo cat /sys/module/virtax_host/notes/.note.gnu.build-id | xxd -p | tr -d '\n'; }
 before=$(id)

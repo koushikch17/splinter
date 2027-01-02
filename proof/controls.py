@@ -33,7 +33,7 @@ def refail(pages, many=60):
 
 
 def gate(folder, crowd):
-    attached.on(folder)
+    attached.on()
     attached.insmod(f'{folder}/odd{NEXT_DOOR}/virtax_brain_odd{NEXT_DOOR}.ko')
     bad, known = f'virtax_brain_odd{NEXT_DOOR}', crowd.compared()
     for way in 'YN':
@@ -59,7 +59,7 @@ def gate(folder, crowd):
 
 
 def byte(folder, crowd):
-    attached.on(folder)
+    attached.on()
     check('nobody finds anything before', not (wrong := crowd.wrong()), wrong)
     which = 2
     at = byte_changed(crowd, which)
@@ -70,7 +70,7 @@ def byte(folder, crowd):
 
 
 def no_repair(folder, crowd):
-    attached.on(folder)
+    attached.on()
     swap.write('spoil', 1)
     pages = crowd.shared(crowd.compared())
     swap.write('unreadable', 1)
@@ -88,7 +88,7 @@ def no_repair(folder, crowd):
 
 
 def deaf(folder, crowd):
-    attached.on(folder)
+    attached.on()
     said = len(kernel_says())
     try:
         attached.insmod(f'{folder}/deaf/virtax_brain_deaf.ko')
@@ -109,7 +109,7 @@ def before(folder, crowd):
     check("on virtax's own code the page is marked as failed", poisoned(page.frame), f'Linux said {answer}')
     check('and the machines read on', not (wrong := crowd.wrong()), wrong)
     try:
-        attached.on(folder)
+        attached.on()
         why = ''
     except (attached.Refused, OSError) as refused:
         why = str(refused)
@@ -130,7 +130,7 @@ def build(folder, crowd):
     check('it says that the build differs', any('build' in line.lower() for line in lines), lines)
     check('and no function was sent elsewhere', not os.path.exists(attached.PATCH) and not any('enabling patch' in line for line in lines), lines)
     check('the machines go on', not (wrong := crowd.wrong()), wrong)
-    attached.on(folder)      # the right one still goes in, so the refusal was not for another reason
+    attached.on()      # the right one still goes in, so the refusal was not for another reason
     check('the one for this build is taken', attached.loaded())
 
 

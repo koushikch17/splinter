@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Splinter's heal while the module is attached: a healed word must outlive the failure of its page.
 
-usage: proof/run.sh proof/attach_heal.py     (after setup/install.sh, which leaves virtax's own module in place, and splinter attach)
+usage: proof/run.sh proof/attach_heal.py     (on a server with our programs and virtax's own module, as setup/install.sh leaves it)
+
+It takes the module over first when nobody has, and then also gives it back.
 
 1. A word of a running machine is healed. The write goes to a page of the machine's own, and the point below keeps the old one.
 2. A point is taken and a copy started, so that the healed page is shared and gets its spare and its checksum.
@@ -11,12 +13,12 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'module', 'first'))
+import attached  # noqa: E402  first: it sets where modules are looked for
 from common import check, counted, failures, inside, make, monitors, vx, waited, whole
 from splinter_mix import Copy, capture, end, memory_of
 from test_catch import PAGE, fail, frames
 
-OWN = '/sys/module/virtax_attach/parameters/'
+OWN = attached.PLACE + '/'
 SICK, GOOD = b'SICKsick', b'GOODgood'
 MARK = os.urandom(8).hex().encode()
 
@@ -31,8 +33,10 @@ def number(word):
 
 
 def main():
-    if not os.path.isdir(OWN) or says('arm') != 'Y':
-        sys.exit('attach_heal: run splinter attach first')
+    if ours := not attached.loaded():
+        attached.on()
+    if says('arm') != 'Y':
+        sys.exit('attach_heal: the repair is off')
     machine, points, copy = make('attach-heal'), [], None
     try:
         inside(machine, f'printf {MARK.decode()}{SICK.decode()} >/m/word')
@@ -72,6 +76,8 @@ def main():
     demo = subprocess.run([sys.executable, os.path.join(HERE, '..', 'splinter'), 'demo'])
     check('Envoy is found, proved and healed while the module is attached', demo.returncode == 0)
     check('and it is still attached, with the repair on', os.path.isdir(OWN) and says('arm') == 'Y' and says('brain') != 'stock')
+    if ours and not failures:
+        check('it is given back', attached.off() > 0)
     print(f'{len(failures)} failed: {failures}' if failures else 'all good')
     return bool(failures)
 

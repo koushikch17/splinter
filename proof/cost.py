@@ -31,7 +31,7 @@ def main():
             rates[way][what].append(rate)
     for _ in range(options.rounds):      # in turn, so that a server that slows down slows all
         look('stock')
-        attached.on(folder, repair=False)
+        attached.on(repair=False)
         look('ours')
         attached.to(attached.STOCK)      # virtax's own code, but every call goes through our shell
         look('through us')

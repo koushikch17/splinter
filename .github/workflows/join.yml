@@ -66,14 +66,17 @@ jobs:
           sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
           # A processor that keeps RCU waiting is told of after 10 seconds, not after a minute.
           echo 10 | sudo tee /sys/module/rcupdate/parameters/rcu_cpu_stall_timeout
-      - run: attach/stock.sh
+      - run: module/attach/stock.sh
       - if: matrix.programs == 'ours'
         uses: actions/download-artifact@v8
         with: {name: programs}
       - if: matrix.programs == 'ours'
         run: proof/our-programs.sh programs.tgz
-      - run: attach/build.sh ~/attach
-      - run: proof/brains.py ~/attach --tools attach/shell
+      - name: Build the attach module and the code to swap to
+        run: |
+          runs=$(sudo od -An -v -tx1 -j16 -N20 /sys/module/virtax_host/notes/.note.gnu.build-id | tr -d ' \n')
+          ATTACH=1 BRAINS="" MADE_FOR=$runs module/live/build.sh ~/attach
+          proof/brains.py ~/attach
       - timeout-minutes: ${{ matrix.minutes }}
         env:
           TEST: ${{ matrix.test }}

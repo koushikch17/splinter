@@ -151,7 +151,7 @@ def life(number, lives, until, envoy, failing, control):
     away = options.away != 'no' and number % 2 == 1
     repair = not (away and options.away == 'apart')
     client.phase = 'take over'
-    lives.on.append(attached.on(lives.folder, repair))
+    lives.on.append(attached.on(repair))
     lives.brains()
     swap.write('spoil', 1)
     client.phase = 'ours, put away' if away else 'ours'

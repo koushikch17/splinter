@@ -68,7 +68,7 @@ def main():
         time.sleep(4)
     for code in ('stock', 'ours'):
         if code == 'ours':
-            attached.on(folder)
+            attached.on()
             before = swap.calls()[attached.BUILT_IN]
         alone = phase(f'{code}: alone', machine, process, lambda _: time.sleep(1))
         phase(f'{code}: copies start and end', machine, process, copies)

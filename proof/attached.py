@@ -1,4 +1,7 @@
-"""The attach module as the tests in proof/ see it. Every file of it that they read or write is named here and nowhere else."""
+"""The attach module as the tests in proof/ see it. Every file of it that they read or write is named here and nowhere else.
+
+It goes in and out through module/attach/attach.py, as on anybody's server. The tests turn its switches themselves only for what that tool never does."""
+import importlib.util
 import os
 import subprocess
 import sys
@@ -12,6 +15,7 @@ import swap  # noqa: E402
 NAME = 'virtax_attach'
 PLACE = f'/sys/module/{NAME}/parameters'
 PATCH = f'/sys/kernel/livepatch/{NAME}'
+TOOL = os.path.join(ROOT, 'module', 'attach', 'attach.py')
 STOCK = 'stock'
 BUILT_IN = 'built-in'
 swap.PLACE = PLACE      # so that swap.py and the tests that use it work on the attach module
@@ -19,11 +23,14 @@ swap.PLACE = PLACE      # so that swap.py and the tests that use it work on the 
 
 def symbols(folder):
     """What code for it is linked against, once it is built there."""
-    return f'{folder}/attach/Module.symvers'
+    return f'{folder}/host/Module.symvers'
 
 
 class Refused(Exception):
-    """The module did not take an order, or did not load."""
+    """The module did not take an order, or did not load. `code` is what attach.py ended with, when it was asked."""
+    def __init__(self, why, code=None):
+        super().__init__(why)
+        self.code = code
 
 
 def number(name):
@@ -41,7 +48,7 @@ def insmod(file):
 
 
 def patched(wait=120):
-    """Waits until every task of Linux has changed over, or the patch is gone. The seconds it took."""
+    """Waits until every task of Linux has changed over, or the patch is gone."""
     began = time.monotonic()
     while True:
         try:
@@ -53,7 +60,6 @@ def patched(wait=120):
         if time.monotonic() - began > wait:
             raise swap.Stuck(f'Linux has not changed every task over after {wait} s')
         time.sleep(0.02)
-    return time.monotonic() - began
 
 
 def to(brain, trial=0, wait=60):
@@ -65,11 +71,8 @@ def to(brain, trial=0, wait=60):
         swap.write('trial_ms', 0)
 
 
-def arm(on, wait=60):
-    """The repair on or off. On: waits until the layers that machines use have their spares."""
-    swap.write('arm', int(on))
-    if not on:
-        return True
+def spares(wait=60):
+    """Waits until the layers that machines use have their spares. Whether they have."""
     looks, until = number('looks'), time.monotonic() + wait
     while time.monotonic() < until:
         if number('looks') > looks + 1 and number('waiting') == 0 and number('layers') > 0:
@@ -78,35 +81,50 @@ def arm(on, wait=60):
     return False
 
 
-def on(folder, repair=True):
-    """Takes the running module over. The seconds until every task had changed over."""
+def arm(on):
+    """The repair on or off, without attach.py. On: waits for the spares too."""
+    swap.write('arm', int(on))
+    return spares() if on else True
+
+
+def tool(*words):
+    """Runs attach.py, and prints what it says. The seconds it took."""
     began = time.monotonic()
-    insmod(f'{folder}/attach/{NAME}.ko')
-    patched()
+    ran = subprocess.run([sys.executable, TOOL, *words], capture_output=True, text=True)
     took = time.monotonic() - began
-    if (said := to(BUILT_IN)) != 'done':
-        raise Refused(f'our code does not answer: {said}')
-    if repair and not arm(True):
+    said = (ran.stdout + ran.stderr).rstrip()
+    print(f'     attach.py {" ".join(words)}: {took:.1f} s, ended with {ran.returncode}', *said.splitlines(), sep='\n       | ', flush=True)
+    if ran.returncode:
+        raise Refused(said, ran.returncode)
+    return took
+
+
+def build():
+    """Lets attach.py build its module, as it does once on each server, so that no later time holds it."""
+    spec = importlib.util.spec_from_file_location('attach_tool', TOOL)
+    spec.loader.exec_module(module := importlib.util.module_from_spec(spec))
+    return module.built()
+
+
+def on(repair=True):
+    """Takes the running module over. The seconds that took, all of it: the trial of ten seconds and the spares too."""
+    build()
+    took = tool('on')
+    if swap.read('brain') != BUILT_IN or swap.read('arm') != 'Y':
+        raise Refused(f'attach.py is content, but the code is {swap.read("brain")} and the repair {swap.read("arm")}')
+    if not repair:
+        arm(False)
+    elif not spares():
         raise Refused(f'layers without spares: {swap.read("waiting")}, with them {swap.read("layers")}')
     return took
 
 
-def off():
-    """Gives it back to virtax's own code. The seconds from the order until our module is out of Linux."""
-    if swap.read('arm') == 'Y':
-        arm(False)
-    if swap.read('brain') != STOCK and (said := to(STOCK)) != 'done':
-        raise Refused(f"virtax's own code does not answer: {said}")
-    for name in [name for name in os.listdir('/sys/module') if name.startswith('virtax_brain_')]:
-        if said := swap.unload(name):
-            raise Refused(said)
-    began = time.monotonic()
-    with open(f'{PATCH}/enabled', 'w') as file:
-        file.write('0')
-    patched()
-    if said := swap.unload(NAME):
-        raise Refused(said)
-    return time.monotonic() - began
+def off(*words):
+    """Gives it back to virtax's own code. The seconds that took, until our module is out of Linux."""
+    took = tool('off', *words)
+    if loaded() or os.path.exists(PATCH):
+        raise Refused('attach.py is content, but our module is still there')
+    return took
 
 
 def show():

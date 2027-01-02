@@ -26,7 +26,7 @@ def main():
     folder = os.path.abspath(options.folder)
     control = os.open('/dev/virtax-control', os.O_RDWR)
     before = held(control)
-    attached.on(folder, repair=False)
+    attached.on(repair=False)
     if options.old == attached.STOCK:
         attached.to(attached.STOCK)
     else:
