@@ -20,6 +20,7 @@ Run four times on new GitHub servers with 4 processors, three servers each time.
 - **With Splinter 0 of 5 machines got a wrong byte, each of the 6 times in the green runs.** Without the check it was 2, 2, 4, 3, 3 and 3 of 5. With the repair 5 of 5 machines went on, without it 5 of 5 ended.
 - A plain Ubuntu 26.04 has sudo-rs as its sudo, and it can have the older one too. The whole way went through with each of them.
 - In run 53277761970 `setup/try.sh` was killed on one server with `kill -9` during the installation, and again while the demo was attached. The third start went through, in 2 min 6 s. Run 53283810565 left this test out.
+- A tester read the script after these runs and found two faults. Started again on a server with a machine of one's own and Splinter attached, it refused and said that nothing was done, but had taken Splinter off before. And killed in its first moment it left a folder that `--remove` did not see. Both are repaired: it looks at everything that can make it refuse before it changes anything, and it never takes off a Splinter that somebody else attached. These repairs were tried with stand-ins for the programs only, not on a server yet.
 - Refused were: no KVM, a Linux that takes signed modules only, a start without root, Debian in a container, and a server with somebody else's virtax. For the first three, files, packages and modules were compared before and after: the same, line for line.
 - "Nothing left" is a search for virtax's and our names in files, kernel modules, users, network, services, processes and packages.
 
