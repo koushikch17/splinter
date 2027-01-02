@@ -18,7 +18,8 @@ TROUBLE = re.compile(r'''\bBUG\b|WARNING|Oops|Call\ Trace|general\ protection|un
 KNOWN = re.compile(r'''Memory\ failure:\ 0x|virtax_\w+:\ module\ verification\ failed:\ signature
     |Speculative\ Return\ Stack\ Overflow:\ WARNING:\ See\ https|virtax_host:\ brain\ virtax_brain_(odd\d+|[0-9a-f]{10})\ gave\ an\ error\ for\ an\ answer''', re.X)
 # Said by our module because the test asks for it, and trouble in every other test.
-ASKED = {'proof/controls.py during': re.compile(r"virtax_attach: 7 pages of the machines' memory failed before\. They are not protected")}
+ASKED = {'proof/controls.py during': re.compile(r"virtax_attach: 7 pages of the machines' memory failed before\. They are not protected"),
+         'proof/leaving.py': re.compile(r'virtax_attach: the disk does not take a page that failed on its way there\. The repair stays on')}
 # The one crash that a test plants: a BUG() in the fault code of a brain that was loaded. These lines are known there, each once and only
 # between the first and the end of that crash. A second crash, one in other code and any other trouble meanwhile are found as ever.
 PLANTED = {'module/live/old_tests.sh test_hard.py crash': (

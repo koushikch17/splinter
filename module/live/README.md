@@ -149,7 +149,7 @@ In the same run `test_update.py` failed on all 6 servers and `command` on 1. The
 
 **What a swap costs.** New calls go to the new brain at once. In `test_swap.py` the old brain was empty after 5 to 17 ms at the median, and after 2.0 s at most. No machine is stopped for that time.
 
-**What the split costs.** Memory faults are answered at 96 to 98 % of the speed of virtax's own module. With every page looked at, as on trial, it was 65 to 74 % before the gate learned to read pages that may be broken. It is virtax's own measure, in turn on the same server.
+**What the split costs.** Memory faults are answered at 96 to 98 % of the speed of virtax's own module. With every page looked at, as on trial, it was 65 to 74 % before the gate learned to read pages that may be broken, and is 68 % since. It is virtax's own measure, in turn on the same server.
 
 **virtax's own tests.** Two kinds among virtax's 106 tests depend on the server they run on. They fail now and then, also on virtax's own module with none of our code and no swap.
 

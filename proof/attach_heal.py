@@ -54,7 +54,7 @@ def main():
         copy = Copy(points[1], 'attach-heal-copy')
         check('a copy of the healed machine runs', copy.running and inside(copy.id, 'cat /m/word') == (MARK + GOOD).decode(), copy.why)
         inside(machine, 'cat /m/word')      # so that both have the page mapped
-        check('every shared layer has its spares', waited(lambda: says('waiting') == '0' and int(says('layers')) > 0, 30), says('layers'))
+        check('every shared layer has its spares', attached.spares(30), says('layers'))
         now = {process: frames(process, where).get(page, (0,))[0] for process, where in monitors().items()}
         held = [frame for process, frame in now.items() if frame and (process not in known or list(now.values()).count(frame) > 1)]
         check('both have the same page', len(held) >= 2 and len(set(held)) == 1, now)

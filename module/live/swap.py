@@ -32,8 +32,8 @@ def read(name):
 
 def write(name, value):
     """OSError when the module says no: ENOENT, EBUSY, EALREADY or EINVAL."""
-    with open(f'{PLACE}/{name}', 'w') as file:
-        file.write(str(value))
+    with open(f'{PLACE}/{name}', 'wb', buffering=0) as file:      # with a buffer Python orders it again after a refusal
+        file.write(str(value).encode())
 
 
 def load(file):

@@ -65,8 +65,8 @@ def failed_before():
 
 
 def write(name, value, place=f'{PLACE}/parameters'):
-    with open(f'{place}/{name}', 'w') as file:
-        file.write(str(value))
+    with open(f'{place}/{name}', 'wb', buffering=0) as file:      # with a buffer Python orders it again after a refusal
+        file.write(str(value).encode())
 
 
 def say(part, what, answer=''):
@@ -384,7 +384,7 @@ def keep_ours():
         raise Refused(f'our code was not kept. The trial ended with: {read("last")}' + (f', {read("wrong")}' if read('last') == 'wrong' else ''))
     write('trial_ms', 0)
     checked, unsure = number('pages_checked') - checked, number('pages_unsure') - unsure
-    say('trial', 'our code answers, every page is compared', 'kept')
+    say('trial', 'our code answers, and its pages are compared', 'kept')
     print('            ' + (f'{many(checked, "page")} compared, none was wrong' + (f'; for {unsure} the look could not tell' if unsure else '') if checked else
           f'no machine asked for a page in {TRIAL} s, so NOTHING was compared'), flush=True)
 
