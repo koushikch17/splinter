@@ -1,4 +1,4 @@
-# The tests of both parts on the module that is used in place of virtax's own.
-1 60 ours module/live/old_tests.sh test_trial.py + test_refuse.py + test_swap.py --swaps 200
-1 60 ours module/live/old_tests.sh test_layers.py --times 200 + test_moments.py away --rounds 6
-1 75 ours module/live/old_tests.sh virtax_tests.sh
+# The tests of both parts on the module that is used in place of virtax's own, and the 15 kinds of bad code on the attached one.
+1 75 ours module/live/old_tests.sh test_fix.py + test_hard.py storm + test_hard.py command + test_hard.py bad + test_hard.py rare
+1 75 ours module/live/old_tests.sh test_refuses.py --times 30 + test_reads.py --times 30 + test_by_itself.py --rounds 100 + demo.py + test_moments.py points --rounds 24 + test_moments.py merges --rounds 24 + test_swap.py --swaps 1000 --most 1200 + test_update.py + test_hard.py press
+1 20 stock proof/faults.py
