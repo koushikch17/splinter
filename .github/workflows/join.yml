@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 90
     outputs:
       tests: ${{ steps.list.outputs.tests }}
+      most: ${{ steps.list.outputs.most }}
     steps:
       - uses: actions/checkout@v7
       - id: list
@@ -24,14 +25,17 @@ jobs:
         run: |
           python3 - "proof/lists/${BRANCH#join-}" <<'P' | tee -a "$GITHUB_OUTPUT"
           import json, sys
-          tests = []
+          tests, most = [], 12
           for line in map(str.strip, open(sys.argv[1])):
-              if line and not line.startswith('#'):
+              if line.startswith('at once '):
+                  most = int(line.split()[2])
+              elif line and not line.startswith('#'):
                   servers, minutes, programs, test = line.split(None, 3)
                   assert programs in ('stock', 'ours'), line
                   tests += [{'test': test, 'minutes': int(minutes), 'all': int(minutes) + 15, 'programs': programs, 'number': number + 1} for number in range(int(servers))]
           assert 0 < len(tests) <= 12, f'{len(tests)} servers: the list may ask for 12 at most, others need some too'
           print('tests=' + json.dumps(tests))
+          print('most=' + str(most))
           print('ours=' + json.dumps(any(test['programs'] == 'ours' for test in tests)))
           P
       - if: steps.list.outputs.ours == 'true'
@@ -56,6 +60,7 @@ jobs:
     timeout-minutes: ${{ matrix.all }}
     strategy:
       fail-fast: false
+      max-parallel: ${{ fromJSON(needs.list.outputs.most) }}
       matrix:
         include: ${{ fromJSON(needs.list.outputs.tests) }}
     name: ${{ matrix.test }} (${{ matrix.programs }}, ${{ matrix.number }})

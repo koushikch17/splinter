@@ -63,6 +63,7 @@ class Lives:
         self.on, self.off, self.late = [], [], []
         self.swaps = self.caught = self.heals = self.turn = self.bad = 0
         self.module, self.account = Counter(), Counter()
+        self.failed = []    # pages that failed in each life with the repair on
         self.away = []      # of each life with memory put away: the most bytes that were on the disk at one time
 
     def brains(self):
@@ -165,6 +166,7 @@ def life(number, lives, until, envoy, failing, control):
     if away:
         control.put_away(AWAY, total(control.held()) * 2 // 3)
         lives.away.append(0)
+    failed = failing.failed
     if repair:
         failing.on()
     started = time.monotonic()
@@ -193,6 +195,7 @@ def life(number, lives, until, envoy, failing, control):
     finally:
         if repair:
             failing.off()
+            lives.failed.append(failing.failed - failed)
         if away:
             control.put_away(AWAY)      # no limit: what is on the disk comes back when it is asked for
     lives.count()
@@ -267,7 +270,8 @@ def judge(lives, crowd, busy, failing, envoy):
     check('the copies that started meanwhile were right', busy.ended() and busy.copies > 0 and not busy.bad, f'{busy.copies} copies, {busy.points} points {busy.bad[:4]}')
     failing.ended()
     check('every failed page has one end, and it is a good one', failing.failed == sum(failing.ends.values()) and failing.ends['rebuilt'] > 0 and not failing.bad(),
-          f'{failing.told()}; {failing.skipped} not shared any more')
+          f'{failing.told()}; {failing.skipped} not shared any more, {failing.none} times none was shared')
+    check('pages failed in every life with the repair on', lives.failed and min(lives.failed) > 20, lives.failed)
     account = {name: count for name, count in lives.account.items() if count}
     check('the module counts the same', account == {name: count for name, count in {'failed': failing.failed, **{name: failing.ends[end] for name, end in failing.ENDS.items()}}.items() if count}, account)
     check('no machine saw anything else in a failed page', not failing.wrong, f'{failing.right} looks right, {failing.own} times a machine had written there; {failing.wrong[:4]}')
@@ -282,7 +286,7 @@ def judge(lives, crowd, busy, failing, envoy):
     print('     the gate:', lives.gate())
     print(f'     taken over in {min(lives.on):.1f} to {max(lives.on):.1f} s, given back in {min(lives.off):.1f} to {max(lives.off):.1f} s')
     print(f'     the gaps between two answers, and the longest in ms: {client.told()}')
-    return {'machine looks': counts, 'pages': {'failed': failing.failed, **failing.ends, **{name: getattr(failing, name) for name in ('skipped', 'right', 'own')}},
+    return {'machine looks': counts, 'pages': {'failed': failing.failed, **failing.ends, **{name: getattr(failing, name) for name in ('skipped', 'none', 'right', 'own')}},
             'put away': lives.away, 'module': module, 'account': lives.account, 'swaps': lives.swaps, 'bad code': [lives.caught, lives.bad], 'heals': lives.heals, 'held_us': envoy.held,
             'lives': [[round(on, 1), round(off, 1)] for on, off in zip(lives.on, lives.off)], 'copies': busy.copies, 'points': busy.points,
             'answers': client.answers, 'gaps': {phase: [client.gaps[phase], round(client.longest[phase], 1)] for phase in client.gaps}}
