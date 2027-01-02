@@ -151,34 +151,30 @@ def slow(crowd, watch, disk, control, seconds=300):
         time.sleep(2.5)
         there, turns, before = control.held(), away_turns(), ends.copy()
         control.put_away(AWAY, there['in_memory'] // 2)
-        seen, most, over = {}, 0, time.monotonic() + 5
-        while time.monotonic() < over and not wrong:
+        seen, began = {}, time.monotonic()
+        while time.monotonic() - began < 2:
             at = time.monotonic()
-            now, free = watch.frames(), []
-            for number, mapped in enumerate(now):
+            for number, mapped in enumerate(watch.frames()):
                 have = set(mapped) - {0}
                 if len(have) == 1:
                     seen[number] = (at, *have)
                 elif have:
                     seen.pop(number, None)
-                elif number in seen and time.monotonic() - seen[number][0] > LATE / 1000 - 0.1:
-                    del seen[number]      # it may be written by now, and the page somebody else's
-                elif number in seen and time.monotonic() - seen[number][0] > 0.7:
-                    free.append(number)
-            most = max(most, len(free))
-            done = []
-            for number in random.sample(free, min(len(free), 8)):      # those put away lie side by side, so the first ones would not do
-                last, frame = seen.pop(number)
-                if time.monotonic() - last < LATE / 1000 - 0.05:
-                    ends[failed(frame)] += 1
-                    done.append(number)
-            if done:
-                more, _ = watch.read(done)
-                wrong += more
-                looks += len(done) * len(crowd.monitors)
-            time.sleep(0.1)
+            time.sleep(0.05)
+        last_look = at
+        free = [number for number, (last, _) in seen.items() if last_look - last > 0.5]
+        done = []
+        for number in random.sample(free, min(len(free), 64)):      # those put away lie side by side, so the first ones would not do
+            last, frame = seen[number]
+            if time.monotonic() - last < LATE / 1000 - 0.1:      # later it may be written, and the page somebody else's
+                ends[failed(frame)] += 1
+                done.append(number)
+        control.put_away(AWAY)      # under the limit who reads waits for room, and that waits for the disk
+        more, _ = watch.read(done)
+        wrong += more
+        looks += len(done) * len(crowd.monitors)
         print(f'     round {rounds}: {there["in_memory"] >> 20} MiB in memory, limit {there["in_memory"] >> 21}; virtax put away in {away_turns() - turns} turns; '
-              f'up to {most} of our pages with nobody; failed: {dict(ends - before)}', flush=True)
+              f'{len(free)} of our pages with nobody; failed: {dict(ends - before)}', flush=True)
     control.put_away(AWAY)
     disk.late(0)
     print('     slow:', dict(ends), f'{looks} looks right after, {rounds} rounds', flush=True)
@@ -362,28 +358,31 @@ def main():
     options = argparse.ArgumentParser(usage=__doc__.split('usage: ')[1].split('\n')[0])
     options.add_argument('folder')
     options.add_argument('--rounds', type=int, default=2)
+    options.add_argument('--only', choices=['slow'], help='leaves the other parts out')
     options = options.parse_args()
     folder, said = os.path.abspath(options.folder), len(kernel_says())
     attached.build()
-    brains.odd_module('waitless', folder)
+    if not options.only:
+        brains.odd_module('waitless', folder)
     disk, control, crowd = Disk(), Control(), Crowd()
     try:
         watch = Watch(crowd)
         print(f'     {len(watch.pages)} pages of the 16 MiB are shared by all', flush=True)
-        for number in range(options.rounds):
+        for number in range(0 if options.only else options.rounds):
             attached.on()
             swap.write('spoil', 1)
             back(crowd, watch, disk, control, tool=number % 2 == 1)
             if failures:
                 break
-        if not failures:
+        if not failures and not options.only:
             waitless(folder, crowd, watch, disk, control)
-        watch.end()
-        if not failures:      # those machines have read wrong bytes, so others take their place
-            crowd.end()
-            crowd = Crowd('proof-again')
-            watch = Watch(crowd)
-            for part in (held, slow):      # `slow` is last, as it needs luck
+            watch.end()
+            if not failures:      # those machines have read wrong bytes, so others take their place
+                crowd.end()
+                crowd = Crowd('proof-again')
+                watch = Watch(crowd)
+        if not failures:
+            for part in (slow,) if options.only else (held, slow):      # `slow` is last, as it needs luck
                 if not failures:
                     attached.on()
                     swap.write('spoil', 1)
