@@ -1,0 +1,28 @@
+name: try
+# For everybody: fork the repository, open Actions, choose "try", press "Run workflow". It needs no server of your own.
+# A new GitHub server gets virtax as it is released, and shows the same bad code and the same failed page with Splinter and without it.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-26.04     # virtax needs its Linux
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo setup/try.sh | tee ~/shown.txt
+        shell: bash     # so that a failure of try.sh is not lost in the pipe
+      - name: Put it on the page of the run
+        if: always()
+        run: |
+          {
+            echo '```'
+            cat ~/shown.txt
+            echo '```'
+            echo 'The bad code is planted and the failure is simulated.'
+          } >>"$GITHUB_STEP_SUMMARY"
+      - name: Every step of the demo
+        if: always()
+        run: cat /var/tmp/splinter-demo.log || true
+      - run: sudo setup/try.sh --remove
