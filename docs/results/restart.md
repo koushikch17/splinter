@@ -10,8 +10,8 @@ One machine with Envoy in front of Redis gets Envoy's real bug ([issue 50320](..
 | Heal with the certificate that is there, **same process only** | 27 of 27, one only when asked again | 4.2 to 7.6 | 20 | kept, 27 of 27 |
 | Envoy alone started again | 27 of 27 | 0.1 to 0.8 | 20, by design: Redis is another program and was not restarted | ended, 27 of 27 |
 | The same certificate after that restart | 0 of 9, refused | | | kept, 6 of the 6 where we looked. The machine was left sick |
-| A new machine from the healthy point | 27 of 27 | 0.2 to 0.4 | 0 | ended, 27 of 27 |
-| The whole machine stopped and started | 18 of 18 | 1.1 to 1.8 | 0 | ended, 18 of 18 |
+| A new machine from the healthy point | 27 of 27 | 0.2 to 0.4 | 0 | ends by design, not measured |
+| The whole machine stopped and started | 18 of 18 | 1.1 to 1.8 | 0 | ends by design, not measured |
 
 ## A search can take six minutes
 
@@ -26,6 +26,8 @@ Seconds until healthy, and in brackets how many machines the search tried:
 It was the same bug and the same program each time. The search groups the words that differ in several ways, one after the other. On eight servers the first way gave a healthy machine, on the ninth only the fifth did. Nobody knows that beforehand, and nine searches are too few to say how often it happens. The machine lets no new client in all that time.
 
 The first run is red because the test never came to stop the whole machine. That was a mistake in the test, not in virtax. Everything else in it was measured.
+
+The 36 heals are counted from the rows that the test printed for each heal, not from the colour of the runs: the test of these three runs would have been green even if a heal had failed. Since then it is red in that case.
 
 ## What else was seen
 
@@ -45,5 +47,5 @@ When the clients can connect again and the program keeps nothing in its own memo
 - After a restart the certificate is of no use, as the program's memory is elsewhere. A new search is needed.
 - Envoy holds only connections here, and the values are in Redis. A program that holds its own values loses them in a restart.
 - Redis saves nothing to the disk in this machine. One that does would keep more when the whole machine is started again.
-- The client runs inside the machine and connects again at once. Others may take longer. That its connection ends when it must go to a new machine is the nature of that way, not a finding.
+- The client runs inside the machine and connects again at once. Others may take longer. That its connection ends with a new machine, or when the whole machine is stopped, is the nature of those ways. The test sets it and does not measure it.
 - One bug, one program, one machine size. The bug is real. We set it off on purpose.
