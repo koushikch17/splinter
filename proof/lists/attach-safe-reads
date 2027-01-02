@@ -1,0 +1,8 @@
+3 15 stock proof/reads.py --times 20
+2 10 stock proof/reads.py --plain
+1 10 stock proof/controls.py gate
+1 10 stock proof/controls.py byte
+1 10 stock proof/controls.py no-repair
+1 10 stock proof/controls.py deaf
+1 20 stock proof/faults.py
+1 20 stock proof/long.py --minutes 8 --lives 2 --bad 90

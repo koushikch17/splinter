@@ -1,4 +1,4 @@
-One list for each branch join-NAME: proof/lists/NAME. Each line: SERVERS MINUTES PROGRAMS TEST OPTIONS
+One list for each branch join-NAME: proof/lists/NAME. The branch attach-safe-reads has one of its own name. Each line: SERVERS MINUTES PROGRAMS TEST OPTIONS
 SERVERS   how many new servers run it
 MINUTES   the test is stopped after so many
 PROGRAMS  stock: virtax as it is released. ours: its programs have our changes. The kernel module is virtax's own in both

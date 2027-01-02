@@ -32,6 +32,7 @@
 #include <linux/slab.h>
 #include <linux/srcu.h>
 #include <linux/sysfs.h>
+#include <linux/uaccess.h>
 #include <linux/workqueue.h>
 #include <linux/xarray.h>
 
@@ -183,26 +184,45 @@ static bool check_trial = true;
 module_param(check_trial, bool, 0644);
 MODULE_PARM_DESC(check_trial, "look at each page that a brain on trial maps, and go back at the first wrong one");
 
-bool virtax_gate_same(struct page *page, struct page *other)
+/* A page may be broken and nobody knows it yet. An ordinary read would stop the server, where this one gives false. */
+static bool read_part(void *into, struct page *page, size_t at, size_t size)
 {
-	void *one, *two;
-	bool same;
+	void *address = kmap_local_page(page);
+	unsigned long left = copy_mc_to_kernel(into, address + at, size);
 
-	/* A failed page is never read. A copy of one is marked too, and is right only for one. */
-	if (PageHWPoison(page) || PageHWPoison(other))
-		return PageHWPoison(page) && PageHWPoison(other);
-	one = kmap_local_page(page);
-	two = kmap_local_page(other);
-	same = !memcmp(one, two, PAGE_SIZE);
-	kunmap_local(two);
-	kunmap_local(one);
-	return same;
+	kunmap_local(address);
+	return !left;
 }
 
+/* Marked as failed, or broken and not marked yet: who copies such a page marks the copy, and Linux comes to the page a little later. */
 bool virtax_gate_failed(struct page *page);
 bool virtax_gate_failed(struct page *page)
 {
-	return PageHWPoison(page);
+	u8 part[256];
+	size_t at;
+
+	if (PageHWPoison(page))
+		return true;
+	for (at = 0; at < PAGE_SIZE; at += sizeof(part))
+		if (!read_part(part, page, at, sizeof(part)))
+			return true;
+	return false;
+}
+
+bool virtax_gate_same(struct page *page, struct page *other)
+{
+	u8 one[256], two[256];
+	size_t at;
+
+	/* A failed page is never read. A copy of one is marked too, and is right only for one. */
+	if (PageHWPoison(page))
+		return virtax_gate_failed(other);
+	if (PageHWPoison(other))
+		return false;
+	for (at = 0; at < PAGE_SIZE; at += sizeof(one))
+		if (!read_part(one, page, at, sizeof(one)) || !read_part(two, other, at, sizeof(two)) || memcmp(one, two, sizeof(one)))
+			return false;
+	return true;
 }
 
 /*

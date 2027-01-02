@@ -25,6 +25,10 @@
  * that mark (add.py puts the checks in), so a machine that asks for it ends and never reads something wrong. A spare that
  * fails is made anew.
  *
+ * A second page may be broken, and nobody knows it yet. An ordinary read of it in here would stop the whole server. So every
+ * page and every spare is first copied with copy_mc_highpage(), which gives an error then and tells Linux of the page, and
+ * only the copy is used. The processor must be able to do that; on one that is not, nothing is protected.
+ *
  * Linux is heard through a hook on memory_failure(). Refused: a page under more than 256 machines. Who reads a page with no
  * lock (an upload of a point) and meets a failed one looks again for a while. `elsewhere` counts pages that somebody still
  * held after the unmapping.
@@ -37,6 +41,7 @@
 #include <linux/memory_hotplug.h>
 #include <linux/mm.h>
 #include <linux/rcupdate.h>
+#include <linux/set_memory.h>
 #include <linux/slab.h>
 #include <linux/sort.h>
 #include <linux/workqueue.h>
@@ -68,7 +73,7 @@ MODULE_PARM_DESC(spoil, "for the test: overwrite a failed page before it is rebu
 
 static uint harm;
 module_param(harm, uint, 0600);
-MODULE_PARM_DESC(harm, "for the test: 1 turns a bit of the spare before a page is rebuilt, 2 turns one of what is read of its neighbours");
+MODULE_PARM_DESC(harm, "for the test: 1 turns a bit of the spare before a page is rebuilt, 2 turns one of what is read of its neighbours, 3 reads pages in the ordinary way, which an unreadable one turns into a crash");
 
 static bool unreadable;
 module_param(unreadable, bool, 0600);
@@ -91,6 +96,7 @@ TOLD(shared, "pages put back into more than one layer, as a merge had just left 
 TOLD(merges, "merged layers that virtax listed");
 TOLD(handed_over, "lost pages that a merge had gathered, replaced when its layer was listed");
 TOLD(again, "pages that failed again while one merge ran");
+TOLD(unread, "pages and spares that could not be read while others were rebuilt or spares were made");
 TOLD(elsewhere, "failed pages that somebody still held once they were unmapped");
 TOLD(last_layer, "the number of the last failed page's layer, counted from 1 as the spares were made");
 TOLD(last_index, "the last failed page's place in its layer");
@@ -173,6 +179,31 @@ static u32 sum_of(struct page *page)
 	return sum;
 }
 
+/* Copies a page that may be broken. Linux is told of one that is, and comes to mend_page() with it a little later. */
+static int read_page(struct page *into, struct page *from)
+{
+	if (PageHWPoison(from))
+		return -EHWPOISON;
+	if (harm == 3) {
+		copy_highpage(into, from);
+		return 0;
+	}
+	if (!copy_mc_highpage(into, from))
+		return 0;
+	unread++;
+	return -EHWPOISON;
+}
+
+/* Whether copy_mc_highpage() is more than an ordinary copy here. Linux has it for x86 processors with this feature. */
+static bool reads_safely(void)
+{
+#ifdef CONFIG_X86
+	return IS_ENABLED(CONFIG_ARCH_HAS_COPY_MC) && boot_cpu_has(X86_FEATURE_ERMS);
+#else
+	return false;
+#endif
+}
+
 static void turn_bit(struct page *page)
 {
 	u8 *address = kmap_local_page(page);
@@ -181,6 +212,7 @@ static void turn_bit(struct page *page)
 	kunmap_local(address);
 }
 
+/* `page` is a copy. */
 static int take_in(struct protected *it, u64 index, struct page *page, struct page *to, enum sums sums)
 {
 	if (sums == KEEP)
@@ -199,14 +231,12 @@ static int xor_from(struct protected *it, u64 index, struct page *to, struct pag
 	u64 away;
 
 	if (page) {
-		if (PageHWPoison(page)) {
-			found = -EHWPOISON;
-		} else if (page != virtax_zero_page()) {
-			if (harm == 2 && sums != KEEP) {
-				virtax_page_copy(bounce, page);
+		if (page != virtax_zero_page())
+			found = read_page(bounce, page);
+		if (!found && page != virtax_zero_page()) {
+			if (harm == 2 && sums != KEEP)
 				turn_bit(bounce);
-			}
-			found = take_in(it, index, harm == 2 && sums != KEEP ? bounce : page, to, sums);
+			found = take_in(it, index, bounce, to, sums);
 		}
 		put_page(page);
 		return found;
@@ -604,15 +634,17 @@ static int rebuild(struct protected *it, u64 index, struct page *fresh, struct p
 	struct page *spare = it->spares[group_of(index)];
 	int found;
 
-	if (!spare || PageHWPoison(spare))
+	if (!spare)
 		return -EIO;
 	last_spare = page_to_pfn(spare);
 	if (harm == 1)
 		turn_bit(spare);
 	found = xor_group(it, group_of(index), index, fresh, bounce, IGNORE);
+	if (found >= 0)
+		found = read_page(bounce, spare);
 	if (found < 0)
 		return found;
-	xor_page(fresh, spare);
+	xor_page(fresh, bounce);
 	return sum_of(fresh) == it->sums[index] ? 0 : -EBADMSG;
 }
 
@@ -782,6 +814,23 @@ static const struct kernel_param_ops fail_ops = { .set = fail_set };
 module_param_cb(fail, &fail_ops, NULL, 0200);
 MODULE_PARM_DESC(fail, "for the test: this page frame fails. Linux is not told when the page is not ours, where a real failure goes on to it");
 
+/* A page that Linux has taken out of its own map gives the one who reads it in the kernel a fault, much as a broken one does,
+ * and copy_mc_highpage() comes back from both in the same way. It is no machine check: no chip is broken. */
+static int hide_set(const char *value, const struct kernel_param *param)
+{
+	unsigned long pfn;
+	int error = kstrtoul(value, 0, &pfn);
+
+	if (!error && !pfn_to_online_page(pfn))
+		error = -ENXIO;
+	return error ? error : param->arg ? clear_mce_nospec(pfn) : set_mce_nospec(pfn);
+}
+static const struct kernel_param_ops hide_ops = { .set = hide_set };
+module_param_cb(hide, &hide_ops, NULL, 0200);
+MODULE_PARM_DESC(hide, "for the test: Linux itself can no longer read this page frame");
+module_param_cb(unhide, &hide_ops, (void *)1, 0200);
+MODULE_PARM_DESC(unhide, "for the test: it can again");
+
 /* How many calls of memory_failure() are in our code. */
 static atomic_t answering = ATOMIC_INIT(0);
 
@@ -851,8 +900,13 @@ static struct ftrace_ops hook_ops = {
 /* Without the hook virtax runs as it always did, and says so. */
 void virtax_repair_start(void)
 {
-	int error = ftrace_set_filter_ip(&hook_ops, (unsigned long)memory_failure, 0, 0);
+	int error;
 
+	if (!reads_safely()) {
+		pr_err("virtax_host: this processor cannot read a broken page without stopping the server, so no page is repaired\n");
+		return;
+	}
+	error = ftrace_set_filter_ip(&hook_ops, (unsigned long)memory_failure, 0, 0);
 	if (!error)
 		error = register_ftrace_function(&hook_ops);
 	if (error) {
