@@ -1,0 +1,9 @@
+# Faults drawn by a seed in a program the search was never run on. The rules are in docs/results/blind.md.
+1 50 ours proof/blind.py --part 1
+1 50 ours proof/blind.py --part 2
+1 50 ours proof/blind.py --part 3
+1 50 ours proof/blind.py --part 4
+1 50 ours proof/blind.py --part 5
+1 50 ours proof/blind.py --part 6
+1 50 ours proof/blind.py --part 7
+1 50 ours proof/blind.py --part 8
