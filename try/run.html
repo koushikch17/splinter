@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splinter: one wrong word in 512 MiB, found and rewritten</title>
+<meta name="description" content="A recorded run on virtax: Envoy 1.40.0 refuses every new connection, one 8-byte word of guest memory is found to cause it, and it is rewritten while the machine runs.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="replay.css">
+</head>
+<body class="sick">
+<div class="band">
+<header class="wide top"><b>Splinter</b><span id="run"></span></header>
+<main class="wide">
+  <section class="say" aria-live="polite"><h1 id="title"></h1><p id="text"></p></section>
+  <div class="go">
+    <button class="main" id="play"></button><button id="back">Back</button><button id="next"></button>
+    <nav id="steps" aria-label="Steps of the run"></nav>
+  </div>
+  <div class="stage">
+    <div class="door">
+      <div class="lane"><canvas id="lane" role="img" aria-labelledby="lane-old lane-new"></canvas>
+        <span id="lane-old">client A, connected</span><span id="lane-new"></span><button id="still"></button></div>
+      <div class="envoy"><b>Envoy 1.40.0</b><small>connections counted</small><code id="count"></code><small>limit 50</small></div>
+    </div>
+    <div class="read" id="read"></div>
+    <div class="memory">
+      <p class="bar"><span id="whose"></span><span id="scale"></span></p>
+      <div class="map"><canvas id="field" role="img" aria-label="Map of guest memory. Marked dots are the pages that differ between the two points."></canvas><div id="over"></div></div>
+    </div>
+  </div>
+</main>
+</div>
+<div class="wide">
+<details><summary id="how-title"></summary><div id="how"></div></details>
+<section class="more" aria-labelledby="more">
+  <h2 id="more">Splinter also repairs virtax's own side</h2>
+  <p>The run above is part 1. Parts 2 and 3 work in <code>virtax_host</code>, the kernel module that answers the page faults of every machine on the server. They are two separate builds of it for now, so only one of them can be loaded at a time.</p>
+  <article>
+    <div><h3>Part 2: rebuild a failed page</h3>
+      <p>Machines from one point share pages. The module keeps one XOR page for every 16 shared pages. When a page fails, it is rebuilt from the other 15 and the XOR page, compared with its checksum, and mapped again in every machine.</p>
+      <p class="result"><strong>193,201 of 193,201</strong> failed pages rebuilt on 9 servers, under load (<a href="https://github.com/koushikch17/splinter/actions/runs/53208684029">run</a>)</p>
+      <p class="note">The failures are simulated: Linux is told that the page failed, and the page is overwritten. Memory that a machine wrote for itself is not covered. <a href="https://github.com/koushikch17/splinter/tree/main/module/repair">How it works, and its limits</a></p></div>
+    <figure id="xor"></figure>
+  </article>
+  <article>
+    <div><h3>Part 3: replace the module's code</h3>
+      <p>The code that answers the faults is swapped while machines run. New code gets one machine first, and each page it hands out is checked. At the first wrong page the old code comes back by itself.</p>
+      <p class="result"><strong>6,006 of 6,006</strong> swaps under a machine in use ended well, and <strong>15 of 15</strong> planted faults in new code were stopped (<a href="https://github.com/koushikch17/splinter/actions/runs/53197645969">run</a>)</p>
+      <p class="note">That run is red as a whole: 94 of its 102 servers passed. What failed was mended and <a href="https://github.com/koushikch17/splinter/actions/runs/53204532576">ran again</a>. Rare faults can slip through: code that was wrong once in 100,000 page faults was kept 6 of 12 times. <a href="https://github.com/koushikch17/splinter/tree/main/module/live">How it works, and its limits</a></p></div>
+    <figure id="swap"></figure>
+  </article>
+</section>
+<footer>
+  <p>The Envoy run is a recording, not a live machine. The search plays faster than it ran, and the pause of the heal much slower. Its values come from <a href="https://github.com/koushikch17/splinter/tree/main/judge/records/envoy">the raw records</a> of a run on a GitHub runner, where virtax itself ran in a virtual machine. The moving connections are a drawing of what the health check saw before and after. Up to four copies ran at once; which of them overlapped is drawn, not recorded.</p>
+  <p><a href="live.html">Run the method live</a> on a Linux in this browser. <a href="../judge/page/index.html">Choose the words yourself</a> in this recording. <a href="https://github.com/koushikch17/splinter">Source</a>.</p>
+</footer>
+</div>
+<script src="../judge/page/made/data.js"></script>
+<script type="module" src="replay.mjs"></script>
+<script type="module" src="parts.mjs"></script>
+</body>
+</html>
