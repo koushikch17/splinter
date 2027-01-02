@@ -9,8 +9,10 @@ export class Dots {
     const width = canvas.width = Math.round(canvas.clientWidth * ratio), height = canvas.height = Math.round(canvas.clientHeight * ratio);
     this.pen = canvas.getContext('2d');
     this.ratio = ratio;
-    this.size = Math.min(14 * ratio, Math.sqrt(width * height / count));
-    while (Math.ceil(count / Math.floor(width / this.size)) * this.size > height) this.size *= 0.99;
+    this.each = Math.max(1, Math.ceil(count * (4 * ratio) ** 2 / (width * height))); // numbers in one dot, so that a dot can be seen
+    const dots = Math.ceil(count / this.each);
+    this.size = Math.min(16 * ratio, Math.sqrt(width * height / dots));
+    while (Math.ceil(dots / Math.floor(width / this.size)) * this.size > height) this.size *= 0.99;
     this.across = Math.floor(width / this.size);
     this.colours = {};
     for (const [name, from] of Object.entries(COLOURS)) { canvas.style.color = `var(${from})`; this.colours[name] = getComputedStyle(canvas).color; }
@@ -18,13 +20,16 @@ export class Dots {
   }
 
   set(words, state) {
-    const {pen, size, across} = this, gap = Math.max(1, Math.round(size * 0.25));
-    for (const n of words) {
-      this.state[n] = state;
-      const column = n % across, row = Math.floor(n / across), x = Math.round(column * size), y = Math.round(row * size);
-      pen.fillStyle = this.colours[state]; // whole pixels, so that nothing of the old colour stays at the edges
-      pen.fillRect(x, y, Math.max(1, Math.round((column + 1) * size) - x - gap), Math.max(1, Math.round((row + 1) * size) - y - gap));
-    }
+    const touched = new Set();
+    for (const n of words) { this.state[n] = state; touched.add(Math.floor(n / this.each)); }
+    for (const dot of touched) this.draw(dot);
+  }
+  // A dot is cleared when all its numbers are.
+  draw(dot) {
+    const {pen, size, across, each} = this, gap = Math.max(1, Math.round(size * 0.25)), states = this.state.slice(dot * each, (dot + 1) * each);
+    const column = dot % across, row = Math.floor(dot / across), x = Math.round(column * size), y = Math.round(row * size);
+    pen.fillStyle = this.colours[['found', 'testing', 'left', 'cleared'].find(state => states.includes(state))];
+    pen.fillRect(x, y, Math.max(1, Math.round((column + 1) * size) - x - gap), Math.max(1, Math.round((row + 1) * size) - y - gap));
   }
   // Only these are still suspects.
   only(words) {
@@ -40,6 +45,6 @@ export class Dots {
     const {pen, size, across} = this;
     pen.strokeStyle = this.colours.found;
     pen.lineWidth = 3 * this.ratio;
-    for (const n of words) { pen.beginPath(); pen.arc((n % across + 0.4) * size, (Math.floor(n / across) + 0.4) * size, 13 * this.ratio, 0, 7); pen.stroke(); }
+    for (const dot of new Set(words.map(n => Math.floor(n / this.each)))) { pen.beginPath(); pen.arc((dot % across + 0.4) * size, (Math.floor(dot / across) + 0.4) * size, 13 * this.ratio, 0, 7); pen.stroke(); }
   }
 }
