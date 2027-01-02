@@ -52,7 +52,9 @@ def on_a_terminal(script):
 
     def read(terminal):
         said.append(os.read(terminal, 65536))
-        return said[-1]
+        return re.sub(rb'[^\r\n]*\r(?=[^\r\n])', b'', said[-1])      # without the steps of git's and apt's progress
+    # A person's terminal. Without these two git waits for a key before it shows a list.
+    os.environ.update(TERM='xterm', LINES='24', COLUMNS='160')
     ended = os.waitstatus_to_exitcode(pty.spawn(['bash', '-e', script], read))
     return b''.join(said).decode(errors='replace').replace('\r', ''), ended
 

@@ -25,6 +25,11 @@ jobs:
           echo "kernel $(uname -r), $(nproc) processors, $(free -g | awk '/Mem/ {print $2}') GB of memory, $(df -h --output=avail / | tail -1) free"
           ls -l /dev/kvm; id; mokutil --sb-state || true
           echo "packages: $(dpkg-query -Wf '${Package} ')"
+      - name: The sudo of a plain Ubuntu 26.04 server
+        run: |
+          # That is sudo-rs, and it has no -E. GitHub's servers have it too, but use the older sudo.
+          sudo update-alternatives --set sudo /usr/lib/cargo/bin/sudo
+          sudo --version | grep sudo-rs
       - run: proof/readme.py ${{ matrix.part }}
       - if: always()
         run: |
