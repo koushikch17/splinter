@@ -4,6 +4,8 @@ Team V's entry for the virtax holiday hackathon.
 
 **Splinter repairs memory under running machines, and believes nothing until it is checked: not the cure, not the rebuilt page, not the new code.**
 
+**[Try it in your browser](https://koushikch17.github.io/splinter/try/):** watch a recorded run, or break and heal a small Linux machine yourself.
+
 | What goes wrong | What Splinter does | What it checks first |
 |---|---|---|
 | **virtax's kernel module needs new code, and new code can be wrong** | Takes over the released module while machines run, and lets the new code answer on trial | Each page that the new code hands to a machine is compared first. At the first wrong one the old code comes back by itself. ([Not compared](#limits): writes to a page that the machine already owns) |
@@ -588,3 +590,5 @@ A machine that is moving to another server is refused. That case, and clusters o
 | [`virtax/patches/`](virtax/patches/LICENSE), which changes virtax | virtax's own: [Apache-2.0](virtax/patches/LICENSES/Apache-2.0.txt) for the `vx` command and the API, and [PolyForm Noncommercial 1.0.0](virtax/patches/LICENSES/PolyForm-Noncommercial-1.0.0.md) with the [Virtax Small Company Exception](virtax/patches/LICENSES/LicenseRef-Virtax-Small-Company-Exception.md) for the rest |
 
 For `virtax/patches/`: Required Notice: Copyright (c) 2026 Azin Tech Operating Company B.V.
+
+On the [`try-it`](https://github.com/koushikch17/splinter/tree/try-it) branch, `try/v86` and `try/linux` are not ours and keep their own licences, listed in [`try/SOURCES.txt`](https://github.com/koushikch17/splinter/blob/try-it/try/SOURCES.txt).
