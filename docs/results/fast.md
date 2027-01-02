@@ -65,6 +65,9 @@ Commit f5f74a7, [run 53280723653](https://github.com/koushikch17/splinter/action
 - `mixed/test_virtax_runner.py` passed without and with `--quick`.
 - No pair was hard: the most machines for one search were 147. So this run does not say whether the slow rounds of run 1 are repaired.
 
+## Known limit
+With `--quick`, Ctrl-C or another stop while the two memories are read waits until both are read. Without it the runner stops at once, as before.
+
 ## What it does not show
 - Only one bug. In 44 of 45 pairs the old search found the word in its first step.
 - Not the slow cases of the second bug (one in seven, 18 to 35 minutes).

@@ -70,8 +70,11 @@ def both(options, name):
     healthy, sick = point_id(options.healthy), point_id(options.sick)
     if healthy == sick:
         raise Failed('the healthy and the sick point are the same')
-    with ThreadPoolExecutor(2 if options.quick else 1) as pool:
-        memories = list(pool.map(lambda point: cached_memory(point, options, f'{name}-memory' + f'-{point}' * options.quick), (healthy, sick)))
+    if options.quick:       # both at once; a stop waits until they are read
+        with ThreadPoolExecutor(2) as pool:
+            memories = list(pool.map(lambda point: cached_memory(point, options, f'{name}-memory-{point}'), (healthy, sick)))
+    else:
+        memories = [cached_memory(point, options, name + '-memory') for point in (healthy, sick)]
     if len(memories[0]) != len(memories[1]):
         raise Failed('the two points do not have the same amount of memory')
     return {'healthy': healthy, 'sick': sick}, {'healthy': memories[0], 'sick': memories[1]}
