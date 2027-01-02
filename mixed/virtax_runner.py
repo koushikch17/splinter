@@ -20,11 +20,15 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from splinter_mix import DIRECTORY, WORD, Copy, Failed, differing, memory_of, start_id, vx
+from splinter_mix import DIRECTORY, WORD, Copy, Failed, cards_of, differing, memory_of, start_id, vx
 
 OUTCOMES = ('healthy', 'sick', 'void')
 MOST_PIECES = 1 << 20     # virtax takes no more pieces than this in one mix
+QUARANTINED = '. Copies are in quarantine, on a network with nobody else: does the check need a neighbour?'
 OOPSED = 1 << 7           # the bit Linux sets in its "tainted" number after an oops
+
+NET_HELP = """a network for the cards of the copies, in place of an empty one for each. On the network of the real machine
+they reach its neighbours and, unless its egress forbids it, the world, as if they were that machine, also when they are half wrong"""
 
 
 class Stopped(BaseException):
@@ -104,26 +108,27 @@ class TidyCopy(Copy):
 
 
 def ours(what, begins):
-    """The ids of the machines or disks whose name begins with one of `begins`."""
+    """The ids of the machines, disks or networks whose name begins with one of `begins`."""
     listed = vx(what, 'list')[what + 's']
     return [one['id'] for one in listed if (one.get('name') or '').startswith(tuple(begins))]
 
 
 def clean(*begins):
-    """Removes the machines, disks and mix files with these names. True when none is left."""
+    """Removes the machines, disks, networks and mix files with these names. True when none is left."""
     for _ in range(3):
         try:
-            machines, disks = ours('machine', begins), ours('disk', begins)
+            machines, disks, networks = (ours(what, begins) for what in ('machine', 'disk', 'network'))
         except Failed as failed:
             log(failed)
             continue
-        if not machines and not disks:
+        if not machines and not disks and not networks:
             return True
         for disk in disks:
             remove_files(disk)
         orders = [('machine', 'stop', machine, '--force', '--wait') for machine in machines]
         orders += [('machine', 'remove', machine, '--disks', 'all') for machine in machines]
         orders += [('disk', 'remove', disk) for disk in disks]
+        orders += [('network', 'remove', network) for network in networks]
         for order in orders:
             try:
                 vx(*order)
@@ -145,7 +150,7 @@ def clean_all(*begins):
 
 def clean_after_the_dead(name):
     """Removes what runners that were killed outright left. Their process number is in the names."""
-    listed = vx('machine', 'list')['machines'] + vx('disk', 'list')['disks']
+    listed = [one for what in ('machine', 'disk', 'network') for one in vx(what, 'list')[what + 's']]
     found = [re.match(re.escape(name) + r'-(\d+)-', one.get('name') or '') for one in listed]
     dead = {match[0] for match in found if match and not os.path.exists(f'/proc/{match[1]}')}
     if dead:
@@ -392,7 +397,8 @@ def controls(mixer, parallel):
         mixer.write(0, base, [], 'control', {'outcome': outcome, 'why': why, **seen[base]})
         log(f'control: the plain {base} copy is {outcome} {why}')
         if outcome != base:
-            raise Failed(f'the plain {base} copy should be {base} but is {outcome} ({why}): not starting')
+            alone = base == 'healthy' and not mixer.net and cards_of(vx('point', 'get', mixer.points[base]))
+            raise Failed(f'the plain {base} copy should be {base} but is {outcome} ({why}): not starting' + QUARANTINED * bool(alone))
 
 
 def stop(*_):
@@ -408,7 +414,7 @@ def main():
         command = commands.add_parser(name)
         command.add_argument('--healthy', required=True, help='the healthy point, by id or name')
         command.add_argument('--sick', required=True, help='the sick point, by id or name')
-        command.add_argument('--net', help='the net the copies get as eth0, when the points have one')
+        command.add_argument('--net', help=NET_HELP)
         command.add_argument('--cache', default='/var/tmp/splinter-memory', help='where memories are kept')
         command.add_argument('--name', default='splinter', help='what the names of machines and disks begin with')
     commands.choices['pair'].add_argument('--case', required=True)

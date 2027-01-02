@@ -80,23 +80,29 @@ def end(machine):
     vx('machine', 'remove', machine, '--disks', 'all')
 
 
+def cards_of(shown):
+    """The names of the network cards, from what vx says of a point or a machine."""
+    return [device['name'] for device in shown['shape']['devices'] if device['kind'] == 'net']
+
+
 class Copy:
     """A machine that carries on from `point`, with `parts` put in before it runs.
 
+    When the point has network cards, the copy has them too, in quarantine unless `net` names a network.
     `running` is False when the machine did not come up; `why` then says what virtax said."""
 
     def __init__(self, point, name, parts=(), keep=False, net=None, wait=15, raw=None):
         os.makedirs(DIRECTORY, mode=0o700, exist_ok=True)
-        disks = vx('point', 'get', point)['disks']
-        boot = next(disk['disk'] for disk in disks if disk['name'] == 'boot')
-        self.id, self.why = None, ''
+        shown = vx('point', 'get', point)
+        boot = next(disk['disk'] for disk in shown['disks'] if disk['name'] == 'boot')
+        self.id, self.why, self.network = None, '', None
         self.disk = vx('disk', 'copy', boot, '--name', name)['id']
         try:
             vx('disk', 'wait', self.disk)
             wanted = mix_file(parts, keep) if raw is None else raw
             with open(self._file('mix'), 'wb') as file:
                 file.write(wanted)
-            nets = ['--net', f'eth0={net}'] if net else []
+            nets = self._nets(cards_of(shown), name, net)
             self.id = vx('machine', 'create', self.disk, '--point', point, '--name', name, *nets)['id']
             vx('machine', 'wait', self.id, 'running', wait=wait)
         except Failed as failed:
@@ -107,6 +113,18 @@ class Copy:
             with open(self._file('done')) as file:
                 self.done = tuple(int(number) for number in file.read().split())
         self.running = not self.why and self.done == (len(parts), sum(len(data) for _, data in parts))
+
+    def _nets(self, cards, name, net):
+        """What gives the copy the cards of its machine: virtax refuses a copy that has others.
+
+        It would go on talking as if it were the machine. So its cards get an empty network that is made for
+        this copy alone. Egress `none` is not enough: virtax still lets a machine reach the neighbours on its network."""
+        if net:
+            return [word for card in cards or ['eth0'] for word in ('--net', f'{card}={net}')]
+        if not cards:
+            return []
+        self.network = vx('network', 'create', '--name', name)['id']
+        return [word for card in cards for word in ('--net', f'{card}={self.network}', '--egress', f'{card}=none')]
 
     def _file(self, kind):
         return f'{DIRECTORY}/{self.disk}.{kind}'
@@ -130,6 +148,8 @@ class Copy:
                 end(self.id)
             else:
                 vx('disk', 'remove', self.disk)
+            if self.network:       # only now: virtax keeps a network that a machine is on
+                vx('network', 'remove', self.network)
         finally:
             for kind in ('mix', 'done', 'mem'):
                 if os.path.exists(self._file(kind)):
