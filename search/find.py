@@ -7,6 +7,7 @@ import json
 import random
 import subprocess
 import threading
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from search import search_proved
@@ -95,21 +96,34 @@ def find(pair, runner, say=print, most=4000):
         for n in range(0, len(words), 5000):
             known.update((one['at'], (int(one['sick'], 16), int(one['healthy'], 16))) for one in runner.ask({'values': words[n:n + 5000]})['values'])
 
-    def count(asked, base, outcome, part):
+    def count(asked, base, part):
         with ThreadPoolExecutor(runner.ready['parallel']) as pool:
-            return [list(pool.map(lambda one: trial(one, base, part), asked)).count(outcome), len(asked)]
+            return Counter(pool.map(lambda one: trial(one, base, part), asked))
 
-    proofs = {}
+    proofs, alone = {}, {}
 
-    def proves(found):
+    def proof_of(found):
+        """Each set of words has one proof. To ask again after a failure would only give chance another try."""
+        if tuple(found) in proofs:
+            return proofs[tuple(found)]
         rest = [word for word in words if word not in found]
         others = [random.Random(n).sample(rest, min(len(found), len(rest))) for n in range(TIMES)]
-        proof = {'cure': count([found] * TIMES, 'sick', 'healthy', 'cure'), 'reverse': count([found] * TIMES, 'healthy', 'sick', 'reverse'),
-                 'random': count(others, 'sick', 'healthy', 'random')}
-        proofs[tuple(found)] = proof
-        return proof['cure'][0] == proof['reverse'][0] == TIMES and proof['random'][0] == 0
+        proofs[tuple(found)] = {'cure': count([found] * TIMES, 'sick', 'cure'), 'reverse': count([found] * TIMES, 'healthy', 'reverse'),
+                                'random': count(others, 'sick', 'random')}
+        return proofs[tuple(found)]
 
-    found, holds = search_proved(pages, trial, proves, runner.ready['parallel'], say=say, values=known.get if known else None, most=most)
+    def proves(found):
+        proof = proof_of(found)
+        return proof['cure']['healthy'] == proof['reverse']['sick'] == TIMES and proof['random']['healthy'] == 0
+
+    def needs_all(found):
+        """Whether each word cures alone, and a healthy machine stays healthy with the sick values of all others. Every time:
+        a proof that failed in one copy of eight is a doubt, and no sign that a word is missing."""
+        alone[tuple(found)] = [{'at': at, 'cure': [proof_of([at])['cure']['healthy'], TIMES],
+                                'without': [proof_of([word for word in found if word != at])['reverse']['healthy'], TIMES]} for at in found]
+        return all(one['cure'][0] == one['without'][0] == TIMES for one in alone[tuple(found)])
+
+    found, holds = search_proved(pages, trial, proves, runner.ready['parallel'], say=say, values=known.get if known else None, most=most, needs_all=needs_all)
     certificate = {'version': 1, 'case': pair['case'], 'verdict': 'not-found', 'words': [], **tried,
                    'proof': {'cure': [0, 0], 'reverse': [0, 0], 'random': [0, 0]}, 'notes': []}
     if not found:
@@ -119,8 +133,12 @@ def find(pair, runner, say=print, most=4000):
     values = {}
     if runner.ready.get('values'):
         values = {one['at']: one for one in runner.ask({'values': found})['values']}
-    certificate.update(tried, verdict='found' if holds else 'refused', proof=proofs[tuple(found)], words=[
+    proof = {part: [proofs[tuple(found)][part][wanted], proofs[tuple(found)][part].total()] for part, wanted in (('cure', 'healthy'), ('reverse', 'sick'), ('random', 'healthy'))}
+    certificate.update(tried, verdict='found' if holds else 'refused', proof=proof, words=[
         {'at': at, 'sick': values.get(at, {}).get('sick', ''), 'healthy': values.get(at, {}).get('healthy', ''), 'name': ''} for at in found])
+    if holds and len(found) > 1 and tuple(found) in alone:
+        certificate['alone'] = alone[tuple(found)]
+        certificate['notes'].append('each of these words cures alone, and only together they are the whole change: without any one of them, the sick values of the others do not break a healthy machine')
     if not holds:
         certificate['notes'].append('words that cure were found, but the proof does not hold every time')
     return certificate
