@@ -1,0 +1,5 @@
+# The long run on everything joined: one hour on each of six servers, with bad code and heals in it.
+# A heal that Splinter refuses is asked for again, three times at most, and counted. Before (53252375767) the first refusal ended the test. The run before this one (53271405773) ended in a mistake of its own last step.
+at once 6
+4 80 stock proof/long.py --minutes 60 --away both --bad 90
+2 90 ours proof/long.py --minutes 60 --away both --bad 90 --heal --every-heal 120
