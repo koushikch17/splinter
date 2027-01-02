@@ -33,14 +33,14 @@ def number(word):
 
 
 def main():
-    if ours := not attached.loaded():
-        attached.on()
-    if says('arm') != 'Y':
-        sys.exit('attach_heal: the repair is off')
+    ours = not attached.loaded()
     machine, points, copy = make('attach-heal'), [], None
     try:
         inside(machine, f'printf {MARK.decode()}{SICK.decode()} >/m/word')
         points.append(capture(machine, 'attach-heal-before'))
+        if ours:      # only now, as there is nothing to protect on a server with no machine
+            attached.on()
+        check('the repair is on', says('arm') == 'Y')
         memory = memory_of(points[0], 'attach-heal-memory')
         places = [at for at in range(0, len(memory), PAGE) if memory[at:at + 24] == MARK + SICK]
         check('the word is at the start of one page', len(places) == 1, [hex(at) for at in places])

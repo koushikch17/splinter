@@ -149,7 +149,7 @@ In the same run `test_update.py` failed on all 6 servers and `command` on 1. The
 
 **What a swap costs.** New calls go to the new brain at once. In `test_swap.py` the old brain was empty after 5 to 17 ms at the median, and after 2.0 s at most. No machine is stopped for that time.
 
-**What the split costs.** Memory faults are answered at 96 to 98 % of the speed of virtax's own module. With every page looked at, as on trial, it is 65 to 74 %. It is virtax's own measure, in turn on the same server.
+**What the split costs.** Memory faults are answered at 96 to 98 % of the speed of virtax's own module. With every page looked at, as on trial, it was 65 to 74 % before the gate learned to read pages that may be broken. It is virtax's own measure, in turn on the same server.
 
 **virtax's own tests.** Two of virtax's 106 tests depend on the server they run on, and failed now and then in earlier runs: 2, 4 and 5 of 6 servers passed there. One compares the free memory of the whole server before and after, the other needs a server that is slow enough to measure. We ran the same tests on virtax's own module too, with none of our code and no swap, and [there](https://github.com/koushikch17/splinter/actions/runs/53139523726) such a test failed on 3 of 6 servers. So we take it for noise of the servers.
 
@@ -158,6 +158,7 @@ In the same run `test_update.py` failed on all 6 servers and `command` on 1. The
 - It replaces code, not records. A brain that needs other records is refused.
 - The compiler knows where a field is, not what it means. Whoever changes a meaning, the order of the locks or the states of a page must change `VIRTAX_RULES` in `layout.h` by hand.
 - The gate looks at faults. It does not see what a brain does in an order, a merge or while it puts memory away, and it cannot know whether bytes that come back from the disk are right.
+- A page that the machine owns already is not compared when it is written to, as nothing else holds what must be in it. When it is read, it is compared with what the machine's own layer holds at that moment. So new code that spoils a machine's own page in place is not seen.
 - A failed page is not read. While the repair is off, which is only so before `arm` of the attached module, the gate cannot tell for such a page. It counts it as unsure and lets it pass as virtax does, and `update.py` then does not keep the new code.
 - Undo brings the old code back. It takes back the page that was refused, and nothing else that the new code wrote. Marks that say "this page was written" may stay: then the next point saves a page too many.
 - "One machine first" is about faults. To make room, the new brain may put away pages of other machines too.

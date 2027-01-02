@@ -283,6 +283,7 @@ def judge(lives, crowd, busy, failing, envoy):
         check('memory was put away in every second life', len(lives.away) == lives.options.lives // 2 > 0 and min(lives.away) > 16 << 20, f'{[most >> 20 for most in lives.away]} MiB at most')
     check('the client was answered on its one connection all the time, and no answer was missing or twice', client.ended() and client.answers > 1000, f'{client.answers} answers {client.wrong}')
     check("Envoy's programs are the same", envoy.tool(envoy.machine, 'ids') == envoy.programs, envoy.programs)
+    check('the gate could tell for every page', module['pages_unsure'] == 0, module['pages_unsure'])
     print('     the gate:', lives.gate())
     print(f'     taken over in {min(lives.on):.1f} to {max(lives.on):.1f} s, given back in {min(lives.off):.1f} to {max(lives.off):.1f} s')
     print(f'     the gaps between two answers, and the longest in ms: {client.told()}')

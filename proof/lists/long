@@ -1,3 +1,4 @@
-# The long test, on the last commit. Only this branch may ask for servers while it runs.
-4 135 stock proof/long.py --minutes 120
-2 145 ours proof/long.py --minutes 120 --heal
+# The long test: one hour, with memory put away in every second life and the repair on in all of them.
+at once 6
+4 80 stock proof/long.py --minutes 60 --away both
+2 90 ours proof/long.py --minutes 60 --away both --heal

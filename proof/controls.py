@@ -184,9 +184,16 @@ def during(folder, crowd):
     attached.insmod(f'{folder}/minds/{attached.NAME}.ko')
     attached.patched()
     check('the failed pages went with their machines', waited(lambda: attached.failed_before() == 0, 60), attached.failed_before())
-    why, through, _ = fail_in_trial(Crowd('proof-minds'), 'minds')
+    second = Crowd('proof-minds')
+    why, through, _ = fail_in_trial(second, 'minds')
     check('WITH A MODULE THAT GIVES THEM TO NOBODY THAT MACHINE DOES NOT GET THROUGH', not through)
     check('and it is taken back too', bool(why) and not attached.loaded(), why)
+    try:
+        after = copy_of(second.point, 'minds-after')
+        check('from virtax a new machine gets them again, so nothing else kept the last one out', waited(lambda: whole(after), 15))
+        end(after)
+    except Failed as failed:
+        check('from virtax a new machine gets them again, so nothing else kept the last one out', False, failed)
 
 
 def going(folder, crowd):
@@ -194,6 +201,7 @@ def going(folder, crowd):
     for number in range(3):
         crowd = crowd or Crowd(f'proof-{number}')
         attached.on()
+        swap.write('spoil', 1)      # what is rebuilt does not come from the old page
         pages, done, over, seldom = crowd.shared(crowd.compared()), [], threading.Event(), threading.Event()
         was = [next(iter(page.contents().values())) for page in pages]
 

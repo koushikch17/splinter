@@ -57,7 +57,7 @@ When the repair goes off, a failed page may still be on its way to virtax's put-
 - **A page that fails at the very moment when the repair is switched on** may be missed: Linux had begun with it before we heard. `on` looks for such pages and says how many there are. They are not protected.
 - **It lasts until the server starts again**, or until `off`.
 - **Another live patch that replaces all others**, as Canonical Livepatch uses, takes ours off. The repair lets go before that patch begins, and virtax's own code answers. `on` is refused while another live patch is there.
-- **After somebody wrote to `force`** of a live patch nobody knows which code a task runs. Then neither the repair nor other code can be switched on. `off` and `on` again put it right. After a `force` on the way out, our module stays loaded until the server starts again.
+- **After somebody wrote to `force`** (we only read the code for this, and did not run it) of a live patch nobody knows which code a task runs. Then neither the repair nor other code can be switched on. `off` and `on` again put it right. After a `force` on the way out, our module stays loaded until the server starts again.
 - **Code that hangs or crashes** in the middle of a call: see above. When it holds virtax's big lock, all calls that need that lock wait, as they would with virtax's own code.
 - **Detach before you update virtax.** If a virtax_host is loaded while we are attached and misses one of the 17 functions, Linux refuses to load it.
 - **Giving back is not instant.** Linux waits until each task has left our code.
