@@ -1,6 +1,6 @@
 # Larger machines
 
-Envoy's fault ([issue 50320](../bugs.md)) in machines of 512 MiB to 4 GB whose memory is really used. One search for each pair of points. In six of seven tries it was found, proved and healed. The largest was one machine of 4 GB, and its search took 14 minutes. The seventh, also 4 GB, failed before its search began.
+Envoy's fault ([issue 50320](../bugs.md)) in machines of 512 MiB to 4 GB whose memory is really used. One search for each pair of points. In seven of eight tries it was found, proved and healed. The largest was one machine of 4 GB, and its search took 14 minutes. The eighth, also 4 GB, failed before its search began.
 
 Each row is a new GitHub server with 4 processors and 15.6 GiB.
 
@@ -17,7 +17,7 @@ Each row is a new GitHub server with 4 processors and 15.6 GiB.
 
 A is run [53280778973](https://github.com/koushikch17/splinter/actions/runs/53280778973), red because of its 4 GB job. B is run [53283185916](https://github.com/koushikch17/splinter/actions/runs/53283185916), green.
 
-In each of the six: one word was found. Its healthy value cured the sick machine 8 of 8 times, its sick value broke a healthy one 8 of 8 times, and other words cured 0 of 8. `splinter heal` healed the running machine with its waits as they are. Then the client that had been connected all along still was, no program had been started again, and all values that fill the machine were as before the heal.
+In each of the seven: one word was found. Its healthy value cured the sick machine 8 of 8 times, its sick value broke a healthy one 8 of 8 times, and other words cured 0 of 8. `splinter heal` healed the running machine with its waits as they are. Then the client that had been connected all along still was, no program had been started again, and all values that fill the machine were as before the heal.
 
 **Why the first 4 GB failed:** virtax had no room for the second copy, so no word was tried. Its answer: "worker-0 has given 12.0 GiB (4.0 GiB of it the memory of the points its machines start from) of the 15.6 GiB it may give (15.6 GiB times 1) and the machine needs 4.0 GiB". The test had asked for two copies at once. Since then it works out first how many fit.
 

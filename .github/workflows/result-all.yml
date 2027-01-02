@@ -19,7 +19,7 @@ jobs:
       most: ${{ steps.list.outputs.most }}
     steps:
       - uses: actions/checkout@v7
-      - run: python3 search/test_search.py && python3 memcached/test_draws.py     # need no machines
+      - run: python3 search/test_search.py && python3 memcached/test_draws.py && python3 proof/test_large.py     # need no machines
       - id: list
         shell: bash     # so that a fault in the list stops the run
         run: |
@@ -92,6 +92,7 @@ jobs:
           read -r file options <<<"$TEST"
           case "$file" in
             *.sh) "$file" ~/attach $options ;;
+            proof/large.py) proof/run.sh "$file" $options ;;     # it takes no folder
             *) proof/run.sh "$file" ~/attach $options $([ "$file" != proof/long.py ] || echo --out long.json) ;;
           esac
       - if: always()
