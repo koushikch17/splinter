@@ -96,8 +96,20 @@ One server with virtax's own kernel module and our patched programs, 25 minutes,
 
 **The same on the finished version, 12 minutes on each of 3 servers**, run [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772). Taken over and given back 10 times, with memory put away to the disk in half of them. 1,420 of 1,420 failed pages were rebuilt, 12 of 12 bad versions were caught, 3,633 copies started and were right, and the client got all of its 169,978 answers. The machines looked at their memory 38,238 times and found 0 wrong bytes. No heal was due in these 12 minutes.
 
-<!-- RESULT-long: replace this paragraph when the run has ended -->
-**The long test, one hour on each of 6 servers**, run [53245883018](https://github.com/koushikch17/splinter/actions/runs/53245883018): `RESULT-long`.
+**The long test: twice one hour on 6 servers**, runs [53245883018](https://github.com/koushikch17/splinter/actions/runs/53245883018) and [53252375767](https://github.com/koushikch17/splinter/actions/runs/53252375767). Four servers ran virtax as it is released, two ran our patched programs. In each hour the module was taken over and given back 10 times on each server, and memory was put away to the disk in half of them.
+
+| | First hour | Second hour |
+|---|---|---|
+| Failed pages rebuilt | 15,076 of 15,076 | 15,064 of 15,064 |
+| Changes of the code that answers | 796 | 795 |
+| Bad versions caught, old code back | none came | 119 of 119 |
+| Envoy healed while it ran | none came | 36 of 37. The other was refused, and the machine was left as it was |
+| Copies started, each one right | 33,869 | 29,551 |
+| Looks of the machines at their 16 MiB | 362,568, 0 wrong bytes | 341,318, 0 wrong bytes |
+| Answers to the client, which ran inside the machine | 1,591,273, none missing | 1,467,971, none missing |
+| The client's longest wait: virtax's own code, ours, ours with memory put away | 429, 418 and 424 ms | 282, 254 and 961 ms |
+
+No machine ended and no Linux started again. Both runs are red on GitHub, [for reasons we give below](#what-is-proved-and-where).
 
 ### Each part
 
@@ -128,15 +140,17 @@ One server with virtax's own kernel module and our patched programs, 25 minutes,
 | The heal cut off at each of its steps, on our server | 860 cuts. 678 left the monitor alive, and none of these left a mix of old and new words. In the other 182 the monitor was killed, and the machine ended with it | records in [`judge/cut/results`](judge/cut/results) |
 | A second program works the results out again from the raw records | It notices 29 kinds of changes in each of two records, and misses 6 known ones | [`judge/`](judge) |
 
-**What was not green.** Seven runs named here are not green as a whole. In [53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969) 94 of 102 servers passed; what failed was mended and ran again in [53204532576](https://github.com/koushikch17/splinter/actions/runs/53204532576) ([what it was](module/live/README.md#what-failed-on-the-way)). In [53206067648](https://github.com/koushikch17/splinter/actions/runs/53206067648) the searches that did not end in time failed. In [53235472238](https://github.com/koushikch17/splinter/actions/runs/53235472238) one of nine tests failed: the check did not say that it had skipped pages that had failed. It counts them now.
+**What was not green.** Nine runs named here are not green as a whole. In [53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969) 94 of 102 servers passed; what failed was mended and ran again in [53204532576](https://github.com/koushikch17/splinter/actions/runs/53204532576) ([what it was](module/live/README.md#what-failed-on-the-way)). In [53206067648](https://github.com/koushikch17/splinter/actions/runs/53206067648) the searches that did not end in time failed. In [53235472238](https://github.com/koushikch17/splinter/actions/runs/53235472238) one of nine tests failed: the check did not say that it had skipped pages that had failed. It counts them now.
 
 Of the runs on the finished version:
 
+- [53245883018](https://github.com/koushikch17/splinter/actions/runs/53245883018), the first hour: our own settings were wrong. Bad code was due after five minutes, but each takeover lasted less. So none came, and the test fails when it has caught none. All its other checks passed on all 6 servers.
+- [53252375767](https://github.com/koushikch17/splinter/actions/runs/53252375767), the second hour: 5 of 6 servers passed. On the sixth, the 18th heal of Envoy was refused. Splinter heals a fresh copy first, and in that copy the word changed once more before it could be written. So it left the machine alone. We did not find out what wrote to it. The test stops at the first such thing.
 - [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772): one control shows that reading a broken page in the ordinary way crashes Linux. It did, and the crashed server then never ended its job.
-- [53240742267](https://github.com/koushikch17/splinter/actions/runs/53240742267): the test that heals Envoy while the module is attached stopped before it began. It took over with no machine running, and waited for spares that nobody needed. The test starts a machine first now.
-- [53244194345](https://github.com/koushikch17/splinter/actions/runs/53244194345) and [53244980918](https://github.com/koushikch17/splinter/actions/runs/53244980918): in 3 of 6 jobs no page failed at the moment when it was on its way to the disk, so there was nothing to show and the test said so. The other 3 are the servers in the table.
+- [53240742267](https://github.com/koushikch17/splinter/actions/runs/53240742267): the test that heals Envoy while the module is attached stopped before it began. It took over with no machine running, and waited for spares that nobody needed. The test starts a machine first now, and passed in [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141).
+- [53244194345](https://github.com/koushikch17/splinter/actions/runs/53244194345) and [53244980918](https://github.com/koushikch17/splinter/actions/runs/53244980918): in 3 of 6 jobs no page failed at the moment when it was on its way to the disk, so there was nothing to show and the test said so. The other 3 are the servers in the table. The test tries more often now.
 
-The code of our modules is the same in these runs and here.
+The code of our modules is the same in these runs and here. At the end each part ran once more on one commit: 11 of 11 servers in [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141), and the tests of the swap on 4 of 4 in [53252343538](https://github.com/koushikch17/splinter/actions/runs/53252343538).
 
 ## How it works
 
