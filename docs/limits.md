@@ -16,7 +16,7 @@ What Splinter does not do, and what we did not test.
 - It replaces code, not records. New code whose records differ is refused.
 - The check looks at the pages that machines ask for. A page that a machine already owns is not compared when it writes there, as nothing else holds what must be in it. So code that spoils such a page is not seen, nor is everything else that bad code can do. Code that was wrong once in 100,000 faults was kept 6 of 12 times ([53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969)).
 - Going back brings the old code back. What bad code wrote elsewhere stays. After the trial the old code does not come back by itself.
-- Code that hangs or crashes takes the machine with it that met it. After code that hangs, our module cannot be taken out before the server starts again.
+- Code that hangs or crashes takes the machine with it that met it. When it crashes while it holds the module's one big lock, every machine on the server stops. Our fixed part does not open that lock, because what it guards may be half changed. And any crash in the kernel may harm Linux itself. After code that hangs, our module cannot be taken out before the server starts again.
 - Another live patch that replaces all others takes ours off. Attach is refused while another one is there.
 - Giving back is not instant. Linux waits until each task has left our code.
 

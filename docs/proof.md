@@ -33,6 +33,8 @@ One server with virtax's own kernel module and our patched programs, 25 minutes,
 | Answers to the client, which ran inside the machine | 1,591,273, none missing | 1,467,971, none missing |
 | The client's longest wait: virtax's own code, ours, ours with memory put away | 429, 418 and 424 ms | 282, 254 and 961 ms |
 
+The 961 ms were on one server, in the second hour. On that same server virtax's own code took 183 ms at most.
+
 No machine ended and no Linux started again. Both runs are red on GitHub. Why is told under "What was not green" below.
 
 ### Each part

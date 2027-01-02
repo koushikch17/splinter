@@ -146,7 +146,7 @@ sudo -E env PATH=$PATH python3 heal/safe_heal.py MACHINE --words order.json --he
 1. It captures the machine as it is now and starts a copy. The copy must be sick.
 2. It heals the copy with `vx machine heal`. The copy must become healthy, and still be healthy 3 seconds later.
 3. It heals the machine. If a word has changed since step 1, nothing is written, and it begins again with a new copy, 3 times at most.
-4. If the machine is not healthy then, the heal is taken back.
+4. If the machine is not healthy then, the heal is taken back, unless one of its words has changed since.
 
 `heal/test_safe_heal.py` tests this in about a minute ([log](../heal/results/safe-heal.txt)): a wrong cure never reaches the machine, a word that changes once is healed on the second try, and one that always changes is left alone.
 
@@ -158,7 +158,3 @@ Known limits:
 - The copy is watched for seconds, not for hours.
 
 A machine that is moving to another server is refused. That case, and clusters of more than one server, are not tested.
-
-## Related work
-
-**The closest other entry to the heal of a stuck program** is [Placebo](https://github.com/nsatoshie-afk/placebo). It also tries cures on copies, keeps an untreated copy beside them, and then treats the running machine. Its cures are actions: nudge a program, empty a pipe, cut a connection, end a program. It needs no healthy point and no change to virtax, and it frees programs that wait for each other. Splinter's cures are values in memory. It needs a healthy point and our patches, and it can repair a wrong number in a program that must go on running, such as Envoy's count. Ending Envoy cures that too, but drops its clients.
