@@ -3,7 +3,8 @@
 
 usage: python3 judge/recount/test_recount.py RECOUNT FOLDER...        RECOUNT is the built program, FOLDER a record
 
-Each change is made to a copy of a real record. The last ones are changes that the checker cannot notice: they are
+Each change is made to a copy of a real record. A record of words that each cure alone is made up here, until there is a
+real one. The last ones are changes that the checker cannot notice: they are
 listed so that nobody believes it can."""
 import copy
 import json
@@ -182,8 +183,91 @@ MISSED = [
     (last_one_gone, 'the very first copy is left out, and the sums are made to fit'), (other_name, 'the word is given another name'), (other_time, 'the time a copy took is changed')]
 
 
+# ---- words that each cure alone ----
+
+ONE, TWO = 0x5008, 0x7010
+
+
+def each_alone():
+    """A made-up record of two words that each cure alone, as `splinter find --record` writes it."""
+    differing = [page + 8 * n for page in (0x5000, 0x6000, 0x7000) for n in range(8)]
+    lines = [line for page in (0x5000, 0x6000, 0x7000) for line in [f'page {page:x}', *(f'{at % 4096:x} {5:016x} {9:016x}' for at in differing if at // 4096 == page // 4096)]]
+    spare = [at for at in differing if at not in (ONE, TWO)]
+    copies = [{'id': 0, 'part': 'control', 'base': base, 'take': [], 'outcome': base, 'start_id': 'abc'} for base in ('healthy', 'sick')]
+
+    def tried(part, base, words, outcome, times=1):
+        for _ in range(times):
+            copies.append({'id': len(copies) - 1, 'part': part, 'base': base, 'take': [[at, 8] for at in words], 'outcome': outcome, 'start_id': 'abc'})
+
+    tried('search', 'sick', spare[:7], 'sick')
+    for words, broken in (([ONE], 'healthy'), ([TWO], 'healthy'), ([ONE, TWO], 'sick')):
+        if len(words) == 1:
+            tried('search', 'sick', words, 'healthy')
+        tried('cure', 'sick', words, 'healthy', 8)
+        tried('reverse', 'healthy', words, broken, 8)
+        for n in range(8):
+            tried('random', 'sick', spare[n:n + len(words)], 'sick')
+    claim = {'verdict': 'found', 'words': [{'at': at, 'sick': f'{5:016x}', 'healthy': f'{9:016x}', 'name': ''} for at in (ONE, TWO)],
+             'trials': len(copies) - 2, 'void': 0, 'proof': {'cure': [8, 8], 'reverse': [8, 8], 'random': [0, 8]},
+             'alone': [{'at': at, 'cure': [8, 8], 'without': [8, 8]} for at in (ONE, TWO)],
+             'differing': {'words': len(differing), 'pages': 3}, 'besides': 0}
+    machine = {'start_id': 'abc', 'programs': '1'}
+    heal = {'before': {'health': 'sick', **machine}, 'after': {'health': 'healthy', **machine}, 'kept': {},
+            'answer': {'healed': True, 'held_us': 1000, 'words': [{'at': at, 'now': f'{9:016x}'} for at in (ONE, TWO)]}}
+    return {'claim': claim, 'heal': heal, 'copies': copies, 'more': [], 'words': lines}
+
+
+def with_words(record, part, *words):
+    return next(one for one in record['copies'] if one['part'] == part and [at for at, _ in one['take']] == [*words])
+
+
+def not_told(r): del r['claim']['alone']
+def one_not_told(r): r['claim']['alone'].pop()
+def one_alone_failed(r): with_words(r, 'cure', ONE)['outcome'] = 'sick'
+def one_alone_broke(r): with_words(r, 'reverse', TWO)['outcome'] = 'sick'
+def both_did_nothing(r): with_words(r, 'reverse', ONE, TWO)['outcome'] = 'healthy'
+def never_alone(r): with_words(r, 'search', TWO)['take'] = [[0x6000, 8]]
+def third_word_cured(r): r['copies'][2]['outcome'] = 'healthy'
+
+
+def one_alone_failed_and_told(r):
+    one_alone_failed(r)
+    r['claim']['alone'][0]['cure'] = [7, 8]
+
+
+def one_alone_not_tried(r):
+    for one in r['copies']:
+        if one['part'] in ('cure', 'reverse') and one['take'] == [[ONE, 8]]:
+            one['part'] = 'search'
+
+
+ALONE_NOTICED = [
+    (not_told, 'the claim does not say that each word cures alone'), (one_not_told, 'the claim says it of one word only'),
+    (one_alone_failed, 'one of the words alone did not cure once'), (one_alone_failed_and_told, 'one of the words alone did not cure once, and the count says so'),
+    (one_alone_broke, 'one of the words alone broke a healthy machine once'), (both_did_nothing, 'a healthy machine stayed healthy with both sick values'),
+    (never_alone, 'the search never came down to one of the words'), (third_word_cured, 'a group with neither word cured'),
+    (one_alone_not_tried, 'one of the words has no proof of its own')]
+
+
+def said_of_one(r):
+    """A record of one word that claims to be of the other kind, to get the other rules."""
+    r['claim']['alone'] = [{'at': named(r)['at'], 'cure': [8, 8], 'without': [8, 8]}]
+
+
+NOTICED.append((said_of_one, 'the claim calls a single word one of several that each cure alone'))
+
+
 def main():
     program, failed = sys.argv[1], 0
+    made_up = each_alone()
+    for change, what in [(None, 'a made-up record of two words that each cure alone passes'), *ALONE_NOTICED]:
+        changed = copy.deepcopy(made_up)
+        if change:
+            change(changed)
+        good, wrong = ask(program, changed)
+        fine = good == (change is None)
+        failed += not fine
+        print('ok  ' if fine else 'FAIL', *(['noticed:    ' if not good else 'NOT noticed:'] if change else []), what, f'-> {wrong[0][7:]}' if wrong else '')
     for folder in sys.argv[2:]:
         record = load(folder)
         good, wrong = ask(program, record)
@@ -199,7 +283,7 @@ def main():
                 fine = good != wanted
                 failed += not fine
                 print('ok  ' if fine else 'FAIL', 'noticed:    ' if not good else 'NOT noticed:', what, f'-> {wrong[0][7:]}' if wrong else '')
-    print(f'{len(NOTICED)} changes are noticed, {len(MISSED)} are known not to be' if not failed else f'{failed} failed')
+    print(f'{len(NOTICED)} changes are noticed, and {len(ALONE_NOTICED)} of words that each cure alone, {len(MISSED)} are known not to be' if not failed else f'{failed} failed')
     return bool(failed)
 
 
