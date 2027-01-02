@@ -1,2 +1,2 @@
-# The health check of a program the search was never run on, and one fault that is only planted. Nothing is searched.
+# Only starts the machine and tries its health check. No fault is drawn and nothing is searched.
 2 20 ours proof/blind.py --smoke

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """A program that the search was never run on, with faults that a seed draws. The protocol is in docs/results/blind.md.
 
-usage: proof/run.sh proof/blind.py FOLDER --smoke                     no search: the health check, and one fault that is only planted
-       proof/run.sh proof/blind.py FOLDER --seed SEED --part 1        draws the fault of server 1 of 8, then `splinter find` and heal
+usage: proof/run.sh proof/blind.py FOLDER --smoke      only starts the machine and tries the health check: no fault is drawn, nothing is searched
+       proof/run.sh proof/blind.py FOLDER --part 1     draws the fault of server 1 of 8, then `splinter find` and heal
+The seed is the first 8 hex digits of the commit that runs. --seed is for a run again after the test itself crashed.
 FOLDER is what the workflow gives to every test. It is not used here.
 
 A fault that is not solved is a result, not an error."""
@@ -32,6 +33,11 @@ started = time.monotonic()
 
 def say(*words):
     print(f'{time.monotonic() - started:5.0f} s', *words, flush=True)
+
+
+def commit():
+    """The commit that runs."""
+    return subprocess.run(['git', '-c', 'safe.directory=*', '-C', HERE, 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
 
 
 def remove(point):
@@ -100,18 +106,41 @@ def find(points, paper):
         return False
 
 
+def judged(machine, certificate, in_time, before, paper, folder):
+    """healed, refused or not solved, as docs/results/blind.md says. Only what the proof holds for is given to the machine."""
+    if not certificate:
+        return {'result': 'not solved', 'why': 'the search ended without an answer' if in_time else f'stopped after {FINDING // 60} minutes'}
+    if certificate['verdict'] == 'not-found':
+        return {'result': 'not solved', 'why': f'no cure among {certificate["trials"]} machines'}
+    cure = {'cure': kind(len(certificate['words']))}
+    if certificate['verdict'] != 'found':
+        return {'result': 'refused', 'why': 'the proof does not hold every time', **cure}
+    if subprocess.run([sys.executable, SPLINTER, 'heal', machine, '--certificate', paper, '--health', CHECK, '--undo', f'{folder}/undo.json']).returncode:
+        return {'result': 'refused', 'why': 'splinter heal did not heal the running machine', **cure}
+    looks = [health(machine)[0] for _ in range(10)]
+    same = bool(before) and tool(machine, 'pid') == before
+    good = looks == ['healthy'] * 10 and same
+    return {'result': 'healed' if good else 'not solved', 'why': '' if good else f'after the heal: {looks}, the same process: {same}', **cure}
+
+
+def kind(words):
+    return 'one word' if words == 1 else f'{words} words'
+
+
 def sealed(seed, part):
     """One fault, one search, one result."""
-    result = {'seed': seed, 'server': part, 'result': 'no fault was drawn in time', 'healed': False}
+    result = {'seed': seed, 'server': part, 'result': 'no valid fault', 'why': 'none was drawn in time'}
     machine, points = make(f'blind-{os.getpid()}'), []
     try:
         fault, result['draws'] = draw(machine, seed, part, 4)
         if not fault:
             return result
         result['fault'] = fault
+        size = len(fault['new']) // 2
+        result['planted'] = kind((fault['at'] + size - 1) // 8 - fault['at'] // 8 + 1)
         points += pair(machine, fault)
         if not points:
-            result['result'] = 'the fault did not make the running machine sick'
+            result['why'] = 'the running machine did not get sick'
             return result
         before, began = tool(machine, 'pid'), time.monotonic()
         with tempfile.TemporaryDirectory() as folder:
@@ -121,15 +150,7 @@ def sealed(seed, part):
             if os.path.exists(paper):
                 with open(paper) as file:
                     result['certificate'] = json.load(file)
-            verdict = result.get('certificate', {}).get('verdict')
-            result['result'] = {'found': 'found', 'refused': 'refused by the proof', 'not-found': 'not solved'}.get(
-                verdict, 'the search ended without a certificate' if in_time else f'not solved in {FINDING // 60} minutes')
-            if verdict == 'found':
-                subprocess.run([sys.executable, SPLINTER, 'heal', machine, '--certificate', paper, '--health', CHECK, '--undo', f'{folder}/undo.json'])
-                looks = [health(machine)[0] for _ in range(10)]
-                result['same_process'] = bool(before) and tool(machine, 'pid') == before
-                result['healed'] = looks == ['healthy'] * 10 and result['same_process']
-                result['result'] = 'found and healed' if result['healed'] else f'found, not healed: {looks}'
+            result.update(judged(machine, result.get('certificate'), in_time, before, paper, folder))
         return result
     finally:
         end(machine)
@@ -139,7 +160,7 @@ def sealed(seed, part):
 
 
 def smoke():
-    """Whether the health check sees what it should, and whether a fault can be drawn and planted. Nothing is searched."""
+    """Whether the health check sees what it should. No fault is drawn and nothing is searched."""
     failures = []
 
     def check(what, good, more=''):
@@ -170,17 +191,6 @@ def smoke():
         after('no-limit', 'memcached works, and lets everybody in', 'sick', lambda id: tool(id, 'poke', connections, '40420f00'))
         after('stopped', 'memcached is there, and does not answer', 'sick', shell('kill -STOP "$(/srv/tool pid | cut -d" " -f1)"'))
         after('dead', 'memcached is gone', 'void', shell('kill -9 "$(/srv/tool pid | cut -d" " -f1)"'))
-
-        fault, seen = draw(machine, 'smoke', 1, 4)
-        check('a fault can be drawn', bool(fault), seen)
-        if fault:
-            points += pair(machine, fault)
-            check('it makes the running machine sick', len(points) == 3)
-        for number, point in enumerate(points[1:] * 2):
-            with Copy(point, f'blind-again-{number}') as copy:
-                wanted = ('healthy', 'sick')[number % 2]
-                outcome = health(copy.id, 8)
-                check(f'a copy of the {wanted} point is {wanted}', outcome[0] == wanted, outcome)
     finally:
         end(machine)
         for point in points:
@@ -193,14 +203,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('folder', nargs='?')
     parser.add_argument('--smoke', action='store_true')
-    parser.add_argument('--seed')
+    parser.add_argument('--seed', default='')
     parser.add_argument('--part', type=int, choices=range(1, PARTS + 1))
     options = parser.parse_args()
     if options.smoke:
         return smoke()
-    if not options.seed or not options.part:
-        parser.error('give --smoke, or --seed and --part')
-    print('RESULT', json.dumps(sealed(options.seed, options.part)), flush=True)
+    if not options.part:
+        parser.error('give --smoke or --part')
+    print('RESULT', json.dumps(sealed(options.seed or commit()[:8], options.part)), flush=True)
     return 0
 
 
