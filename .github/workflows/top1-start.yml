@@ -1,0 +1,157 @@
+name: top1-start
+# Tests setup/try.sh and setup/check.sh on new servers that are thrown away.
+on:
+  push:
+    branches: ["top1/start"]
+    paths-ignore: ["**.md"]
+permissions:
+  contents: read
+concurrency:
+  group: top1-start
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  try:
+    name: the whole way, twice, and out again
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
+      - name: A dump from before, which is not ours to take out
+        run: |
+          sudo mkdir -p /var/lib/systemd/coredump
+          sudo touch -d yesterday /var/lib/systemd/coredump/core.virtax-vmm.older.zst
+      - name: One command on a new server
+        run: time sudo setup/try.sh | tee ~/first.txt
+      - name: It showed both harms and both cures
+        run: |
+          grep -E 'WITH the check .* 0 of 5 machines got a wrong byte' ~/first.txt
+          grep -E 'WITHOUT the check .* [1-5] of 5 machines GOT WRONG BYTES' ~/first.txt
+          grep -E 'WITH the repair .* 5 of 5 machines go on' ~/first.txt
+          grep -E 'WITHOUT the repair .* 5 of 5 machines END' ~/first.txt
+      - name: The same again
+        run: |
+          time sudo setup/try.sh | tee ~/second.txt
+          grep 'it is here already' ~/second.txt
+          grep 'All as expected' ~/second.txt
+      - name: Out again
+        run: |
+          sudo ls -l /var/lib/systemd/coredump
+          time sudo setup/try.sh --remove
+          sudo rm /var/lib/systemd/coredump/core.virtax-vmm.older.zst     # fails when --remove took it
+          .github/nothing-left.sh
+      - name: A second --remove has nothing to do
+        run: |
+          ended=0; sudo setup/try.sh --remove || ended=$?
+          [ "$ended" = 3 ]
+      - if: always()
+        run: |
+          cat /var/tmp/splinter-demo.log /var/log/splinter-try.log || true
+          sudo mount -o remount,hidepid=2 /proc
+      - name: Search all of Linux's log for trouble
+        if: always()
+        run: sudo python3 proof/kernel_log.py search ~/kernel.log setup/try.sh
+  stopped:
+    name: killed in the installation and in the demo
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo setsid -f python3 proof/kernel_log.py keep ~/kernel.log >/dev/null 2>&1 </dev/null
+      - name: Killed while virtax is installed
+        run: |
+          sudo setsid -f setup/try.sh >~/one.txt 2>&1 </dev/null
+          for _ in $(seq 300); do pgrep -f '[v]irtax-install up' >/dev/null && break; sleep 1; done
+          pgrep -af '[v]irtax-install up'
+          sleep 10
+          sudo pkill -9 -f '[s]etup/try.sh|[a]ttach/stock.sh|[v]irtax-install up'
+          sleep 5
+          cat ~/one.txt
+          sudo test ! -e /var/lib/splinter-try/installed
+      - name: Killed while the demo is attached
+        run: |
+          sudo setsid -f setup/try.sh >~/two.txt 2>&1 </dev/null
+          for _ in $(seq 600); do [ -e /sys/module/virtax_attach ] && break; sleep 1; done
+          [ -e /sys/module/virtax_attach ]
+          sleep 15
+          sudo pkill -9 -f '[s]etup/try.sh|[p]roof/run.sh|[d]emo/attach.py|[a]ttach/attach.py'
+          sleep 2
+          cat ~/two.txt
+          sudo test -e /var/lib/splinter-try/installed
+          cat /sys/module/virtax_attach/parameters/{state,brain}
+      - name: The third time nobody stops it
+        run: |
+          time sudo setup/try.sh | tee ~/three.txt
+          grep 'All as expected' ~/three.txt
+      - name: Out again
+        run: |
+          sudo setup/try.sh --remove
+          .github/nothing-left.sh
+      - if: always()
+        run: |
+          cat /var/tmp/splinter-demo.log /var/log/splinter-try.log || true
+          sudo mount -o remount,hidepid=2 /proc
+      - name: Search all of Linux's log for trouble
+        if: always()
+        run: sudo python3 proof/kernel_log.py search ~/kernel.log setup/try.sh
+  refuse:
+    name: servers that cannot do it are refused and not changed
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: shellcheck -S error setup/check.sh setup/try.sh
+      - name: This server can do it
+        run: sudo setup/check.sh
+      - name: What is here before
+        run: |
+          cat >~/state.sh <<'S'
+          find /etc /usr/local/bin /usr/local/lib/systemd /lib/modules -xdev -printf '%p %s %T@\n' 2>/dev/null
+          ls /var/lib /usr/src /opt
+          dpkg-query -W
+          cut -d' ' -f1 /proc/modules
+          S
+          sudo bash ~/state.sh | sort >~/before.txt
+          wc -l ~/before.txt
+      - name: No KVM
+        run: |
+          ended=0
+          sudo unshare -m bash -c 'mount --bind /dev/null /dev/kvm && setup/try.sh' | tee ~/kvm.txt || ended=$?
+          [ "$ended" = 3 ]
+          grep '^MISSING   KVM ' ~/kvm.txt
+          [ "$(grep -c ^MISSING ~/kvm.txt)" = 1 ]
+      - name: Linux takes signed modules only, as with Secure Boot (shown to the script, not switched on)
+        run: |
+          echo Y >~/signed
+          ended=0
+          sudo unshare -m bash -c "mount --bind $HOME/signed /sys/module/module/parameters/sig_enforce && setup/try.sh" | tee ~/signed.txt || ended=$?
+          [ "$ended" = 3 ]
+          grep '^MISSING   Secure Boot ' ~/signed.txt
+          [ "$(grep -c ^MISSING ~/signed.txt)" = 1 ]
+      - name: Not root
+        run: |
+          ended=0; setup/try.sh || ended=$?
+          [ "$ended" = 3 ]
+      - name: Nothing was changed
+        run: |
+          sudo bash ~/state.sh | sort >~/after.txt
+          diff ~/before.txt ~/after.txt && echo "the same, line for line"
+          sudo test ! -e /var/lib/splinter-try
+      - name: Another Linux, and no KVM (Debian in a container that cannot be written to)
+        run: |
+          ended=0
+          docker run --rm --read-only -v "$PWD:/splinter:ro" debian:13 /splinter/setup/check.sh | tee ~/debian.txt || ended=$?
+          [ "$ended" = 3 ]
+          grep '^MISSING   system ' ~/debian.txt
+          grep '^MISSING   KVM ' ~/debian.txt
+      - name: A server that has virtax of somebody else
+        run: |
+          sudo mkdir /etc/virtax
+          ended=0; sudo setup/try.sh | tee ~/theirs.txt || ended=$?
+          [ "$ended" = 3 ]
+          grep '^MISSING   virtax ' ~/theirs.txt
+          ended=0; sudo setup/try.sh --remove || ended=$?
+          [ "$ended" = 3 ] && [ -d /etc/virtax ]
