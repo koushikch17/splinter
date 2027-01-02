@@ -121,12 +121,21 @@ class Busy(threading.Thread):
 class Failing(threading.Thread):
     """Lets a shared page fail every `pause` seconds while `on()`, through Linux, and looks at it in all five machines afterwards.
 
-    Each page that fails gets exactly one end: rebuilt, lost (the module could not), or left (it went to Linux, and nobody rebuilt it)."""
+    Each page that fails gets exactly one end, which Linux's answer and the module's account must agree on:
+    rebuilt     a new page is in its place
+    on_the_way  it was on its way to the put-away file, which had its content already
+    no_spare    its layer had no spares yet, so it went to Linux
+    lost        it had a spare and still could not be rebuilt
+    left        anything else, or the two do not agree
+    Only the first two are good."""
+    ENDS = {'mended': 'rebuilt', 'on_the_way': 'on_the_way', 'no_spare': 'no_spare', 'pages_lost': 'lost'}
+    GOOD = ('rebuilt', 'on_the_way')
     def __init__(self, crowd, pause=1.0):
         super().__init__(daemon=True)
         self.crowd, self.pause, self.stop, self.may = crowd, pause, False, threading.Lock()
         self.may.acquire()      # not before the repair is on
-        self.failed = self.rebuilt = self.lost = self.left = 0
+        self.failed = 0
+        self.ends = dict.fromkeys((*self.ENDS.values(), 'left'), 0)
         self.skipped = self.right = self.own = 0
         self.wrong, self.pages, self.read = [], [], 0.0
         self.start()
@@ -149,6 +158,13 @@ class Failing(threading.Thread):
                 except OSError as error:      # a machine is refused a page, or has ended
                     self.wrong.append(f'not readable: {error}')
 
+    def bad(self):
+        """How many had an end that is not good."""
+        return sum(count for end, count in self.ends.items() if end not in self.GOOD)
+
+    def told(self):
+        return f'{self.failed} failed = ' + ' + '.join(f'{count} {end.replace("_", " ")}' for end, count in self.ends.items())
+
     def one(self):
         if not self.pages or time.monotonic() - self.read > 30:
             self.pages, self.read = self.crowd.shared(), time.monotonic()
@@ -160,19 +176,23 @@ class Failing(threading.Thread):
             self.skipped += 1
             return
         lost, was = now.pop(), next(iter(was.values()))
-        before = attached.number('mended'), attached.number('pages_lost')
+        before = attached.account()
         answer = fail(lost)
         self.failed += 1
-        after = attached.number('mended'), attached.number('pages_lost')
-        if answer == 0 and after == (before[0] + 1, before[1]):
-            self.rebuilt += 1
-        elif after == (before[0], before[1] + 1):
-            self.lost += 1
-        else:
-            self.left += 1
-            self.wrong.append(f'page {page.at:#x}: Linux said {answer}, the module counts {before} -> {after}')
+        grown = {name: count - before[name] for name, count in attached.account().items() if count != before[name]}
+        grown.pop('failed', None)
+        name = next(iter(grown)) if list(grown.values()) == [1] else ''
+        end = self.ENDS.get(name, 'left')
+        if (answer == 0) != (end in self.GOOD):
+            end = 'left'
+        self.ends[end] += 1
+        if end not in self.GOOD:
+            self.pages.remove(page)
+            self.wrong.append(f'page {page.at:#x} is {end}: Linux said {answer}, the module counts {grown}')
             return
-        new, have, now = attached.number('last_frame'), page.contents(), page.frames()
+        have, now = page.contents(), page.frames()
+        # The module says which page took its place. One that comes from the file is the one that several machines have now.
+        new = attached.number('last_frame') if end == 'rebuilt' else Counter(now.values()).most_common(1)[0][0]
         for process in now:
             if PATTERN in have[process] or now[process] == lost:
                 self.wrong.append(f'page {page.at:#x} in {process}')

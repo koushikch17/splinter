@@ -19,6 +19,7 @@ import sys
 import threading
 import time
 import traceback
+from collections import Counter
 
 import attached
 import swap
@@ -32,7 +33,7 @@ GOOD = ('virtax_brain_a', 'virtax_brain_b', attached.BUILT_IN)
 # Faults of test_trial.py that a start of a copy or a repaired page shows. The others need a case that may not come in 30 seconds: faults.py tries all 15.
 LOUD = (2, 0, 5, 6, 7, 9, 11)
 AWAY = '/var/tmp/proof-away'
-COUNTERS = ('mended', 'pages_lost', 'spares_mended', 'merges', 'swaps', 'undos', 'pages_checked', 'pages_unsure', 'pages_wrong')
+COUNTERS = ('merges', 'handed_over', 'unread', 'swaps', 'undos', 'pages_checked', 'pages_unsure', 'pages_wrong')
 began = time.monotonic()
 
 
@@ -61,7 +62,7 @@ class Lives:
         self.folder, self.options = folder, options
         self.on, self.off, self.late = [], [], []
         self.swaps = self.caught = self.heals = self.turn = self.bad = 0
-        self.module = dict.fromkeys(COUNTERS, 0)
+        self.module, self.account = Counter(), Counter()
 
     def brains(self):
         for name in ('a', 'b'):
@@ -95,9 +96,14 @@ class Lives:
         if left := swap.unload(name):
             check('bad code can be taken out', False, left)
 
+    def gate(self):
+        """What the gate says of all lives. A page that it was not sure of is one that it did not compare, so that count always stands beside the wrong ones."""
+        return f'{self.module["pages_checked"]} pages looked at, {self.module["pages_wrong"]} wrong and refused, {self.module["pages_unsure"]} not compared'
+
     def count(self):
         for name in COUNTERS:
             self.module[name] += attached.number(name)
+        self.account.update(attached.account())
 
 
 class Envoy:
@@ -223,8 +229,8 @@ def main():
         for number in range(options.lives):
             life(number, lives, start + calm + each * (number + 1), envoy, failing, control)
             counts = crowd.counts()
-            say(f'life {number + 1}: taken over in {lives.on[-1]:.1f} s, given back in {lives.off[-1]:.1f}. Pages: {failing.failed} failed, {failing.rebuilt} rebuilt, '
-                f'{failing.lost} lost, {failing.left} left. {lives.swaps} swaps, {lives.caught} of {lives.bad} bad ones caught, {lives.heals} heals. '
+            say(f'life {number + 1}: taken over in {lives.on[-1]:.1f} s, given back in {lives.off[-1]:.1f}. Pages: {failing.told()}. '
+                f'The gate: {lives.gate()}. {lives.swaps} swaps, {lives.caught} of {lives.bad} bad ones caught, {lives.heals} heals. '
                 f'{busy.copies} copies, {busy.points} points. (looks, wrong): {counts}. The client: {envoy.client.answers} answers, longest gaps {envoy.client.told()}')
             check('no machine has found a wrong byte', all(count is None or count[1] == 0 for count in counts), counts)
             if failures:
@@ -256,9 +262,10 @@ def judge(lives, crowd, busy, failing, envoy):
     check('the machines did look', sum(count[0] for count in counts if count) > 100, counts)
     check('the copies that started meanwhile were right', busy.ended() and busy.copies > 0 and not busy.bad, f'{busy.copies} copies, {busy.points} points {busy.bad[:4]}')
     failing.ended()
-    check('every failed page has one end, and it is the good one', failing.failed == failing.rebuilt + failing.lost + failing.left and failing.rebuilt > 0 and not failing.lost + failing.left,
-          f'{failing.failed} failed = {failing.rebuilt} rebuilt + {failing.lost} lost + {failing.left} left; {failing.skipped} not shared any more')
-    check('the module counts the same', (module['mended'], module['pages_lost']) == (failing.rebuilt, failing.lost), f'{module["mended"]} {module["pages_lost"]}')
+    check('every failed page has one end, and it is a good one', failing.failed == sum(failing.ends.values()) and failing.ends['rebuilt'] > 0 and not failing.bad(),
+          f'{failing.told()}; {failing.skipped} not shared any more')
+    account = {name: count for name, count in lives.account.items() if count}
+    check('the module counts the same', account == {name: count for name, count in {'failed': failing.failed, **{name: failing.ends[end] for name, end in failing.ENDS.items()}}.items() if count}, account)
     check('no machine saw anything else in a failed page', not failing.wrong, f'{failing.right} looks right, {failing.own} times a machine had written there; {failing.wrong[:4]}')
     check('all bad code was caught', lives.bad == lives.caught > 0, f'{lives.caught} of {lives.bad}')
     # In each life the module also counts the swap from virtax's own code to ours.
@@ -266,10 +273,11 @@ def judge(lives, crowd, busy, failing, envoy):
     check('it was taken over and given back each time', len(lives.on) == len(lives.off) == lives.options.lives, f'{len(lives.on)} {len(lives.off)}')
     check('the client was answered on its one connection all the time, and no answer was missing or twice', client.ended() and client.answers > 1000, f'{client.answers} answers {client.wrong}')
     check("Envoy's programs are the same", envoy.tool(envoy.machine, 'ids') == envoy.programs, envoy.programs)
+    print('     the gate:', lives.gate())
     print(f'     taken over in {min(lives.on):.1f} to {max(lives.on):.1f} s, given back in {min(lives.off):.1f} to {max(lives.off):.1f} s')
     print(f'     the gaps between two answers, and the longest in ms: {client.told()}')
-    return {'machine looks': counts, 'pages': {name: getattr(failing, name) for name in ('failed', 'rebuilt', 'lost', 'left', 'skipped', 'right', 'own')},
-            'module': module, 'swaps': lives.swaps, 'bad code': [lives.caught, lives.bad], 'heals': lives.heals, 'held_us': envoy.held,
+    return {'machine looks': counts, 'pages': {'failed': failing.failed, **failing.ends, **{name: getattr(failing, name) for name in ('skipped', 'right', 'own')}},
+            'module': module, 'account': lives.account, 'swaps': lives.swaps, 'bad code': [lives.caught, lives.bad], 'heals': lives.heals, 'held_us': envoy.held,
             'lives': [[round(on, 1), round(off, 1)] for on, off in zip(lives.on, lives.off)], 'copies': busy.copies, 'points': busy.points,
             'answers': client.answers, 'gaps': {phase: [client.gaps[phase], round(client.longest[phase], 1)] for phase in client.gaps}}
 

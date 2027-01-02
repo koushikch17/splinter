@@ -6,7 +6,6 @@ No machine may run. virtax's module stays loaded all the time, so it is the very
 import argparse
 import collections
 import math
-import os
 import statistics
 import sys
 
@@ -24,7 +23,7 @@ def main():
     options.add_argument('test')
     options.add_argument('--rounds', type=int, default=5)
     options = options.parse_args()
-    folder, rates = os.path.abspath(options.folder), {way: collections.defaultdict(list) for way in WAYS}
+    rates = {way: collections.defaultdict(list) for way in WAYS}
 
     def look(way):
         for what, rate in measured(options.test).items():

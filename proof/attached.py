@@ -37,6 +37,16 @@ def number(name):
     return int(swap.read(name))
 
 
+def account():
+    """What became of every failure since the module was loaded, all at one moment: {end: how many}, and `failed` for all."""
+    return {name: int(count) for name, count in (each.split('=') for each in swap.read('account').split())}
+
+
+def failed_before():
+    """Pages in all layers that are marked as failed now."""
+    return int(swap.read('failed_before').split()[0])
+
+
 def loaded(name=NAME):
     return os.path.exists(f'/sys/module/{name}')
 
@@ -87,10 +97,10 @@ def arm(on):
     return spares() if on else True
 
 
-def tool(*words):
+def tool(*words, **environment):
     """Runs attach.py, and prints what it says. The seconds it took."""
     began = time.monotonic()
-    ran = subprocess.run([sys.executable, TOOL, *words], capture_output=True, text=True)
+    ran = subprocess.run([sys.executable, TOOL, *words], capture_output=True, text=True, env={**os.environ, **environment})
     took = time.monotonic() - began
     said = (ran.stdout + ran.stderr).rstrip()
     print(f'     attach.py {" ".join(words)}: {took:.1f} s, ended with {ran.returncode}', *said.splitlines(), sep='\n       | ', flush=True)

@@ -1,1 +1,4 @@
-1 20 stock proof/long.py --minutes 8 --lives 2 --bad 90
+1 12 stock proof/controls.py during
+1 12 stock proof/controls.py going
+1 10 stock proof/controls.py build
+1 10 stock proof/controls.py before

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Builds code for the attach module that can be loaded: right code, code with a planted fault, and code that must be refused.
 
+Of the attach module itself it makes two that are wrong in one line: `other` is made for another build of virtax_host, and `minds` gives
+a failed page to nobody from the start, where the right one begins with that once no such page is there.
+
 usage: proof/brains.py FOLDER [--source /usr/src/virtax-host-0.1.30] [--only a,b,7]     (after ATTACH=1 module/live/build.sh FOLDER)
 
 FOLDER/host must hold the attach module that is built already, with its Module.symvers. It loads nothing.
@@ -67,17 +70,33 @@ def build(which, folder, source, make=()):
     return f'{out}/{name}.ko'
 
 
+# The file, the line in it, and what it becomes.
+ODD = {'other': ('c/made_for.h', r'^#define VIRTAX_MADE_FOR .*$', '#define VIRTAX_MADE_FOR ' + ', '.join(['0x5a'] * 20)),
+       'minds': ('c/shell.c', r'^bool virtax_minds;', 'bool virtax_minds = true;')}
+
+
+def odd_module(which, folder, make=()):
+    """FOLDER/other/virtax_attach.ko and FOLDER/minds/virtax_attach.ko."""
+    out = f'{folder}/{which}'
+    shutil.rmtree(out, ignore_errors=True)
+    shutil.copytree(f'{folder}/host', out)
+    os.remove(f'{out}/{attached.NAME}.ko')
+    change(f'{out}/{ODD[which][0]}', *ODD[which][1:])
+    run('make', '-s', '-C', out, *make)
+    return f'{out}/{attached.NAME}.ko'
+
+
 def main():
     options = argparse.ArgumentParser(usage=__doc__.split('usage: ')[1])
     options.add_argument('folder')
     options.add_argument('--source', default=(glob.glob('/usr/src/virtax-host-*') or [''])[-1])
-    options.add_argument('--only', default='a,b,deaf,' + ','.join(map(str, range(len(FAULTS)))))
+    options.add_argument('--only', default='a,b,deaf,other,minds,' + ','.join(map(str, range(len(FAULTS)))))
     options.add_argument('--make', action='append', default=[], help='more words for make, such as KERNELDIR=...')
     options = options.parse_args()
     folder = os.path.abspath(options.folder)
     wanted = [int(which) if which.isdigit() else which for which in options.only.split(',')]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
-        for file in pool.map(lambda which: build(which, folder, options.source, options.make), wanted):
+        for file in pool.map(lambda which: odd_module(which, folder, options.make) if which in ODD else build(which, folder, options.source, options.make), wanted):
             print(file, flush=True)
 
 

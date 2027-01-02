@@ -2,7 +2,7 @@
 """Keeps every line of Linux's log from the start of the server to the end of the test, and searches all of it for trouble.
 
 usage: sudo proof/kernel_log.py keep FILE &     before the test. It ends when `search` says so
-       sudo proof/kernel_log.py search FILE     after it. It ends with an error when there is trouble, or when a line is missing
+       sudo proof/kernel_log.py search FILE [TEST]     after that test. It ends with an error when there is trouble, or when a line is missing
 
 dmesg alone would not do: it loses the oldest lines once the log is full, and nobody is told."""
 import os
@@ -17,6 +17,8 @@ TROUBLE = re.compile(r'''\bBUG\b|WARNING|Oops|Call\ Trace|general\ protection|un
 # Said by Linux itself on a healthy server, or asked for by a test.
 KNOWN = re.compile(r'''Memory\ failure:\ 0x|virtax_\w+:\ module\ verification\ failed:\ signature
     |Speculative\ Return\ Stack\ Overflow:\ WARNING:\ See\ https|virtax_host:\ brain\ virtax_brain_odd\d+\ gave\ an\ error\ for\ an\ answer''', re.X)
+# Said by our module because the test asks for it, and trouble in every other test.
+ASKED = {'proof/controls.py during': re.compile(r"virtax_attach: 7 pages of the machines' memory failed before\. They are not protected")}
 # Left out when the whole log is printed, as there are thousands of them. They are searched all the same.
 MANY = re.compile(r'Unhandled WRMSR|unimpl_wrmsr|apparmor=|systemd-fstab-generator|Memory failure: 0x')
 
@@ -40,7 +42,8 @@ def keep(file):
                 return 0
 
 
-def search(file):
+def search(file, test=''):
+    asked = ASKED.get(test, re.compile(r'(?!)'))
     with open('/dev/kmsg', 'w') as log:
         log.write(f'{END}\n')
     until, lines = time.monotonic() + 30, []
@@ -51,7 +54,7 @@ def search(file):
     whole = bool(lines) and END in lines[-1]
     # A level of 8 or more is a program that writes to the log, not Linux.
     linux = [(number, line) for number, line in enumerate(lines) if int(line.split(' ', 1)[0]) < 8]
-    found = [(number, line) for number, line in linux if TROUBLE.search(line) and not KNOWN.search(line)]
+    found = [(number, line) for number, line in linux if TROUBLE.search(line) and not KNOWN.search(line) and not asked.search(line)]
     print(f'{len(lines)} lines kept, {len(linux)} of them from Linux itself, {len(found)} with trouble')
     for number, _ in found[:5]:
         print('\n'.join(['--', *lines[max(0, number - 3):number + 40]]))
@@ -65,4 +68,4 @@ def search(file):
 
 
 if __name__ == '__main__':
-    sys.exit({'keep': keep, 'search': search}[sys.argv[1]](sys.argv[2]))
+    sys.exit({'keep': keep, 'search': search}[sys.argv[1]](*sys.argv[2:]))

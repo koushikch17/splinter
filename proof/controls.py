@@ -9,18 +9,28 @@ byte      one byte in one machine's memory is changed from outside. That machine
 no-repair a shared page fails and becomes unreadable, as in a broken chip. With the repair all machines go on. Without it all must end
 deaf      code that does not tell the repair what it does must be refused, by name
 before    a page failed while virtax's own code ran. The takeover must be refused, and the machines go on
-build     an attach module made for another build of virtax_host must be refused before anything is changed
+during    pages fail during the trial of our code, when nobody hears of failures yet. All machines go on, also one that starts then
+          and asks for those pages, and the takeover is taken back. The same with a module that gives a failed page to nobody from
+          the start: that new machine must not get through
+going     pages fail all the time while it is given back, and machines start and end. Some of the pages are rebuilt, those after that
+          stay as virtax's own code leaves them, and nobody may notice
+build     virtax_host is another build than the source gives, or than the module was made for. Each must be refused before anything is changed
 
 Each ends with an error when the harm does not come, or when it comes where it must not."""
 import argparse
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
+import threading
+import time
 
 import attached
 import swap
-from crowd import Crowd, byte_changed
-from common import check, counted, failures, kernel_says, trouble
-from splinter_mix import waited
+from crowd import Busy, Crowd, byte_changed, copy_of
+from common import check, counted, failures, kernel_says, trouble, whole
+from splinter_mix import Failed, end, waited
 from test_catch import fail, poisoned
 
 NEXT_DOOR = 2      # of test_trial.FAULTS: it maps the page next door
@@ -40,12 +50,12 @@ def gate(folder, crowd):
         swap.write('check_trial', way)
         pages = crowd.shared(known)
         before = crowd.counts()
-        refused = attached.number('pages_wrong')
+        refused, unsure = attached.number('pages_wrong'), attached.number('pages_unsure')
         attached.to(bad, trial=15000)
         print('     pages that failed meanwhile:', refail(pages), f'of {len(pages)}', flush=True)
         if way == 'Y':
             swap.settled(wait=30)
-            check('with the gate: caught', (swap.read('last'), swap.read('brain')) == ('wrong', attached.BUILT_IN), f'{swap.read("wrong")}, {attached.number("pages_wrong") - refused} refused')
+            check('with the gate: caught', (swap.read('last'), swap.read('brain')) == ('wrong', attached.BUILT_IN), f'{swap.read("wrong")}, {attached.number("pages_wrong") - refused} refused, {attached.number("pages_unsure") - unsure} not compared')
             wrong = crowd.wrong()
             check('with the gate no machine notices', not wrong, wrong)
         else:
@@ -85,6 +95,13 @@ def no_repair(folder, crowd):
     check('WITHOUT THE REPAIR ALL MACHINES END', bool(gone), f'{len(crowd.machines) - left} of {len(crowd.machines)}; {[line for line in kernel_says()[said:] if "Memory failure" in line][:2]}')
     swap.write('unreadable', 0)
     swap.write('protect', 1)
+    if attached.failed_before():
+        try:
+            attached.tool('off')
+            check('a lost page in memory is not given to the next machine without a word', False, attached.failed_before())
+        except attached.Refused as refused:
+            check('a lost page in memory is not given to the next machine without a word', refused.code == 3 and attached.loaded(), refused.code)
+        attached.off('--lost')
 
 
 def deaf(folder, crowd):
@@ -108,33 +125,130 @@ def before(folder, crowd):
     answer = fail(page.frame)
     check("on virtax's own code the page is marked as failed", poisoned(page.frame), f'Linux said {answer}')
     check('and the machines read on', not (wrong := crowd.wrong()), wrong)
-    try:
-        attached.on()
-        why = ''
-    except (attached.Refused, OSError) as refused:
-        why = str(refused)
+    why = refusal()
     check('A PAGE THAT FAILED BEFORE STOPS THE TAKEOVER', bool(why), why or 'it was taken over, and the next machine that asks for the page ends')
-    check("the machines are on virtax's own code", not attached.loaded() or swap.read('brain') == attached.STOCK)
-    check('and go on', not (wrong := crowd.wrong()), wrong)
+    check('attach.py ends with 3: refused, and nothing is changed', why and why.code == 3 and not attached.loaded(), why and why.code)
+    check('the machines go on', not (wrong := crowd.wrong()), wrong)
+
+
+def refusal(**more):
+    """What attach.py refuses `on` with, or None when it takes the module over."""
+    try:
+        attached.tool('on', **more)
+    except attached.Refused as refused:
+        return refused
+    return None
+
+
+def fail_in_trial(crowd, name):
+    """Takes over, and lets seven pages fail while our code is on trial. Then a machine starts that asks for them.
+    What attach.py said, and whether that machine got the memory of the point."""
+    pages, said = crowd.shared(crowd.compared())[:7], []
+    was = [page.contents() for page in pages]
+    order = threading.Thread(target=lambda: said.append(refusal()))
+    order.start()
+    on_trial = waited(lambda: attached.loaded() and swap.read('state') == 'trial', 60)
+    answers, new = [fail(page.frame) for page in pages], None
+    try:
+        new = copy_of(crowd.point, name)
+        through = bool(waited(lambda: whole(new), 6))
+    except Failed as failed:
+        through = False
+        print('     the new machine:', failed)
+    in_time = attached.loaded() and swap.read('state') == 'trial'
+    order.join()
+    check(f'{name}: all that was during the trial', on_trial and in_time and len(pages) == 7 and all(answers) and all(poisoned(page.frame) for page in pages),
+          f'Linux said {answers}')
+    same = all(page.contents() == before for page, before in zip(pages, was))
+    check(f'{name}: those who had the pages still read the same there', same)
+    if new:
+        end(new)
+    return said[0], through
+
+
+def during(folder, crowd):
+    attached.build()
+    why, through = fail_in_trial(crowd, 'during')
+    check('A MACHINE THAT ASKS FOR PAGES THAT FAILED IN THE TRIAL GETS THEM, AS FROM VIRTAX', through)
+    check('the takeover is refused, as those pages would not be protected', bool(why) and 'failed' in str(why), why)
+    check('attach.py ends with 3: all was taken back', why and why.code == 3 and not attached.loaded(), why and why.code)
+    wrong = crowd.wrong()
+    check('the machines go on, in the same processes', not wrong, wrong)
+    crowd.end()
+    if failures:
+        return
+    attached.insmod(f'{folder}/minds/{attached.NAME}.ko')
+    attached.patched()
+    check('the failed pages went with their machines', waited(lambda: attached.failed_before() == 0, 60), attached.failed_before())
+    why, through = fail_in_trial(Crowd('proof-minds'), 'minds')
+    check('WITH A MODULE THAT GIVES THEM TO NOBODY THAT MACHINE DOES NOT GET THROUGH', not through)
+    check('and it is taken back too', bool(why) and not attached.loaded(), why)
+
+
+def going(folder, crowd):
+    attached.build()
+    for number in range(3):
+        crowd = crowd or Crowd(f'proof-{number}')
+        attached.on()
+        pages, done, over = crowd.shared(crowd.compared()), [], threading.Event()
+        was = [next(iter(page.contents().values())) for page in pages]
+
+        def failing():
+            for page in pages:
+                if over.is_set():
+                    break
+                done.append((time.monotonic(), fail(page.frame)))
+                time.sleep(0.003)
+        busy, thread = Busy(crowd), threading.Thread(target=failing)
+        thread.start()
+        time.sleep(1)
+        began = time.monotonic()
+        attached.off()
+        ended = time.monotonic()
+        time.sleep(0.5)
+        over.set()
+        thread.join()
+        good = busy.ended() and busy.copies > 1 and not busy.bad
+        failed = pages[:len(done)]
+        stayed = sum(poisoned(page.frame) and set(page.frames().values()) == {page.frame} for page in failed)
+        meanwhile = sum(began < at < ended for at, _ in done)
+        check('PAGES FAILED BEFORE, WHILE AND AFTER THE REPAIR WENT OFF', 0 < stayed < len(done) and meanwhile > 50 and done[-1][0] > ended,
+              f'{len(done)} failed, {meanwhile} of them while it was given back; {len(done) - stayed} were rebuilt, {stayed} stayed as virtax leaves them')
+        # Nobody writes to the 16 MiB, so each machine must have there what was there before.
+        odd = [hex(page.at) for page, before in zip(failed, was) if set(page.contents().values()) != {before}]
+        check('every machine has the same there as before', not odd, odd[:5])
+        check('the copies that started meanwhile were right', good, f'{busy.copies} copies {busy.bad[:3]}')
+        check('the machines go on', not (wrong := crowd.wrong()), wrong)
+        if failures:
+            return
+        crowd.end()
+        crowd = None
 
 
 def build(folder, crowd):
+    with tempfile.TemporaryDirectory() as to:
+        # A source that gives another build: the same one with a word more.
+        source = next(f'/usr/src/{name}' for name in sorted(os.listdir('/usr/src'), reverse=True) if name.startswith('virtax-host-'))
+        shutil.copytree(source, f'{to}/source')
+        with open(f'{to}/source/c/heap.c', 'a') as file:
+            file.write('\nconst char virtax_another[] = "another build";\n')
+        said = len(kernel_says())
+        why = refusal(SOURCE=f'{to}/source', VIRTAX_ATTACH_BUILDS=f'{to}/builds')
+        check('A SOURCE THAT GIVES ANOTHER BUILD THAN THE ONE THAT RUNS IS REFUSED', bool(why) and 'we do not know its code' in str(why), why)
+        check('attach.py ends with 3, and Linux was not asked for anything', why and why.code == 3 and not attached.loaded()
+              and not [line for line in kernel_says()[said:] if attached.NAME in line], why and why.code)
     said = len(kernel_says())
-    try:
-        attached.insmod(f'{folder}/other/{attached.NAME}.ko')
-        why = ''
-    except attached.Refused as refused:
-        why = str(refused)
+    ran = subprocess.run(['insmod', f'{folder}/other/{attached.NAME}.ko'], capture_output=True, text=True)
     lines = [line for line in kernel_says()[said:] if attached.NAME in line]
-    check('A MODULE MADE FOR ANOTHER BUILD IS REFUSED', bool(why) and not attached.loaded(), why)
-    check('it says that the build differs', any('build' in line.lower() for line in lines), lines)
+    check('A MODULE MADE FOR ANOTHER BUILD REFUSES BY ITSELF', ran.returncode != 0 and not attached.loaded(), ran.stderr.strip())
+    check('it says that the build differs', any('was made for' in line for line in lines), lines)
     check('and no function was sent elsewhere', not os.path.exists(attached.PATCH) and not any('enabling patch' in line for line in lines), lines)
     check('the machines go on', not (wrong := crowd.wrong()), wrong)
     attached.on()      # the right one still goes in, so the refusal was not for another reason
     check('the one for this build is taken', attached.loaded())
 
 
-MODES = {'gate': gate, 'byte': byte, 'no-repair': no_repair, 'deaf': deaf, 'before': before, 'build': build}
+MODES = {'gate': gate, 'byte': byte, 'no-repair': no_repair, 'deaf': deaf, 'before': before, 'during': during, 'going': going, 'build': build}
 
 
 def main():

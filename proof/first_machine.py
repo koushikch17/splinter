@@ -5,7 +5,6 @@ usage: proof/run.sh proof/first_machine.py FOLDER     (after the attach module a
 
 On virtax's own code and then on ours: the machine alone, with copies that start and end, and with points that are taken and removed.
 It writes down when each look ended, so that the look with the point in it can be told from the one after."""
-import os
 import statistics
 import sys
 import time
@@ -50,7 +49,7 @@ def phase(what, machine, process, each):
 
 
 def main():
-    folder, known = os.path.abspath(sys.argv[1]), set(monitors())
+    known = set(monitors())
     machine = vx('machine', 'create', disk_from(IMAGE, 'first'), '--name', 'first', '--cpus', '1', '--memory', '256M', '--user', '0',
                  '--wait', '--', 'sh', '-c', TIMED, wait=60)['id']
     check('it looks', waited(lambda: len(looks(machine)) > 5, 40))
