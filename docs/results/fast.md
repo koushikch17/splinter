@@ -1,6 +1,8 @@
 # A search in less time: `--quick`
 
-Off unless asked for. The old search runs without it, as before.
+`splinter find --quick` and `splinter demo --quick`. It is off unless asked for, and without it the old search runs as before.
+
+In 238 pairs of points of Envoy's bug, both ways found the same word each time. The median went from 43.6 to 31.2 seconds and the worst from 383.6 to 112.3. That is run 3 below. Run 1 was made with an earlier order, and there one pair went much worse with `--quick`.
 
 ## What it does
 Most of a search was waiting for copies that are dead: each one holds its place until the health check gives up.
@@ -65,10 +67,54 @@ Commit f5f74a7, [run 53280723653](https://github.com/koushikch17/splinter/action
 - `mixed/test_virtax_runner.py` passed without and with `--quick`.
 - No pair was hard: the most machines for one search were 147. So this run does not say whether the slow rounds of run 1 are repaired.
 
-## Known limit
-With `--quick`, Ctrl-C or another stop while the two memories are read waits until both are read. Without it the runner stops at once, as before.
+## Run 3: the one that decides
+Commit 14f6666, [run 53283926022](https://github.com/koushikch17/splinter/actions/runs/53283926022), nine other servers with 4 processors, 238 pairs, 4 at once both ways. The search was not changed after run 2. All nine jobs are green.
+
+| Server | Pairs | As it always was: median | Worst | `--quick`: median | Worst |
+|---|---|---|---|---|---|
+| 1 | 24 | 49.9 | 66.8 | 37.6 | 45.2 |
+| 2 | 22 | 46.2 | 279.2 | 33.7 | 76.7 |
+| 3 | 30 | 41.4 | 53.5 | 28.4 | 46.0 |
+| 4 | 24 | 47.4 | 113.2 | 37.9 | 112.3 |
+| 5 | 22 | 46.6 | 383.6 | 34.5 | 107.1 |
+| 6 | 34 | 33.8 | 48.7 | 22.9 | 29.0 |
+| 7 | 26 | 41.5 | 79.9 | 30.5 | 69.5 |
+| 8 | 30 | 40.2 | 54.5 | 27.6 | 37.2 |
+| 9 | 26 | 43.6 | 62.7 | 35.7 | 46.9 |
+
+All six hard pairs, in seconds and machines:
+
+| Server, pair | As it always was | `--quick` | First |
+|---|---|---|---|
+| 2, 1 | 90.5 s, 296 | 57.7 s, 253 | as it always was |
+| 2, 7 | 79.0 s, 256 | 51.1 s, 193 | as it always was |
+| 2, 16 | 279.2 s, 787 | 76.7 s, 277 | `--quick` |
+| 4, 3 | 113.2 s, 352 | 112.3 s, **409** | as it always was |
+| 5, 2 | 383.6 s, 1091 | 61.9 s, 241 | `--quick` |
+| 5, 16 | 162.5 s, 447 | 107.1 s, 352 | `--quick` |
+| Worst | 383.6 s | 112.3 s | |
+| Sum | 1108.0 s | 466.8 s | |
+
+The rule, point by point:
+1. Both ways found the same word in 238 of 238 pairs, and each proof held.
+2. Over the hard pairs the worst with `--quick` is 112.3 s, not above 383.6 s.
+3. Over the hard pairs the sum with `--quick` is 466.8 s, not above 1108.0 s.
+
+So it goes in, off by default.
+
+- On server 4, pair 3, the two were about equal, and `--quick` needed more machines for it.
+- `--quick` was the faster one in every pair. Which way went first made no difference to that: the medians were 43.0 and 30.9 s where the old way went first, and 44.0 and 32.2 s where `--quick` did.
+- Of 23,147 questions asked in both ways, 70 were void only with `--quick` and 66 only as it always was. None was sick in one and healthy in the other.
+- The pair of run 1 with 113.5 against 293.1 and 232.6 seconds stays as it is written there. It was one pair, made with the earlier order. A group that cures in one way and not in the other did not come again in runs 2 and 3, so its cause is still not known.
+
+## Known limits
+- Up to three times as many copies exist at once: those at work, and two silent ones for each.
+- With `--quick`, Ctrl-C or another stop while the two memories are read waits until both are read. Without it the runner stops at once, as before.
 
 ## What it does not show
-- Only one bug. In 44 of 45 pairs the old search found the word in its first step.
-- Not the slow cases of the second bug (one in seven, 18 to 35 minutes).
-- Not a server with more processors.
+- Only one bug, Envoy issue 50320. In 275 of the 283 pairs of the three runs the old search found the word in its first step.
+- Only GitHub's servers with 4 processors. How much is gained with more is not measured.
+- Not the slow cases of the second bug (one search in seven, 18 to 35 minutes).
+- Most of a minute is still not "at once": a restart of Envoy takes less than a second, see [restart.md](restart.md).
+
+To run it again: the workflow `result-fast`, or `proof/run.sh proof/fast.py` on a server that has virtax with our patches.
