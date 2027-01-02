@@ -5,7 +5,7 @@ usage: proof/run.sh proof/fast.py [--rounds 5] [--sets main:4,quick:4,quick:8]  
        python3 proof/fast.py --sum LOG...     adds up the logs of several servers, and says what docs/results/fast.md decides by
 
 Each round makes a new Envoy machine, lets Envoy issue 50320 happen in it, and searches once with each set. A set is
-KIND:AT_ONCE or quick:AT_ONCE:WAITING. The sets take turns in being first. The time is that of the whole search, from
+KIND:AT_ONCE or quick:AT_ONCE:WAITING. KIND is main, quick, or command: that is `splinter find --quick` itself. The sets take turns in being first. The time is that of the whole search, from
 the two points to the certificate: reading and comparing the memories, the two plain copies, the search, the 24 copies
 of the proof, the name of the word and the cleaning up. Each round ends with a heal of the running machine.
 
@@ -66,9 +66,9 @@ def find_one(given):
 
 def search(kind, at_once, waiting, points, folder):
     """The seconds of one search, its certificate, and how long its copies took."""
-    if kind == 'main':
+    if kind in ('main', 'command'):
         order = [SPLINTER, 'find', *points, '--health', CHECK, '--case', 'envoy', '--limit', str(LIMIT), '--parallel', at_once,
-                 '--out', f'{folder}/certificate.json', '--record', folder]
+                 '--out', f'{folder}/certificate.json', '--record', folder, *['--quick'] * (kind == 'command')]
     else:
         order = [os.path.abspath(__file__), '--find', *points, at_once, waiting, folder]
     started = time.monotonic()
@@ -160,7 +160,7 @@ def one_round(number, sets, results, keep):
                 steps = [one['steps'] for one in copies if one['outcome'] != 'void']
                 say('      of an answer:', ', '.join(f'{step} {mean([one.get(step, 0) for one in steps]) / 1000:.2f} s' for step in ('start', 'check', 'look')))
             late = max((one.get('queued', 0) for one in copies), default=0) / 1000
-            if kind == 'quick':
+            if kind != 'main':
                 say(f'      the longest wait for a place: {late:.1f} s')
             results[name].append({'round': number + 1, 'first': name == sets[turn], 'seconds': round(took, 1), 'machines': len(copies), 'void': len(void), 'answered': len(rest), 'not waited for': dropped, 'found': good,
                                   'by number': (certificate or {}).get('by number', [])})
@@ -252,7 +252,7 @@ def main():
     sets = options.sets.split(',')
     for name in sets:
         kind, *numbers = name.split(':')
-        if kind not in ('main', 'quick') or not 1 <= len(numbers) <= (1 if kind == 'main' else 2) or not all(one.isdigit() for one in numbers):
+        if kind not in ('main', 'quick', 'command') or not 1 <= len(numbers) <= (2 if kind == 'quick' else 1) or not all(one.isdigit() for one in numbers):
             parser.error(f'{name} is no set')
     results = {name: [] for name in sets}
     say(f'{os.cpu_count()} processors, {options.rounds} rounds, sets {sets}')

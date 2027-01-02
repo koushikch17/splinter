@@ -1,5 +1,5 @@
 name: top1-fast
-# How long a search takes, as it always was and with --quick, on new servers. What runs is in proof/lists/top1-fast.
+# The option --quick on the joined code, as a person types it, on new servers. What runs is in proof/lists/top1-fast.
 on:
   push:
     branches: ["top1/fast"]

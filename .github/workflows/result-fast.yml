@@ -1,0 +1,65 @@
+name: result-fast
+# How long a search takes, as it always was and with --quick, on new servers. What runs is in proof/lists/result-fast.
+on:
+  workflow_dispatch:     # only when somebody starts it
+permissions:
+  contents: read
+concurrency:
+  group: result-fast-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  list:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    outputs:
+      tests: ${{ steps.list.outputs.tests }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        shell: bash     # so that a fault in the list stops the run
+        run: |
+          python3 - proof/lists/result-fast <<'P' | tee -a "$GITHUB_OUTPUT"
+          import json, sys
+          tests = []
+          for line in map(str.strip, open(sys.argv[1])):
+              if line and not line.startswith('#'):
+                  servers, minutes, test = line.split(None, 2)
+                  tests += [{'test': test, 'minutes': int(minutes), 'all': int(minutes) + 15, 'number': number + 1} for number in range(int(servers))]
+          assert 0 < len(tests) <= 9, f'{len(tests)} servers: the list may ask for 9 at most, others need some too'
+          print('tests=' + json.dumps(tests))
+          P
+      - run: python3 search/test_search.py
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: ~/programs
+          key: programs-${{ hashFiles('virtax/**', 'setup/build.sh') }}
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          setup/build.sh
+          mkdir -p ~/programs
+          cp ~/virtax/target/release/{vx,virtax-control,virtax-console,virtax-worker,virtax-vmm,virtax-ingress} ~/programs/
+      - run: tar -czf programs.tgz -C ~/programs .
+      - uses: actions/upload-artifact@v7
+        with: {name: programs, path: programs.tgz, retention-days: 7}
+  test:
+    needs: list
+    runs-on: ubuntu-26.04
+    timeout-minutes: ${{ matrix.all }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.list.outputs.tests) }}
+    name: ${{ matrix.test }} (${{ matrix.number }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - timeout-minutes: ${{ matrix.minutes }}
+        env:
+          TEST: ${{ matrix.test }}
+        run: proof/run.sh $TEST
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "hard-${{ strategy.job-index }}", path: hard, if-no-files-found: ignore}
