@@ -19,11 +19,11 @@ This repairs the machine's state. It does not fix the bug that caused it.
 
 | What | Result | Look at |
 |---|---|---|
-| Envoy issue 50320, a real bug | Found, proved and healed on 10 of 10 new GitHub servers; 1000 of 1000 heals of running machines; 0 of 1000 other words cured | [round 5](proof/results/round-5.md), [`envoy/`](envoy) |
+| Envoy issue 50320, a real bug | Found, proved and healed on 10 of 10 new GitHub servers; 1000 of 1000 heals of running machines; 0 of 1000 other words cured | [round 7](proof/results/round-7.md), [`envoy/`](envoy) |
 | virtax issue 3139, a real bug in virtax's own network program | Found, proved and healed | [log](speaker/results/found-and-healed.txt), [`speaker/`](speaker) |
 | nginx's `limit_conn` after a worker died, a third real program | Found, proved and healed on our server and on 3 of 3 new GitHub servers | [log](nginx/results/found-and-healed.txt), [`nginx/`](nginx) |
-| Two and three wrong words that only cure together, planted by us | Two words: found, proved and healed in 4 of 5 runs. Three words: in 4 of 5 | [below](#words-that-only-cure-together) |
-| Twelve other faults, planted in Redis | 8 healed, 3 refused because the proof did not hold, 1 not solved | [round 5](proof/results/round-5.md), [`faults/`](faults) |
+| Two and three wrong words that only cure together, planted by us | Two words: found, proved and healed in 6 of 7 runs. Three words: in 6 of 7 | [below](#words-that-only-cure-together) |
+| Twelve other faults, planted in Redis | 8 healed, 3 refused because the proof did not hold, 1 not solved | [round 7](proof/results/round-7.md), [`faults/`](faults) |
 | Machines with 2 and 4 processors | Envoy and three of the faults: found, proved and healed each time | [below](#machines-with-more-processors) |
 | The heal writes all words or none, can be undone, and never reaches the machine when the practice fails | Tested on a running machine | [`heal/`](heal) |
 | The heal cut off at each of its steps | 860 cuts. 678 left the monitor alive, and none of these left a mix of old and new words. In the other 182 the monitor was killed, and the machine ended with it | [`judge/`](judge) |
@@ -53,7 +53,7 @@ What was there before, and is not ours:
 - Clusters of more than one server are not tested. A machine that is moving to another server is refused.
 - It needs a point from when the machine was healthy, of the same start of its Linux.
 - Of twelve planted faults three were refused and one was not solved. All three real bugs and all eight healed faults needed one word.
-- Cures of several words were only tried with words that we planted. Two were found in 4 of 5 runs, three in 4 of 5.
+- Cures of several words were only tried with words that we planted. Two were found in 6 of 7 runs, three in 6 of 7.
 - The largest machine we tried had 512 MiB of memory and 4 processors.
 - A cure is only as good as the health check. Nobody looks at what the check does not ask.
 - The order of the search was made on these same bugs. Other bugs may take longer, or not be found.
@@ -228,8 +228,8 @@ The proof afterwards is the same as for one word. When it does not hold, the wor
 
 | | |
 |---|---|
-| Two words | found, proved both ways and healed in 4 of 5 runs, with 652 to 1326 machines in 6 to 11 minutes. The fifth did not end within 40 minutes |
-| Three words | found, proved and healed in 4 of 5 runs, with 716 to 1687 machines in 6 to 20 minutes. The fifth did not end within 40 minutes |
+| Two words | found, proved both ways and healed in 6 of 7 runs, with 652 to 1326 machines in 6 to 11 minutes. The seventh did not end within 40 minutes |
+| Three words | found, proved and healed in 6 of 7 runs, with 698 to 1687 machines in 6 to 20 minutes. The seventh did not end within 40 minutes |
 | Two easy faults | found with 72 to 78 machines, 73 and 74 in round 5 |
 | Envoy | every check good in 4 of 4 runs, the word found with 90 to 99 machines |
 
@@ -241,24 +241,24 @@ Not solved: `redis-stopped`. The search gave up after 2000 machines, twice. A st
 
 Known limits:
 
-- Each further word makes it less likely that one set holds them all. One run in five took longer than 40 minutes, with two words and with three.
+- Each further word makes it less likely that one set holds them all. One run in seven took longer than 40 minutes, with two words and with three.
 - A cure that works only now and then is still taken, and then refused by the proof. That is what happens with `save-failed-once`.
 
 ## Proof on new servers
 
-Every round starts new GitHub servers that have never seen the bug. Ten of them each make their own machine, search on their own, try 100 other words and break and heal the running machine 100 times. Twelve more each get one planted fault, and the search is not told which. [Round 5](proof/results/round-5.md), before steps 3 and 5 of the search were changed and step 6 was added:
+Every round starts new GitHub servers that have never seen the bug. Ten of them each make their own machine, search on their own, try 100 other words and break and heal the running machine 100 times. Twelve more each get one planted fault, and the search is not told which. [Round 7](proof/results/round-7.md), with the search as it is now ([round 5](proof/results/round-5.md), with an older one, came to the same):
 
 | | |
 |---|---|
 | Envoy 50320 found, proved and healed | 10 of 10 servers |
-| Live heals | 1000 of 1000, held for 0.6 ms at the median and 1.5 ms at most |
+| Live heals | 1000 of 1000, held for 0.6 ms at the median and 1.1 ms at most |
 | The client that stayed connected | answered 1000 of 1000 times |
 | Other words, each alone in a sick machine | cured 0 of 1000 |
 | Planted faults | 8 healed, 3 refused, 1 not solved |
 
 "Refused" means that words were found but the proof did not hold: they cured, but the sick value did not break a healthy machine, or they did not cure every time. Then the running machine is not touched.
 
-After step 3 was changed, each of the twelve faults was tried once more on a new server, with the same result: the same 8 healed, the same 3 refused, and the stopped Redis not solved.
+The three refused ones show what the search does after a cure that does not hold: it left the words out, went on, and found nothing better. So these three now take 14 to 33 minutes until they are refused.
 
 What the rounds before taught us:
 
