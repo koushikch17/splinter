@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Pages that fail on their way to disk: virtax has taken them out of their layer, and the put-away file has not got them yet.
+
+On a quick disk that takes a moment, and no other test ever met it. Here the disk under the put-away file is slow: Linux's own
+`delay` target writes late and reads at once. Each failed page is overwritten (spoil), so nobody can be right by reading the old one.
+
+usage: proof/run.sh proof/leaving.py FOLDER [--rounds 4]     (after the attach module and brains.py)
+
+slow      every write comes a second late, memory is put away all the time, the machines run, and pages fail meanwhile
+back      the disk takes nothing, pages fail on their way to it, and the repair is switched off at that moment. That must wait until the
+          disk has them, and then virtax's own code answers. In every second round attach.py does all of it
+waitless  the same with a module that leaves the wait out. Somebody must read a wrong byte
+
+The disk, the put-away and the machines are real. The failures are simulated. For `back` and `waitless` the machines' processes are
+stopped for a few seconds, so that what is put away is what the test asks for; they run on before the repair is off."""
+import argparse
+import glob
+import os
+import signal
+import subprocess
+import sys
+import threading
+import time
+import traceback
+from array import array
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+
+import attached
+import brains
+import swap
+from common import check, failures, kernel_says, trouble
+from crowd import Crowd
+from splinter_mix import waited
+from test_catch import PAGE, content, fail
+from test_repair import PATTERN
+from test_swap import Control, total
+
+NAME = 'proof-leaving'
+IMAGE, PLACE = f'/var/tmp/{NAME}.img', f'/mnt/{NAME}'
+AWAY = f'{PLACE}/away'
+LATE = 1000           # ms that a write takes in `slow`
+NEVER = 600_000       # ms: so late that it only comes when the test lets it
+TIGHT = 8 << 20       # with this limit virtax puts away all that nobody asks for
+brains.ODD['waitless'] = ('c/attach.h', r'^\t\twaits = marked_on_the_way\(\);', '\t\twaits = marked_on_the_way() && false;')
+
+
+def run(*command):
+    ran = subprocess.run(command, capture_output=True, text=True)
+    if ran.returncode:
+        raise SystemExit(f'leaving: {" ".join(command)}: {ran.stderr.strip()}')
+    return ran.stdout.strip()
+
+
+class Disk:
+    """A file system on a disk whose writes come as late as we say. Reads come at once. It has no journal, which would wait for itself."""
+    def __init__(self, mib=768):
+        run('modprobe', 'dm-delay')
+        with open(IMAGE, 'wb') as file:
+            os.posix_fallocate(file.fileno(), 0, (mib + 128) << 20)
+        self.under = run('losetup', '--find', '--show', IMAGE)
+        self.sectors = run('blockdev', '--getsz', self.under)
+        run('dmsetup', 'create', NAME, '--table', self.table(0))
+        run('mkfs.ext4', '-q', '-O', '^has_journal', '-E', 'lazy_itable_init=0', f'/dev/mapper/{NAME}')
+        os.makedirs(PLACE, exist_ok=True)
+        run('mount', f'/dev/mapper/{NAME}', PLACE)
+        run('dd', 'if=/dev/zero', f'of={AWAY}', 'bs=1M', f'count={mib}', 'conv=fsync')
+
+    def table(self, late):
+        return f'0 {self.sectors} delay {self.under} 0 0 {self.under} 0 {late}'
+
+    def late(self, ms):
+        """From now on. What waited until now is written at once."""
+        run('dmsetup', 'reload', NAME, '--table', self.table(ms))
+        run('dmsetup', 'resume', NAME)
+
+    def end(self):
+        run('umount', PLACE)
+        run('dmsetup', 'remove', '--retry', NAME)
+        run('losetup', '-d', self.under)
+        os.remove(IMAGE)
+
+
+class Watch:
+    """The 16 MiB that all machines compare and never write: where they are in each monitor, and what they hold."""
+    def __init__(self, crowd):
+        self.crowd = crowd
+        self.pages = crowd.shared(crowd.compared())
+        self.was = [next(iter(page.contents().values())) for page in self.pages]
+        self.pool = ThreadPoolExecutor(len(crowd.monitors))
+        self.maps = []
+        for process in sorted(crowd.monitors):
+            numbers = [page.places[process] // PAGE for page in self.pages]
+            first = min(numbers)
+            self.maps.append((os.open(f'/proc/{process}/pagemap', os.O_RDONLY), first * 8, (max(numbers) - first + 1) * 8, [number - first for number in numbers]))
+
+    def frames(self):
+        """For each page its frame in each monitor, 0 where it is not mapped now."""
+        columns = []
+        for file, at, size, numbers in self.maps:
+            entries = array('Q', os.pread(file, size, at))
+            columns.append([entries[number] & ((1 << 55) - 1) if entries[number] >> 63 else 0 for number in numbers])
+        return list(zip(*columns))
+
+    def read(self, which):
+        """Reads these pages in all monitors at once. What is wrong, and how many of the pages it read hold the pattern of a failed one."""
+        def one(process):
+            return [(number, process, content(process, self.pages[number].places[process])) for number in which]
+        found = [each for part in self.pool.map(one, sorted(self.crowd.monitors)) for each in part]
+        wrong = [f'page {self.pages[number].at:#x} in {process}' for number, process, held in found if held != self.was[number]]
+        return wrong, sum(held.startswith(PATTERN) for _, _, held in found)
+
+    def end(self):
+        self.pool.shutdown()
+        for file, *_ in self.maps:
+            os.close(file)
+
+
+def failed(frame):
+    """Lets a page fail. The one end the module counts for it, or what else there is to say."""
+    before = attached.account()
+    answer = fail(frame)
+    grown = {name: count - before[name] for name, count in attached.account().items() if count != before[name]}
+    grown.pop('failed', None)
+    name = next(iter(grown)) if list(grown.values()) == [1] else f'{grown}'
+    return name if answer == 0 else f'{name}, Linux said {answer}'
+
+
+def slow(crowd, watch, disk, control, seconds=150, enough=100):
+    """Somebody had the page a moment ago and now nobody has: virtax asks who still needs it, and puts it away half a second later, or sooner
+    when room is short. Written it is a second after that at the earliest. So until then the page is in its layer or on its way, and it is
+    still virtax's."""
+    disk.late(LATE)
+    control.put_away(AWAY, total(control.held()) // 2)
+    ends, wrong, looks = Counter(), [], 0
+    seen, until = {}, time.monotonic() + seconds
+    while time.monotonic() < until and ends['on_the_way'] < enough and not wrong:
+        at = time.monotonic()
+        now, picked = watch.frames(), []
+        for number, frames in enumerate(now):
+            have = set(frames) - {0}
+            if len(have) == 1:
+                seen[number] = (at, *have)
+            elif have:
+                seen.pop(number, None)
+            elif number in seen and time.monotonic() - seen[number][0] > LATE / 1000 - 0.1:
+                del seen[number]      # it may be written by now, and the page somebody else's
+            elif number in seen and time.monotonic() - seen[number][0] > LATE / 1000 - 0.45 and len(picked) < 8:
+                picked.append(number)
+        done = []
+        for number in picked:
+            last, frame = seen.pop(number)
+            if time.monotonic() - last < LATE / 1000 - 0.05:
+                ends[failed(frame)] += 1
+                done.append(number)
+        if done:
+            more, _ = watch.read(done)
+            wrong += more
+            looks += len(done) * len(crowd.monitors)
+        time.sleep(0.01)
+    away = control.held()['put_away']
+    control.put_away(AWAY)
+    disk.late(0)
+    print('     slow:', dict(ends), f'{looks} looks right after, {away >> 20} MiB on the disk', flush=True)
+    check('PAGES FAILED ON THEIR WAY TO THE DISK', ends['on_the_way'] > 0, dict(ends))
+    check('every failed page was rebuilt or on its way', set(ends) <= {'mended', 'on_the_way'}, dict(ends))
+    check('each was right in every machine right afterwards', looks and not wrong, wrong[:5])
+    check('the machines go on', not (bad := crowd.wrong()), bad)
+
+
+def fail_leaving(crowd, watch, disk, control, many=64):
+    """Fails pages while the disk takes nothing. The numbers of those that were on their way. The machines stand still afterwards."""
+    for process in crowd.monitors:
+        os.kill(process, signal.SIGSTOP)
+    control.put_away(AWAY, TIGHT)
+    low = waited(lambda: control.held()['in_memory'] < TIGHT, 60)
+    control.put_away(AWAY)
+    watch.read(range(len(watch.pages)))      # so these are in memory and nearly nothing else is
+    before = watch.frames()
+    held = control.held()
+    disk.late(NEVER)
+    control.put_away(AWAY, TIGHT)
+    time.sleep(2.5)      # one round to ask who needs them, half a second, and two batches of 1024 pages
+    there = [number for number, frames in enumerate(before) if len(set(frames)) == 1 and frames[0]]
+    picked = there[::max(1, len(there) // many)]
+    ends = {number: failed(before[number][0]) for number in picked}
+    told = Counter(ends.values())
+    print(f'     {held["in_memory"] >> 20} MiB in memory (low: {bool(low)}), {len(there)} of {len(watch.pages)} pages there, then the disk took nothing. Failed: {dict(told)}', flush=True)
+    check('pages failed on their way to a disk that takes nothing', told['on_the_way'] > 0, dict(told))
+    check('every other one was rebuilt', set(told) <= {'mended', 'on_the_way'}, dict(told))
+    return [number for number, end in ends.items() if end == 'on_the_way']
+
+
+def go_on(crowd):
+    for process in crowd.monitors:
+        try:
+            os.kill(process, signal.SIGCONT)
+        except ProcessLookupError:
+            pass
+
+
+def waits_inside():
+    """Whether some task is in the module's switch of the repair now."""
+    for file in glob.glob('/proc/[0-9]*/task/*/stack'):
+        try:
+            with open(file) as stack:
+                if 'arm_set' in stack.read():
+                    return True
+        except OSError:
+            pass
+    return False
+
+
+class Order(threading.Thread):
+    """Switches the repair off, or gives all back with attach.py, and notes when that was done."""
+    def __init__(self, tool):
+        super().__init__(daemon=True)
+        self.tool, self.began, self.ended, self.error = tool, time.monotonic(), None, None
+        self.start()
+
+    def run(self):
+        try:
+            attached.off() if self.tool else swap.write('arm', 0)
+        except (OSError, attached.Refused) as error:
+            self.error = error
+        self.ended = time.monotonic()
+
+
+def back(crowd, watch, disk, control, tool):
+    what = 'attach.py off' if tool else 'arm=0'
+    going = fail_leaving(crowd, watch, disk, control)
+    order = Order(tool)
+    inside = waited(waits_inside, 5)
+    control.put_away(AWAY)      # no limit, so that who asks gets room
+    began = time.monotonic()
+    wrong, _ = watch.read(going[::2])      # the machines stand still, so these are the first who ask
+    disk_waits = order.ended is None
+    print(f'     {len(going[::2])} pages read in all machines in {time.monotonic() - began:.2f} s while the disk had none of them', flush=True)
+    go_on(crowd)
+    time.sleep(3)
+    early = order.ended is None and bool(waits_inside())
+    released = time.monotonic()
+    disk.late(0)
+    order.join(150)
+    after, _ = watch.read(going)
+    check(f'{what} WAITED UNTIL THE DISK HAD THEM', inside and disk_waits and early and order.ended and not order.error,
+          f'{released - order.began:.1f} s while the disk took nothing, and {(order.ended or 0) - released:.2f} s after that {order.error or ""}')
+    if not tool:
+        attached.off()
+    check('nobody read a wrong byte while it waited', not wrong, wrong[:5])
+    check('nor once the repair was off', not after, after[:5])
+    later, _ = watch.read(range(len(watch.pages)))
+    check("nor from virtax's own code: all of the 16 MiB", not later and not attached.loaded(), later[:5])
+    check('the machines go on', not (bad := crowd.wrong()), bad)
+
+
+def waitless(folder, crowd, watch, disk, control):
+    attached.insmod(f'{folder}/waitless/{attached.NAME}.ko')
+    attached.patched()
+    attached.on()
+    swap.write('spoil', 1)
+    going = fail_leaving(crowd, watch, disk, control)
+    order = Order(False)
+    order.join(5)
+    check('without the wait the repair is off at once, and the disk has nothing yet', order.ended and not order.error, f'{(order.ended or 0) - order.began:.2f} s {order.error or ""}')
+    control.put_away(AWAY)
+    wrong, pattern = watch.read(going)
+    check('WITHOUT THE WAIT WRONG BYTES ARE READ', bool(wrong), f'{len(wrong)} of {len(going) * len(crowd.monitors)} looks wrong, {pattern} of them the pattern of a failed page')
+    go_on(crowd)
+    disk.late(0)
+    found = waited(lambda: any(count and count[1] for count in crowd.counts()), 60)
+    check('and the machines find them too', bool(found), f'(looks, wrong): {crowd.counts()}')
+    attached.off()
+
+
+def main():
+    options = argparse.ArgumentParser(usage=__doc__.split('usage: ')[1].split('\n')[0])
+    options.add_argument('folder')
+    options.add_argument('--rounds', type=int, default=4)
+    options = options.parse_args()
+    folder, said = os.path.abspath(options.folder), len(kernel_says())
+    attached.build()
+    brains.odd_module('waitless', folder)
+    disk, control, crowd = Disk(), Control(), Crowd()
+    try:
+        watch = Watch(crowd)
+        print(f'     {len(watch.pages)} pages of the 16 MiB are shared by all', flush=True)
+        for number in range(options.rounds):
+            attached.on()
+            swap.write('spoil', 1)
+            if number == 0:
+                slow(crowd, watch, disk, control)
+            if not failures:
+                back(crowd, watch, disk, control, tool=number % 2 == 1)
+            if failures:
+                break
+        if not failures:
+            waitless(folder, crowd, watch, disk, control)
+        watch.end()
+    except BaseException:
+        check('the test came to its end', False, traceback.format_exc())
+    finally:
+        go_on(crowd)
+        disk.late(0)
+    if not failures:
+        crowd.end()
+
+        def let_go():
+            try:
+                control.put_away()
+                return True
+            except Exception:      # busy until the last layer with something on the disk is gone
+                return False
+        check('the file for memory can go', waited(let_go, 60))
+        disk.end()
+    bad = trouble(kernel_says()[said:])
+    check('Linux reports no trouble', not bad, bad[:5])
+    print(f'leaving: {len(failures)} failed: {failures}' if failures else 'leaving: all good')
+    return bool(failures)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
