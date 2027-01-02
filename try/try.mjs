@@ -12,9 +12,10 @@ const took = since => { const seconds = (performance.now() - since) / 1000; retu
 const COPIES = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
 // Envoy's mistake: clients that come while the limit is off are not counted, but are taken off the count when they go.
 const ENVOY = ['do door.limited = false', 'connect w', 'connect x', 'connect y', 'connect z', 'do door.limited = true', 'close w', 'close x', 'close y', 'close z'];
+const MOST = 90; // seconds that a search may take
 const screen = new Screen($('screen')), machine = more => new Machine({...files, ...more}, letter => screen.hear(letter), line => screen.sent(line));
-let files, live, healthy, sick, lists, found, dots, workers = [], turn = Promise.resolve();
-let walking = false, patience = 5000, visitor = 0, away = 0, started = 0, copies = 0, failure = null, prepared = null, before = '0', trace = [];
+let files, live, clean, healthy, sick, lists, found, dots, workers = [], turn = Promise.resolve();
+let walking = false, patience = 5000, visitor = 0, away = 0, started = 0, copies = 0, failure = null, prepared = null, let_in = 0, envoy = false, trace = [];
 
 // One at a time talks to the running machine.
 const alone = act => { const mine = turn.then(act); turn = mine.catch(() => {}); return mine; };
@@ -54,7 +55,7 @@ async function boot() {
   live = machine({linux});
   await live.start(new TextDecoder().decode(door));
   for (let n = 0; n < 2; n++) await live.health();
-  healthy = await live.save();
+  clean = await live.save();
   walking = true;
   walk();
   well();
@@ -62,10 +63,11 @@ async function boot() {
 }
 const prepare = async () => { while (workers.length < COPIES) workers.push(await hire()); };
 
-function well(title = 'Linux runs, and its server accepts clients') {
+const CHECKED = 'The check: one client gets in, then five at once, the sixth is turned away, and one gets in again when they have gone.';
+function well(title = 'Linux runs, and its server accepts clients', text = '') {
   sign('Open', 'well');
   $('run').disabled = false;
-  step(1, title, 'The server lets in at most 5 clients at a time, so it counts them. Break it with the mistake of Envoy issue 50320, which spoils one number in memory.', 'Break it', () => broken(ENVOY));
+  step(1, title, text || 'The server lets in at most 5 clients at a time, so it counts them. Break it with the mistake of Envoy issue 50320, which spoils one number in memory.', 'Break it', () => broken(ENVOY));
 }
 
 // Clients come one after another, and each does what the server answers.
@@ -85,29 +87,44 @@ async function walk() {
     }).catch(() => null);
     const inside = /^accepted (\d+)$/.exec(answer || '');
     dot.className = inside ? 'in' : answer === 'refused' ? 'out' : '';
-    if (inside) $('served').textContent = many(+inside[1]); else if (answer === 'refused') $('away').textContent = many(++away);
+    if (inside) $('served').textContent = many(++let_in); else if (answer === 'refused') $('away').textContent = many(++away);
   }
+}
+
+// What a fault did, in words. Each of them was seen just now.
+async function harm() {
+  const some = /^(\d) of 5$/.exec(live.symptom);
+  if (live.symptom === 'no limit') return ['The limit is gone: a sixth client gets in', 'No limit'];
+  if (some) return [`Only ${some[1]} of 5 clients get in at a time`, 'Too few get in'];
+  return await live.refusesAll() ? ['Every client is refused', 'Nobody gets in'] : ['Some clients are refused, though there is room', 'Not for all'];
 }
 
 async function broken(lines) {
   $('run').disabled = true;
+  envoy = lines === ENVOY;
   step(1, 'Breaking it', '');
   await alone(async () => {
     healthy = await live.save(); // just before, so that little else changes until it is broken
-    before = $('served').textContent;
-    const answers = [];
-    for (const line of lines) { answers.push(await live.ask(line)); if (answers.at(-1) === null) break; }
-    const wrong = answers.find(one => one === null || one.startsWith('error'));
-    if (wrong) { well('Lua did not accept that'); $('text').textContent = wrong.replace(/^error /, 'It says: '); return; }
-    const how = wrong === null ? 'void' : await live.health();
-    if (how === 'healthy') return well('That did no harm: clients are still accepted');
-    sign(how === 'sick' ? 'Nobody gets in' : 'Out of order', 'sick');
-    if (how === 'void') { walking = false; return step(0, 'The server gives no valid answer any more', 'This page only searches for faults in which the process still answers yes or no.', 'Start over', reset); }
+    let wrong = '', lost = false;
+    for (const line of lines) {
+      const answer = await live.ask(line, 15000);
+      if (answer === null) { lost = true; break; }
+      if (answer.startsWith('error')) wrong = `Lua says: ${answer.slice(6)}. `;
+    }
+    const how = lost ? 'void' : await live.health(); // also after an error: a part of the line may have run
+    if (how === 'healthy') return well(wrong ? 'Lua reports an error, and the server still works' : 'That did no harm that our check can see', wrong + CHECKED);
+    if (how === 'void') {
+      walking = false;
+      sign('Out of order', 'sick');
+      return step(0, 'The server gives no valid answer any more', `${wrong}This page only searches for faults in which the server still answers, but wrongly. Nothing was repaired.`, 'Start over', reset);
+    }
+    const [title, short] = await harm();
+    sign(short, 'sick');
     sick = await live.save();
     lists = differing(healthy.memory, sick.memory);
     prepared = tryOut();
     prepared.catch(() => {}); // look() hears of it
-    step(2, 'Every client is refused', `The server still runs and reports no error. Since just before it broke, ${many(lists.at.length)} words of memory have changed, pointers left out. Which one is wrong? A few of them:`, 'Find the wrong word', look);
+    step(2, title, `${wrong || 'The server still runs and reports no error. '}Since just before it broke, ${many(lists.at.length)} words of memory have changed, pointers left out. Which one is wrong? A few of them:`, 'Find the wrong word', look);
     examples();
   });
 }
@@ -130,6 +147,7 @@ async function hire() {
     worker.onmessage = done;
     worker.onerror = event => failed(Error(event.message || 'A copy could not be started.'));
     worker.postMessage({files});
+    setTimeout(() => failed(Error('A copy could not be started in 60 seconds.')), 60000);
   });
   return worker;
 }
@@ -139,15 +157,23 @@ const teach = worker => worker.postMessage({states: {healthy: healthy.state, sic
 async function trial(words, base) {
   const worker = workers.pop();
   const answer = await new Promise(done => {
-    const late = setTimeout(() => done(null), 4000 + 2 * patience);
+    const late = setTimeout(() => done(null), 10000 + 4 * patience);
     worker.onmessage = ({data}) => { clearTimeout(late); done(data); };
     worker.onerror = event => { event.preventDefault(); clearTimeout(late); done(null); };
     worker.postMessage({words, base, patience});
   });
   copies++;
   if (answer) workers.push(worker);
-  else { worker.terminate(); const next = await hire(); teach(next); workers.push(next); }
+  else { worker.terminate(); workers.push(await replaced()); }
   return answer || {came: 'void', took: 0};
+}
+
+// The first copy of a new worker is slow, so it is not one that counts.
+async function replaced() {
+  const worker = await hire();
+  teach(worker);
+  await new Promise(done => { worker.onmessage = worker.onerror = done; setTimeout(done, 15000); worker.postMessage({words: [], base: 'healthy', patience: 5000}); });
+  return worker;
 }
 
 // Copies with nothing changed must do as the saved machines did. The first copy of each worker is slow. How long the
@@ -155,7 +181,7 @@ async function trial(words, base) {
 async function tryOut() {
   while (workers.length < COPIES) { if (failure) throw failure; await wait(50); }
   workers.forEach(teach);
-  patience = 8000;
+  patience = 5000;
   let slowest = 0;
   for (const warm of [false, true]) {
     const bases = ['healthy', 'sick', 'healthy', 'sick', 'healthy', 'sick'], came = [];
@@ -165,7 +191,7 @@ async function tryOut() {
     if (came.some(one => one.came !== one.base)) return false;
     if (warm) slowest = Math.max(...came.map(one => one.took));
   }
-  patience = Math.min(5000, Math.max(400, 6 * slowest));
+  patience = Math.min(3000, Math.max(600, 8 * slowest));
   return true;
 }
 
@@ -178,10 +204,10 @@ function paint(what, words) {
 
 async function searched(words) {
   draw('testing', words);
-  const {came} = await trial(words, 'sick');
+  const {came, symptom} = await trial(words, 'sick');
   draw('left', words);
   $('copies').textContent = `${copies} copies in ${took(started)}`;
-  return came;
+  return came === 'sick' && symptom !== live.symptom ? 'other' : came;
 }
 
 const left = (what, words) => draw(what === 'cleared' ? 'cleared' : 'only', words);
@@ -189,7 +215,7 @@ const left = (what, words) => draw(what === 'cleared' ? 'cleared' : 'only', word
 // A fast search is over before anybody has seen it. So the same steps are shown once more, slower, and it says so.
 async function again(real) {
   let skip = false;
-  step(3, 'Found. The same search, slowed down', `It really took ${real}. Each copy got some of the old values back, and the cure was in the copy that accepted clients again.`, 'Skip', null);
+  step(3, 'Found. The same search, slowed down', `It really took ${real}. Each copy got some of the old values back, and the cure was in the copy that worked again.`, 'Skip', null);
   $('next').onclick = () => { skip = true; };
   $('next').disabled = false;
   dots = new Dots($('dots'), lists.at.length);
@@ -201,7 +227,7 @@ async function again(real) {
 }
 
 async function look() {
-  step(3, 'Searching in copies of this Linux', `Each copy gets some of the old values back. When a copy accepts clients again, the cure is among them. ${COPIES} ${COPIES === 1 ? 'copy runs' : 'copies run'} at a time, for up to half a minute.`);
+  step(3, 'Searching in copies of this Linux', `Each copy gets some of the old values back. When a copy works again, the cure is among them. ${COPIES} ${COPIES === 1 ? 'copy runs' : 'copies run'} at a time, mostly for a few seconds, and for ${MOST} at most.`);
   hide('examples');
   show('hunt');
   $('left').textContent = many(lists.at.length);
@@ -213,8 +239,14 @@ async function look() {
   started = performance.now();
   copies = 0;
   trace = [];
-  found = await search(lists.at, searched, COPIES, 400, left);
-  if (!found) return step(0, 'Not found', 'This short search does not find every fault. Nothing was written into the running Linux.', 'Start over', reset);
+  let stopped = false;
+  const late = () => performance.now() - started > MOST * 1000;
+  Object.assign($('next'), {hidden: false, disabled: false, textContent: 'Stop', onclick: () => { stopped = true; $('next').disabled = true; }});
+  found = await search(lists.at, searched, COPIES, () => stopped || late(), left);
+  if (!found) {
+    const why = stopped ? 'You stopped the search.' : late() ? `The search ended after ${MOST} seconds.` : 'No group of old values made a copy work again.';
+    return step(0, stopped ? 'Stopped' : 'Not found', `${why} ${copies} copies were tried. This short search does not find every fault. Nothing was written into the running Linux.`, 'Start over', reset);
+  }
   if (performance.now() - started < 6000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) await again(took(started));
   dots.found(found);
   $('left').textContent = many(found.length);
@@ -229,6 +261,7 @@ async function certain() {
   step(3, 'Proving it in both directions', 'The old value must cure every broken copy. The wrong value must break every healthy copy.');
   $('cures').textContent = $('breaks').textContent = '';
   show('sure');
+  patience = 5000; // here a slow copy must not count as one that failed
   const sure = await proof(found, async (words, base) => {
     const {came} = await trial(words, base), mark = document.createElement('em');
     mark.className = came;
@@ -238,9 +271,9 @@ async function certain() {
   }, COPIES);
   $('facts').textContent = `The last search: ${copies} copies. Found at ${found.map(n => '0x' + lists.at[n].toString(16)).join(', ')} in the memory of the machine.`;
   if (!sure.holds) return step(0, 'Refused: the proof does not hold', `The old value cured ${sure.cures} of ${sure.times} broken copies, and the wrong one broke ${sure.breaks} of ${sure.times} healthy ones. Nothing is written into the running Linux.`, 'Start over', reset);
-  const count = await alone(() => live.ask('count')), one = found.length === 1, now = lists.sick[found[0]];
-  const limit = one && now > 5 && String(now) === count ? `The server\u2019s count of clients has the same value: ${many(now)}, and its limit is 5. So it thinks it is full.` : 'The old value cured every broken copy, and the wrong one broke every healthy copy.';
-  const wrapped = one && now === 0xfffffffc ? ' Four clients left that were never counted, and 0 - 4 wraps to the top.' : '';
+  const [count, most] = await alone(async () => [await live.ask('count'), await live.ask('limit')]), one = found.length === 1, now = lists.sick[found[0]];
+  const limit = one && String(now) === count && /^\d+$/.test(most || '') && now >= +most ? `The server\u2019s count of clients has the same value: ${many(now)}, and its limit is ${many(+most)}. So it thinks it is full.` : 'The old value cured every broken copy, and the wrong one broke every healthy copy.';
+  const wrapped = envoy && one && now === 0xfffffffc ? ' Four clients left that were never counted, and 0 - 4 wraps to the top.' : '';
   $('now').textContent = found.map(n => hex(lists.sick[n])).join(', ');
   $('old').textContent = found.map(n => hex(lists.healthy[n])).join(', ');
   show('pair');
@@ -256,12 +289,13 @@ async function write() {
     });
     const held = performance.now() - start;
     if (!same) return step(0, 'The word has changed in the meantime', 'So nothing was written into the running Linux.', 'Start over', reset);
-    if (await live.health() !== 'healthy') return step(0, 'The server is still broken', 'The word was written, but clients are still refused.', 'Start over', reset);
+    const after = await live.health();
+    if (after !== 'healthy') return step(0, 'The server is still broken', `The old value was written, but the server ${after === 'void' ? 'gives no valid answer now' : 'still does not work as it should'}. Something else is wrong too.`, 'Start over', reset);
     await live.ask('count');
     hide('sure', 'pair');
     show('end');
     sign('Open again', 'well');
-    step(4, 'Fixed while it runs', `${found.length === 1 ? 'One word was' : `${found.length} words were`} written. Linux was paused for ${held.toFixed(1)} ms, and the server was not restarted.`, 'Start over', reset);
+    step(4, 'Fixed while it runs', `${found.length === 1 ? 'One word was' : `${found.length} words were`} written. Linux was paused for ${held.toFixed(1)} ms, and the server was not restarted. Then it was checked: it lets in five clients at a time, and turns the sixth away.`, 'Start over', reset);
   });
 }
 
@@ -269,12 +303,11 @@ async function reset() {
   walking = false;
   await alone(async () => {
     if (live.broken) { live.v86.destroy().catch(() => {}); live = machine(); }
-    await live.become(healthy.state, []);
-    if (await live.health(5000) !== 'healthy') throw Error('The server did not come back.');
+    await live.become(clean.state, []); // as it was after the start, whatever was run since
+    if (await live.health(10000) !== 'healthy') throw Error('The server did not come back.');
   });
-  away = 0;
-  $('served').textContent = before;
-  $('away').textContent = '0';
+  away = let_in = 0;
+  $('served').textContent = $('away').textContent = '0';
   hide('examples', 'hunt', 'sure', 'pair', 'end');
   walking = true;
   well();

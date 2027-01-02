@@ -16,12 +16,14 @@ export class Screen {
     if (letter === '\x1b') { this.escape = true; return; }
     if (letter === '\n') { this.end(); return; }
     if (letter < ' ' || letter === '<' || letter === '>') return;
+    if (this.rest.length > 400) return;
     this.rest += letter;
     if (!this.line) this.line = this.add('');
     this.soon();
   }
 
   end() {
+    this.rest = this.rest.replace(/^\d+ (?=accepted|refused|closed|done|error|\d)/, ''); // the number of the question
     if (!this.line) this.line = this.add('');
     this.paint();
     const kind = COLOURS.find(([start]) => start.test(this.rest));
