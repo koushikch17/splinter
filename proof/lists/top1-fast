@@ -1,6 +1,0 @@
-# --quick on the joined code. Each line: SERVERS MINUTES TEST OPTIONS
-1 20 mixed/test_virtax_runner.py
-1 20 mixed/test_virtax_runner.py --quick
-1 20 splinter demo --quick
-1 20 splinter demo
-1 20 proof/fast.py --rounds 2 --sets main:4,command:4
