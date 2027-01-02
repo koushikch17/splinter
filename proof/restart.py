@@ -1,0 +1,399 @@
+#!/usr/bin/env python3
+"""Heal against restart, measured. One Envoy machine gets its real bug (issue 50320) again and again, and each time another way back is taken.
+
+search           a point of the sick machine, `splinter find`, `splinter heal`
+certificate      the same bug once more: `splinter heal` with the certificate that is there, no search
+restart Envoy    Envoy alone is ended and started again inside the machine, Redis beside it stays
+new machine      a new machine from the point that was taken while all was well
+restart machine  the machine is stopped and started: Envoy, Redis and Linux
+
+The clock starts when the machine is known to be sick, for all of them. Nobody has to notice or decide anything.
+The health check is the same for all. The client runs inside the machine and holds one connection through Envoy. When that
+ends it opens another one. So the time it needs is the shortest a client can need.
+Redis keeps nothing on the disk here, as in many caches. One that does would keep more in a restart of the machine.
+
+usage: proof/run.sh proof/restart.py [FOLDER] [--times 3] [--search 18] [--out restart.json]     (needs virtax's programs with our changes)
+
+--times   how often each way is measured. The search is done once
+--search  minutes after which the search is stopped
+It fails only when something could not be measured. A heal that is refused is a result, and is printed as one."""
+import argparse
+import json
+import os
+import statistics
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import traceback
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+sys.path[1:1] = [os.path.join(ROOT, 'envoy'), os.path.join(ROOT, 'mixed')]
+CHECK = os.path.join(ROOT, 'envoy', 'health_envoy.py')
+VALUES = 20
+WAYS = ('search', 'certificate', 'restart Envoy', 'new machine', 'restart machine')
+began = time.monotonic()
+missing = []
+
+# In the machine: each line that comes in is one question. Answers "CONNECTION NUMBER", or "CONNECTION -" when there was none.
+ASK = r'''trap '' PIPE
+exec 2>/dev/null
+up= opened=0
+while IFS= read -r _; do
+  new= line=
+  [ "$up" ] || { exec 3<>"/dev/tcp/127.0.0.1/$0" && up=1 new=1; }
+  if [ "$up" ] && printf 'INCR client\r\n' >&3 && IFS= read -r -t 2 line <&3; then
+    [ ! "$new" ] || opened=$((opened + 1))
+    line=${line%$'\r'}
+    echo "$opened ${line#:}"
+  else
+    [ ! "$up" ] || exec 3>&-
+    up=
+    echo "$opened -"
+  fi
+done'''
+
+
+def say(*words):
+    print(f'{time.monotonic() - began:5.0f} s ', *words, flush=True)
+
+
+class Client(threading.Thread):
+    """Adds one to a number in Redis, waits for the answer, rests 20 ms and asks again. The clock is the server's."""
+    def __init__(self, command, before=None, rest=0.02):
+        super().__init__(daemon=True)
+        self.rest, self.stop, self.gone, self.lock = rest, False, False, threading.Lock()
+        self.opened = self.answers = 0
+        # A client that goes on for another one goes on from that one's last answer.
+        self.last, self.number = (before.last, before.number) if before else (time.monotonic(), 0)
+        self.mark()
+        self.asks = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        self.start()
+
+    def mark(self):
+        """What is counted begins here."""
+        with self.lock:
+            self.was, self.missed, self.longest, self.back = self.opened, 0, 0, 0
+
+    def run(self):
+        try:
+            while not self.stop:
+                self.asks.stdin.write('\n')
+                said = self.asks.stdout.readline().split()
+                if len(said) != 2:
+                    break
+                with self.lock:
+                    self.heard(int(said[0]), said[1], time.monotonic())
+                time.sleep(self.rest)
+        except (OSError, ValueError):
+            pass
+        self.gone = True
+
+    def heard(self, opened, number, now):
+        if not number.isdigit():
+            self.missed += 1
+            return
+        number = int(number)
+        if number <= self.number:      # Redis counts from an earlier number again: what it had answered since is undone
+            self.back = self.number + 1 - number
+        self.longest = max(self.longest, now - self.last)
+        self.opened, self.number, self.last = opened, number, now
+        self.answers += 1
+
+    def answered(self, since, wait=20):
+        """Waits for an answer to a question of after `since`."""
+        until = time.monotonic() + wait
+        while time.monotonic() < until and not self.gone:
+            if self.answers and self.last > since:
+                return True
+            time.sleep(0.01)
+        return False
+
+    def end(self):
+        self.stop = True
+        self.asks.terminate()
+        self.asks.wait(30)
+        self.join(30)
+
+
+def client_of(machine, before=None):
+    return Client(['vx', 'machine', 'exec', machine, '--input', '--', 'bash', '-c', ASK, '11001'], before)
+
+
+class Healthy(threading.Thread):
+    """Asks for the health of a machine until it is good, and keeps when that was."""
+    def __init__(self, machine, start, pause=0.1):
+        super().__init__(daemon=True)
+        self.machine, self.begin, self.pause, self.stop, self.after = machine, start, pause, False, None
+        self.start()
+
+    def run(self):
+        from envoy_machine import health
+        while not self.stop:
+            if health(self.machine, 5)[0] == 'healthy':
+                self.after = time.monotonic() - self.begin
+                return
+            time.sleep(self.pause)
+
+    def seconds(self, wait=30):
+        self.join(wait)
+        self.stop = True
+        return self.after
+
+
+def program(order, minutes):
+    """Runs ./splinter, and gives how it ended. One that takes too long is asked to stop, and then it removes its copies."""
+    ran = subprocess.Popen([sys.executable, os.path.join(ROOT, 'splinter'), *order], start_new_session=True)
+    try:
+        return ran.wait(minutes * 60)
+    except subprocess.TimeoutExpired:
+        os.killpg(ran.pid, 2)      # as Ctrl-C does
+        ran.wait(180)
+        return 'stopped'
+
+
+class Test:
+    def __init__(self, options, folder):
+        from envoy_machine import make
+        self.options, self.folder = options, folder
+        self.rows, self.points, self.orders, self.round = [], [], 0, 0
+        self.certificate = os.path.join(folder, 'certificate.json')
+        self.machine, self.client = make('restart'), None
+
+    def tool(self, *words, machine=None):
+        from envoy_machine import tool
+        return tool(machine or self.machine, *words)
+
+    def capture(self, name):
+        from splinter_mix import capture
+        self.points.append(capture(self.machine, f'restart-{name}'))
+        return self.points[-1]
+
+    def begin(self):
+        """One client more, a healthy point, and the disk as it must be for a start from it."""
+        self.client = client_of(self.machine)
+        if not self.client.answered(time.monotonic()):
+            raise RuntimeError('the client gets no answer')
+        subprocess.run(['vx', 'machine', 'exec', self.machine, '--', 'sync'], check=True, timeout=60)
+        time.sleep(1)
+        self.healthy = self.capture('healthy')
+
+    def fault(self):
+        """New values, and then the bug. Two clients are counted, the one of machine/run and ours: three uncounted ones must go for the count to be below zero."""
+        from envoy_machine import health
+        self.round += 1
+        for n in range(VALUES):
+            self.tool('set', f'later{n}', f'{self.round}-{n}')
+        if self.kept() != VALUES:
+            raise RuntimeError('the values were not stored')
+        for words in (('limit', 'false'), ('visit',), ('visit',), ('visit',), ('limit', 'true')):
+            self.tool(*words)
+            time.sleep(0.5)
+        time.sleep(1)
+        if health(self.machine)[0] != 'sick':
+            raise RuntimeError('the bug did not come')
+        self.client.mark()
+
+    def kept(self, machine=None):
+        return sum(self.tool('get', f'later{n}', machine=machine) == f'{self.round}-{n}' for n in range(VALUES))
+
+    def row(self, way, healthy, done, client, same, kept, note=''):
+        """same: the client has the connection it had before the bug."""
+        one = {'way': way, 'healthy_s': healthy and round(healthy, 2), 'done_s': round(done, 2), 'kept': kept, 'same_connection': same,
+               'missed': client.missed, 'longest_ms': round(client.longest * 1000), 'undone': client.back, 'note': note}
+        self.rows.append(one)
+        say(f'{way}: ' + (f'healthy after {healthy:.2f} s' if healthy else 'NOT healthy') + f', all done after {done:.2f} s. {kept} of {VALUES} values kept. '
+            f'The client: {"the same connection" if same else "its connection ended"}, {client.missed} questions without an answer, '
+            f'waited {one["longest_ms"]} ms at most, {client.back} of its answers undone. {note}')
+
+    def same(self):
+        return not self.client.gone and self.client.opened == self.client.was
+
+    def heal(self):
+        """One `splinter heal`. Each has its own undo file: the one of an earlier heal is not written over."""
+        self.orders += 1
+        return program(['heal', self.machine, '--certificate', self.certificate, '--health', CHECK, '--limit', '5',
+                        '--undo', os.path.join(self.folder, f'undo{self.orders}.json')], 5)
+
+    def healed(self, way, start, note=''):
+        """Heals, and once more when that was refused. The clock goes on meanwhile."""
+        from envoy_machine import health
+        looks, asked = Healthy(self.machine, start, 0.3), 1
+        ended = self.heal()
+        if ended:
+            asked, ended = 2, self.heal()
+        done = time.monotonic() - start
+        good = ended == 0 and health(self.machine)[0] == 'healthy'
+        after = looks.seconds(5 if good else 0)
+        self.client.answered(time.monotonic())
+        note += f'asked {asked} times' if asked > 1 else ''
+        self.row(way, after if good else None, done, self.client, self.same(), self.kept() if good else None, note)
+        if good:
+            time.sleep(0.5)
+            say('     with two clients connected, this many more are let in (48 is right):', self.tool('room'))
+            time.sleep(1)
+
+    def search(self):
+        self.fault()
+        start = time.monotonic()
+        sick = self.capture('sick')
+        ended = program(['find', self.healthy, sick, '--health', CHECK, '--case', 'envoy', '--limit', '5', '--out', self.certificate], self.options.search)
+        took = time.monotonic() - start
+        say(f'the search took {took:.1f} s and ended with {ended}')
+        if ended:
+            if os.path.exists(self.certificate):
+                os.remove(self.certificate)
+            return self.row('search', None, took, self.client, self.same(), None, 'no word was found')
+        self.healed('search', start, f'{took:.1f} s of it is the search. ')
+
+    def again(self):
+        self.fault()
+        self.healed('certificate', time.monotonic())
+
+    def restart_envoy(self):
+        self.fault()
+        start = time.monotonic()
+        looks = Healthy(self.machine, start, 0.05)
+        away = self.tool('restart')      # it asks each 20 ms whether Envoy serves, so nothing is waited for in vain
+        done = time.monotonic() - start
+        after = looks.seconds()
+        self.client.answered(time.monotonic())
+        self.row('restart Envoy', after, done, self.client, self.same(), self.kept(), f'Envoy was away for {away} ms')
+
+    def after_restart(self):
+        """Is the certificate still good when Envoy was started again? Its memory is elsewhere then."""
+        from envoy_machine import health
+        self.fault()
+        start, ended = time.monotonic(), self.heal()
+        say(f'the certificate after a restart of Envoy: splinter heal ended with {ended} after {time.monotonic() - start:.1f} s. '
+            f'The machine is {health(self.machine)[0]}, {self.kept() if ended == 0 else "-"} values kept')
+        return {'ended': ended, 'machine': health(self.machine)[0]}
+
+    def new_machine(self, number):
+        """The machine that is sick goes on meanwhile. Only one of the two may be used after that, and ending the old one is not counted."""
+        from splinter_mix import Copy
+        self.client.mark()
+        start = time.monotonic()
+        with Copy(self.healthy, f'restart-new-{number}') as copy:
+            if not copy.running:
+                raise RuntimeError(f'the new machine did not start: {copy.why}')
+            after = Healthy(copy.id, start, 0.05).seconds()
+            done = time.monotonic() - start
+            client = client_of(copy.id, self.client)
+            try:
+                client.answered(start + done)
+                self.row('new machine', after, done, client, False, self.kept(copy.id), 'The client has to go to the new machine')
+            finally:
+                client.end()
+
+    def restart_machine(self):
+        from splinter_mix import vx
+        self.fault()
+        start = time.monotonic()
+        vx('machine', 'stop', self.machine, '--force', '--wait', wait=60)
+        vx('machine', 'start', self.machine, '--wait', wait=60)
+        after = Healthy(self.machine, start, 0.05).seconds(60)
+        done = time.monotonic() - start
+        old, self.client = self.client, client_of(self.machine, self.client)
+        old.end()
+        self.client.answered(start + done)
+        self.row('restart machine', after, done, self.client, False, self.kept(), "The client's program ended too")
+
+    def end(self):
+        from splinter_mix import Failed, end, vx
+        if self.client:
+            self.client.end()
+        for what in (lambda: end(self.machine), *(lambda point=point: vx('point', 'remove', point) for point in self.points)):
+            try:
+                what()
+            except Failed as failed:
+                say(f'cleaning up: {failed}')
+
+
+def middle(values, form='{:.1f}'):
+    """The median, and from where to where."""
+    values = [value for value in values if value is not None]
+    if not values:
+        return '-'
+    low, high, half = (form.format(value) for value in (min(values), max(values), statistics.median(values)))
+    return half if low == high else f'{half} ({low} to {high})'
+
+
+def table(rows):
+    lines = ['| Way back | Healthy again, of | Seconds until healthy | Seconds until the command was done | Values kept of 20 | Same connection | Questions without an answer | Longest wait of the client, ms | Its answers that were undone |',
+             '|' + '---|' * 9]
+    for way in WAYS:
+        mine = [row for row in rows if row['way'] == way]
+        good = [row for row in mine if row['healthy_s'] is not None]
+        if mine:
+            lines.append(f'| {way} | {len(good)} of {len(mine)} | {middle([row["healthy_s"] for row in good])} | {middle([row["done_s"] for row in mine])} | '
+                         f'{middle([row["kept"] for row in good], "{:.0f}")} | {sum(row["same_connection"] for row in mine)} of {len(mine)} | '
+                         f'{middle([row["missed"] for row in mine], "{:.0f}")} | {middle([row["longest_ms"] for row in mine], "{:.0f}")} | {middle([row["undone"] for row in mine], "{:.0f}")} |')
+    return lines
+
+
+def faster(rows):
+    """Where a restart is faster than a heal, said as plainly as the rest."""
+    half = {way: statistics.median(times) for way in WAYS if (times := [row['healthy_s'] for row in rows if row['way'] == way and row['healthy_s'] is not None])}
+    for heal in WAYS[:2]:
+        for other in WAYS[2:]:
+            if heal in half and other in half:
+                first, last = sorted((heal, other), key=half.get)
+                yield f'{first} is faster than {last}: {half[first]:.1f} s against {half[last]:.1f} s'
+
+
+def measured(what, ask):
+    """What cannot be measured is told, and the rest goes on."""
+    try:
+        return ask()
+    except Exception:
+        missing.append(what)
+        say(f'FAIL {what} could not be measured\n{traceback.format_exc()}')
+
+
+def main():
+    options = argparse.ArgumentParser(usage=__doc__.split('usage: ')[1])
+    options.add_argument('folder', nargs='?', help='not used: the workflow gives it to every test')
+    options.add_argument('--times', type=int, default=3)
+    options.add_argument('--search', type=float, default=18)
+    options.add_argument('--out')
+    options = options.parse_args()
+    test = certificate = None
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            test = Test(options, folder)
+            test.begin()
+            say('a machine with Envoy and Redis, two clients connected, and a healthy point')
+            measured('search', test.search)
+            for number in range(options.times):
+                if os.path.exists(test.certificate):
+                    measured(f'certificate {number + 1}', test.again)
+            for number in range(options.times):
+                measured(f'restart Envoy {number + 1}', test.restart_envoy)
+            if os.path.exists(test.certificate):
+                certificate = measured('the certificate after a restart', test.after_restart)
+            for number in range(options.times):
+                measured(f'new machine {number + 1}', lambda: test.new_machine(number))
+            for number in range(options.times):
+                measured(f'restart machine {number + 1}', test.restart_machine)
+        except Exception:
+            missing.append('the test')
+            say(f'FAIL the test did not come to its end\n{traceback.format_exc()}')
+        finally:
+            if test:
+                test.end()
+    rows = test.rows if test else []
+    missing.extend(way for way in WAYS if not any(row['way'] == way for row in rows))
+    print('\n'.join(['', *table(rows), '', *faster(rows), '']))
+    result = {'rows': rows, 'certificate after a restart': certificate, 'not measured': missing}
+    print(json.dumps(result))
+    if options.out:
+        with open(options.out, 'w') as file:
+            json.dump(result, file, indent=1)
+    print(f'restart: not measured: {missing}' if missing else 'restart: all measured')
+    return bool(missing)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
