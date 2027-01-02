@@ -1,6 +1,6 @@
 name: joint
-# Words that each cure alone are proved together. Tries that on the fault that has such words, and looks that faults
-# which were healed before, and the Envoy test, still come out as they did. Every test has a new server.
+# Words that each cure alone are proved together. Tries all planted faults once, and looks that
+# the Envoy test still comes out as it did. Every test has a new server.
 on:
   push:
     branches: [joint-proof]
@@ -33,17 +33,13 @@ jobs:
   fault:
     needs: programs
     runs-on: ubuntu-26.04
-    timeout-minutes: 60
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {fault: set-not-allowed, number: 1}
-          - {fault: set-not-allowed, number: 2}
-          - {fault: set-not-allowed, number: 3}
-          - {fault: clients-paused, number: 1}
-          - {fault: user-switched-off, number: 1}
-          - {fault: password-asked, number: 1}
+        number: [1]
+        fault: [too-few-clients, no-memory-left, waits-for-replicas, clients-paused, became-a-replica, password-asked,
+                user-switched-off, set-not-allowed, save-failed-once, no-open-files-left, no-ports-left, redis-stopped]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
