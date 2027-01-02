@@ -1,0 +1,66 @@
+name: joint
+# Words that each cure alone are proved together. Tries that on the fault that has such words, and looks that faults
+# which were healed before, and the Envoy test, still come out as they did. Every test has a new server.
+on:
+  push:
+    branches: [joint-proof]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  programs:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 search/test_search.py
+      - run: rustc -D warnings -O -o /tmp/recount judge/recount/recount.rs
+      - run: for run in judge/records/*/; do python3 judge/recount/test_recount.py /tmp/recount "$run" || exit 1; done
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: ~/programs
+          key: programs-${{ hashFiles('virtax/**', 'setup/build.sh') }}
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          setup/build.sh
+          mkdir -p ~/programs
+          cp ~/virtax/target/release/{vx,virtax-control,virtax-console,virtax-worker,virtax-vmm,virtax-ingress} ~/programs/
+      - run: tar -czf programs.tgz -C ~/programs .
+      - uses: actions/upload-artifact@v7
+        with: {name: programs, path: programs.tgz, retention-days: 7}
+  fault:
+    needs: programs
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {fault: set-not-allowed, number: 1}
+          - {fault: set-not-allowed, number: 2}
+          - {fault: set-not-allowed, number: 3}
+          - {fault: clients-paused, number: 1}
+          - {fault: user-switched-off, number: 1}
+          - {fault: password-asked, number: 1}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: proof/run.sh faults/try_fault.py ${{ matrix.fault }} --out fault-${{ matrix.fault }}-${{ matrix.number }}.json
+      - run: cat fault-*.json >>"$GITHUB_STEP_SUMMARY"     # a fault that is not healed is a result, not an error
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "fault-${{ matrix.fault }}-${{ matrix.number }}", path: "fault-${{ matrix.fault }}-${{ matrix.number }}.json"}
+  envoy:
+    needs: programs
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: proof/run.sh envoy/test_envoy.py --at-once 4
