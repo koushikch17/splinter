@@ -18,6 +18,8 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 for folder in ('mixed', 'envoy', 'search'):
@@ -100,13 +102,32 @@ def outcomes(copies):
     return seen
 
 
+def place(copies, question):
+    """Where a question stands among the answers, as they came."""
+    return next(n + 1 for n, one in enumerate(copies) if (one['base'], json.dumps(one['take'])) == question and not given_up(one))
+
+
+def again(points, question, more, times=16):
+    """What comes of one question when it is asked again and again, 4 at once."""
+    from find import RUNNER, Runner
+    base, take = question[0], json.loads(question[1])
+    with tempfile.TemporaryDirectory(dir='/var/tmp') as folder:
+        runner = Runner([sys.executable, RUNNER, 'run', '--healthy', points[0], '--sick', points[1], '--cache', folder, '--health', CHECK, '--limit', str(LIMIT), '--parallel', '4', *more])
+        try:
+            with ThreadPoolExecutor(4) as pool:
+                answers = list(pool.map(lambda _: runner.ask({'base': base, 'take': take}), range(times)))
+        finally:
+            runner.end()
+    return dict(Counter(f'{one["outcome"]} {one["why"]}'.strip() for one in answers))
+
+
 def one_round(number, sets, results):
     from envoy_machine import health, make, pair
     from splinter_mix import end, vx
     machine, points = make('fast'), []
     try:
         points += pair(machine, 'fast')
-        found, asked, papers = {}, {}, tempfile.mkdtemp()
+        found, asked, kept, unsure, papers = {}, {}, {}, [], tempfile.mkdtemp()
         turn = number % len(sets)
         for name in sets[turn:] + sets[:turn]:
             kind, at_once, waiting = (name.split(':') + [''])[:3]
@@ -115,6 +136,7 @@ def one_round(number, sets, results):
             took, certificate, copies = search(kind, at_once, waiting, points, folder)
             good = bool(certificate) and certificate['verdict'] == 'found'
             check(f'round {number + 1}, {name}: found and proved both ways', good)
+            kept[name] = copies
             asked[name], dropped = outcomes(copies), sum(map(given_up, copies))
             void = [one['ms'] / 1000 for one in copies if one['outcome'] == 'void' and not given_up(one)]
             rest = [one['ms'] / 1000 for one in copies if one['outcome'] != 'void']
@@ -122,6 +144,9 @@ def one_round(number, sets, results):
             if copies and 'steps' in copies[0]:
                 steps = [one['steps'] for one in copies if one['outcome'] != 'void']
                 say('      of an answer:', ', '.join(f'{step} {mean([one.get(step, 0) for one in steps]) / 1000:.2f} s' for step in ('start', 'check', 'look')))
+            late = max((one.get('queued', 0) for one in copies), default=0) / 1000
+            if kind == 'quick':
+                say(f'      the longest wait for a place: {late:.1f} s')
             results[name].append({'seconds': round(took, 1), 'machines': len(copies), 'void': len(void), 'answered': len(rest), 'not waited for': dropped, 'found': good,
                                   'by number': (certificate or {}).get('by number', [])})
             if good:
@@ -133,8 +158,19 @@ def one_round(number, sets, results):
             both = [question for question in asked[name] if question in asked[sets[0]]]
             starved = [question for question in both if 'void' not in asked[sets[0]][question] and 'void' in asked[name][question]]
             better = [question for question in both if 'void' in asked[sets[0]][question] and 'void' not in asked[name][question]]
-            say(f'      {len(both)} questions were asked in both: {len(starved)} void only here, {len(better)} void only with {sets[0]}')
-            results[name][-1].update(both=len(both), starved=len(starved), better=len(better))
+            # A sick copy called healthy, or a healthy one called sick, would be worse than one that says nothing.
+            other = [question for question in both if (set(asked[name][question]) | set(asked[sets[0]][question])) >= {'sick', 'healthy'}]
+            say(f'      {len(both)} questions were asked in both: {len(starved)} void only here, {len(better)} void only with {sets[0]}, {len(other)} sick in one and healthy in the other')
+            for question in starved + better + other:
+                answers = [[f'{one["outcome"]} {one["why"]}'.strip() for one in kept[which] if (one['base'], json.dumps(one['take'])) == question and not given_up(one)] for which in (sets[0], name)]
+                say(f'       number {place(kept[sets[0]], question)} with {sets[0]} {answers[0]}, number {place(kept[name], question)} here {answers[1]}')
+                if 'healthy' in asked[sets[0]][question] + asked[name][question]:
+                    unsure.append(question)
+            results[name][-1].update(both=len(both), starved=len(starved), better=len(better), other=len(other))
+        # A group that cured in one search and not in another: is it the group, or the way it was asked?
+        for question in list(dict.fromkeys(unsure))[:3]:
+            for more in ([], ['--quick']):
+                say(f'      the same question 16 times more, {" ".join(more) or "as it always was"}:', again(points, question, more))
         if found:
             subprocess.run([sys.executable, SPLINTER, 'heal', machine, '--certificate', last, '--health', CHECK, '--limit', str(LIMIT), '--undo', f'{papers}/undo.json'])
             check(f'round {number + 1}: the running machine is healed with the last certificate', health(machine)[0] == 'healthy')
@@ -165,12 +201,12 @@ def main():
     for name, seen in results.items():
         seconds, machines = [one['seconds'] for one in seen], [one['machines'] for one in seen]
         print(f'| {name} | {len(seen)} | {sum(one["found"] for one in seen)} | {middle(seconds):.1f} | {max(seconds)} | {" ".join(map(str, seconds))} | {middle(machines):.0f} | {max(machines)} |')
-    print('\n| Set | Void | of answered and void | Same questions as the first set | Void only here | Void only there | Word found by its number |\n|---|---|---|---|---|---|---|')
+    print('\n| Set | Void | of answered and void | Same questions as the first set | Void only here | Void only there | Sick in one, healthy in the other | Word found by its number |\n|---|---|---|---|---|---|---|---|')
     for name, seen in results.items():
         void, asked = sum(one['void'] for one in seen), sum(one['void'] + one['answered'] for one in seen)
-        both, starved, better = (sum(one[what] for one in seen) for what in ('both', 'starved', 'better'))
+        both, starved, better, other = (sum(one[what] for one in seen) for what in ('both', 'starved', 'better', 'other'))
         numbered = [good for one in seen for good in one['by number']]
-        print(f'| {name} | {void} | {asked} | {both} | {starved} | {better} | {f"{sum(numbered)} of {len(numbered)}" if numbered else "-"} |')
+        print(f'| {name} | {void} | {asked} | {both} | {starved} | {better} | {other} | {f"{sum(numbered)} of {len(numbered)}" if numbered else "-"} |')
     print('result', json.dumps({'processors': os.cpu_count(), 'results': results}))
     print(f'{len(failures)} failed: {failures}' if failures else 'all good')
     return bool(failures)
