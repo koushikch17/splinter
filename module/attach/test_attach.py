@@ -78,14 +78,19 @@ def soon(true, seconds=90):
 
 
 def hit(order, when, how):
-    """Ends attach.py with a signal at a moment. What it ended with; None when the moment never came."""
-    tool = begin(order)
-    came = soon(lambda: when() or tool.poll() is not None) and tool.poll() is None
-    if came:
-        tool.send_signal(how)
-    said, _ = tool.communicate(timeout=300)
-    print(f'     attach.py {order}, {how.name}: ended with {tool.returncode}', *said.splitlines(), sep='\n       | ', flush=True)
-    return tool.returncode if came else None
+    """Ends attach.py with a signal at a moment. What it ended with. A moment can be over before we see it: then once more, five times at most."""
+    for _ in range(5):
+        tool = begin(order)
+        came = soon(lambda: when() or tool.poll() is not None) and tool.poll() is None
+        if came:
+            tool.send_signal(how)
+        said, _ = tool.communicate(timeout=300)
+        print(f'     attach.py {order}, {how.name}: ended with {tool.returncode}', *said.splitlines(), sep='\n       | ', flush=True)
+        if came:
+            return tool.returncode
+        print('     the moment was too short', flush=True)
+        attached.off() if order == 'on' else attached.on()
+    return None
 
 
 # What a round has in it besides on and off. Each leaves the module attached.

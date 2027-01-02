@@ -15,7 +15,7 @@ Read [what it cannot do](#what-it-cannot-do) first. In short:
 
 - **No Secure Boot.** Linux then only loads signed modules, and ours is not signed.
 - **The server must be able to build modules**: virtax's source in `/usr/src` (its package puts it there), a compiler and the headers of the running Linux.
-- **Code that hangs cannot be taken out.** If a call never comes back from our code, machines go on, but only a restart of the server takes our module out. virtax cannot unload its own module until then either.
+- **Code that hangs cannot be taken out.** If a call never comes back from our code, its machine stands still and the others go on. But only a restart of the server takes our module out. virtax cannot unload its own module until then either.
 
 ## How to try it
 

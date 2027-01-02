@@ -151,7 +151,7 @@ def late():
 def inside():
     """Which tasks are inside virtax's code or ours."""
     found = Counter((text(f'{task}/comm'), doing(task)) for task in glob.glob('/proc/[0-9]*/task/[0-9]*'))
-    return Counter({key: count for key, count in found.items() if key[1] != RUNS})
+    return Counter({key: count for key, count in found.items() if key[1] != RUNS and key[0] != 'virtax-away'})      # virtax's own thread is always there
 
 
 def listed(found):
@@ -243,7 +243,7 @@ def hangs(what):
     if any(doing == ROOM for _, doing in found):
         lines.append('Machines wait for memory: the limit for memory is reached and nothing can be put away. Raise the limit, then ask again')
     if any(doing == OURS for _, doing in found):
-        lines.append('A task that hangs in our code cannot be taken out of it. Machines go on. But until this server starts anew our module '
+        lines.append('A task that hangs in our code cannot be taken out of it. Its machine stands still, the others go on. But until this server starts anew our module '
                      'cannot be taken out, and virtax cannot unload its own')
     return '\n'.join(lines)
 
@@ -251,7 +251,7 @@ def hangs(what):
 def settle():
     """Waits until no swap is under way. A trial that somebody left alone ends by itself."""
     if read('state') not in ('idle', ''):
-        say('waiting', 'a swap of the code is under way. It is undone first')
+        say('waiting', 'a swap of the code is under way. Its end comes first')
         if read('state') in ('first', 'trial', 'draining'):
             try:
                 write('undo', 1)
@@ -437,7 +437,7 @@ def explain(found, wait, what='not every task has changed over'):
     if any(what == ROOM for _, what in found):
         lines.append('Machines wait for memory: the limit for memory is reached and nothing can be put away. Raise the limit, then ask again')
     if any(what == OURS for _, what in found):
-        lines.append('If it hangs there, our module cannot be taken out before this server starts anew. Machines go on')
+        lines.append('If it hangs there, our module cannot be taken out before this server starts anew. Its machine stands still, the others go on')
     return '\n'.join(lines)
 
 
@@ -471,6 +471,8 @@ def status():
     if here == 'attached':
         brain, state = read('brain'), read('state')
         say('code', {'stock': 'virtax\'s own', 'built-in': 'ours'}.get(brain, brain) + ('' if state == 'idle' else f' ({state}: a swap is under way)'))
+        if state != 'idle' and (found := Counter({key: count for key, count in inside().items() if key[1] != 'is inside virtax'})):
+            print(*listed(found), sep='\n')
         if read('arm') == 'Y':
             protected()
             account = told()
