@@ -6,7 +6,7 @@ Team V's entry for the virtax holiday hackathon.
 
 | What goes wrong | What Splinter does | What it checks first |
 |---|---|---|
-| **virtax's kernel module needs new code, and new code can be wrong** | Takes over the released module while machines run, and lets the new code answer on trial | Each page is compared before a machine gets it. At the first wrong one the old code comes back by itself |
+| **virtax's kernel module needs new code, and new code can be wrong** | Takes over the released module while machines run, and lets the new code answer on trial | Each page that the new code hands to a machine is compared first. At the first wrong one the old code comes back by itself. ([Not compared](#limits): writes to a page that the machine already owns) |
 | **A page of memory fails that many machines share** | Rebuilds the page from the others and puts it back under the machines | The page is put back only when its checksum matches |
 | **A program is stuck because a few bytes in its memory are wrong** | Finds those bytes and writes the right values into the running machine | The cure must work on copies, and the wrong bytes must break a healthy copy. Then it is practised on a copy first |
 
@@ -33,21 +33,34 @@ machines    7 before, 7 now, the same processes
 **With a server.** Take one you can throw away: our code runs in its kernel, and a fault there can crash it. It needs Ubuntu 26.04 on x86-64, `/dev/kvm`, 16 GB of memory, 60 GB of free disk, passwordless sudo, and Secure Boot off.
 
 ```bash
-module/attach/stock.sh          # installs virtax 0.1.30 as it is released, and nothing of ours. For a new server
+git clone https://github.com/koushikch17/splinter && cd splinter
+module/attach/stock.sh          # installs virtax 0.1.30 as it is released, and nothing of ours. About 2 minutes, for a new server only
 . ~/splinter.env                # now start some machines with vx, if you like
 
-sudo ./splinter attach          # takes the running module over. About 11 seconds, and the first time it builds our module too
+sudo ./splinter attach          # takes the running module over. 10 to 20 seconds: the first time it builds our module too
 sudo ./splinter status          # what is protected, and what was rebuilt
 sudo ./splinter detach          # gives it back to virtax's own code. About 5 seconds
 ```
 
-None of these three ended a machine in our tests. Attach refuses, and changes nothing, when it does not know the module that runs. [More about it](module/attach/README.md).
+Without a machine there is nothing to compare and nothing to protect, and `attach` says so. The two scenes below start their own. None of these three commands ended a machine in our tests. Attach refuses, and changes nothing, when it does not know the module that runs. [More about it](module/attach/README.md).
 
-**See the harm, and see it stopped.** Two scenes on the same server, each with five new machines that compare their own memory all the time:
+**See the harm, and see it stopped.** Two scenes on the same server, after `detach`, each with five new machines that compare their own memory all the time:
 
 ```bash
 proof/run.sh demo/attach.py     # ENDS its own five machines in the second scene. Run it with no other machine on the server
 ```
+
+```console
+1. BAD CODE goes into virtax's kernel module
+   WITH the check      19 wrong pages refused, and the old code is back by itself     0 of 5 machines got a wrong byte
+   WITHOUT the check   the same bad code goes on answering                            5 of 5 machines GOT WRONG BYTES
+
+2. A PAGE OF MEMORY FAILS that all five machines share
+   WITH the repair     the page is rebuilt from the others                            5 of 5 machines go on
+   WITHOUT the repair  the page is lost                                               5 of 5 machines END
+```
+
+(The numbers are from run [53240742267](https://github.com/koushikch17/splinter/actions/runs/53240742267). The words around them were made shorter after it.)
 
 1. The same bad code goes in twice. With the check, its first wrong page is refused, the old code is back, and no machine notices. Without the check, machines find wrong bytes.
 2. One shared page fails. With the repair all five machines go on. Without it all five end.
@@ -57,7 +70,7 @@ We planted the bad code, and we simulate the failed page. A switch for tests tur
 **The stuck program** needs virtax with our patches. Take another new server:
 
 ```bash
-setup/build.sh                  # builds virtax with our patches: 13 minutes on 8 processors
+setup/build.sh                  # in a clone of this repository. Builds virtax with our patches: 13 minutes on 8 processors
 setup/install.sh                # installs it as system services. ENDS every machine on this server
 . ~/splinter.env
 sudo -E env PATH=$PATH ./splinter demo      # a real bug of Envoy, found, proved and healed in 2 to 5 minutes
@@ -81,19 +94,23 @@ One server with virtax's own kernel module and our patched programs, 25 minutes,
 | The machines looked at their memory | 26,462 looks at 16 MiB, 0 wrong bytes. None ended, and no Linux started again |
 | A client of Envoy asked without a pause, on one connection. The client ran inside the machine | 110,904 answers, none missing and none twice. Its longest wait was 161 ms with us and 109 ms on virtax's own code, where it was 235 ms once while the test began. On the slowest server we had it was 551 ms with us and 264 ms on virtax's own code ([53235472238](https://github.com/koushikch17/splinter/actions/runs/53235472238)) |
 
-The long test on the finished version, on 6 servers: `RESULT-long`.
+**The same on the finished version, 12 minutes on each of 3 servers**, run [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772). Taken over and given back 10 times, with memory put away to the disk in half of them. 1,420 of 1,420 failed pages were rebuilt, 12 of 12 bad versions were caught, 3,633 copies started and were right, and the client got all of its 169,978 answers. The machines looked at their memory 38,238 times and found 0 wrong bytes. No heal was due in these 12 minutes.
+
+<!-- RESULT-long: replace this paragraph when the run has ended -->
+**The long test, one hour on each of 6 servers**, run [53245883018](https://github.com/koushikch17/splinter/actions/runs/53245883018): `RESULT-long`.
 
 ### Each part
 
 | What | Result | Look at |
 |---|---|---|
 | **New code on trial, on the released module** | | |
-| Take over and give back, under real machines | 60 of 60 rounds on 3 servers, the same processes each time, 600 of 600 failed pages rebuilt. Also cut off in the middle, killed, and asked twice | [53233079689](https://github.com/koushikch17/splinter/actions/runs/53233079689), `module/attach/test_attach.py` |
-| The same bad code with the check and without, under five real machines | With it: 16 pages refused, no machine noticed. Without it: 4 of 5 machines found wrong bytes. Finished version: `RESULT-controls` | [53225445561](https://github.com/koushikch17/splinter/actions/runs/53225445561), `proof/controls.py gate` |
-| 15 kinds of planted bad code, with processes | 15 of 15 stopped. 14 did harm without the check; the last is a race that no test can order. Finished version: `RESULT-faults` | [53225445561](https://github.com/koushikch17/splinter/actions/runs/53225445561), `proof/faults.py` |
+| Take over and give back, under real machines | 60 of 60 rounds on 3 servers, the same processes each time, 600 of 600 failed pages rebuilt. Also cut off in the middle, killed, and asked twice. Finished version: 20 of 20 rounds on one server, 200 of 200 pages, and another live patch that throws ours out | [53233079689](https://github.com/koushikch17/splinter/actions/runs/53233079689), [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772), `module/attach/test_attach.py` |
+| The same bad code with the check and without, under five real machines | With it: 29 pages refused, no machine noticed. Without it: 5 of 5 machines found wrong bytes. Two earlier runs: 33 and 16 refused, and 4 of 5 machines each | [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772), [53221183615](https://github.com/koushikch17/splinter/actions/runs/53221183615), [53225445561](https://github.com/koushikch17/splinter/actions/runs/53225445561), `proof/controls.py gate` |
+| 15 kinds of planted bad code, with processes | 15 of 15 stopped. 14 did harm without the check; the last is a race that no test can order | [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772), `proof/faults.py` |
 | A module built from other source, or for another build | Refused before anything is changed | [53232329939](https://github.com/koushikch17/splinter/actions/runs/53232329939), `proof/controls.py build` |
 | Memory goes to the disk half of the time, and the module is taken over four times | 84 of 84 failed pages rebuilt, 3 of 3 bad versions caught, 0 wrong bytes | [53232329939](https://github.com/koushikch17/splinter/actions/runs/53232329939), `proof/long.py --away both` |
-| What it costs | `RESULT-cost` | `proof/cost.sh` |
+| Pages fail on their way to a disk that takes nothing, and the repair is switched off at that moment | `detach` waited until the disk had them, and nobody read a wrong byte, on 3 servers. Without that wait 230 of 230 looks were wrong | [53244194345](https://github.com/koushikch17/splinter/actions/runs/53244194345), [53244980918](https://github.com/koushikch17/splinter/actions/runs/53244980918), `proof/leaving.py` |
+| What it costs | With the repair on, memory faults are answered at 95.3 % and 93.7 % of the speed of virtax's own module, on two servers. The lowest of 16 kinds of fault was 78 % on one and 74 % on the other. With every page looked at, as on trial, it is 67.9 % on both. After giving back it was 98.8 % and 99.8 %: so steady were the servers | [53240742267](https://github.com/koushikch17/splinter/actions/runs/53240742267), `proof/cost.sh` |
 | **New code on trial, with our module in the place of virtax's** | | |
 | The code is swapped under a machine in use | 6,006 of 6,006 swaps on 6 servers, 0 wrong bytes, the same process | [53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969), `test_swap.py` |
 | A whole update in one command: an exam, then one machine, then all | 36 of 36 servers, also under heavy load | [53204532576](https://github.com/koushikch17/splinter/actions/runs/53204532576), `test_update.py`, `test_hard.py` |
@@ -111,7 +128,15 @@ The long test on the finished version, on 6 servers: `RESULT-long`.
 | The heal cut off at each of its steps, on our server | 860 cuts. 678 left the monitor alive, and none of these left a mix of old and new words. In the other 182 the monitor was killed, and the machine ended with it | records in [`judge/cut/results`](judge/cut/results) |
 | A second program works the results out again from the raw records | It notices 29 kinds of changes in each of two records, and misses 6 known ones | [`judge/`](judge) |
 
-**What was not green.** Three runs named here failed as a whole. In [53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969) 94 of 102 servers passed; what failed was mended and ran again in [53204532576](https://github.com/koushikch17/splinter/actions/runs/53204532576) ([what it was](module/live/README.md#what-failed-on-the-way)). In [53206067648](https://github.com/koushikch17/splinter/actions/runs/53206067648) the searches that did not end in time failed. In [53235472238](https://github.com/koushikch17/splinter/actions/runs/53235472238) one of nine tests failed: the check did not say that it had skipped pages that had failed. It counts them now. The runs of Attach were made while it was being built, each on its own commit. The finished version is in the `RESULT` lines.
+**What was not green.** Seven runs named here are not green as a whole. In [53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969) 94 of 102 servers passed; what failed was mended and ran again in [53204532576](https://github.com/koushikch17/splinter/actions/runs/53204532576) ([what it was](module/live/README.md#what-failed-on-the-way)). In [53206067648](https://github.com/koushikch17/splinter/actions/runs/53206067648) the searches that did not end in time failed. In [53235472238](https://github.com/koushikch17/splinter/actions/runs/53235472238) one of nine tests failed: the check did not say that it had skipped pages that had failed. It counts them now.
+
+Of the runs on the finished version:
+
+- [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772): one control shows that reading a broken page in the ordinary way crashes Linux. It did, and the crashed server then never ended its job.
+- [53240742267](https://github.com/koushikch17/splinter/actions/runs/53240742267): the test that heals Envoy while the module is attached stopped before it began. It took over with no machine running, and waited for spares that nobody needed. The test starts a machine first now.
+- [53244194345](https://github.com/koushikch17/splinter/actions/runs/53244194345) and [53244980918](https://github.com/koushikch17/splinter/actions/runs/53244980918): in 3 of 6 jobs no page failed at the moment when it was on its way to the disk, so there was nothing to show and the test said so. The other 3 are the servers in the table.
+
+The code of our modules is the same in these runs and here.
 
 ## How it works
 
@@ -119,7 +144,7 @@ The long test on the finished version, on 6 servers: `RESULT-long`.
 
 `virtax_host` is the kernel module that answers when a machine touches its memory. Linux does not let it go while machines run. Linux's own live patching sends its 17 ways in to a small fixed part of ours. That part chooses which code answers. virtax's own code stays loaded and works on the same records under the same locks, so nothing is copied, and going back only means that the next call goes there.
 
-New code is on trial. For each page that it wants to give to a machine, the fixed part works out with code of its own which page is right, and compares. A wrong page is not given. The old code comes back, and the machine's next try goes there. The machine sees one slow memory access.
+New code is on trial. For each page that it wants to give to a machine, the fixed part works out with code of its own which page is right, and compares. Only when a machine writes to a page that it already owns is there nothing to compare with. A wrong page is not given. The old code comes back, and the machine's next try goes there. The machine sees one slow memory access.
 
 Changing virtax's module under running machines can be done in other ways too. This part is about what happens when the new code is bad. A plain Linux live patch is enough for one small fix, but it does not judge the new code and does not go back by itself.
 
@@ -161,7 +186,7 @@ sudo -E env PATH=$PATH ./splinter heal MACHINE --health CHECK.py          # prac
 - The server must be able to build modules: virtax's source, a compiler and the headers of its Linux. A module that we cannot build again exactly is refused.
 - It lasts until `detach` or until the server starts again. It does not bring a server to another virtax release for good. Detach before you update virtax.
 - It replaces code, not records. New code whose records differ is refused.
-- The check looks at the pages that machines ask for. It does not see everything that bad code can do. Code that was wrong once in 100,000 faults was kept 6 of 12 times ([53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969)).
+- The check looks at the pages that machines ask for. A page that a machine already owns is not compared when it writes there, as nothing else holds what must be in it. So code that spoils such a page is not seen, nor is everything else that bad code can do. Code that was wrong once in 100,000 faults was kept 6 of 12 times ([53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969)).
 - Going back brings the old code back. What bad code wrote elsewhere stays.
 - Code that hangs or crashes takes the machine with it that met it. After code that hangs, our module cannot be taken out before the server starts again.
 - Another live patch that replaces all others takes ours off. Attach is refused while another one is there.
