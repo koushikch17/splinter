@@ -2,7 +2,7 @@
 
 Every fault in [docs/bugs.md](../bugs.md) was known to us while the order of the search was made. This test asks what the same search does with another program, and with faults that a seed draws, so that nobody chose them. The program is memcached. It is a close cousin of Redis, which the search was tried on often: both keep values in memory for clients. So this is a new program, but not a very different one.
 
-**State: the sealed run has not been made yet.**
+**State: the sealed run was made once and is complete ([53279044613](https://github.com/koushikch17/splinter/actions/runs/53279044613)). Of 8 servers, 3 healed their fault, 4 did not solve it, and 1 drew no valid fault.** The [result](#result) is at the end.
 
 ## The rules
 
@@ -49,4 +49,50 @@ One commit holds the program, the health check, the draw and these rules. It is 
 
 ## Result
 
-None yet.
+The sealed commit is `70880cd6df6f822406e5090a008fb7fc05f24c52`, so the seed is `70880cd6`. Its run is [53279044613](https://github.com/koushikch17/splinter/actions/runs/53279044613), with 8 of 8 servers complete. The test did not crash, and nothing was repaired or run again. This text was written after the run, in a later commit: only the state at the top and this part are new.
+
+| | Servers |
+|---|---|
+| Healed | 3 |
+| Refused | 0 |
+| Not solved | 4 |
+| No valid fault | 1 |
+
+So 7 valid faults were drawn, and 3 of them were found, proved and healed.
+
+| Server | Draws tried / valid / taken | Variable | Change, bytes as they lie in memory | Fault | Cure | Search | Copies tried | Result and why |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 520 / 1 / number 518 | `primary_hashtable` | one bit: `1060faf7` to `10607af7` | one word | one word | 265 s | 623 | **Healed** |
+| 2 | 212 / 1 / number 211 | `cas_id_lock` | any number: `00000000` to `4fef5c63` | one word | none | 1802 s | more than 1334 | **Not solved**: the 30 minutes were over |
+| 3 | 52 / 1 / number 51 | `process_started`, its second half | any number: `00000000` to `028793f6` | one word | one word | 149 s | 367 | **Healed** |
+| 4 | 292 / 1 / number 289 | `conns` | one bit: `c0b077b3` to `40b077b3` | one word | none | 1358 s | 2000 | **Not solved**: no cure among 2000 machines |
+| 5 | 32 / 1 / number 30 | `hashpower` | 1: `10000000` to `01000000` | one word | one word | 251 s | 552 | **Healed** |
+| 6 | 1124 / 0 / none | | | | | | | **No valid fault**: none was drawn in 10 minutes |
+| 7 | 104 / 1 / number 102 | `slabs_lock` | any number: `00000000` to `998e4eb6` | one word | none | 1802 s | more than 1334 | **Not solved**: the 30 minutes were over |
+| 8 | 20 / 1 / number 17 | `power_largest` | 0: `27000000` to `00000000` | one word | none | 1446 s | 2000 | **Not solved**: no cure among 2000 machines |
+
+- Draws are tried four at a time, so a few after the one that was taken were tried too.
+- The copies of a healed fault include those of the proof. A search that is stopped does not say how many it tried: 1334 is the last count in the logs of servers 2 and 7.
+- For each healed fault the healthy value cured 8 of 8 sick copies, the sick value broke 8 of 8 healthy ones, and one other word cured 0 of 8. The word found was the variable that the draw had written, which the search was not told.
+
+### What the variables are
+
+From memcached's source:
+
+| Variable | What it is |
+|---|---|
+| `primary_hashtable` | where the table of all keys lies |
+| `process_started` | when memcached started. All times of expiry are counted from there |
+| `hashpower` | how large the table of all keys is |
+| `cas_id_lock` | the lock around the number that each stored value gets |
+| `slabs_lock` | the lock around the memory for values |
+| `conns` | where the list of all connections lies |
+| `power_largest` | the number of the largest size class for values |
+
+Why four were not solved is **what we think, not what the run shows**:
+
+- **`cas_id_lock` and `slabs_lock`:** the written number makes the lock look taken by somebody who will never give it back. Threads that want it then sleep inside Linux. Putting the 0 back does not wake them, so one word may not be enough. This looks like `redis-stopped` in [the search](../search.md), which it does not solve either.
+- **`conns`:** the list begins 16 places too early. Each new connection then reads and writes at wrong places, so more than this word was probably wrong when the machine was captured.
+- **`power_largest`:** memcached answers that it has no memory for the value. We know of nothing else that this breaks, so we would expect that putting 39 back cures it, and that the search missed it. We do not know why, and did not try it.
+
+The three healed ones are plain values that memcached reads anew for each order.
