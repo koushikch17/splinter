@@ -89,7 +89,7 @@ clear_up() {
 }
 
 remove() {
-    local unit ssh forward new
+    local unit ssh forward new dumps
     [ -e "$kept/before" ] || stop "nothing of setup/try.sh is on this server. Nothing was changed" 3
     ssh=$(sed -n 's/^ssh=//p' "$kept/before")
     forward=$(sed -n 's/^forward=//p' "$kept/before")
@@ -134,6 +134,12 @@ remove() {
     rm -rf /var/tmp/splinter-demo /var/tmp/splinter-demo.log "$log" "$rights"
     pkill -u "$user" || true
     for _ in $(seq 50); do pgrep -u "$user" >/dev/null || break; sleep 0.2; done
+    # What virtax's installer leaves in /tmp when it is killed.
+    find /tmp /var/tmp -maxdepth 1 -user "$user" -exec rm -rf {} +
+    # The demo ends machines on purpose, and Linux keeps a dump of each, with the machine's memory in it. Only those since we came here.
+    for dumps in /var/lib/systemd/coredump /var/lib/apport/coredump /var/crash; do
+        [ ! -d "$dumps" ] || find "$dumps" -maxdepth 1 -type f -name '*virtax-vmm.*' -newer "$kept/before" -delete
+    done
     userdel "$user"
     rm -rf --one-file-system "$kept"      # last: as long as it is there, --remove can be asked again
     echo "All of it is out."
