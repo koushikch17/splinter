@@ -121,7 +121,10 @@ def demo(parallel):
 
 def module(order, *more):
     """Takes the module over (on), gives it back (off) or looks (status). attach.py does it and says what it does."""
-    return subprocess.run([sys.executable, ATTACH, order, *more]).returncode
+    try:
+        return run([ATTACH, order, *more])
+    except KeyboardInterrupt:       # attach.py has taken everything back by then, and has said so
+        return 130
 
 
 def swap():

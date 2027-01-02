@@ -54,6 +54,15 @@ The 3 of 5 varies. In other tests with the same kind of bad code it was [2 of 5]
 
 **Three such hours before it are red on GitHub.** In none of them did a machine find a wrong byte. In [53245883018](https://github.com/koushikch17/splinter/actions/runs/53245883018) our settings let no bad code in, and the test fails when it catches none. In [53252375767](https://github.com/koushikch17/splinter/actions/runs/53252375767) a refused heal ended the test on one server a few minutes early. Since then the test asks again, three times at most, and counts it. In [53271405773](https://github.com/koushikch17/splinter/actions/runs/53271405773) the test's own last step had a mistake. [Every number, and what was red in these runs](docs/proof.md).
 
+**More tests, each with what went badly** ([all of them](docs/results/README.md)):
+
+| Question | Answer |
+|---|---|
+| Does the search work in a program it never saw? | **3 of 7** random faults in memcached were healed, **4 were not solved**. The rules were fixed before the run ([more](docs/results/blind.md)) |
+| Does a client outside the machine keep its connection? | Yes, through 54 heals on 9 servers: 784,158 answers, none missing. The client ran on the same server ([more](docs/results/outside.md)) |
+| Does it work in larger machines? | Healed in 7 of 8 tries, up to 2 GB in 1 to 2 minutes of search. 4 GB took 14 minutes, and worked in one try of two ([more](docs/results/large.md)) |
+| Does a longer trial catch rarer bad code? | Code planted to be wrong once in a million pages was caught 5 of 5 times by `attach --watch`, after 27 to 517 seconds. The plain ten seconds caught it once in ten ([more](docs/results/watch.md)) |
+
 **What it costs**
 
 - **Speed:** with the repair on, memory faults (a machine asks for a page) are answered at 95.3 % and 93.7 % of the speed of virtax's own module, on [two servers](https://github.com/koushikch17/splinter/actions/runs/53240742267). The slowest of 16 kinds was at 74 %. With every page looked at, as on trial, it is 68 %.
@@ -73,6 +82,10 @@ It shows only the method of part 3. Parts 1 and 2 need a virtax server.
 
 ### On virtax
 
+**Without a server:** fork this repository, open Actions, choose `try` and press "Run workflow". A new GitHub server then shows parts 1 and 2, with Splinter and without.
+
+**With one command,** on a new server of your own: `sudo setup/try.sh`. It installs virtax and runs the demo in 3 to 4 minutes, and `sudo setup/try.sh --remove` takes all of it out again ([what it does](docs/results/start.md)). Or step by step:
+
 **Use a server you can throw away:** our code runs in its kernel, and a fault there can crash it. It needs Ubuntu 26.04 on x86-64, `/dev/kvm`, 16 GB of memory, 60 GB of free disk, passwordless sudo, and Secure Boot off. The demo takes about five minutes with the installation. Run it with no other machine on the server: it **ends its own five**.
 
 ```bash
@@ -90,7 +103,7 @@ sudo ./splinter status          # what is protected, and what was rebuilt
 sudo ./splinter detach          # gives the module back to virtax's own code. About 5 seconds
 ```
 
-Attach refuses, and changes nothing, when it does not know the module that runs.
+Attach refuses, and changes nothing, when it does not know the module that runs. `attach --watch 30` keeps new code on trial for 30 minutes more, and repairs pages only after that.
 
 **Part 3, the stuck program**, needs another new server, because `install.sh` **ends every machine on it**:
 
@@ -179,10 +192,10 @@ The main ones. [All of them](docs/limits.md).
 - **Platform:** x86-64, one server. Attach works with virtax 0.1.30 on Ubuntu 26.04, with Secure Boot off.
 - **The check does not see everything that bad code can do.** When a machine writes to a page that it already owns, there is nothing to compare with. Code that was wrong once in 100,000 faults was kept 6 of 12 times.
 - **New code that hangs or crashes** takes the machine that met it. If it crashes while it holds the module's big lock, every machine on the server stops. Any crash in the kernel can harm Linux itself.
-- **Going back** to the old code happens by itself during the trial, which lasts about ten seconds, and not later. What bad code wrote elsewhere stays.
+- **Going back** to the old code happens by itself during the trial, which lasts about ten seconds or as long as `--watch` says, and not later. What bad code wrote elsewhere stays.
 - **The repair** covers only memory that machines share, not what one machine wrote for itself.
 - **Attach** lasts until `detach` or until the server starts again. It does not bring a server to another virtax release for good.
-- **A stuck program** needs a healthy snapshot, our patches and a good health check. Of twelve planted faults ten were healed, one was refused and one was not solved.
+- **A stuck program** needs a healthy snapshot, our patches and a good health check. Of twelve planted faults in Redis ten were healed, one was refused and one was not solved. Of seven random ones in memcached three were healed and four were not solved.
 - **A heal that does not help** is taken back, but only if its words still hold what we wrote. If one has changed since, nothing is taken back, and Splinter says so and keeps the undo file. What the program did in between is never undone.
 
 ## What is new
