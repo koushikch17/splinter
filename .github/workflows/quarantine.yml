@@ -1,0 +1,56 @@
+name: quarantine
+# Copies of a machine with a network card: the test, its control, and the older tests of the files it changed, each on a new server.
+on:
+  push:
+    branches: [copy-network]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quarantine-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-26.04     # virtax needs its kernel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: ~/programs
+          key: programs-${{ hashFiles('virtax/**', 'setup/build.sh') }}
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          setup/build.sh
+          mkdir -p ~/programs
+          cp ~/virtax/target/release/{vx,virtax-control,virtax-console,virtax-worker,virtax-vmm,virtax-ingress} ~/programs/
+      - run: tar -czf programs.tgz -C ~/programs .
+      - uses: actions/upload-artifact@v7
+        with: {name: programs, path: programs.tgz, retention-days: 7}
+  test:
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [mixed/test_quarantine.py]
+        number: [1, 2, 3]
+        include:
+          - {test: mixed/test_quarantine.py --control, number: 1}
+          - {test: mixed/test_quarantine.py --control, number: 2}
+          - {test: mixed/test_mixed.py, number: 1}
+          - {test: mixed/test_virtax_runner.py, number: 1}
+          - {test: mixed/test_names.py, number: 1}
+          - {test: heal/test_safe_heal.py, number: 1}
+          - {test: splinter demo, number: 1}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: programs}
+      - run: proof/new-server.sh programs.tgz
+      - run: proof/run.sh ${{ matrix.test }}
+      - if: failure()
+        run: sudo journalctl -u 'virtax*' --no-pager -n 150
