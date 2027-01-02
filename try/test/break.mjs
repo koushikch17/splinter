@@ -63,7 +63,7 @@ async function one(fault) {
       const start = performance.now(), came = await copy.health(patience);
       trial.why = [came, copy.symptom, copy.said.slice(-120)];
       trial.took = performance.now() - start;
-      await copy.v86.stop();
+      await copy.stop();
       if (came === 'void') voids++;
       return copy.broken ? 'void' : came;
     } catch (wrong) { copy.broken = wrong.message; voids++; return 'void'; }
@@ -76,7 +76,7 @@ async function one(fault) {
   }
   patience = Math.min(3000, Math.max(600, 8 * slowest));
   copies = 0;
-  const start = performance.now(), searching = async (words, base) => { const came = await trial(words, base); return came === 'sick' && copy.symptom !== result.symptom ? 'other' : came; }, found = await search(lists.at, searching, 1, () => performance.now() - start > 60000);
+  const start = performance.now(), searching = async (words, base) => { const came = await trial(words, base); return came === 'sick' && copy.symptom !== result.symptom ? 'other' : came; }, found = await search(lists.at, searching, 1, () => performance.now() - start > 90000);
   Object.assign(result, {copies, voids, seconds: +((performance.now() - start) / 1000).toFixed(1), patience: Math.round(patience)});
   if (!found) { result.end = 'not found'; return result; }
   result.found = found.map(n => [lists.at[n], lists.healthy[n], lists.sick[n]].map(v => v.toString(16)));

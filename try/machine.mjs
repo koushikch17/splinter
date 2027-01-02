@@ -71,13 +71,18 @@ export class Machine {
     throw Error('the door did not start: ' + this.said.slice(-300));
   }
 
-  async still(act) { await this.v86.stop(); try { return await act(); } finally { await this.v86.run(); } }
+  // An emulator that has failed inside never says that it has stopped.
+  async stop() {
+    const late = {}, came = await Promise.race([this.v86.stop(), wait(10000).then(() => late)]);
+    if (came === late) { this.broken = 'it does not stop'; throw Error('The emulator does not stop any more.'); }
+  }
+  async still(act) { await this.stop(); try { return await act(); } finally { await this.v86.run(); } }
   save() { return this.still(async () => ({state: await this.v86.save_state(), memory: this.v86.read_memory(0, MEMORY).slice()})); }
 
   // A copy: the machine as it was saved, with some words changed before it goes on.
   async become(state, words) {
     await this.ready;
-    await this.v86.stop();
+    await this.stop();
     await this.v86.restore_state(state);
     this.broken = null;
     this.write(words);

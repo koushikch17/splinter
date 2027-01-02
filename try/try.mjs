@@ -12,7 +12,7 @@ const took = since => { const seconds = (performance.now() - since) / 1000; retu
 const COPIES = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
 // Envoy's mistake: clients that come while the limit is off are not counted, but are taken off the count when they go.
 const ENVOY = ['do door.limited = false', 'connect w', 'connect x', 'connect y', 'connect z', 'do door.limited = true', 'close w', 'close x', 'close y', 'close z'];
-const MOST = 60; // seconds that a search may take
+const MOST = 90; // seconds that a search may take
 const screen = new Screen($('screen')), machine = more => new Machine({...files, ...more}, letter => screen.hear(letter), line => screen.sent(line));
 let files, live, clean, healthy, sick, lists, found, dots, workers = [], turn = Promise.resolve();
 let walking = false, patience = 5000, visitor = 0, away = 0, started = 0, copies = 0, failure = null, prepared = null, let_in = 0, envoy = false, trace = [];
