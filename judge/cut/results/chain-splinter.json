@@ -1,0 +1,2558 @@
+{
+ "what": "chain",
+ "victim": "splinter",
+ "words": [
+  {
+   "at": 201461840,
+   "old": "be45edf1274f49de",
+   "new": "c73791d7d1c5554e"
+  },
+  {
+   "at": 201462408,
+   "old": "50ce8459116ac9b0",
+   "new": "e111e987d2b07466"
+  },
+  {
+   "at": 201463184,
+   "old": "12e96604329f7100",
+   "new": "2b1b4717b6ec46ad"
+  },
+  {
+   "at": 201463672,
+   "old": "bb6a4d6e006f796f",
+   "new": "0d2980f02de78985"
+  },
+  {
+   "at": 201463848,
+   "old": "bc33d0bd1f637e73",
+   "new": "e2ef1c7beceed960"
+  },
+  {
+   "at": 201464616,
+   "old": "1158e4d354747b5a",
+   "new": "ad4275b11f573f81"
+  },
+  {
+   "at": 201464952,
+   "old": "311b7486d4956d2d",
+   "new": "be44aa0a3d7c040c"
+  },
+  {
+   "at": 201465592,
+   "old": "7ba375e9ad365308",
+   "new": "346ae2f84d65f802"
+  },
+  {
+   "at": 201465960,
+   "old": "ac9ddd54ea3fc323",
+   "new": "0d38ae2a874864c7"
+  },
+  {
+   "at": 201466384,
+   "old": "e8c0d8ed3720c99a",
+   "new": "89161a33240bc3f7"
+  },
+  {
+   "at": 201467072,
+   "old": "9453dbca34519f92",
+   "new": "49d16f79d8f84ab5"
+  },
+  {
+   "at": 201467480,
+   "old": "1e4cb7de21005e55",
+   "new": "a5a87b2715bac79b"
+  },
+  {
+   "at": 201468064,
+   "old": "4322e14e026fc5e2",
+   "new": "b039002c6616f7f9"
+  },
+  {
+   "at": 201468608,
+   "old": "a3492fa3cdf015ab",
+   "new": "0516571d9efa553f"
+  },
+  {
+   "at": 201469184,
+   "old": "09ec83be4216bfa0",
+   "new": "db49fd5c105bd543"
+  },
+  {
+   "at": 201469464,
+   "old": "021e79a026d458f1",
+   "new": "5b288710701ab178"
+  },
+  {
+   "at": 201470320,
+   "old": "7c27537fdc726582",
+   "new": "f3d9259fa5ccb253"
+  },
+  {
+   "at": 201470872,
+   "old": "6730b06984b3e673",
+   "new": "4bac6dea2803e7d6"
+  },
+  {
+   "at": 201471128,
+   "old": "6474a2d7c50688b8",
+   "new": "acd02f23e65ec695"
+  },
+  {
+   "at": 201471960,
+   "old": "df4db08750ab7702",
+   "new": "9c74b995431b5ba9"
+  },
+  {
+   "at": 201472008,
+   "old": "906ffeb7e588634a",
+   "new": "ec9687988a666955"
+  },
+  {
+   "at": 201472608,
+   "old": "2d76370f5a6f01bc",
+   "new": "2eecfc7df5e7068f"
+  },
+  {
+   "at": 201473248,
+   "old": "da93a4999a1a255c",
+   "new": "f2e3afc6219e8d96"
+  },
+  {
+   "at": 201473912,
+   "old": "820eaa186d32d679",
+   "new": "79f9bb41a59817cd"
+  },
+  {
+   "at": 201474096,
+   "old": "5316bf7633dc6251",
+   "new": "0a8e42ca32c4c5ed"
+  },
+  {
+   "at": 201474720,
+   "old": "c7440abef34dc1fb",
+   "new": "f83d93e8902fcfaf"
+  },
+  {
+   "at": 201475352,
+   "old": "93444446460884b1",
+   "new": "1c78136f3a88a3bf"
+  },
+  {
+   "at": 201475768,
+   "old": "a957c543ea0ab8f5",
+   "new": "5eb452b0552af9ff"
+  },
+  {
+   "at": 201476416,
+   "old": "32ff47dc261adb9b",
+   "new": "273d5f0786ce8337"
+  },
+  {
+   "at": 201477056,
+   "old": "1cb9fc3e31f823ea",
+   "new": "93e18987412b97d8"
+  },
+  {
+   "at": 201477176,
+   "old": "14c5b16463e8f240",
+   "new": "aa286729e02863aa"
+  },
+  {
+   "at": 201478096,
+   "old": "65792b6e6b00c7af",
+   "new": "c7d5458fd3fd74d4"
+  },
+  {
+   "at": 201478312,
+   "old": "87ca1f0b14d45e39",
+   "new": "322ec43f1f06c0a6"
+  },
+  {
+   "at": 201479088,
+   "old": "debbd97d3a5938e1",
+   "new": "ebe16acfda286537"
+  },
+  {
+   "at": 201479208,
+   "old": "0c6be603c795ed10",
+   "new": "5f5779f6cc9e7b1e"
+  },
+  {
+   "at": 201479704,
+   "old": "8045e10785ed84cd",
+   "new": "5a97460d44dc0fdd"
+  },
+  {
+   "at": 201480320,
+   "old": "f16e6eee9ac108ae",
+   "new": "97066f1be68bd279"
+  },
+  {
+   "at": 201481032,
+   "old": "d12f059bacebd887",
+   "new": "7cd6d47048c0c8b2"
+  },
+  {
+   "at": 201481456,
+   "old": "1e7affc66c72f6e0",
+   "new": "58fa011dd03e84bc"
+  },
+  {
+   "at": 201482136,
+   "old": "fbdc98297fcbc446",
+   "new": "1c70bf40b1769326"
+  },
+  {
+   "at": 201482568,
+   "old": "6f3756e771974f6c",
+   "new": "d1d98fb1412e515e"
+  },
+  {
+   "at": 201483128,
+   "old": "4d5a400eb97515c3",
+   "new": "d769b8eb2fddc306"
+  },
+  {
+   "at": 201483744,
+   "old": "33c30048ebdede63",
+   "new": "0e59c90ffb8722a3"
+  },
+  {
+   "at": 201484016,
+   "old": "c6026821a92e39e5",
+   "new": "747072cf9369817c"
+  },
+  {
+   "at": 201484424,
+   "old": "ad05be2bbb2c7dc7",
+   "new": "a6b70651e48a46bc"
+  },
+  {
+   "at": 201485032,
+   "old": "4c30b07a18610ad0",
+   "new": "6fb2639b968cc589"
+  },
+  {
+   "at": 201485776,
+   "old": "d86ad334b9115e8f",
+   "new": "618b9ae98d6536df"
+  },
+  {
+   "at": 201486096,
+   "old": "7540374ac0e40d2c",
+   "new": "b0dfbd46bccc7ea9"
+  },
+  {
+   "at": 201486360,
+   "old": "688c41d940325ecc",
+   "new": "835488d1603427bb"
+  },
+  {
+   "at": 201487112,
+   "old": "9692b7a561f83e2d",
+   "new": "9516993fecb86aba"
+  },
+  {
+   "at": 201487736,
+   "old": "9f2e87b2a7ec7e80",
+   "new": "dd0ef2365ab85ed6"
+  },
+  {
+   "at": 201488120,
+   "old": "85d55e3f24817161",
+   "new": "ef9170708bd5d9b5"
+  },
+  {
+   "at": 201488840,
+   "old": "c6d8162efb19021a",
+   "new": "f2291b72df22548d"
+  },
+  {
+   "at": 201489096,
+   "old": "dda3365623b1cb1a",
+   "new": "badeae5f005dcd58"
+  },
+  {
+   "at": 201489648,
+   "old": "acd43b833c44a372",
+   "new": "7fddf6fb9738a77a"
+  },
+  {
+   "at": 201490288,
+   "old": "03f9debdef0098be",
+   "new": "f9482cbc23f1e276"
+  },
+  {
+   "at": 201490696,
+   "old": "c39cb94771e7ca51",
+   "new": "dfe410ce4e1773f0"
+  },
+  {
+   "at": 201491104,
+   "old": "66d95279521813f0",
+   "new": "a54322d09e859b52"
+  },
+  {
+   "at": 201491856,
+   "old": "418391118d676c28",
+   "new": "1b60d46ce543063d"
+  },
+  {
+   "at": 201491992,
+   "old": "a7a7a57a8113f6f0",
+   "new": "26fa5adcc7797c40"
+  },
+  {
+   "at": 201492864,
+   "old": "8ccc63cbc735c768",
+   "new": "35aa8b148cb7898b"
+  },
+  {
+   "at": 201493104,
+   "old": "1bb95f0e00c22ece",
+   "new": "4e44fb5d21239193"
+  },
+  {
+   "at": 201493776,
+   "old": "00bfaa97c5e890de",
+   "new": "901cb719e7c88d73"
+  },
+  {
+   "at": 199747360,
+   "old": "ffffffffffffffff",
+   "new": "0000000000000001"
+  }
+ ],
+ "seconds": 596,
+ "cases": [
+  {
+   "step": "nothing is cut",
+   "call": 0,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": 0,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4969,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "calls": [
+    "machine list",
+    "disk list",
+    "point list",
+    "machine fs read mch /proc/1/maps",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine capture mch --name 1",
+    "point wait pnt",
+    "point get pnt",
+    "disk copy dsk --name 1",
+    "disk wait dsk",
+    "machine create dsk --point pnt --name 1",
+    "machine wait mch running",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine heal mch 64 words",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine stop mch --force --wait",
+    "machine remove mch --disks all",
+    "point remove pnt",
+    "machine heal mch 64 words --undo undo.json",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine exec mch -- /srv/tool check",
+    "machine get mch",
+    "machine fs read mch /proc/sys/kernel/tainted",
+    "machine fs read mch /proc/1/maps",
+    "machine list",
+    "disk list",
+    "disk list",
+    "point list"
+   ]
+  },
+  {
+   "step": "machine list",
+   "call": 1,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4814,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpfzx5zxtk/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5646,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk list",
+   "call": 2,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4857,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp__e4oy5p/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5693,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point list",
+   "call": 3,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4799,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpzfy5c88z/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5626,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 4,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4817,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp6gkelwr3/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5661,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 5,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4837,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpmdfc_88c/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5663,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 6,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4844,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpopniazb8/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5683,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 7,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4804,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmphe2_o7rh/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5636,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 8,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4859,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpm8iglt80/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5696,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine capture mch --name 1",
+   "call": 9,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4842,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpmjtteej3/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5679,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point wait pnt",
+   "call": 10,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4816,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmprfk4ausl/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5652,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point get pnt",
+   "call": 11,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4803,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpldc2hhla/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5631,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk copy dsk --name 1",
+   "call": 12,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4801,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpmq7jncix/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5629,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk wait dsk",
+   "call": 13,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4828,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpdx57imwl/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5669,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine create dsk --point pnt --name 1",
+   "call": 14,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4839,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpi91ieybl/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5673,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine wait mch running",
+   "call": 15,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4802,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpnee3br25/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5646,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 16,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4834,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpbpdgjm5p/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5666,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 17,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4800,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpixy1_lj8/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5633,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 18,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4839,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpz2drytph/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5672,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 19,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4809,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmppp0sxs0c/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5639,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine heal mch 64 words",
+   "call": 20,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4805,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpdu0ywnon/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5641,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 21,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4824,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp3f0nzn_u/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5650,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 22,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4831,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp68v0zmvv/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5660,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 23,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4825,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp0bf86mmf/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5662,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 24,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4817,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpaq9xqxl7/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5654,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 25,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4824,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp8cihkgne/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5667,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 26,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4829,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpd3c9ii0q/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5672,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 27,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4853,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpbfcu_op6/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5692,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 28,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4812,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp2ypt9qbe/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5641,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine stop mch --force --wait",
+   "call": 29,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4809,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpifooma66/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5648,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine remove mch --disks all",
+   "call": 30,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4849,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpwsnl2nnf/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5681,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point remove pnt",
+   "call": 31,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4820,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpo3j0vsbh/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5655,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine heal mch 64 words --undo undo.json",
+   "call": 32,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4828,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpieavmo6g/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5667,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 33,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4828,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpomsedu7q/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5660,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 34,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4825,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpus3q30tn/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5674,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 35,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4815,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpzn3820t0/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5652,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 36,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4808,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmphg2rve3q/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5636,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine exec mch -- /srv/tool check",
+   "call": 37,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4828,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp4uwaoe_j/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5659,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine get mch",
+   "call": 38,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4807,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpjucv2016/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5639,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/sys/kernel/tainted",
+   "call": 39,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4813,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpa9il0zar/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5654,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine fs read mch /proc/1/maps",
+   "call": 40,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4831,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpf9pwlsdh/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5665,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "machine list",
+   "call": 41,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4816,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpgu3ctx5_/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5649,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk list",
+   "call": 42,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4825,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmpcofs79q3/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5655,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "disk list",
+   "call": 43,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4806,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmppa4c2j92/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5636,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  },
+  {
+   "step": "point list",
+   "call": 44,
+   "victim": "splinter",
+   "reached": true,
+   "said": "cbc23f1e276\"}, {\"at\": 201490696, \"was\": \"c39cb94771e7ca51\", \"now\": \"dfe410ce4e1773f0\"}, {\"at\": 201491104, \"was\": \"66d95279521813f0\", \"now\": \"a54322d09e859b52\"}, {\"at\": 201491856, \"was\": \"418391118d676c28\", \"now\": \"1b60d46ce543063d\"}, {\"at\": 201491992, \"was\": \"a7a7a57a8113f6f0\", \"now\": \"26fa5adcc7797c40\"}, {\"at\": 201492864, \"was\": \"8ccc63cbc735c768\", \"now\": \"35aa8b148cb7898b\"}, {\"at\": 201493104, \"was\": \"1bb95f0e00c22ece\", \"now\": \"4e44fb5d21239193\"}, {\"at\": 201493776, \"was\": \"00bfaa97c5e890de\", \"now\": \"901cb719e7c88d73\"}, {\"at\": 199747360, \"was\": \"ffffffffffffffff\", \"now\": \"0000000000000001\"}]}\n",
+   "ended_with": -9,
+   "seconds_until_it_answers": 0.0,
+   "after": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 4799,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "asks": 1,
+    "said": "{\"healed\": true, \"already\": true, \"tries\": 0, \"undo\": \"/tmp/tmp0lnf9bbj/undo.json\"}"
+   },
+   "in_the_end": {
+    "memory": "new",
+    "seen_inside": "new",
+    "phase": "running",
+    "health": "healthy",
+    "old_connection": "+PONG",
+    "later_values": 20,
+    "same_programs": true,
+    "same_start": true,
+    "watcher": {
+     "looks": 5627,
+     "mixed": 0
+    },
+    "watcher_goes_on": true
+   },
+   "left_in_the_end": {
+    "undo file": 1
+   }
+  }
+ ]
+}

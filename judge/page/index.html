@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splinter: find the wrong word</title>
+<meta name="description" content="A server was sick because of one wrong word in its memory. Look for it yourself in recorded copies of the real machine.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#search">Go to the search</a>
+<header>
+  <p class="brand">Splinter</p>
+  <div class="pick" role="group" aria-label="Which bug" id="cases"></div>
+</header>
+
+<main>
+<section class="top" aria-labelledby="title">
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <canvas id="strip" height="44" role="img"></canvas>
+  <p class="under" id="strip-text"></p>
+  <p class="recorded" id="recorded"></p>
+</section>
+
+<section id="search" aria-labelledby="search-title">
+  <h2 id="search-title">1. Look for it yourself</h2>
+  <p id="how"></p>
+  <div class="tools">
+    <div class="pick" role="group" aria-label="What goes where" id="ways"></div>
+    <div class="pick small" role="group" aria-label="How much at once" id="sizes"></div>
+  </div>
+  <nav class="crumbs" aria-label="Where you are" id="crumbs"></nav>
+  <div class="field" id="field" role="group" aria-label="Memory that differs: move with the arrow keys"></div>
+  <ul class="legend" id="legend"></ul>
+  <div class="ask">
+    <button id="start" class="main"></button>
+    <label class="check"><input type="checkbox" id="add"> add to what is chosen</label>
+    <button id="clear">Clear</button>
+    <label class="check"><input type="checkbox" id="show"> show what Splinter tried (this gives it away)</label>
+  </div>
+  <div class="answer" id="answer" role="status" aria-live="polite"></div>
+  <p class="tally" id="tally"></p>
+</section>
+
+<section aria-labelledby="word-title">
+  <h2 id="word-title">2. The word, and the proof in both directions</h2>
+  <button id="reveal" class="main">I give up: show me the word</button>
+  <div id="word" hidden></div>
+</section>
+
+<section aria-labelledby="cut-title">
+  <h2 id="cut-title">3. Kill the heal in the middle</h2>
+  <p>A heal writes up to 64 words into a machine that is running. The danger is a heal that is cut off halfway: some words new, some old, and a machine that is neither sick nor healthy. So we killed each program that takes part, at every step, on real machines. Here one heal of 64 words is cut off where you say.</p>
+  <div class="tools">
+    <div class="pick" role="group" aria-label="Which part of the work" id="kinds"></div>
+    <div class="pick" role="group" aria-label="Which program is killed" id="victims"></div>
+  </div>
+  <label class="slide" for="step"><span id="step-name"></span><input type="range" id="step" min="0" value="0"></label>
+  <div class="two" id="cut"></div>
+  <div id="cut-file"></div>
+  <p id="cut-sum"></p>
+  <h3>Would this test notice a bad heal?</h3>
+  <p>We also made heals that are wrong on purpose, and asked the same questions.</p>
+  <div class="scroll"><table id="broken"></table></div>
+  <p class="small-text">Raw record: <a href="../cut/results/broken.json">broken.json</a></p>
+</section>
+
+<section aria-labelledby="fool-title">
+  <h2 id="fool-title">4. Try to fool the checker</h2>
+  <p>A second program, written in another language and sharing no code with Splinter, reads the raw record and works everything out again. It runs here in your browser. Change the record as you like, and see whether it notices.</p>
+  <form id="fool"></form>
+  <div class="answer" id="fool-answer" role="status" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="raw-title">
+  <h2 id="raw-title">5. The raw records</h2>
+  <ul id="raw"></ul>
+</section>
+</main>
+<script>const RECORDS = {};</script>
+<script src="made/data.js"></script>
+<script src="made/recount.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{"case": "speaker", "good_is": "told 3 of 3, taken back 1, all gone with the cable 1", "copies": [
+  {"what": "the healthy machine as it is", "said": "told 3 of 3, taken back 1, all gone with the cable 1", "first_check": true, "second_check": true, "as_it_should": true},
+  {"what": "the healthy machine as it is", "said": "told 3 of 3, taken back 1, all gone with the cable 1", "first_check": true, "second_check": true, "as_it_should": true},
+  {"what": "the sick machine as it is", "said": "told 0 of 3, taken back 0, all gone with the cable 0", "first_check": false, "second_check": false, "as_it_should": true},
+  {"what": "the sick machine as it is", "said": "told 0 of 3, taken back 0, all gone with the cable 0", "first_check": false, "second_check": false, "as_it_should": true},
+  {"what": "the sick machine, healed", "said": "told 3 of 3, taken back 1, all gone with the cable 1", "first_check": true, "second_check": true, "as_it_should": true},
+  {"what": "the sick machine, healed", "said": "told 3 of 3, taken back 1, all gone with the cable 1", "first_check": true, "second_check": true, "as_it_should": true},
+  {"what": "the sick machine, healed", "said": "told 3 of 3, taken back 1, all gone with the cable 1", "first_check": true, "second_check": true, "as_it_should": true},
+  {"what": "the sick machine, healed", "said": "told 3 of 3, taken back 1, all gone with the cable 1", "first_check": true, "second_check": true, "as_it_should": true},
+  {"what": "the sick machine, healed", "said": "told 3 of 3, taken back 1, all gone with the cable 1", "first_check": true, "second_check": true, "as_it_should": true},
+  {"what": "the sick machine, healed", "said": "told 3 of 3, taken back 1, all gone with the cable 1", "first_check": true, "second_check": true, "as_it_should": true},
+  {"what": "the sick machine, healed", "said": "told 3 of 3, taken back 1, all gone with the cable 1", "first_check": true, "second_check": true, "as_it_should": true},
+  {"what": "the sick machine, healed", "said": "told 3 of 3, taken back 1, all gone with the cable 1", "first_check": true, "second_check": true, "as_it_should": true},
+  {"what": "the healthy machine with the sick values", "said": "told 0 of 3, taken back 0, all gone with the cable 0", "first_check": false, "second_check": false, "as_it_should": true},
+  {"what": "the healthy machine with the sick values", "said": "told 0 of 3, taken back 0, all gone with the cable 0", "first_check": false, "second_check": false, "as_it_should": true},
+  {"what": "the healthy machine with the sick values", "said": "told 0 of 3, taken back 0, all gone with the cable 0", "first_check": false, "second_check": false, "as_it_should": true},
+  {"what": "the healthy machine with the sick values", "said": "told 0 of 3, taken back 0, all gone with the cable 0", "first_check": false, "second_check": false, "as_it_should": true},
+  {"what": "the healthy machine with the sick values", "said": "told 0 of 3, taken back 0, all gone with the cable 0", "first_check": false, "second_check": false, "as_it_should": true},
+  {"what": "the healthy machine with the sick values", "said": "told 0 of 3, taken back 0, all gone with the cable 0", "first_check": false, "second_check": false, "as_it_should": true},
+  {"what": "the healthy machine with the sick values", "said": "told 0 of 3, taken back 0, all gone with the cable 0", "first_check": false, "second_check": false, "as_it_should": true},
+  {"what": "the healthy machine with the sick values", "said": "told 0 of 3, taken back 0, all gone with the cable 0", "first_check": false, "second_check": false, "as_it_should": true}
+]}

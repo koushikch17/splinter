@@ -1,0 +1,3365 @@
+{
+ "what": "order",
+ "victim": "monitor",
+ "words": [
+  {
+   "at": 192979024,
+   "old": "be45edf1274f49de",
+   "new": "c73791d7d1c5554e"
+  },
+  {
+   "at": 192979592,
+   "old": "50ce8459116ac9b0",
+   "new": "e111e987d2b07466"
+  },
+  {
+   "at": 192980368,
+   "old": "12e96604329f7100",
+   "new": "2b1b4717b6ec46ad"
+  },
+  {
+   "at": 192980856,
+   "old": "bb6a4d6e006f796f",
+   "new": "0d2980f02de78985"
+  },
+  {
+   "at": 192981032,
+   "old": "bc33d0bd1f637e73",
+   "new": "e2ef1c7beceed960"
+  },
+  {
+   "at": 192981800,
+   "old": "1158e4d354747b5a",
+   "new": "ad4275b11f573f81"
+  },
+  {
+   "at": 192982136,
+   "old": "311b7486d4956d2d",
+   "new": "be44aa0a3d7c040c"
+  },
+  {
+   "at": 192982776,
+   "old": "7ba375e9ad365308",
+   "new": "346ae2f84d65f802"
+  },
+  {
+   "at": 192983144,
+   "old": "ac9ddd54ea3fc323",
+   "new": "0d38ae2a874864c7"
+  },
+  {
+   "at": 192983568,
+   "old": "e8c0d8ed3720c99a",
+   "new": "89161a33240bc3f7"
+  },
+  {
+   "at": 192984256,
+   "old": "9453dbca34519f92",
+   "new": "49d16f79d8f84ab5"
+  },
+  {
+   "at": 192984664,
+   "old": "1e4cb7de21005e55",
+   "new": "a5a87b2715bac79b"
+  },
+  {
+   "at": 192985248,
+   "old": "4322e14e026fc5e2",
+   "new": "b039002c6616f7f9"
+  },
+  {
+   "at": 192985792,
+   "old": "a3492fa3cdf015ab",
+   "new": "0516571d9efa553f"
+  },
+  {
+   "at": 192986368,
+   "old": "09ec83be4216bfa0",
+   "new": "db49fd5c105bd543"
+  },
+  {
+   "at": 192986648,
+   "old": "021e79a026d458f1",
+   "new": "5b288710701ab178"
+  },
+  {
+   "at": 192987504,
+   "old": "7c27537fdc726582",
+   "new": "f3d9259fa5ccb253"
+  },
+  {
+   "at": 192988056,
+   "old": "6730b06984b3e673",
+   "new": "4bac6dea2803e7d6"
+  },
+  {
+   "at": 192988312,
+   "old": "6474a2d7c50688b8",
+   "new": "acd02f23e65ec695"
+  },
+  {
+   "at": 192989144,
+   "old": "df4db08750ab7702",
+   "new": "9c74b995431b5ba9"
+  },
+  {
+   "at": 192989192,
+   "old": "906ffeb7e588634a",
+   "new": "ec9687988a666955"
+  },
+  {
+   "at": 192989792,
+   "old": "2d76370f5a6f01bc",
+   "new": "2eecfc7df5e7068f"
+  },
+  {
+   "at": 192990432,
+   "old": "da93a4999a1a255c",
+   "new": "f2e3afc6219e8d96"
+  },
+  {
+   "at": 192991096,
+   "old": "820eaa186d32d679",
+   "new": "79f9bb41a59817cd"
+  },
+  {
+   "at": 192991280,
+   "old": "5316bf7633dc6251",
+   "new": "0a8e42ca32c4c5ed"
+  },
+  {
+   "at": 192991904,
+   "old": "c7440abef34dc1fb",
+   "new": "f83d93e8902fcfaf"
+  },
+  {
+   "at": 192992536,
+   "old": "93444446460884b1",
+   "new": "1c78136f3a88a3bf"
+  },
+  {
+   "at": 192992952,
+   "old": "a957c543ea0ab8f5",
+   "new": "5eb452b0552af9ff"
+  },
+  {
+   "at": 192993600,
+   "old": "32ff47dc261adb9b",
+   "new": "273d5f0786ce8337"
+  },
+  {
+   "at": 192994240,
+   "old": "1cb9fc3e31f823ea",
+   "new": "93e18987412b97d8"
+  },
+  {
+   "at": 192994360,
+   "old": "14c5b16463e8f240",
+   "new": "aa286729e02863aa"
+  },
+  {
+   "at": 192995280,
+   "old": "65792b6e6b00c7af",
+   "new": "c7d5458fd3fd74d4"
+  },
+  {
+   "at": 192995496,
+   "old": "87ca1f0b14d45e39",
+   "new": "322ec43f1f06c0a6"
+  },
+  {
+   "at": 192996272,
+   "old": "debbd97d3a5938e1",
+   "new": "ebe16acfda286537"
+  },
+  {
+   "at": 192996392,
+   "old": "0c6be603c795ed10",
+   "new": "5f5779f6cc9e7b1e"
+  },
+  {
+   "at": 192996888,
+   "old": "8045e10785ed84cd",
+   "new": "5a97460d44dc0fdd"
+  },
+  {
+   "at": 192997504,
+   "old": "f16e6eee9ac108ae",
+   "new": "97066f1be68bd279"
+  },
+  {
+   "at": 192998216,
+   "old": "d12f059bacebd887",
+   "new": "7cd6d47048c0c8b2"
+  },
+  {
+   "at": 192998640,
+   "old": "1e7affc66c72f6e0",
+   "new": "58fa011dd03e84bc"
+  },
+  {
+   "at": 192999320,
+   "old": "fbdc98297fcbc446",
+   "new": "1c70bf40b1769326"
+  },
+  {
+   "at": 192999752,
+   "old": "6f3756e771974f6c",
+   "new": "d1d98fb1412e515e"
+  },
+  {
+   "at": 193000312,
+   "old": "4d5a400eb97515c3",
+   "new": "d769b8eb2fddc306"
+  },
+  {
+   "at": 193000928,
+   "old": "33c30048ebdede63",
+   "new": "0e59c90ffb8722a3"
+  },
+  {
+   "at": 193001200,
+   "old": "c6026821a92e39e5",
+   "new": "747072cf9369817c"
+  },
+  {
+   "at": 193001608,
+   "old": "ad05be2bbb2c7dc7",
+   "new": "a6b70651e48a46bc"
+  },
+  {
+   "at": 193002216,
+   "old": "4c30b07a18610ad0",
+   "new": "6fb2639b968cc589"
+  },
+  {
+   "at": 193002960,
+   "old": "d86ad334b9115e8f",
+   "new": "618b9ae98d6536df"
+  },
+  {
+   "at": 193003280,
+   "old": "7540374ac0e40d2c",
+   "new": "b0dfbd46bccc7ea9"
+  },
+  {
+   "at": 193003544,
+   "old": "688c41d940325ecc",
+   "new": "835488d1603427bb"
+  },
+  {
+   "at": 193004296,
+   "old": "9692b7a561f83e2d",
+   "new": "9516993fecb86aba"
+  },
+  {
+   "at": 193004920,
+   "old": "9f2e87b2a7ec7e80",
+   "new": "dd0ef2365ab85ed6"
+  },
+  {
+   "at": 193005304,
+   "old": "85d55e3f24817161",
+   "new": "ef9170708bd5d9b5"
+  },
+  {
+   "at": 193006024,
+   "old": "c6d8162efb19021a",
+   "new": "f2291b72df22548d"
+  },
+  {
+   "at": 193006280,
+   "old": "dda3365623b1cb1a",
+   "new": "badeae5f005dcd58"
+  },
+  {
+   "at": 193006832,
+   "old": "acd43b833c44a372",
+   "new": "7fddf6fb9738a77a"
+  },
+  {
+   "at": 193007472,
+   "old": "03f9debdef0098be",
+   "new": "f9482cbc23f1e276"
+  },
+  {
+   "at": 193007880,
+   "old": "c39cb94771e7ca51",
+   "new": "dfe410ce4e1773f0"
+  },
+  {
+   "at": 193008288,
+   "old": "66d95279521813f0",
+   "new": "a54322d09e859b52"
+  },
+  {
+   "at": 193009040,
+   "old": "418391118d676c28",
+   "new": "1b60d46ce543063d"
+  },
+  {
+   "at": 193009176,
+   "old": "a7a7a57a8113f6f0",
+   "new": "26fa5adcc7797c40"
+  },
+  {
+   "at": 193010048,
+   "old": "8ccc63cbc735c768",
+   "new": "35aa8b148cb7898b"
+  },
+  {
+   "at": 193010288,
+   "old": "1bb95f0e00c22ece",
+   "new": "4e44fb5d21239193"
+  },
+  {
+   "at": 193010960,
+   "old": "00bfaa97c5e890de",
+   "new": "901cb719e7c88d73"
+  },
+  {
+   "at": 191227680,
+   "old": "ffffffffffffffff",
+   "new": "0000000000000001"
+  }
+ ],
+ "seconds": 812,
+ "cases": [
+  {
+   "step": "vx has made the undo file",
+   "victim": "monitor",
+   "held": "vx",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_95d56807631c728f4a8c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "control has the order",
+   "victim": "monitor",
+   "held": "control",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f441ff07a3ff64a2c17d\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "worker has the order",
+   "victim": "monitor",
+   "held": "worker",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b5c05633b68871305d60\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "monitor has the order, the machine runs",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_e5eb919928007fa44fa3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "machine held, nothing read",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_2b172d599230e99a20d1\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "1 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8ad9d9a52c8a6450c55f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "2 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_ec16e625ca7a1100af14\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "3 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a29d1fd4b8b8df82cb09\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "4 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_0ff1a45c0f6c44c6894b\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "5 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_0328592333c9c055f862\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "6 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_ad2a447f21bdd14e43de\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "7 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_540dbc8d48b14a7c645e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "8 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_ce7c07b6bea8cf93900f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "9 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_68c45f333fcc495d4d2a\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "10 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_e81548d9430154ea66e5\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "11 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_fa6fd7496dbfea464b1f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "12 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_cc14db781079b454f409\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "13 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_c2d3f5c1f717fa0b4cc7\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "14 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8d48adcbcb604742844c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "15 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b872af1e86dcdcae7ab2\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "16 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_c668f732034c00a7f5e3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "17 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_708042e15e8cd83e8766\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "18 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_e97e94873db7a82931d2\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "19 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b07faeae9fca784e7d8e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "20 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_99dd7ae5bb85664b1d74\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "21 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d1fdee40bc7a25ffcf1c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "22 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_73ca4983a1d90482e135\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "23 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_1877997a2d2b318541f2\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "24 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_aa2cb527a8bc498f0030\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "25 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_276dc6214a626c40b1b1\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "26 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8f6c0ed1754eb5fa492b\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "27 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d595b45135075796599e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "28 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_fa269346eaa13d1731c5\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "29 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_fc442b88f32fded2233f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "30 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_9d5abf446bab1b18bddf\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "31 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_be37792ddef284001d2f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "32 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_7858b09c410c46f7dc09\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "33 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_7e844698e127f9e07b6d\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "34 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_cfb3079b9023f2dcc90e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "35 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_1a13c4c2f595286da086\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "36 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_6ab284d5155c0c383c47\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "37 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_5a44ebc0ef40d8a28c44\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "38 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_6e4eac5e765c18bfa484\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "39 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f4aa0aa052d9f17c9cdd\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "40 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_6825d3352eceddc62f9a\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "41 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_ada2968883fd7d31fdf7\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "42 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f3219915c98899082558\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "43 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_41da74094d9464af5e09\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "44 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_31cd52ccc4dc58177276\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "45 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_95bedc8dbbf19a66c26e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "46 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_ac46cdde3ed21b8578c8\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "47 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_847724c1a50b2f7fd06a\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "48 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a52b142f373de9559288\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "49 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8df99647af82f3d90912\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "50 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_edda2fcbe5a3628a5040\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "51 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_8b04447e47e3f7e942a5\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "52 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_dde35e1d87a16620d669\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "53 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_6dc1d46f112b363a70d9\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "54 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b6d9c79021c9f59bafba\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "55 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_7a2590f74c080921293b\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "56 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_cb69f7cc848c9982a054\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "57 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_20815a8a0259750084bc\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "58 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_cc233788625bfc39f5f0\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "59 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b27377c98629607248aa\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "60 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b6fa88f41eef8d7ed34b\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "61 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_19b7a0e122b3de656c72\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "62 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_55052a940a5d97e1715f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "63 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d3816ee9035a9e003f87\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "64 of 64 compared",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 64,
+   "new_at_the_cut": 0,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_afd98c0dcfc00976433e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "1 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 63,
+   "new_at_the_cut": 1,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_523f2dbe9d53710bbcac\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "2 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 62,
+   "new_at_the_cut": 2,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b6e8cf5f808bd4074ecd\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "3 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 61,
+   "new_at_the_cut": 3,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_9cec8f6832255d03838a\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "4 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 60,
+   "new_at_the_cut": 4,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_037a2bde38196eeb18a1\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "5 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 59,
+   "new_at_the_cut": 5,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_bf163f1ace4ff280465e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "6 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 58,
+   "new_at_the_cut": 6,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_adb4969994043c3abddf\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "7 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 57,
+   "new_at_the_cut": 7,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_3befd5aebe3b00e0c8fb\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "8 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 56,
+   "new_at_the_cut": 8,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_e437fd1eed8144ab9f17\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "9 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 55,
+   "new_at_the_cut": 9,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d009fd01b170ede49e65\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "10 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 54,
+   "new_at_the_cut": 10,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_6267a0b719acbf9def9c\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "11 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 53,
+   "new_at_the_cut": 11,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_96c1c60a6777b1433603\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "12 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 52,
+   "new_at_the_cut": 12,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_78b6c856152e662313a8\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "13 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 51,
+   "new_at_the_cut": 13,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a4e4a507fde2b8a7dff0\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "14 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 50,
+   "new_at_the_cut": 14,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_0723ca89192fa8d24e47\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "15 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 49,
+   "new_at_the_cut": 15,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_3a1cd4a56c19d9485535\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "16 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 48,
+   "new_at_the_cut": 16,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_c87bd42e7c920dd85105\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "17 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 47,
+   "new_at_the_cut": 17,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_de54872aa27d81bfcfa1\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "18 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 46,
+   "new_at_the_cut": 18,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_787fd81fd46df6ee68f9\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "19 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 45,
+   "new_at_the_cut": 19,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b624381303e747036828\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "20 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 44,
+   "new_at_the_cut": 20,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_aa4dc2cb211bec3a2dc6\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "21 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 43,
+   "new_at_the_cut": 21,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a77a93d74318b692fa7f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "22 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 42,
+   "new_at_the_cut": 22,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_daeabcf084ad7aadba8e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "23 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 41,
+   "new_at_the_cut": 23,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_356cc3403ef3a6b95d6e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "24 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 40,
+   "new_at_the_cut": 24,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_3e63c0e63869947c287d\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "25 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 39,
+   "new_at_the_cut": 25,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_37d21dd4d1414c3b8a6d\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "26 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 38,
+   "new_at_the_cut": 26,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_91fb134aa518e6a1827e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "27 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 37,
+   "new_at_the_cut": 27,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a5c27cc5281415d25e52\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "28 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 36,
+   "new_at_the_cut": 28,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_9bbb25ae57a7db06f9b8\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "29 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 35,
+   "new_at_the_cut": 29,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_2b892ea6b984c00dacf2\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "30 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 34,
+   "new_at_the_cut": 30,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_4130929bdf7f5b5a84d9\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "31 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 33,
+   "new_at_the_cut": 31,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_9a00bf6bc56ff5cad930\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "32 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 32,
+   "new_at_the_cut": 32,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_c36c9323a01007638912\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "33 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 31,
+   "new_at_the_cut": 33,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_65638e2121f9e3057a9b\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "34 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 30,
+   "new_at_the_cut": 34,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_cb85ae6445fbaf54216e\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "35 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 29,
+   "new_at_the_cut": 35,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_5aee66a0c5a684b09bf9\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "36 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 28,
+   "new_at_the_cut": 36,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_c783d2a48af14b222a47\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "37 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 27,
+   "new_at_the_cut": 37,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_74e5154a01928102bba2\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "38 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 26,
+   "new_at_the_cut": 38,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_0db8125d47cf2a5268ee\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "39 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 25,
+   "new_at_the_cut": 39,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d4a5d2caf7590ae27644\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "40 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 24,
+   "new_at_the_cut": 40,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_b083c202524f516c7ac2\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "41 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 23,
+   "new_at_the_cut": 41,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_0d77a4897b1c5cefb5c4\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "42 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 22,
+   "new_at_the_cut": 42,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_2da81d2c638da36d29b4\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "43 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 21,
+   "new_at_the_cut": 43,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_e1ab9f06c34b2f12c01f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "44 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 20,
+   "new_at_the_cut": 44,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_4dc6e6c6cbfd568824d6\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "45 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 19,
+   "new_at_the_cut": 45,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_80cb5e2602db58d93ef3\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "46 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 18,
+   "new_at_the_cut": 46,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_cfcd90ddfce4d87b56c7\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "47 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 17,
+   "new_at_the_cut": 47,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_a29b138d32812d597f03\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "48 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 16,
+   "new_at_the_cut": 48,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_39883dadec5996c4af20\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "49 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 15,
+   "new_at_the_cut": 49,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_22bc2e8d7bf98dbaa454\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "50 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 14,
+   "new_at_the_cut": 50,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_2b2f52954ce554f722b0\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "51 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 13,
+   "new_at_the_cut": 51,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_48f54bbb202c8b23f4af\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "52 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 12,
+   "new_at_the_cut": 52,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_4be9eacf4847f9893904\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "53 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 11,
+   "new_at_the_cut": 53,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_1438802be843dfd6518a\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "54 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 10,
+   "new_at_the_cut": 54,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_21a823516464e347c188\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "55 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 9,
+   "new_at_the_cut": 55,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_86c26732cc3d145b34fe\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "56 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 8,
+   "new_at_the_cut": 56,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_20ba7aa4f8da4c81e141\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "57 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 7,
+   "new_at_the_cut": 57,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_25f390fa61a1706cad80\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "58 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 6,
+   "new_at_the_cut": 58,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_1439cb4e335f8f66d67a\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "59 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 5,
+   "new_at_the_cut": 59,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_e11282971409102b428f\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "60 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 4,
+   "new_at_the_cut": 60,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_3758813e727e72a579e9\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "61 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 3,
+   "new_at_the_cut": 61,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_825564f6df3c69c36693\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "62 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 2,
+   "new_at_the_cut": 62,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_d0fe77a8539585049734\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "63 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 1,
+   "new_at_the_cut": 63,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_92f9210d008418c0d961\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "64 of 64 written",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_f16e6b0f1d96f169ad44\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "all written, machine still held",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_4041c0ca074c9859eeff\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "machine runs again, nothing told",
+   "victim": "monitor",
+   "held": "monitor",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\"failure\":\"unavailable\",\"machine\":\"mch_ad4f62382be1cab09799\",\"reason\":\"the machine's worker, or init in the machine, does not answer; the heal may have been done or not: ask it again without --undo, which changes nothing twice\"}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "worker has the answer",
+   "victim": "monitor",
+   "held": "worker",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\n  \"healed\": true,\n  \"held_us\": 664,\n  \"lost\": [],\n  \"words\": 64\n}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "control has the answer",
+   "victim": "monitor",
+   "held": "control",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\n  \"healed\": true,\n  \"held_us\": 666,\n  \"lost\": [],\n  \"words\": 64\n}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  },
+  {
+   "step": "vx has the answer",
+   "victim": "monitor",
+   "held": "vx",
+   "reached": true,
+   "old_at_the_cut": 0,
+   "new_at_the_cut": 64,
+   "vx_said": "{\n  \"healed\": true,\n  \"held_us\": 635,\n  \"lost\": [],\n  \"words\": 64\n}",
+   "seconds_until_it_answers": null,
+   "after": {
+    "memory": "gone",
+    "phase": "stopped",
+    "health": "no answer"
+   },
+   "left": {
+    "undo file": 1
+   },
+   "again": {
+    "code": 4,
+    "said": "{\"failure\":\"conflict\",\"phase\":\"stopped\",\"reason\":\"the machine cannot do this in the phase it is in\"}"
+   }
+  }
+ ]
+}

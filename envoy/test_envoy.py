@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Envoy issue 50320 on a real virtax: found from two points, checked both ways, healed while it runs.
 
-usage: sudo -E env PATH=$PATH python3 envoy/test_envoy.py [--at-once 6] [--more 100 --out result.json]     (after: . ~/splinter.env)
+usage: sudo -E env PATH=$PATH python3 envoy/test_envoy.py [--at-once 6] [--cpus 2] [--more 100 --out result.json]     (after: . ~/splinter.env)
 
 The search is given the two points and the health check. It does not know what the bug is.
 --more N also tries N other words, and breaks and heals the running machine N times."""
@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 import health_envoy
 from envoy_machine import health, make, pair, tool, trigger
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'search'))
-from search import pieces, search
+from search import pieces, search_proved
 from splinter_mix import WORD, Copy, Failed, capture, differing, end, memory_of, start_id, vx, waited
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'heal'))
@@ -48,10 +48,11 @@ def main():
     options = argparse.ArgumentParser()
     options.add_argument('--at-once', type=int, default=6)
     options.add_argument('--more', type=int, default=0)
+    options.add_argument('--cpus', type=int, default=1)
     options.add_argument('--out')
     options = options.parse_args()
     at_once = options.at_once
-    machine, points = make(), []
+    machine, points = make(cpus=options.cpus), []
     try:
         tool(machine, 'set', 'before', 'kept')
         programs = tool(machine, 'ids')
@@ -95,8 +96,11 @@ def run(machine, healthy, sick, programs, at_once, more):
     seen = all_of([(sick, s, [])] * TIMES)
     check(f'plain copies of the sick machine do not, {TIMES} of {TIMES}', seen == {'sick': TIMES}, dict(seen))
 
-    found = search(pages, lambda changed: trial(sick, h, changed), at_once, say=say,
-                   values=lambda at: [int.from_bytes(memory[at:at + WORD], 'little') for memory in (s, h)])
+    def proves(words):
+        return all_of([(sick, h, words)] * TIMES) == {'healthy': TIMES} and all_of([(healthy, s, words)] * TIMES) == {'sick': TIMES}
+
+    found, _ = search_proved(pages, lambda changed: trial(sick, h, changed), proves, at_once, say=say,
+                             values=lambda at: [int.from_bytes(memory[at:at + WORD], 'little') for memory in (s, h)])
     check('the search finds a cure', bool(found))
     if not found:
         return
