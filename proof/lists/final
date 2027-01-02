@@ -1,4 +1,4 @@
-# The joined version before it goes into main: each part once more, on one commit.
+# The joined version before it goes into main: each part once more on one commit, attach and detach on two servers.
 at once 11
 1 25 stock proof/long.py --minutes 12 --lives 4 --bad 90 --away both
 1 30 ours proof/long.py --minutes 12 --lives 2 --bad 90 --heal --away both
