@@ -2,6 +2,7 @@
 # Runs hold.py, then virtax's own tests of its module while brains a and b are swapped all the time.
 # Usage: module/live/virtax_tests.sh FOLDER, after load.sh FOLDER. It stops virtax and ends every machine: use a server you can spare.
 # With --own it runs the same tests on virtax's own module, without a swap: what fails there too is not ours.
+# With --ready it builds the tests, stops virtax and ends there: for free_memory.sh.
 # The 29 tests that need the module built with virtax's test hooks are left out.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -45,6 +46,7 @@ P
 # Five of the tests make a mapping of the module's memory executable. Ubuntu forbids that for everything in /dev.
 findmnt -no OPTIONS /dev
 sudo mount -o remount,exec /dev
+if [ "${2:-}" = --ready ]; then echo "$test" >"$to/test"; exit; fi
 
 if [ "${2:-}" = --own ]; then
     sudo rmmod virtax_host
@@ -65,23 +67,8 @@ sudo python3 "$here/hold.py" || bad=1
 echo "== $wanted tests beside swaps, and every page is looked at"
 echo Y | sudo tee $says/check_always >/dev/null
 wrong=$(cat $says/pages_wrong) checked=$(cat $says/pages_checked) unsure=$(cat $says/pages_unsure)
-# Swaps to the other brain as soon as the last swap is over. Writes: swaps done, swaps undone, orders refused.
 sudo rm -f "$to/stop" "$to/swapped"
-sudo sh -c '
-    done=0 undone=0 refused=0
-    while [ ! -e "$2/stop" ]; do
-        next=virtax_brain_a
-        [ "$(cat "$1/brain")" != $next ] || next=virtax_brain_b
-        if echo $next >"$1/brain"; then
-            while [ "$(cat "$1/state")" != idle ]; do sleep 0.01; done
-            if [ "$(cat "$1/brain")" = $next ]; then done=$((done + 1)); else undone=$((undone + 1)); fi
-        else
-            refused=$((refused + 1))
-            sleep 1
-        fi
-        echo "$done $undone $refused" >"$2/swapped"
-        sleep 0.05
-    done' swaps "$says" "$to" &
+sudo "$here/swaps.sh" "$says" "$to" &
 swaps=$!
 trap 'touch "$to/stop"' EXIT
 began=$SECONDS

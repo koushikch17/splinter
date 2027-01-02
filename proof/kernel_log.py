@@ -19,6 +19,11 @@ KNOWN = re.compile(r'''Memory\ failure:\ 0x|virtax_\w+:\ module\ verification\ f
     |Speculative\ Return\ Stack\ Overflow:\ WARNING:\ See\ https|virtax_host:\ brain\ virtax_brain_(odd\d+|[0-9a-f]{10})\ gave\ an\ error\ for\ an\ answer''', re.X)
 # Said by our module because the test asks for it, and trouble in every other test.
 ASKED = {'proof/controls.py during': re.compile(r"virtax_attach: 7 pages of the machines' memory failed before\. They are not protected")}
+# The one crash that a test plants: a BUG() in the fault code of a brain that was loaded. These lines are known there, each once and only
+# between the first and the end of that crash. A second crash, one in other code and any other trouble meanwhile are found as ever.
+PLANTED = {'module/live/old_tests.sh test_hard.py crash': (
+    re.compile(r'kernel BUG at c/fault\.c:\d+!$'), re.compile(r'Oops: invalid opcode: 0000 \[#1\] '),
+    re.compile(r'RIP: 0010:virtax_memory_fault\+\S+ \[virtax_brain_[0-9a-f]{10}\]$'), re.compile(r'Call Trace:$'))}
 # Left out when the whole log is printed, as there are thousands of them. They are searched all the same.
 MANY = re.compile(r'Unhandled WRMSR|unimpl_wrmsr|apparmor=|systemd-fstab-generator|Memory failure: 0x')
 
@@ -42,6 +47,20 @@ def keep(file):
                 return 0
 
 
+def planted(linux, test):
+    """The numbers of the lines that the planted crash made. None unless all of them are there, in their order."""
+    wanted, known = list(PLANTED.get(test, ())), set()
+    for number, line in linux:
+        if wanted and wanted[0].search(line):
+            known.add(number)
+            del wanted[0]
+            if not wanted:
+                return known
+        elif known and 'end trace' in line:
+            break
+    return set()
+
+
 def search(file, test=''):
     asked = ASKED.get(test, re.compile(r'(?!)'))
     with open('/dev/kmsg', 'w') as log:
@@ -54,8 +73,11 @@ def search(file, test=''):
     whole = bool(lines) and END in lines[-1]
     # A level of 8 or more is a program that writes to the log, not Linux.
     linux = [(number, line) for number, line in enumerate(lines) if int(line.split(' ', 1)[0]) < 8]
-    found = [(number, line) for number, line in linux if TROUBLE.search(line) and not KNOWN.search(line) and not asked.search(line)]
+    crash = planted(linux, test)
+    found = [(number, line) for number, line in linux if number not in crash and TROUBLE.search(line) and not KNOWN.search(line) and not asked.search(line)]
     print(f'{len(lines)} lines kept, {len(linux)} of them from Linux itself, {len(found)} with trouble')
+    if crash:
+        print(f'{len(crash)} lines are of the crash that this test asks for')
     for number, _ in found[:5]:
         print('\n'.join(['--', *lines[max(0, number - 3):number + 40]]))
     if found[5:]:

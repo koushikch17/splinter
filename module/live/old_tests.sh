@@ -12,6 +12,7 @@ export SOURCE=$(ls -d /usr/src/virtax-host-* | sort -V | tail -1)
 . ~/splinter.env
 says=/sys/module/virtax_host/parameters
 bad=()
+hangs=0
 
 run() {
     local file=$here/$1
@@ -30,11 +31,19 @@ words=()
 for word in "$@" +; do
     if [ "$word" != + ]; then words+=("$word"); continue; fi
     began=$SECONDS
+    case "${words[*]}" in "test_hard.py hang"|"test_hard.py hang "*) hangs=1 ;; esac
     if (run "${words[@]}"); then how=passed; else how=FAILED; bad+=("${words[*]}"); fi
     echo "== $how after $((SECONDS - began)) s: ${words[*]}"
     sudo grep -s . $says/{state,last,wrong,swaps,undos,refused,pages_checked,pages_unsure,pages_wrong,account,layers,alive} | sed 's/.*parameters.//' || true
     words=()
 done
-# It can be taken out after all that, and loaded again. Not after a crash that a test asked for: what crashed holds it for ever.
-if [ $(($(cat /proc/sys/kernel/tainted) >> 7 & 1)) = 0 ]; then "$here/load.sh" "$to"; else echo "== Linux has crashed in a test: the module is not loaded again"; fi
+# It can be taken out after all that, and loaded again. Not after a crash or a hang that a test asked for: what crashed, or never comes
+# back, holds it for ever. In every other test a swap that does not end is a fault, and then loading it again fails.
+if [ $(($(cat /proc/sys/kernel/tainted) >> 7 & 1)) = 1 ]; then
+    echo "== Linux has crashed in a test: the module is not loaded again"
+elif [ $hangs = 1 ] && [ "$(cat $says/state)" = undoing ]; then
+    echo "== new code hangs, as the test asked for: the module is not loaded again"
+else
+    "$here/load.sh" "$to"
+fi
 [ ${#bad[@]} = 0 ] && echo "old tests: all right" || { printf 'old tests: FAILED %s\n' "${bad[@]}"; exit 1; }

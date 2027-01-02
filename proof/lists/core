@@ -1,9 +1,5 @@
-# virtax's own tests on our module and, to compare, on virtax's own. Then the old tests of both parts that had not run on one commit.
-at once 8
-2 45 ours module/live/old_tests.sh virtax_tests.sh
-2 45 ours module/live/old_tests.sh virtax_tests.sh --own
-1 45 ours module/live/old_tests.sh test_update.py + test_hard.py command + test_hard.py bad + test_hard.py press
-1 45 ours module/live/old_tests.sh test_trial.py + test_refuse.py + test_swap.py --swaps 1000 --most 1200 + test_hard.py rare + test_hard.py late
-1 45 ours module/live/old_tests.sh test_layers.py --times 200 + test_moments.py away + test_moments.py merges --rounds 24 + test_moments.py points --rounds 24 + test_refuses.py --times 30 + test_reads.py
+# Does our module keep memory, or is it the server? And the two tests that leave a server with new code that crashed or hangs.
+at once 4
+2 40 ours module/live/old_tests.sh free_memory.sh
 1 30 ours module/live/old_tests.sh test_hard.py hang
 1 30 ours module/live/old_tests.sh test_hard.py crash
