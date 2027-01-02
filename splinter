@@ -3,7 +3,7 @@
 
   splinter find HEALTHY SICK --health CHECK.py      two points of one machine -> certificate.json
   splinter heal MACHINE --health CHECK.py           heals it with certificate.json, after practising on a copy
-  splinter demo                                     a real Envoy bug from start to end, 2 to 5 minutes
+  splinter demo                                     a real Envoy bug from start to end, mostly about a minute, sometimes 6
   splinter attach                                   takes over the virtax_host that runs: failed memory is rebuilt from then on
   splinter status                                   whether it is attached, what is protected and what was rebuilt
   splinter detach                                   gives the module back to virtax's own code
