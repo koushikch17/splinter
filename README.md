@@ -17,7 +17,7 @@ $ sudo ./splinter attach
 checking    the running virtax_host was built from the source we know      yes
 checking    pages that failed before we came                               none
 taking over the ways into the module                                       done
-trial       our code answers, every page is compared                       kept
+trial       our code answers, and its pages are compared                    kept
             42 pages compared, none was wrong
 repair      spare pages for shared memory                                  on
             1 shared layer, 31269 pages protected
