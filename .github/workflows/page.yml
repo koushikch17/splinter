@@ -11,13 +11,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        part: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node try/test/break.mjs "$PWD/try" try/test/faults.json ${{ matrix.part }} 10 part-${{ matrix.part }}.jsonl
+      - run: node try/test/break.mjs "$PWD/try" try/test/faults.json ${{ matrix.part }} 5 part-${{ matrix.part }}.jsonl
       - if: always()
         uses: actions/upload-artifact@v4
         with:

@@ -191,7 +191,7 @@ async function tryOut() {
     if (came.some(one => one.came !== one.base)) return false;
     if (warm) slowest = Math.max(...came.map(one => one.took));
   }
-  patience = Math.min(3000, Math.max(1000, 8 * slowest));
+  patience = Math.min(3000, Math.max(600, 8 * slowest));
   return true;
 }
 

@@ -88,9 +88,9 @@ export class Machine {
 
   // Healthy when the server does all that it is there for: it lets in one client, then five at once, turns the sixth away,
   // and lets one in again after they have gone. Sick when it answers, but not so: `symptom` says what was wrong. Void when
-  // it gives no valid answer, or none to a question in `most` milliseconds. The clients of this check have the same names as others.
+  // it gives no valid answer, or none to a question in `most` milliseconds, or takes four times as long for all. The clients of this check have the same names as others.
   async health(most = 5000) {
-    const inside = [], say = line => this.ask(line, most);
+    const inside = [], end = performance.now() + 4 * most, say = line => this.ask(line, Math.max(1, Math.min(most, end - performance.now())));
     const come = async () => {
       const name = `client${100 + Math.floor(Math.random() * 900)}x${inside.length}`, came = await say('connect ' + name);
       if (/^accepted \d+$/.test(came || '')) { inside.push(name); return true; }

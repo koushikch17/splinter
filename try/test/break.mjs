@@ -74,7 +74,7 @@ async function one(fault) {
     if (came !== base) { result.end = 'controls failed'; result.control = [base, ...trial.why, warm]; return result; }
     if (warm) slowest = Math.max(slowest, trial.took);
   }
-  patience = Math.min(3000, Math.max(1000, 8 * slowest));
+  patience = Math.min(3000, Math.max(600, 8 * slowest));
   copies = 0;
   const start = performance.now(), searching = async (words, base) => { const came = await trial(words, base); return came === 'sick' && copy.symptom !== result.symptom ? 'other' : came; }, found = await search(lists.at, searching, 1, () => performance.now() - start > 60000);
   Object.assign(result, {copies, voids, seconds: +((performance.now() - start) / 1000).toFixed(1), patience: Math.round(patience)});
