@@ -1,0 +1,3 @@
+# Heal against restart on the same machine with the same bug, on three servers.
+at once 3
+3 40 ours proof/restart.py
