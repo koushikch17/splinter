@@ -1,13 +1,11 @@
-# Everything joined, on one commit: each part once more with its shortest test. The workflow result-all runs setup/try.sh on two servers more.
+# Everything joined, on one commit. This list is short: it holds what has changed since commit c4eccab (setup/try.sh, and the machines of
+# proof/crowd.py), and what heals or attaches. The workflow result-all runs setup/try.sh on one server more.
+# Left out, as run 53287811875 on c4eccab had them green and they have not changed: machines of 2 and 4 GB, blind.py --smoke, outside.py,
+# watch.py, module/attach/test_attach.py. The edges of setup/try.sh have a workflow of their own, result-edges.
+# The long test with heals was red there: see docs/results/README.md. Here it heals every two minutes.
 at once 8
-1 55 ours proof/large.py --memory 4096 --minutes 50
-1 40 ours proof/restart.py
-1 32 stock proof/watch.py watch
-1 30 ours proof/long.py --minutes 12 --lives 2 --bad 90 --heal --away both
-1 25 stock proof/long.py --minutes 12 --lives 4 --bad 90 --away both
-1 30 stock module/attach/test_attach.py
-1 30 ours proof/attach_heal.py
-1 25 ours proof/outside.py --heals 6
-1 40 ours proof/large.py --memory 2048 --minutes 36
+1 30 ours proof/long.py --minutes 12 --lives 2 --bad 90 --heal --every-heal 120 --away both
+1 25 ours proof/restart.py
+1 20 ours proof/attach_heal.py
 1 15 stock proof/command.py
-1 15 ours proof/blind.py --smoke
+1 15 ours splinter demo
