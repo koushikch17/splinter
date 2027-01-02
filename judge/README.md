@@ -109,6 +109,7 @@ It reads the raw record: every word that differs with both values, and every cop
 - that every copy is there, by its number, and that none is counted whose Linux had started again;
 - the cures, the reverse and the other words, from what was put into each copy and not from its label;
 - that no smaller part of the cure cured, and that no copy without the whole cure became healthy;
+- or, when the record says that each named word cures alone: that each did so every time, that no smaller part of them broke a healthy machine, and that no copy without any of them became healthy. So a record in which a false cure was found beside them does not pass;
 - that the running machine got the proven values, and kept its programs, its connection and its data.
 
 Then it says what it cannot know.
@@ -146,7 +147,7 @@ The last row is a wrong cure: a count of 0 instead of 1. The first check takes i
 python3 judge/recount/test_recount.py /tmp/recount judge/records/*/
 ```
 
-It changes a real record in 29 ways, such as a value, a count, a failed copy left out with the sums made to fit, or a swapped verdict. All 29 are noticed. Six changes are known **not** to be noticed, and the test lists them: the value of a word that is not named, a group that stayed sick made smaller, a sick and a void copy swapped, the very first copy left out with the sums made to fit, the name of the word, and the time a copy took. Above all, somebody who writes a whole record that fits together would pass. Only the second question, on a server of your own, answers that.
+It changes a real record in 30 ways, such as a value, a count, a failed copy left out with the sums made to fit, or a swapped verdict. All 30 must be noticed, and 9 changes of a made-up record of two words that each cure alone. Six changes are known **not** to be noticed, and the test lists them: the value of a word that is not named, a group that stayed sick made smaller, a sick and a void copy swapped, the very first copy left out with the sums made to fit, the name of the word, and the time a copy took. Above all, somebody who writes a whole record that fits together would pass. Only the second question, on a server of your own, answers that.
 
 ### Your own record
 
@@ -159,7 +160,7 @@ It changes a real record in 29 ways, such as a value, a count, a failed copy lef
 1. Look for the wrong word yourself, among all that differ. Choose a part of the memory and start a copy with it. Each answer is from a real copy. Where none was started, it says "not tried".
 2. The word, its two values, and the proof in both directions.
 3. Cut the heal off: choose the program and the step, and see the 64 words at that moment and after it.
-4. Try to fool the checker. It is the same Rust program, built for the browser.
+4. Try to fool the checker. It is the same Rust program, built for the browser. That build is from before the rules for words that each cure alone.
 5. The raw records.
 
 `python3 judge/page/build.py` makes `page/made` from the records, so no result on the page is typed by hand. The workflow [`judge.yml`](../.github/workflows/judge.yml) builds `recount.wasm`.

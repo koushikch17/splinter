@@ -4,10 +4,12 @@ usage: python3 search/test_search.py"""
 import os
 import random
 import sys
+import threading
 from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..', 'mixed')]
+from find import find
 from search import address, search, search_proved
 
 CASES = 200
@@ -112,7 +114,68 @@ def false_cure(seed, fakes, right=True):
     return found == ([cure], True) if right else not found[1] and found[0] in [[one] for one in others], len(tried)
 
 
+class MadeUp:
+    """Answers `find` as a runner does, for a machine with words that cure. Each of `ways` is a set of words that cures
+    when all of it is healthy. A healthy machine breaks when no way is left whole; a way of no words cures nothing and
+    always stays whole. The words in `fakes` cure as well, and break nothing. `slips` gives, for a set of words, how many of the first healthy copies do not break though they should."""
+    def __init__(self, seed, ways, fakes=0, slips=None):
+        chance = random.Random(seed)
+        self.ready, self.lock, self.asked = {'parallel': 4, 'values': True}, threading.Lock(), 0
+        self.pages = {page * 4096: [page * 4096 + 8 * n for n in range(chance.randint(1, 40))] for page in range(60)}
+        words = chance.sample([at for page in self.pages.values() for at in page], sum(ways) + fakes)
+        self.ways = [{words.pop() for _ in range(size)} for size in ways]
+        self.fakes, self.real = set(words), set().union(*self.ways)
+        self.slips = {frozenset(chosen(self)): times for chosen, times in (slips or {}).items()}
+
+    def ask(self, question):
+        return {'values': [{'at': at, 'sick': '5', 'healthy': '9'} for at in question['values']]}
+
+    def trial(self, words, base, part):
+        words = set(words)
+        with self.lock:
+            self.asked += 1
+            if base == 'sick':
+                return 'healthy' if words & self.fakes or any(way and way <= words for way in self.ways) else 'sick'
+            if self.slips.get(frozenset(words), 0):
+                self.slips[frozenset(words)] -= 1
+                return 'healthy'
+            return 'healthy' if any(not way & words for way in self.ways) else 'sick'
+
+
+def certified(*asked, **more):
+    """A made-up machine, the certificate that `find` writes for it, and the words in that."""
+    made = MadeUp(*asked, **more)
+    paper = find({'case': 'made up', 'pages': [{'at': at, 'words': words} for at, words in made.pages.items()]}, made, say=lambda *_: None)
+    return made, paper, {word['at'] for word in paper['words']}
+
+
+def cures_together():
+    """Words that each cure alone, and that only together are all that is wrong."""
+    for what, ways, fakes in (('two words that each cure alone', [1, 1], 0), ('two such words beside a false cure', [1, 1], 1),
+                              ('two such words beside two false cures', [1, 1], 2), ('three words that each cure alone', [1, 1, 1], 0),
+                              ('sixteen words that each cure alone', [1] * 16, 0)):
+        seen = [certified(seed, ways, fakes) for seed in range(20 if len(ways) < 16 else 2)]
+        found = [(made, paper, words) for made, paper, words in seen if paper['verdict'] == 'found']
+        # In a memory this small, one of the random other words of a proof is now and then a cure itself. Then it is refused.
+        check(f'{what}: exactly these are found', len(found) >= len(seen) * 0.9 and all(words == made.real for made, _, words in found), f'{len(found)} of {len(seen)}')
+        check('  and the certificate says that each cures alone, and none can be missing', bool(found) and all(
+            {one['at'] for one in paper.get('alone', [])} == made.real and all(one['cure'] == one['without'] == [8, 8] for one in paper['alone']) for made, paper, _ in found))
+    for what, ways, fakes, slips in (('two false cures and nothing else', [0], 2, None), ('seventeen words that each cure alone are too many', [1] * 17, 0, None),
+                                     ('two words that cure together, or a third one alone', [2, 1], 0, None),
+                                     ('a proof that failed by chance, beside a false cure', [1], 1, {lambda made: made.real: 1}),
+                                     ('a proof of two that failed by chance, beside a false cure', [1, 1], 1, {lambda made: made.real: 1})):
+        seen = [certified(seed, ways, fakes, slips) for seed in range(10 if len(ways) < 17 else 2)]
+        # The right words alone may be found. What is never allowed is a wrong word, or one that is missing.
+        wrong = sum(paper['verdict'] == 'found' and words != made.real for made, paper, words in seen)
+        check(f'{what}: no wrong words are called proved', wrong == 0, f'{wrong} of {len(seen)}, {sum(paper["verdict"] == "found" for _, paper, _ in seen)} found')
+        if what.startswith(('two false', 'seventeen')):
+            check('  and it is refused', all(paper['verdict'] == 'refused' for _, paper, _ in seen))
+    made, paper, words = certified(1, [1])
+    check('one word whose proof holds: nothing is asked besides', words == made.real and 'alone' not in paper and made.asked == paper['trials'] and sum(of for _, of in paper['proof'].values()) == 24)
+
+
 def main():
+    cures_together()
     for what, asked in (('a word that holds no address', {}), ('a word that holds an address', {'cure_is_address': True}),
                         ('without the values', {'known': False}), ('two words near it hide the cure', {'hiding': 2})):
         right = sum(found(seed, **asked) for seed in range(CASES))

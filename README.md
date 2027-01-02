@@ -124,7 +124,7 @@ One server with virtax's own kernel module and our patched programs, 25 minutes,
 | virtax issue 3139, a real bug in virtax's own network program | Found, proved and healed on 6 of 6 servers, and on 6 of 6 once more | [53213161204](https://github.com/koushikch17/splinter/actions/runs/53213161204), [53194031556](https://github.com/koushikch17/splinter/actions/runs/53194031556), [`speaker/`](speaker) |
 | nginx's `limit_conn` after a worker died, a third real program | Found, proved and healed on 6 of 6 servers, with a health check that we had to [make stricter](#a-third-bug-nginxs-limit_conn-after-a-worker-died) | [53218300841](https://github.com/koushikch17/splinter/actions/runs/53218300841), [53218853549](https://github.com/koushikch17/splinter/actions/runs/53218853549), [`nginx/`](nginx) |
 | Two and three wrong words that only cure together, planted by us | Two words in 6 of 7 runs, three words in 6 of 7 | [53213161198](https://github.com/koushikch17/splinter/actions/runs/53213161198), [53206067648](https://github.com/koushikch17/splinter/actions/runs/53206067648), [below](#words-that-only-cure-together) |
-| Twelve other faults, planted in Redis | 8 healed, 3 refused because the proof did not hold, 1 not solved | [53213161486](https://github.com/koushikch17/splinter/actions/runs/53213161486), [round 7](proof/results/round-7.md), [`faults/`](faults) |
+| Twelve other faults, planted in Redis | 10 healed, 1 refused because the proof did not hold, 1 not solved. Two of the ten were refused until the search [proved such words together](#words-that-only-cure-together) | [53232659372](https://github.com/koushikch17/splinter/actions/runs/53232659372), one server for each fault, [`faults/`](faults) |
 | The heal cut off at each of its steps, on our server | 860 cuts. 678 left the monitor alive, and none of these left a mix of old and new words. In the other 182 the monitor was killed, and the machine ended with it | records in [`judge/cut/results`](judge/cut/results) |
 | A second program works the results out again from the raw records | It notices 29 kinds of changes in each of two records, and misses 6 known ones | [`judge/`](judge) |
 
@@ -208,7 +208,7 @@ sudo -E env PATH=$PATH ./splinter heal MACHINE --health CHECK.py          # prac
 - `splinter find` and `splinter heal` do not work yet on machines with a network card. virtax refuses a copy whose cards differ from the machine's, and ours has none. We know this from reading virtax's code. `--net` does not keep a copy apart: it puts the copy on that network.
 - It needs our patches in virtax, and a point from when the machine was healthy, of the same start of its Linux.
 - A machine that is moving to another server is refused.
-- Of twelve planted faults three were refused and one was not solved. All three real bugs and all eight healed faults needed one word. Cures of several words were only tried with words that we planted.
+- Of twelve planted faults one was refused and one was not solved. All three real bugs and eight of the ten healed faults needed one word, the other two needed two. Cures of several words were only tried with faults that we planted.
 - The largest machine we tried had 512 MiB of memory and 4 processors.
 - A cure is only as good as the health check. Nobody looks at what the check does not ask. [nginx showed us](#a-third-bug-nginxs-limit_conn-after-a-worker-died) twice what that means.
 - The order of the search was made on these same bugs. Other bugs may take longer, or not be found.
@@ -390,6 +390,10 @@ Some cures need several words in different places, and none of them cures alone.
 
 The proof afterwards is the same as for one word. When it does not hold, the words are left out and the search goes on with the machines that are left. That was added after a search for nginx's bug took a word that switches the limit off for a cure, and ended there. The proof had refused it.
 
+Two words can also be wrong at once where either healthy one is enough to cure. Then neither breaks a healthy machine alone, and both are left out. So `splinter find` also proves the words that were left out together, up to 16 of them. It takes out every word without which the proof still holds both ways. What is left counts only when each word cures alone every time, and when a healthy machine stays healthy every time that one of them is missing. The certificate then says so.
+
+Two planted faults in Redis that were refused before have such words. `set-not-allowed` was found, proved and healed on 4 of 4 new servers, with 278 to 315 machines, and `clients-paused` on 2 of 2, with 177 and 183 ([53231823474](https://github.com/koushikch17/splinter/actions/runs/53231823474), [53232659372](https://github.com/koushikch17/splinter/actions/runs/53232659372)). Before, each was refused after some 1600 machines. Only `splinter find` does this. The tests of Envoy, nginx and the speaker call the search without it.
+
 `search/test_two_words.py` plants a fault in two files of one machine. Both words must be right again. On new GitHub servers:
 
 | | |
@@ -410,7 +414,7 @@ Known limits:
 
 ## Proof on new servers
 
-Every round starts new GitHub servers that have never seen the bug. Ten of them each make their own machine, search on their own, try 100 other words and break and heal the running machine 100 times. Twelve more each get one planted fault, and the search is not told which. [Round 7](proof/results/round-7.md), with the search as it is now ([53213161486](https://github.com/koushikch17/splinter/actions/runs/53213161486)):
+Every round starts new GitHub servers that have never seen the bug. Ten of them each make their own machine, search on their own, try 100 other words and break and heal the running machine 100 times. Twelve more each get one planted fault, and the search is not told which. [Round 7](proof/results/round-7.md) ([53213161486](https://github.com/koushikch17/splinter/actions/runs/53213161486)):
 
 | | |
 |---|---|
@@ -418,7 +422,7 @@ Every round starts new GitHub servers that have never seen the bug. Ten of them 
 | Live heals | 1000 of 1000, held for 0.6 ms at the median and 1.1 ms at most |
 | The client that stayed connected | answered 1000 of 1000 times |
 | Other words, each alone in a sick machine | cured 0 of 1000 |
-| Planted faults | 8 healed, 3 refused, 1 not solved |
+| Planted faults | 8 healed, 3 refused, 1 not solved. With the search as it is now: 10, 1 and 1 ([53232659372](https://github.com/koushikch17/splinter/actions/runs/53232659372)) |
 
 "Refused" means that words were found but the proof did not hold: they cured, but the sick value did not break a healthy machine, or they did not cure every time. Then the running machine is not touched.
 

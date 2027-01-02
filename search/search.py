@@ -23,6 +23,9 @@ from splinter_mix import WORD
 from together import DRAWS, MORE, draw_from, larger_and_larger, shrink
 
 
+TOGETHER = 16     # the most words of several cures that are proved together: each costs up to 48 machines
+
+
 class Limit(Exception):
     """No more machines may be tried."""
 
@@ -60,13 +63,33 @@ def stages(pages, harmless, values):
     return [(names[which], which[0] < 2, list(found[which].values())) for which in sorted(found)]
 
 
-def search_proved(pages, attempt, proves, at_once, say=print, most=4000, further=1500, **how):
+def only_together(words, proves, needs_all):
+    """What is left of these words when all that their proof holds without is taken out, or None.
+
+    Each word goes out alone, and only when the rest still holds both ways. A false cure goes out like that: the
+    others cure without it and break a healthy machine without it. But a proof that failed by chance would keep a false
+    cure in, as the two then hold together because of one of them alone. So `needs_all(words)` has the last word."""
+    if len(words) > TOGETHER or not proves(words):
+        return None
+    for word in words:
+        rest = [at for at in words if at != word]
+        if rest and proves(rest):
+            words = rest
+    return words if len(words) == 1 or needs_all(words) else None
+
+
+def search_proved(pages, attempt, proves, at_once, say=print, most=4000, further=1500, needs_all=None, **how):
     """(words, whether their proof holds). `proves(words)` tries them both ways.
 
     Words can look like a cure and be none: a limit that is switched off lets everybody in. Their proof does not hold
     then, because the sick value does not break a healthy machine. So these words are left out and the search goes
-    on, with at most `further` machines. When nothing better is found, the first words are given, as not proved."""
-    tried = []
+    on, with at most `further` machines. When nothing better is found, the first words are given, as not proved.
+
+    Two words can also be wrong at once, where each healthy one alone is enough to cure. Then neither breaks a healthy
+    machine alone, and both are left out. So what was left out is proved together as well, when `needs_all` is given:
+    it says of several words whether each cures alone every time, and whether a healthy machine stays healthy
+    every time when any one of them is missing."""
+    tried, failed = [], []
 
     def counted(words):
         tried.append(1)
@@ -75,6 +98,10 @@ def search_proved(pages, attempt, proves, at_once, say=print, most=4000, further
     first = found = search(pages, counted, at_once, say=say, most=most, **how)
     left = min(further, most - len(tried))
     while found and not proves(found):
+        failed += found
+        if needs_all and len(failed) > len(found) and (joint := only_together(sorted(failed), proves, needs_all)):
+            say(f'{len(failed)} words whose proofs did not hold one by one were proved together: {len(joint)} are needed')
+            return joint, True
         pages = {page: kept for page, words in pages.items() if (kept := [at for at in words if at not in found])}
         if left <= 0:
             return first, False

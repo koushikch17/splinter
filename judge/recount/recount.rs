@@ -116,6 +116,27 @@ fn copies_are_whole(report: &mut Report, name: &str, copies: &[Copy], words: &Wo
     report.that(other.is_empty(), &format!("{name}: no copy is counted whose Linux started again (all counted ones have the start {start})"), numbers(&other));
 }
 
+/// A record may say that each named word cures alone, and that only together they are the whole change. Then the raw
+/// copies must show it: each word alone always cured, and with any one of them missing no healthy machine broke.
+fn each_cures_alone(report: &mut Report, alone: &[Json], cure: &BTreeSet<u64>, copies: &[&Copy]) {
+    let said: BTreeSet<u64> = alone.iter().map(|one| one.at("at").number()).collect();
+    report.that(said == *cure && alone.len() == cure.len() && cure.len() > 1, "the words that are said to cure alone are the named ones, and more than one", String::new());
+    for one in alone {
+        let at = one.at("at").number();
+        let (word, others) = (BTreeSet::from([at]), cure.iter().copied().filter(|other| *other != at).collect::<BTreeSet<u64>>());
+        for (name, part, base, put_in, text) in [("cure", "cure", "sick", &word, "alone cured"), ("without", "reverse", "healthy", &others, "is missing: a healthy machine stayed healthy")] {
+            let counted = count(copies.iter().copied().filter(|copy| copy.part == part && copy.base == base && copy.put_in == *put_in), "healthy");
+            let said = (one.at(name).index(0).number() as usize, one.at(name).index(1).number() as usize);
+            report.that(said == counted && counted.0 == counted.1 && counted.1 >= 8, &format!("the word {at:#x} {text} in {} of {} copies, as said", counted.0, counted.1), format!("Said are {} of {}", said.0, said.1));
+        }
+    }
+    // The same in every copy there is, whatever it was started for.
+    let failed: Vec<&Copy> = copies.iter().copied().filter(|copy| copy.base == "sick" && copy.outcome == "sick" && !copy.put_in.is_empty() && copy.put_in.is_subset(cure)).collect();
+    report.that(failed.is_empty(), "no part of the named words ever left a machine sick", numbers(&failed));
+    let broke: Vec<&Copy> = copies.iter().copied().filter(|copy| copy.base == "healthy" && copy.outcome == "sick" && copy.put_in.len() < cure.len() && copy.put_in.is_subset(cure)).collect();
+    report.that(broke.is_empty(), "no smaller part of the named words broke a healthy machine", numbers(&broke));
+}
+
 /// Works the verdict out from the raw files and compares it with what is claimed.
 fn check(files: &BTreeMap<String, String>) -> Result<Report, String> {
     let file = |name: &str| files.get(name).ok_or(format!("{name} is missing"));
@@ -148,7 +169,17 @@ fn check(files: &BTreeMap<String, String>) -> Result<Report, String> {
 
     // The proof, counted again from what was put into each copy, not from its label alone.
     let proof = |part: &str| -> Vec<&Copy> { asked.iter().copied().filter(|copy| copy.part == part).collect() };
-    let (cures, reverse, random) = (proof("cure"), proof("reverse"), proof("random"));
+    let (mut cures, mut reverse, mut random) = (proof("cure"), proof("reverse"), proof("random"));
+    // Words that each cure alone had a proof of their own before, which did not hold. So of such a record only the copies
+    // that got all named words count here, and the other words that were tried right after them.
+    let alone = claim.at("alone").list();
+    let joint = !alone.is_empty();
+    if joint {
+        cures.retain(|copy| copy.put_in == cure);
+        reverse.retain(|copy| copy.put_in == cure);
+        let last = reverse.iter().map(|copy| copy.number).max().unwrap_or(0);
+        random.retain(|copy| copy.number > last && copy.number <= last + reverse.len() as u64);
+    }
     let fits = |some: &[&Copy], base: &str| some.iter().all(|copy| copy.base == base && copy.put_in == cure);
     report.that(fits(&cures, "sick") && fits(&reverse, "healthy"), "each copy of the proof got the named words and nothing else", String::new());
     let good = count(cures.iter().copied(), "healthy");
@@ -175,12 +206,20 @@ fn check(files: &BTreeMap<String, String>) -> Result<Report, String> {
         report.notes.push(format!("more.jsonl is not here: the {} copies asked besides were not looked at", claim.at("besides").number()));
     }
     let into_sick: Vec<&Copy> = all.iter().copied().filter(|copy| copy.base == "sick").collect();
-    report.that(into_sick.iter().any(|copy| copy.part == "search" && copy.put_in == cure && copy.outcome == "healthy"), "the search itself came down to the named words", String::new());
-    let smaller: Vec<&Copy> = into_sick.iter().copied().filter(|copy| copy.outcome == "healthy" && copy.put_in.len() < cure.len() && copy.put_in.is_subset(&cure)).collect();
-    report.that(smaller.is_empty(), "no smaller part of the named words cured", numbers(&smaller));
-    let without: Vec<&Copy> = into_sick.iter().copied().filter(|copy| !copy.put_in.is_superset(&cure)).collect();
+    let came_to = |words: &BTreeSet<u64>| into_sick.iter().any(|copy| copy.part == "search" && copy.put_in == *words && copy.outcome == "healthy");
+    let without: Vec<&Copy> = if joint {
+        report.that(cure.iter().all(|at| came_to(&BTreeSet::from([*at]))), "the search itself came down to each of the named words", String::new());
+        each_cures_alone(&mut report, alone, &cure, &all);
+        into_sick.iter().copied().filter(|copy| copy.put_in.is_disjoint(&cure)).collect()
+    } else {
+        report.that(came_to(&cure), "the search itself came down to the named words", String::new());
+        let smaller: Vec<&Copy> = into_sick.iter().copied().filter(|copy| copy.outcome == "healthy" && copy.put_in.len() < cure.len() && copy.put_in.is_subset(&cure)).collect();
+        report.that(smaller.is_empty(), "no smaller part of the named words cured", numbers(&smaller));
+        into_sick.iter().copied().filter(|copy| !copy.put_in.is_superset(&cure)).collect()
+    };
     let others: Vec<&Copy> = without.iter().copied().filter(|copy| copy.outcome == "healthy").collect();
-    report.that(others.is_empty(), &format!("none of the {} sick copies that did not get all named words became healthy", without.len()), numbers(&others));
+    let which = if joint { "got none of the named words" } else { "did not get all named words" };
+    report.that(others.is_empty(), &format!("none of the {} sick copies that {which} became healthy", without.len()), numbers(&others));
     let bare: Vec<&Copy> = all.iter().copied().filter(|copy| copy.put_in == cure).collect();
     let against: Vec<&Copy> = bare.iter().copied().filter(|copy| copy.outcome == copy.base).collect();
     report.that(against.is_empty(), &format!("the named words alone never failed to turn a copy round, in {} copies", bare.len()), numbers(&against));
