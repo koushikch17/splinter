@@ -1,0 +1,50 @@
+name: join-build
+# Both modules are built on a new server with virtax as it is released, and the attach module takes over once, with no machine there.
+on:
+  push:
+    branches: [join]
+    paths-ignore: ["**.md"]
+permissions:
+  contents: read
+concurrency:
+  group: join-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-26.04     # virtax needs its kernel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: module/attach/stock.sh
+      - name: the source gives the build that runs
+        run: |
+          gcc --version | head -1
+          runs=$(sudo od -An -v -tx1 -j16 -N20 /sys/module/virtax_host/notes/.note.gnu.build-id | tr -d ' \n')
+          echo "the virtax_host that runs: $runs"
+          ATTACH=1 MADE_FOR=$runs module/live/build.sh ~/attach
+      - run: module/live/build.sh ~/normal
+      - run: module/repair/build.sh ~/repair
+      - name: another build is refused
+        run: |
+          ! ATTACH=1 BRAINS="" MADE_FOR=$(printf '0%.0s' {1..40}) module/live/build.sh ~/other
+      - name: on, status, off
+        run: |
+          sudo module/attach/attach.py on
+          sudo module/attach/attach.py status
+          sudo cat /sys/module/virtax_attach/parameters/{hooked,failed_before,account}
+          sudo module/attach/attach.py off
+          ! sudo module/attach/attach.py status
+      - name: the normal module
+        run: |
+          module/live/load.sh ~/normal
+          sudo cat /sys/module/virtax_host/parameters/{brain,hooked,failed_before,account}
+          for brain in a b; do
+              sudo insmod ~/normal/$brain/virtax_brain_$brain.ko
+              echo virtax_brain_$brain | sudo tee /sys/module/virtax_host/parameters/brain
+              sleep 2
+              [ "$(sudo cat /sys/module/virtax_host/parameters/brain)" = virtax_brain_$brain ]
+          done
+      - if: always()
+        run: |
+          sudo grep -rs . /sys/module/virtax_attach/parameters | sed 's/.*parameters.//' || true
+          sudo dmesg | grep -v -e apparmor -e WRMSR | tail -60
