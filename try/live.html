@@ -9,13 +9,15 @@
 <link rel="stylesheet" href="try.css">
 </head>
 <body class="off">
-<header class="top"><a class="brand" href="index.html">Splinter</a><a href="https://github.com/koushikch17/splinter">Code on GitHub</a></header>
+<header class="scene">
+  <div class="top"><a class="brand" href="index.html">Splinter</a></div>
+  <div class="street">
+    <div class="walk" id="visitors" aria-hidden="true"></div>
+    <div class="server"><div class="sign" id="sign">Off</div><div class="doorway" aria-hidden="true"><div class="leaf"></div></div></div>
+  </div>
+  <p class="tally"><strong id="served">0</strong> let in <strong id="away">0</strong> turned away</p>
+</header>
 <div class="desk">
-<section class="machine" aria-label="The running Linux">
-  <p class="bar"><b id="sign">Off</b><span><strong id="served">0</strong> accepted <strong id="away">0</strong> refused</span></p>
-  <div id="screen" tabindex="0" role="log" aria-live="off" aria-label="Screen of the running Linux"><div>Linux is off.</div></div>
-  <p class="under">The real screen of Linux 6.8.12, running in this tab. Lines with &gt; are sent by this page.</p>
-</section>
 <main>
 <section aria-live="polite">
   <p class="count" id="number"></p>
@@ -60,6 +62,10 @@
   <p>Programs of others on this page: <a href="SOURCES.txt">what they are and where their source is</a>.</p>
 </details>
 </main>
+<aside aria-label="The running Linux">
+  <div id="screen" tabindex="0" role="log" aria-live="off" aria-label="Screen of the running Linux"><div>Linux is off.</div></div>
+  <p>The screen of the real Linux in this tab</p>
+</aside>
 </div>
 <script type="module" src="try.mjs"></script>
 </body>

@@ -44,7 +44,7 @@ async function load(name) {
 
 async function boot() {
   hide('hint');
-  step(0, 'Linux is starting', 'Its own startup messages appear on the left. This takes 10 to 20 seconds.');
+  step(0, 'Linux is starting', 'This takes 10 to 20 seconds.');
   sign('Starting', 'off');
   $('screen').textContent = '';
   screen.add('Loading Linux');
@@ -62,23 +62,29 @@ async function boot() {
 const prepare = async () => { while (workers.length < COPIES) workers.push(await hire()); };
 
 function well(title = 'Linux runs, and its server accepts clients') {
-  sign('Accepting clients', 'well');
+  sign('Open', 'well');
   $('run').disabled = false;
   step(1, title, 'The server lets in at most 5 clients at a time, so it counts them. Break it with the mistake of Envoy issue 50320, which spoils one number in memory.', 'Break it', () => broken(ENVOY));
 }
 
-// Clients come one after another, and each does what the server answers. All of it can be read on the screen.
+// Clients come one after another, and each does what the server answers.
 async function walk() {
   for (;;) {
-    await wait(1400);
+    await wait(600);
     if (!walking || document.hidden) continue;
-    const name = 'client' + ++visitor;
-    await alone(async () => {
-      if (!walking) return;
-      const answer = await live.ask('connect ' + name), inside = /^accepted (\d+)$/.exec(answer || '');
-      if (inside) $('served').textContent = many(+inside[1]); else if (answer === 'refused') $('away').textContent = many(++away);
-      if (answer !== 'refused') await live.ask('close ' + name); // also when its answer got lost
+    const dot = document.createElement('b'), name = 'client' + ++visitor;
+    dot.style.setProperty('--tall', 0.85 + visitor * 7 % 10 / 30);
+    $('visitors').append(dot);
+    setTimeout(() => dot.remove(), 6000);
+    await wait(1300);
+    const answer = await alone(async () => {
+      const said = walking ? await live.ask('connect ' + name) : null;
+      if (walking && said !== 'refused') await live.ask('close ' + name); // also when its answer got lost
+      return said;
     }).catch(() => null);
+    const inside = /^accepted (\d+)$/.exec(answer || '');
+    dot.className = inside ? 'in' : answer === 'refused' ? 'out' : '';
+    if (inside) $('served').textContent = many(+inside[1]); else if (answer === 'refused') $('away').textContent = many(++away);
   }
 }
 
@@ -94,7 +100,7 @@ async function broken(lines) {
     if (wrong) { well('Lua did not accept that'); $('text').textContent = wrong.replace(/^error /, 'It says: '); return; }
     const how = wrong === null ? 'void' : await live.health();
     if (how === 'healthy') return well('That did no harm: clients are still accepted');
-    sign(how === 'sick' ? 'Refusing every client' : 'No valid answer', 'sick');
+    sign(how === 'sick' ? 'Nobody gets in' : 'Out of order', 'sick');
     if (how === 'void') { walking = false; return step(0, 'The server gives no valid answer any more', 'This page only searches for faults in which the process still answers yes or no.', 'Start over', reset); }
     sick = await live.save();
     lists = differing(healthy.memory, sick.memory);
@@ -233,7 +239,7 @@ async function write() {
     await live.ask('count');
     hide('sure', 'pair');
     show('end');
-    sign('Accepting clients again', 'well');
+    sign('Open again', 'well');
     step(4, 'Fixed while it runs', `${found.length === 1 ? 'One word was' : `${found.length} words were`} written. Linux was paused for ${held.toFixed(1)} ms, and the server was not restarted.`, 'Start over', reset);
   });
 }

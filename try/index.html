@@ -11,26 +11,29 @@
 <body>
 <header><b>Splinter</b><a href="https://github.com/koushikch17/splinter">Code on GitHub</a></header>
 <main id="intro">
+<div class="hero">
 <h1>One wrong word in memory, and nobody can connect.</h1>
+<a class="edge" href="live.html" aria-label="Break a real Linux yourself, live in your browser"><code><b>&gt; connect client24</b><br><i>refused</i><br><b>&gt; count</b><br>4294967292<br><b>&gt; <u></u></b></code><span>Break a real Linux yourself</span></a>
+</div>
 <dl>
   <div><dt>What happened</dt><dd>Envoy, a network proxy, runs in a virtax machine. A real bug (<a href="https://github.com/envoyproxy/envoy/issues/50320">issue 50320</a>) left it stuck: it still runs, but lets no new client in.</dd></div>
   <div><dt>What is corrupted</dt><dd>Something in the machine's memory. 164,844 words of 8 bytes differ from when it was healthy, and most of these changes are normal.</dd></div>
   <div><dt>What we look for</dt><dd>The word that keeps Envoy stuck. Splinter is not told what the bug is.</dd></div>
   <div><dt>How Splinter finds it</dt><dd>It puts old values back in copies of the machine, and checks which copy lets clients in again.</dd></div>
 </dl>
-<div class="go"><button id="start">Press <kbd>Space</kbd> to watch</button><a class="live" href="live.html">Break a real Linux yourself</a><span>The first is a recorded run, sped up to 15 seconds. The second runs in your browser.</span></div>
+<div class="go"><button id="start">Press <kbd>Space</kbd> to watch</button><span>A recorded run, sped up to 15 seconds</span></div>
 </main>
 <main id="show" hidden>
 <p class="label"><span id="what"></span><button id="back">Back to the intro</button></p>
 <canvas id="wall" role="img" aria-label="Words of the machine's memory. All fade but one, which is wrong, and is then put right."></canvas>
-<div class="line"><div aria-live="polite"><p id="caption"></p><p id="why"></p></div><div class="next"><button id="again">Replay</button><a class="live" href="live.html">Break a real Linux yourself</a></div></div>
+<div class="line"><div aria-live="polite"><p id="caption"></p><p id="why"></p></div><button id="again">Replay</button></div>
 <ul>
   <li><strong>Stuck program</strong><span>Finds the wrong bytes and fixes them.</span><em>10 of 10 servers</em></li>
   <li><strong>Failed memory</strong><span>Rebuilds the lost page.</span><em>193,201 of 193,201 pages, simulated failures</em></li>
   <li><strong>New kernel module code</strong><span>Swaps it under running machines.</span><em>6,006 of 6,006 swaps</em></li>
 </ul>
 </main>
-<footer>Recorded with Envoy on virtax. <a href="run.html">See each step</a></footer>
+<footer>Recorded with Envoy on virtax. <a href="run.html">See each step</a> <a href="live.html">Try it live</a></footer>
 <script type="module" src="index.mjs"></script>
 </body>
 </html>
