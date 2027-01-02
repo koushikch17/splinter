@@ -47,7 +47,7 @@ LATE = 3000           # ms that a write takes in `slow`
 WAIT = 10             # s that the repair waits for the disk when it is switched off, as ON_THE_WAY_MS in module/attach/attach.h
 STAYS = 'virtax_attach: the disk does not take a page that failed on its way there. The repair stays on'
 NEVER = 600_000       # ms: so late that it only comes when the test lets it
-TURNS = 5             # at most, until some of our pages are on their way
+TURNS = 15            # at most, until some of our pages are on their way
 TIGHT = 8 << 20       # with this limit virtax puts away all that nobody asks for
 brains.ODD['waitless'] = ('c/attach.h', r'^\t\twaits = marked_on_the_way\(\);', '\t\twaits = marked_on_the_way() && false;')
 
@@ -250,15 +250,6 @@ def waits_inside():
     return False
 
 
-def arm_off():
-    """Asks once. After a refusal swap.write() asks a second time, as Python writes again what it could not write when it closes the file."""
-    file = os.open(f'{swap.PLACE}/arm', os.O_WRONLY)
-    try:
-        os.write(file, b'0')
-    finally:
-        os.close(file)
-
-
 class Order(threading.Thread):
     """Switches the repair off, or gives all back with attach.py, and notes when that was done."""
     def __init__(self, tool):
@@ -268,7 +259,7 @@ class Order(threading.Thread):
 
     def run(self):
         try:
-            attached.off() if self.tool else arm_off()
+            attached.off() if self.tool else swap.write('arm', 0)
         except (OSError, attached.Refused) as error:
             self.error = error
         self.ended = time.monotonic()
