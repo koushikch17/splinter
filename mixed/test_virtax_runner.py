@@ -2,6 +2,7 @@
 """Asks the runner real questions on a real virtax: one value is planted, then swapped both ways.
 
 usage: sudo -E env PATH=$PATH python3 test_virtax_runner.py     (after: . ~/splinter.env)
+With --quick the same is asked of a runner with --quick.
 
 A machine prints a text from its memory again and again. It is saved once while the
 text ends in AAAAAAAA (healthy) and once while it ends in BBBBBBBB (sick)."""
@@ -28,6 +29,7 @@ TIMES = 8
 PROGRAM = 'printf "NUMBERS!00000000" > /dev/shm/n; printf "FLAG$(head -c 8 /dev/urandom | od -An -tx1 | tr -d " \\n")....AAAAAAAA" > /dev/shm/f; while :; do cat /dev/shm/f; echo; usleep 200000; done'
 SET = 'printf BBBBBBBB | dd of=/dev/shm/f bs=8 seek=3 conv=notrunc 2>/dev/null; '
 SET += r"printf '\357\315\253\211\147\105\043\001' | dd of=/dev/shm/n bs=8 seek=1 conv=notrunc 2>/dev/null"
+QUICK = ['--quick'] * ('--quick' in sys.argv[1:])
 NUMBER = 0x0123456789abcdef
 A, B = '41' * 8, '42' * 8
 failures = []
@@ -46,7 +48,7 @@ class Runner:
 
     def __init__(self, common, *more):
         self.log = tempfile.TemporaryFile('w+')
-        order = [sys.executable, f'{HERE}/virtax_runner.py', 'run', *common, '--health', f'{HERE}/health_planted.py', *more]
+        order = [sys.executable, f'{HERE}/virtax_runner.py', 'run', *common, '--health', f'{HERE}/health_planted.py', *QUICK, *more]
         self.process = subprocess.Popen(order, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.log, text=True)
         self.begins = f'{NAME}-{self.process.pid}-'
         first = self.process.stdout.readline()
@@ -134,7 +136,7 @@ def test(points, folder, began):
     others = random.Random(3).sample([at for at in words if at // 4096 not in held], TIMES)
 
     runner = Runner(common, '--parallel', '6')
-    check('ready line first', runner.ready == {'ready': True, 'parallel': 6, 'values': True}, runner.ready)
+    check('ready line first', runner.ready == {'ready': True, 'parallel': 6, 'values': True, **({'quick': True, 'waiting': 12} if QUICK else {})}, runner.ready)
     questions(runner, word, others)
     wrong_questions(runner, word, pair['memory'])
     values(runner, word, words, memories)

@@ -29,6 +29,7 @@ OOPSED = 1 << 7           # the bit Linux sets in its "tainted" number after an 
 
 NET_HELP = """a network for the cards of the copies, in place of an empty one for each. On the network of the real machine
 they reach its neighbours and, unless its egress forbids it, the world, as if they were that machine, also when they are half wrong"""
+SILENT = 1.0              # with --quick: after so many seconds without an answer, a copy is only waited for
 
 
 class Stopped(BaseException):
@@ -68,7 +69,8 @@ def both(options, name):
     healthy, sick = point_id(options.healthy), point_id(options.sick)
     if healthy == sick:
         raise Failed('the healthy and the sick point are the same')
-    memories = [cached_memory(point, options, name + '-memory') for point in (healthy, sick)]
+    with ThreadPoolExecutor(2 if options.quick else 1) as pool:
+        memories = list(pool.map(lambda point: cached_memory(point, options, f'{name}-memory' + f'-{point}' * options.quick), (healthy, sick)))
     if len(memories[0]) != len(memories[1]):
         raise Failed('the two points do not have the same amount of memory')
     return {'healthy': healthy, 'sick': sick}, {'healthy': memories[0], 'sick': memories[1]}
@@ -140,10 +142,11 @@ def clean(*begins):
     return False
 
 
-def clean_all(*begins):
-    """clean, and the files that a machine wrote while it was removed."""
+def clean_all(*begins, late=True):
+    """clean, and the files that a machine wrote while it was removed. `late`: whether one may still come."""
     good = clean(*begins)
-    time.sleep(1.5)
+    if late:
+        time.sleep(1.5)
     remove_lost_files()
     return good
 
@@ -173,8 +176,9 @@ def load_check(path):
     return module.check
 
 
-def judge(check, copy, limit):
-    """What the health check says, or void when it fails, is late or says something else."""
+def judge(check, copy, limit, go_on=None):
+    """What the health check says, or void when it fails, is late or says something else. `go_on()` is asked again and
+    again while nothing is said, when it is given: once it says no, the answer is not waited for."""
     said = []
 
     def ask():
@@ -185,7 +189,13 @@ def judge(check, copy, limit):
 
     asking = threading.Thread(target=ask, daemon=True)
     asking.start()
-    asking.join(limit + 1)
+    if not go_on:
+        asking.join(limit + 1)
+    until = time.monotonic() + limit + 1
+    while go_on and asking.is_alive() and time.monotonic() < until:
+        if not go_on():
+            return 'void', 'not waited for: its answer was not needed any more'
+        asking.join(0.05)
     if not said:
         return 'void', f'no answer from the health check within {limit} s'
     try:
@@ -282,6 +292,86 @@ class Mixer:
             {'at': at, 'sick': number(self.memories['sick'], at), 'healthy': number(self.memories['healthy'], at)} for at in asked]}
 
 
+class QuickMixer(Mixer):
+    """Asks the same and judges the same, but does not stand still for copies that are dead. Most of a search is spent
+    waiting until the health check gives up on them. Here a copy that says nothing for SILENT seconds gives its place to
+    the next one, and is waited for besides, as long as ever. `options.waiting` copies may be waited for like that."""
+
+    def __init__(self, points, memories, check, options, begins):
+        super().__init__(points, memories, check, options, begins)
+        self.places = threading.Semaphore(options.parallel)
+        self.dropped = 0        # questions up to this number need no answer any more
+        self.untidy = False     # a copy did not start or end as it should, so a file may still come
+
+    def drop(self, number):
+        self.dropped = max(self.dropped, number)
+
+    def reply(self, question, tell):
+        """Gives the answer to `tell` as soon as it is known, and removes the copy after that."""
+        asked = question.get('id')
+        wrong = bad_question(question, len(self.memories['sick']))
+        if wrong:
+            return tell({'id': asked, 'outcome': 'void', 'why': 'bad question: ' + wrong, 'ms': 0})
+
+        def needed():
+            return not isinstance(asked, int) or asked > self.dropped
+        self.places.acquire()
+        holds, started, steps = [True], time.monotonic(), {}
+
+        def give_place():
+            if holds:
+                holds.clear()
+                self.places.release()
+
+        def after(step):
+            steps[step] = round((time.monotonic() - started) * 1000) - sum(steps.values())
+        copy, name = None, None
+        try:
+            if not needed():
+                return tell({'id': asked, 'outcome': 'void', 'why': 'not started: its answer was not needed any more', 'ms': 0, 'dropped': True})
+            other = self.memories['healthy' if question['base'] == 'sick' else 'sick']
+            parts = [(at, other[at:at + length]) for at, length in question['take']]
+            with self.lock:
+                self.count += 1
+                name = f'{self.begins}{self.count}-'
+            seen = {}
+            try:
+                copy = TidyCopy(self.points[question['base']], name, parts, net=self.net)
+                after('start')
+                if not copy.running:
+                    self.untidy = True
+                    outcome, why = 'void', 'did not start: ' + (copy.why or 'virtax did not say that the words were put in')
+                else:
+                    since = time.monotonic()
+
+                    def go_on():
+                        if time.monotonic() - since > SILENT:
+                            give_place()
+                        return needed()
+                    outcome, why = judge(self.check, copy, self.limit, go_on)
+                    after('check')
+                    wrong = trouble(copy, self.began, seen) if outcome != 'void' else ''
+                    after('look')
+                    outcome, why = ('void', wrong) if wrong else (outcome, why)
+            except Failed as failed:
+                self.untidy, outcome, why = True, 'void', f'runner: {failed}'
+            answer = {'outcome': outcome, 'why': why, 'ms': round((time.monotonic() - started) * 1000)}
+            self.write(asked, question['base'], question['take'], question.get('part', 'search'), {**answer, **seen, 'steps': steps})
+            tell({'id': asked, **answer})
+        finally:
+            try:
+                if copy:
+                    copy.end()
+                elif name:
+                    clean(name)
+            except Failed as failed:
+                log(failed)
+                self.untidy = True
+                clean(name)
+            finally:
+                give_place()
+
+
 def number(memory, at):
     return f'{int.from_bytes(memory[at:at + WORD], "little"):016x}'
 
@@ -314,7 +404,10 @@ def bad_question(question, size):
 # ---- the two commands ----
 
 def pair(options, begins):
-    _, memories = both(options, begins)
+    write_pair(both(options, begins)[1], options)
+
+
+def write_pair(memories, options):
     pages = differing(memories['healthy'], memories['sick'])
     # The bytes alone do not say what a page is used for, so every kind is "unknown".
     listed = [{'at': at, 'kind': 'unknown', 'words': words} for at, words in pages.items()]
@@ -326,7 +419,10 @@ def pair(options, begins):
 def run(options, begins):
     check = load_check(options.health)
     points, memories = both(options, begins)
-    mixer = Mixer(points, memories, check, options, begins)
+    if options.pair:
+        options.out = options.pair
+        write_pair(memories, options)
+    mixer = (QuickMixer if options.quick else Mixer)(points, memories, check, options, begins)
     if options.record:
         write_words(options.record, memories)
         mixer.record = open(f'{options.record}/copies.jsonl', 'w')
@@ -344,15 +440,18 @@ def run(options, begins):
     def work():
         while (question := questions.get()) is not None:
             try:
-                answer(mixer.ask(question))
+                if options.quick:
+                    mixer.reply(question, answer)
+                else:
+                    answer(mixer.ask(question))
             except Exception as error:
                 answer({'id': question.get('id'), 'outcome': 'void', 'why': f'runner: {error!r}'[:200], 'ms': 0})
 
-    team = [threading.Thread(target=work, daemon=True) for _ in range(options.parallel)]
+    team = [threading.Thread(target=work, daemon=True) for _ in range(options.parallel + options.waiting)]
     for worker in team:
         worker.start()
     try:
-        answer({'ready': True, 'parallel': options.parallel, 'values': True})
+        answer({'ready': True, 'parallel': options.parallel, 'values': True, **({'quick': True, 'waiting': options.waiting} if options.quick else {})})
         for line in sys.stdin.buffer:
             if not line.strip():
                 continue
@@ -364,6 +463,8 @@ def run(options, begins):
                 answer({'id': None, 'outcome': 'void', 'why': 'bad question: not a JSON object', 'ms': 0})
             elif 'values' in question:
                 answer(mixer.values(question))
+            elif options.quick and type(question.get('drop')) is int:
+                mixer.drop(question['drop'])       # nobody waits for the answers up to this one
             else:
                 questions.put(question)
     except Stopped:
@@ -375,6 +476,7 @@ def run(options, begins):
             questions.put(None)
         for worker in team:
             worker.join()
+        options.tidy = options.quick and not mixer.untidy
 
 
 def write_words(folder, memories):
@@ -417,15 +519,22 @@ def main():
         command.add_argument('--net', help=NET_HELP)
         command.add_argument('--cache', default='/var/tmp/splinter-memory', help='where memories are kept')
         command.add_argument('--name', default='splinter', help='what the names of machines and disks begin with')
+        command.add_argument('--quick', action='store_true', help='does not stand still for copies that are dead: the same answers, sooner')
     commands.choices['pair'].add_argument('--case', required=True)
     commands.choices['pair'].add_argument('--out', default='pair.json')
     commands.choices['run'].add_argument('--health', required=True, help='a Python file with check(copy, limit)')
     commands.choices['run'].add_argument('--parallel', type=int, default=4, help='machines at a time')
     commands.choices['run'].add_argument('--limit', type=float, default=10, help='seconds a health check may take')
+    commands.choices['run'].add_argument('--waiting', type=int, help='with --quick: how many silent copies are waited for besides; twice --parallel when not given')
+    commands.choices['run'].add_argument('--pair', help='writes pair.json here too, so that `pair` need not run before')
+    commands.choices['run'].add_argument('--case', default='case', help='the name of the case in it')
     commands.choices['run'].add_argument('--record', help='a folder for the words that differ and for every copy tried')
     options = parser.parse_args()
     if options.command == 'run' and options.parallel < 1:
         parser.error('--parallel must be 1 or more')
+    if options.command == 'run':
+        options.waiting = 0 if not options.quick else 2 * options.parallel if options.waiting is None else max(options.waiting, 0)
+    options.tidy = False      # every copy came and went as it should, so no file can come after it
 
     begins = f'{options.name}-{os.getpid()}-'
     for sign in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
@@ -441,7 +550,7 @@ def main():
         log('virtax_runner: stopped')
         code = 130
     finally:
-        cleaned = clean_all(begins)
+        cleaned = clean_all(begins, late=not (options.tidy and code == 0))
     return code if cleaned else code or 1
 
 
