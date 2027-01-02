@@ -32,6 +32,7 @@ from test_swap import MORE_TROUBLE, Control, follow, total
 GOOD = ('virtax_brain_a', 'virtax_brain_b', attached.BUILT_IN)
 # Faults of test_trial.py that a start of a copy or a repaired page shows. The others need a case that may not come in 30 seconds: faults.py tries all 15.
 LOUD = (2, 0, 5, 6, 7, 9, 11)
+ASKS = 3       # how often a heal that Splinter refused is asked for, each time of a machine that is as it was
 AWAY = '/var/tmp/proof-away'
 COUNTERS = ('merges', 'handed_over', 'unread', 'swaps', 'undos', 'pages_checked', 'pages_unsure', 'pages_wrong')
 began = time.monotonic()
@@ -113,7 +114,7 @@ class Envoy:
     def __init__(self):
         from envoy_machine import make, tool
         self.machine, self.tool = make('proof-envoy'), tool
-        self.client, self.words, self.held = Client(self.machine), None, []
+        self.client, self.words, self.held, self.refused = Client(self.machine), None, [], []
         self.programs = tool(self.machine, 'ids')
 
     def bug(self):
@@ -133,6 +134,7 @@ class Envoy:
         return self.words
 
     def heal(self, name):
+        """Splinter may refuse, and then the machine must be as it was. It is asked again, as who uses it would, ASKS times in all. Each refusal is counted and shown."""
         import health_envoy
         import tempfile
         sys.path.insert(1, os.path.join(attached.ROOT, 'heal'))
@@ -140,14 +142,20 @@ class Envoy:
         self.bug()
         if self.health() != 'sick':
             return 'the bug did not come'
-        with tempfile.TemporaryDirectory() as to:
-            options = options_of([self.machine, '--words', '-', '--health', '-', '--undo', f'{to}/undo.json'])
-            try:
-                done = safe_heal(self.machine, self.words, health_envoy.check, options, name)
-            except Refused as refused:
-                return str(refused)
-        self.held.append(done['held_us'])
-        return '' if self.health() == 'healthy' else 'not healthy after the heal'
+        for ask in range(1, ASKS + 1):
+            with tempfile.TemporaryDirectory() as to:
+                options = options_of([self.machine, '--words', '-', '--health', '-', '--undo', f'{to}/undo.json'])
+                try:
+                    done = safe_heal(self.machine, self.words, health_envoy.check, options, f'{name}{ask}-')
+                except Refused as refused:
+                    self.refused.append(str(refused))
+                    print(f'     heal refused, ask {ask}: {refused}', flush=True)
+                    if (now := self.health()) != 'sick':
+                        return f'refused ({refused}), and then the machine was {now}, not sick as before'
+                    continue
+            self.held.append(done['held_us'])
+            return '' if self.health() == 'healthy' else 'not healthy after the heal'
+        return f'refused {ASKS} times: {self.refused[-ASKS:]}'
 
     def end(self):
         end(self.machine)
@@ -237,7 +245,7 @@ def main():
             life(number, lives, start + calm + each * (number + 1), envoy, failing, control)
             counts = crowd.counts()
             say(f'life {number + 1}: taken over in {lives.on[-1]:.1f} s, given back in {lives.off[-1]:.1f}. Pages: {failing.told()}. '
-                f'The gate: {lives.gate()}. {lives.swaps} swaps, {lives.caught} of {lives.bad} bad ones caught, {lives.heals} heals. '
+                f'The gate: {lives.gate()}. {lives.swaps} swaps, {lives.caught} of {lives.bad} bad ones caught, {lives.heals} heals, {len(envoy.refused)} refused and asked again. '
                 f'{busy.copies} copies, {busy.points} points. (looks, wrong): {counts}. The client: {envoy.client.answers} answers, longest gaps {envoy.client.told()}')
             check('no machine has found a wrong byte', all(count is None or count[1] == 0 for count in counts), counts)
             if failures:
@@ -275,6 +283,8 @@ def judge(lives, crowd, busy, failing, envoy):
     account = {name: count for name, count in lives.account.items() if count}
     check('the module counts the same', account == {name: count for name, count in {'failed': failing.failed, **{name: failing.ends[end] for name, end in failing.ENDS.items()}}.items() if count}, account)
     check('no machine saw anything else in a failed page', not failing.wrong, f'{failing.right} looks right, {failing.own} times a machine had written there; {failing.wrong[:4]}')
+    if lives.options.heal:
+        check('Envoy was healed', lives.heals > 0, f'{lives.heals} heals, and {len(envoy.refused)} refused before that: {envoy.refused}')
     check('all bad code was caught', lives.bad == lives.caught > 0, f'{lives.caught} of {lives.bad}')
     # In each life the module also counts the swap from virtax's own code to ours.
     check('the swaps add up', module['swaps'] == lives.swaps + len(lives.on) and module['undos'] == lives.bad, f'{module["swaps"]} {module["undos"]}')
@@ -288,7 +298,7 @@ def judge(lives, crowd, busy, failing, envoy):
     print(f'     taken over in {min(lives.on):.1f} to {max(lives.on):.1f} s, given back in {min(lives.off):.1f} to {max(lives.off):.1f} s')
     print(f'     the gaps between two answers, and the longest in ms: {client.told()}')
     return {'machine looks': counts, 'pages': {'failed': failing.failed, **failing.ends, **{name: getattr(failing, name) for name in ('skipped', 'none', 'right', 'own')}},
-            'put away': lives.away, 'module': module, 'account': lives.account, 'swaps': lives.swaps, 'bad code': [lives.caught, lives.bad], 'heals': lives.heals, 'held_us': envoy.held,
+            'put away': lives.away, 'module': module, 'account': lives.account, 'swaps': lives.swaps, 'bad code': [lives.caught, lives.bad], 'heals': lives.heals, 'refused': envoy.refused, 'held_us': envoy.held,
             'lives': [[round(on, 1), round(off, 1)] for on, off in zip(lives.on, lives.off)], 'copies': busy.copies, 'points': busy.points,
             'answers': client.answers, 'gaps': {phase: [client.gaps[phase], round(client.longest[phase], 1)] for phase in client.gaps}}
 

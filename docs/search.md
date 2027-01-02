@@ -89,8 +89,8 @@ virtax starts a machine from a point (a snapshot with memory) on a copy of the p
 `mixed/virtax_runner.py` lets a search ask about mixed machines without knowing virtax. `pair` writes what differs between two points to a JSON file. `run` reads one question a line and answers `healthy`, `sick` or `void`:
 
 ```bash
-sudo -E env PATH=$PATH python3 mixed/virtax_runner.py pair --healthy POINT --sick POINT --case NAME --out pair.json
-sudo -E env PATH=$PATH python3 mixed/virtax_runner.py run --healthy POINT --sick POINT --health mixed/health_planted.py
+proof/run.sh mixed/virtax_runner.py pair --healthy POINT --sick POINT --case NAME --out pair.json
+proof/run.sh mixed/virtax_runner.py run --healthy POINT --sick POINT --health mixed/health_planted.py
 {"ready": true, "parallel": 4, "values": true}
 {"id":7,"base":"sick","take":[[4104,8]]}                      <- asked: the sick machine with 8 bytes of the healthy one
 {"id": 7, "outcome": "healthy", "why": "", "ms": 1410}
@@ -123,7 +123,7 @@ It takes up to 64 words, each with its address, the value it should hold now and
 `heal/test_heal.py` sends it to a running machine that writes to its disk all the time. It needs `protobuf-compiler`, `python3-protobuf` and `python3-grpcio`:
 
 ```bash
-sudo -E env PATH=$PATH python3 heal/test_heal.py
+proof/run.sh heal/test_heal.py
 ```
 
 Result on our server ([log](../heal/results/running-machine.txt)):
@@ -140,25 +140,22 @@ Result on our server ([log](../heal/results/running-machine.txt)):
 `heal/safe_heal.py` heals a machine only after the same heal has cured a fresh copy of it:
 
 ```bash
-sudo -E env PATH=$PATH python3 heal/safe_heal.py MACHINE --words order.json --health envoy/health_envoy.py
+proof/run.sh heal/safe_heal.py MACHINE --words order.json --health envoy/health_envoy.py
 ```
 
 1. It captures the machine as it is now and starts a copy. The copy must be sick.
 2. It heals the copy with `vx machine heal`. The copy must become healthy, and still be healthy 3 seconds later.
 3. It heals the machine. If a word has changed since step 1, nothing is written, and it begins again with a new copy, 3 times at most.
-4. If the machine is not healthy then, the heal is taken back.
+4. If the machine is not healthy then, the heal is taken back, unless one of its words has changed since.
 
-`heal/test_safe_heal.py` tests this in about a minute ([log](../heal/results/safe-heal.txt)): a wrong cure never reaches the machine, a word that changes once is healed on the second try, and one that always changes is left alone.
+`heal/test_safe_heal.py` tests this in about a minute ([log](../heal/results/safe-heal.txt)): a wrong cure did not reach the machine, a word that changes once is healed on the second try, and one that always changes is left alone.
 
 Known limits:
 
 - The copy of a machine with a network card gets an empty network of its own, and egress `none`. So it cannot reach the machine's neighbours or the world, and a bug or a health check that needs them does not work in it. `--net` puts it on a network you name. On the real one it talks to the neighbours as if it were the machine.
 - When a word has changed since the search, the value written is still the one the search found. The practice shows that it cures. It does not show that it is the exact value the program would have had.
 - If the program was restarted since the search, its memory is elsewhere. The practice then fails and the machine is left alone: search again.
+- A program that was started with `vx machine exec` has lost its other end in the copy and may end there. When that changes a word before the heal is practised, Splinter refuses and leaves the machine alone. Ask it again: in our test that was needed for 13 of 634 heals ([53271360358](https://github.com/koushikch17/splinter/actions/runs/53271360358)).
 - The copy is watched for seconds, not for hours.
 
 A machine that is moving to another server is refused. That case, and clusters of more than one server, are not tested.
-
-## Related work
-
-**The closest other entry to the heal of a stuck program** is [Placebo](https://github.com/nsatoshie-afk/placebo). It also tries cures on copies, keeps an untreated copy beside them, and then treats the running machine. Its cures are actions: nudge a program, empty a pipe, cut a connection, end a program. It needs no healthy point and no change to virtax, and it frees programs that wait for each other. Splinter's cures are values in memory. It needs a healthy point and our patches, and it can repair a wrong number in a program that must go on running, such as Envoy's count. Ending Envoy cures that too, but drops its clients.

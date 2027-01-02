@@ -1,6 +1,6 @@
 # What is proved, and where
 
-Every result with its run on GitHub, and every run that was not green. The short version is in the [README](../README.md).
+Every result with its run on GitHub, and what was not green in the runs named here. Other red runs, from while we built and tested, are in the [Actions tab](https://github.com/koushikch17/splinter/actions). The short version is in the [README](../README.md).
 
 All of this ran on new GitHub servers, unless it says "our server". Each number has its run. "Real machines" are virtax machines; "processes" are ordinary programs that use virtax's memory as a machine does.
 
@@ -16,7 +16,7 @@ One server with virtax's own kernel module and our patched programs, 25 minutes,
 | Envoy's real bug was set off 6 times | Healed 6 of 6 times |
 | Copies started and points were taken | 2,492 of each, and every copy was right |
 | The machines looked at their memory | 26,462 looks at 16 MiB, 0 wrong bytes. None ended, and no Linux started again |
-| A client of Envoy asked without a pause, on one connection. The client ran inside the machine | 110,904 answers, none missing and none twice. Its longest wait was 161 ms with us and 109 ms on virtax's own code, where it was 235 ms once while the test began. On the slowest server we had it was 551 ms with us and 264 ms on virtax's own code ([53235472238](https://github.com/koushikch17/splinter/actions/runs/53235472238)) |
+| A client of Envoy asked without a pause, on one connection. The client ran inside the machine | 110,904 answers, none missing and none twice. Its longest wait was 161 ms with us and 109 ms on virtax's own code, where it was 235 ms once while the test began. On the slowest server we had it was 551 ms with us and 223 ms on virtax's own code, where it was 264 ms once while the test began ([53235472238](https://github.com/koushikch17/splinter/actions/runs/53235472238)) |
 
 **The same on the finished version, 12 minutes on each of 3 servers**, run [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772). Taken over and given back 10 times, with memory put away to the disk in half of them. 1,420 of 1,420 failed pages were rebuilt, 12 of 12 bad versions were caught, 3,633 copies started and were right, and the client got all of its 169,978 answers. The machines looked at their memory 38,238 times and found 0 wrong bytes. No heal was due in these 12 minutes.
 
@@ -33,6 +33,8 @@ One server with virtax's own kernel module and our patched programs, 25 minutes,
 | Answers to the client, which ran inside the machine | 1,591,273, none missing | 1,467,971, none missing |
 | The client's longest wait: virtax's own code, ours, ours with memory put away | 429, 418 and 424 ms | 282, 254 and 961 ms |
 
+The 961 ms came once, on one server, in the second hour, the first time that memory was put away there. The log does not show the cause. On that server our code took 246 ms at most without it, apart from heals, and virtax's own code 183 ms, and 204 ms once while the test began. The test never lets virtax's own code put memory away, so these numbers do not compare the same work.
+
 No machine ended and no Linux started again. Both runs are red on GitHub. Why is told under "What was not green" below.
 
 ### Each part
@@ -41,7 +43,7 @@ No machine ended and no Linux started again. Both runs are red on GitHub. Why is
 |---|---|---|
 | **New code on trial, on the released module** | | |
 | Take over and give back, under real machines | 60 of 60 rounds on 3 servers, the same processes each time, 600 of 600 failed pages rebuilt. Also cut off in the middle, killed, and asked twice. Finished version: 20 of 20 rounds on one server, 200 of 200 pages, and another live patch that throws ours out | [53233079689](https://github.com/koushikch17/splinter/actions/runs/53233079689), [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772), `module/attach/test_attach.py` |
-| The same bad code with the check and without, under five real machines | With it: 29 pages refused, no machine noticed. Without it: 5 of 5 machines found wrong bytes. Two earlier runs: 33 and 16 refused, and 4 of 5 machines each | [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772), [53221183615](https://github.com/koushikch17/splinter/actions/runs/53221183615), [53225445561](https://github.com/koushikch17/splinter/actions/runs/53225445561), `proof/controls.py gate` |
+| The same bad code with the check and without, under five real machines | With it: 29 pages refused, no machine noticed. Without it: 5 of 5 machines found wrong bytes. Three earlier runs: 33, 16 and 924 refused, and 4, 4 and 2 of 5 machines | [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772), [53221183615](https://github.com/koushikch17/splinter/actions/runs/53221183615), [53225445561](https://github.com/koushikch17/splinter/actions/runs/53225445561), [53235472238](https://github.com/koushikch17/splinter/actions/runs/53235472238), `proof/controls.py gate` |
 | 15 kinds of planted bad code, with processes | 15 of 15 stopped. 14 did harm without the check; the last is a race that no test can order | [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772), `proof/faults.py` |
 | A module built from other source, or for another build | Refused before anything is changed | [53232329939](https://github.com/koushikch17/splinter/actions/runs/53232329939), `proof/controls.py build` |
 | Memory goes to the disk half of the time, and the module is taken over four times | 84 of 84 failed pages rebuilt, 3 of 3 bad versions caught, 0 wrong bytes | [53232329939](https://github.com/koushikch17/splinter/actions/runs/53232329939), `proof/long.py --away both` |
@@ -54,7 +56,7 @@ No machine ended and no Linux started again. Both runs are red on GitHub. Why is
 | One shared page fails and cannot be read any more, five real machines | With the repair 5 of 5 go on. Without it 5 of 5 end | [53225445561](https://github.com/koushikch17/splinter/actions/runs/53225445561), `proof/controls.py no-repair` |
 | A second page is broken and nobody knows it yet | 120 of 120 times the server went on, and nobody got the lost page. With ordinary reads Linux reports a crash | [53225445561](https://github.com/koushikch17/splinter/actions/runs/53225445561), `proof/reads.py` |
 | Pages fail while points are taken, machines start and go, layers merge and memory is put away. Our module in the place of virtax's | 193,201 failures on 9 servers, each rebuilt | [53208684029](https://github.com/koushikch17/splinter/actions/runs/53208684029), `test_moments.py` |
-| What it costs | 6.3 % more memory for a full layer. A rebuild took about 0.1 ms | [53208684029](https://github.com/koushikch17/splinter/actions/runs/53208684029), `demo.py` |
+| What it costs | 6.3 % more memory for a full layer. A rebuild took 0.1 to 0.3 ms. Measured with an earlier version of the repair | [53208684029](https://github.com/koushikch17/splinter/actions/runs/53208684029), `demo.py` |
 | **A stuck program** | | |
 | Envoy issue 50320, a real bug | Found, proved and healed on 10 of 10 servers; 1000 of 1000 heals of running machines; 0 of 1000 other words cured | [53213161486](https://github.com/koushikch17/splinter/actions/runs/53213161486), [`envoy/`](../envoy) |
 | virtax issue 3139, a real bug in virtax's own network program | Found, proved and healed on 6 of 6 servers, and on 6 of 6 once more | [53213161204](https://github.com/koushikch17/splinter/actions/runs/53213161204), [53194031556](https://github.com/koushikch17/splinter/actions/runs/53194031556), [`speaker/`](../speaker) |
@@ -62,14 +64,14 @@ No machine ended and no Linux started again. Both runs are red on GitHub. Why is
 | Two and three wrong words that only cure together, planted by us | Two words in 6 of 7 runs, three words in 6 of 7 | [53213161198](https://github.com/koushikch17/splinter/actions/runs/53213161198), [53206067648](https://github.com/koushikch17/splinter/actions/runs/53206067648), [below](search.md#words-that-only-cure-together) |
 | Twelve other faults, planted in Redis | 10 healed, 1 refused because the proof did not hold, 1 not solved. Two of the ten were refused until the search [proved such words together](search.md#words-that-only-cure-together) | [53232659372](https://github.com/koushikch17/splinter/actions/runs/53232659372), one server for each fault, [`faults/`](../faults) |
 | The heal cut off at each of its steps, on our server | 860 cuts. 678 left the monitor alive, and none of these left a mix of old and new words. In the other 182 the monitor was killed, and the machine ended with it | records in [`judge/cut/results`](../judge/cut/results) |
-| A second program works the results out again from the raw records | It notices 29 kinds of changes in each of two records, and misses 6 known ones | [`judge/`](../judge) |
+| A second program works the results out again from the raw records | It notices 30 kinds of changes in each of two records, and misses 6 known ones | [`judge/`](../judge) |
 
-**What was not green.** Nine runs named here are not green as a whole. In [53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969) 94 of 102 servers passed; what failed was mended and ran again in [53204532576](https://github.com/koushikch17/splinter/actions/runs/53204532576) ([what it was](../module/live/README.md#what-failed-on-the-way)). In [53206067648](https://github.com/koushikch17/splinter/actions/runs/53206067648) the searches that did not end in time failed. In [53235472238](https://github.com/koushikch17/splinter/actions/runs/53235472238) one of nine tests failed: the check did not say that it had skipped pages that had failed. It counts them now.
+**What was not green.** Eleven runs named here are not green as a whole. Two are rounds 1 and 4 [below](#proof-on-new-servers), where a search did not end. In [53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969) 94 of 102 servers passed; what failed was mended and ran again in [53204532576](https://github.com/koushikch17/splinter/actions/runs/53204532576) ([what it was](../module/live/README.md#what-failed-on-the-way)). In [53206067648](https://github.com/koushikch17/splinter/actions/runs/53206067648) two searches did not end in time and were stopped. Six other jobs failed, in `measure/copies.py`, whose numbers we do not use here. In [53235472238](https://github.com/koushikch17/splinter/actions/runs/53235472238) one of nine tests failed: the check did not say that it had skipped pages that had failed. It counts them now.
 
 Of the runs on the finished version:
 
 - [53245883018](https://github.com/koushikch17/splinter/actions/runs/53245883018), the first hour: our own settings were wrong. Bad code was due after five minutes, but each takeover lasted less. So none came, and the test fails when it has caught none. All its other checks passed on all 6 servers.
-- [53252375767](https://github.com/koushikch17/splinter/actions/runs/53252375767), the second hour: 5 of 6 servers passed. On the sixth, the 18th heal of Envoy was refused. Splinter heals a fresh copy first, and in that copy the word changed once more before it could be written. So it left the machine alone. We did not find out what wrote to it. The test stops at the first such thing.
+- [53252375767](https://github.com/koushikch17/splinter/actions/runs/53252375767), the second hour: 5 of 6 servers passed. On the sixth, the 18th heal of Envoy was refused. Splinter heals a fresh copy first, and in that copy the word changed once more before it could be written. So it left the machine alone. The test stopped at the first such thing. We know now what wrote to it: our own test client. It runs in the machine through `vx machine exec`. In the copy that command has lost its other end, and when it ends there before the heal, Envoy counts one connection less. A test of this set the bug off 634 times with such a client: 13 heals were refused, each time because the count was one lower, and each went well when asked again. Without the client it was 0 of 554 ([53271360358](https://github.com/koushikch17/splinter/actions/runs/53271360358), `proof/heals.py`).
 - [53240735772](https://github.com/koushikch17/splinter/actions/runs/53240735772): one control shows that reading a broken page in the ordinary way crashes Linux. It did, and the crashed server then never ended its job.
 - [53240742267](https://github.com/koushikch17/splinter/actions/runs/53240742267): the test that heals Envoy while the module is attached stopped before it began. It took over with no machine running, and waited for spares that nobody needed. The test starts a machine first now, and passed in [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141).
 - [53244194345](https://github.com/koushikch17/splinter/actions/runs/53244194345) and [53244980918](https://github.com/koushikch17/splinter/actions/runs/53244980918): in 3 of 6 jobs no page failed at the moment when it was on its way to the disk, so there was nothing to show and the test said so. The other 3 are the servers in the table. The test tries more often now.
@@ -83,7 +85,7 @@ Every round starts new GitHub servers that have never seen the bug. Ten of them 
 | | |
 |---|---|
 | Envoy 50320 found, proved and healed | 10 of 10 servers |
-| Live heals | 1000 of 1000, held for 0.6 ms at the median and 1.1 ms at most |
+| Live heals, with virtax 0.1.28 | 1000 of 1000, held for 0.6 ms at the median and 1.1 ms at most |
 | The client that stayed connected, which ran inside the machine | answered 1000 of 1000 times |
 | Other words, each alone in a sick machine | cured 0 of 1000 |
 | Planted faults | 8 healed, 3 refused, 1 not solved. With the search as it is now: 10, 1 and 1 ([53232659372](https://github.com/koushikch17/splinter/actions/runs/53232659372)) |

@@ -9,10 +9,11 @@
   splinter detach                                   gives the module back to virtax's own code
 
 attach, status and detach work on virtax as it is released. The others need our changes in virtax/patches.
-Run as root: sudo -E env PATH=$PATH ./splinter demo     (after: . ~/splinter.env)"""
+Run as root, where vx is known: proof/run.sh splinter demo"""
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -169,7 +170,7 @@ def main():
     give.add_argument('--lost', action='store_true', help='also when lost pages are still in memory: virtax lets machines read them')
     options = parser.parse_args()
     if os.geteuid():
-        sys.exit(f'splinter: run it as root: sudo -E env PATH=$PATH ./splinter {options.command}')
+        sys.exit(f'splinter: run it as root: {"sudo ./splinter" if options.command in ("attach", "detach", "status") else "proof/run.sh splinter"} {options.command}')
     if options.command == 'attach':
         return module('on', '--wait', str(options.wait))
     if options.command == 'detach':
@@ -180,6 +181,10 @@ def main():
         return code
     if not healable():
         sys.exit(f'splinter: {options.command} needs virtax with our changes: run setup/build.sh and setup/install.sh')
+    if not shutil.which('vx'):
+        sys.exit(f'splinter: vx is not in the PATH. Run it as: proof/run.sh splinter {options.command}')
+    if options.command == 'heal' and not os.path.exists(options.certificate):
+        sys.exit(f'splinter: there is no {options.certificate}. splinter find writes it')
     if options.command == 'find':
         good = find(options.healthy, options.sick, options.health, options.case, options.out, options.parallel, options.limit, options.most, options.record)
     elif options.command == 'heal':

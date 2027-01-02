@@ -18,7 +18,7 @@ mkdir -p "$one" ~/.ssh ~/.local/bin
 cd "$one"
 curl -fsSL --retry 3 $site/install-virtax-install.sh | VIRTAX_VERSION=$release sh
 curl -fsSL --retry 3 $site/install-vx.sh | VIRTAX_VERSION=$release sh
-ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
+[ -f ~/.ssh/id_ed25519 ] || ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
 cat ~/.ssh/id_ed25519.pub >>~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ssh-keyscan -H "$address" >>~/.ssh/known_hosts 2>/dev/null
