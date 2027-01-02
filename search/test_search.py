@@ -5,12 +5,14 @@ import os
 import random
 import sys
 import threading
-from concurrent.futures import ProcessPoolExecutor
+import time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..', 'mixed')]
 from find import find
-from search import address, search, search_proved
+from search import address, by_number, search, search_proved
 
 CASES = 200
 FAR = int(os.environ.get('FAR', 10))
@@ -174,8 +176,111 @@ def cures_together():
     check('one word whose proof holds: nothing is asked besides', words == made.real and 'alone' not in paper and made.asked == paper['trials'] and sum(of for _, of in paper['proof'].values()) == 24)
 
 
+class Quick(MadeUp):
+    """The same, as a runner with --quick: a word in three pages of a hundred makes a copy silent for a while, and what is dropped is not asked."""
+    def __init__(self, *asked, **more):
+        super().__init__(*asked, **more)
+        self.ready.update(quick=True, waiting=8)
+        chance = random.Random(5)
+        self.kills = {chance.choice(words) for words in self.pages.values() if chance.random() < 0.03} - self.real - self.fakes
+        self.numbers, self.dropped, self.drops = 0, 0, 0
+
+    def drop(self):
+        self.dropped, self.drops = self.numbers, self.drops + 1
+
+    def trial(self, words, base, part):
+        with self.lock:
+            self.numbers += 1
+            number = self.numbers
+        if self.kills & set(words):
+            time.sleep(0.01)
+            if number <= self.dropped:
+                return 'dropped'
+            with self.lock:
+                self.asked += 1
+            return 'void'
+        return super().trial(words, base, part)
+
+
+def search_quickly():
+    """The search with `hurry`: the same words, and never others, in cases of every kind."""
+    for what, ways, fakes, verdict in (('one word', [1], 0, 'found'), ('two words that cure together', [2], 0, 'found'),
+                                       ('two words that each cure alone', [1, 1], 0, 'found'), ('one word beside two false cures', [1], 2, 'found'),
+                                       ('two false cures and nothing else', [0], 2, 'refused')):
+        made = [Quick(seed, ways, fakes) for seed in range(20)]
+        papers = [find({'case': 'made up', 'pages': [{'at': at, 'words': words} for at, words in one.pages.items()]}, one, say=lambda *_: None) for one in made]
+        right = sum(paper['verdict'] == verdict and (verdict != 'found' or {word['at'] for word in paper['words']} == one.real) for one, paper in zip(made, papers))
+        check(f'quickly, {what}: {verdict} at least 18 of 20', right >= 18, right)
+        check('  and no wrong words are called proved', not any(paper['verdict'] == 'found' and {word['at'] for word in paper['words']} != one.real for one, paper in zip(made, papers)))
+        check('  and every copy is counted once', all(paper['trials'] == one.asked for one, paper in zip(made, papers)))
+    for seed in range(CASES):
+        chance = random.Random(seed)
+        words, tried = list(range(0, 8 * chance.randint(2, 1500), 8)), []
+        cure, bad = chance.choice(words), set(chance.sample(words, 1)) if seed % 2 else set()
+
+        def ask(groups):
+            tried.extend(groups)
+            return ['healthy' if cure in group else 'void' if bad & set(group) else 'sick' for group in groups]
+        by_number(words, ask)
+        if [cure] not in tried:
+            check('the word is found by its number', False, seed)
+            break
+    else:
+        check(f'the word is found by its number, {CASES} of {CASES}', True)
+
+
+def without_standing_still():
+    """virtax_runner.py with --quick, on copies that are made up: the same answers, in less time."""
+    import virtax_runner as runner
+
+    class Made:
+        running, why, there = True, '', []
+
+        def __init__(self, point, name, parts, net=None):
+            self.id, self.parts = name, parts
+            Made.there.append(name)
+
+        def end(self):
+            Made.there.remove(self.id)
+
+    def health(copy, limit):      # a copy with word 8 in it is dead: nobody hears of it before the limit
+        time.sleep(limit if any(at == 8 for at, _ in copy.parts) else 0.02)
+        return ('void', 'no answer') if any(at == 8 for at, _ in copy.parts) else ('healthy' if any(at == 16 for at, _ in copy.parts) else 'sick', '')
+    kept, runner.TidyCopy = runner.TidyCopy, Made
+    looks, runner.trouble = runner.trouble, lambda copy, began, seen=None: ''
+    silent, runner.SILENT = runner.SILENT, 0.1
+    try:
+        questions = [{'id': n + 1, 'base': 'sick', 'take': [[8 * (n % 4), 8]]} for n in range(32)]
+        options = SimpleNamespace(limit=1, net=None, parallel=2, waiting=8)
+        seen, took = {}, {}
+        for kind, team in ((runner.Mixer, 2), (runner.QuickMixer, 10)):
+            mixer, answers = kind({'healthy': 'h', 'sick': 's'}, {'healthy': bytes(64), 'sick': bytes(64)}, health, options, 'made-up-'), []
+            begun = time.monotonic()
+            with ThreadPoolExecutor(team) as pool:
+                list(pool.map(lambda one: mixer.reply(one, answers.append) if kind is runner.QuickMixer else answers.append(mixer.ask(one)), questions))
+            took[kind], seen[kind] = time.monotonic() - begun, sorted((one['id'], one['outcome'], one['why']) for one in answers)
+        check('without standing still, every answer is the same', seen[runner.Mixer] == seen[runner.QuickMixer] and len(seen[runner.Mixer]) == 32)
+        check('  and they come in less than half the time', took[runner.QuickMixer] < took[runner.Mixer] / 2, f'{took[runner.Mixer]:.1f} s and {took[runner.QuickMixer]:.1f} s')
+        check('  and as many copies as asked for run again after that', mixer.places._value == 2)
+        begun, answers = time.monotonic(), []
+        dead = threading.Thread(target=mixer.reply, args=({'id': 50, 'base': 'sick', 'take': [[8, 8]]}, answers.append))
+        dead.start()
+        time.sleep(0.2)
+        mixer.drop(51)
+        dead.join()
+        mixer.reply({'id': 51, 'base': 'sick', 'take': []}, answers.append)
+        mixer.reply({'id': 52, 'base': 'sick', 'take': []}, answers.append)
+        check('a copy that nobody needs any more is not waited for, and the next one is not started', time.monotonic() - begun < 0.7
+              and [(one['outcome'], one.get('dropped', False)) for one in answers] == [('void', False), ('void', True), ('sick', False)], answers)
+        check('  and no copy is left', not Made.there and not mixer.untidy)
+    finally:
+        runner.TidyCopy, runner.trouble, runner.SILENT = kept, looks, silent
+
+
 def main():
     cures_together()
+    search_quickly()
+    without_standing_still()
     for what, asked in (('a word that holds no address', {}), ('a word that holds an address', {'cure_is_address': True}),
                         ('without the values', {'known': False}), ('two words near it hide the cure', {'hiding': 2})):
         right = sum(found(seed, **asked) for seed in range(CASES))

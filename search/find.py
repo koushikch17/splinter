@@ -4,8 +4,11 @@ The runner is any program that answers questions the way mixed/virtax_runner.py 
 object a line. The search knows what differs (pair.json) and what the runner says, nothing else."""
 import itertools
 import json
+import os
 import random
 import subprocess
+import sys
+import tempfile
 import threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -13,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from search import search_proved
 
 TIMES = 8
+RUNNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mixed', 'virtax_runner.py')
 
 
 class RunnerEnded(Exception):
@@ -68,8 +72,19 @@ class Runner:
     def trial(self, words, base='sick', part='search'):
         """healthy, sick, void, or died: void because a program is gone while the machine still answers."""
         answer = self.ask({'base': base, 'take': pieces(words), 'part': part})
+        if answer.get('dropped'):
+            return 'dropped'
         gone = answer['outcome'] == 'void' and 'programs run' in answer.get('why', '')
         return 'died' if gone else answer['outcome']
+
+    def drop(self):
+        """Tells a runner with --quick that nobody waits for the answers to what was asked so far."""
+        with self.lock:
+            try:
+                self.process.stdin.write(json.dumps({'drop': next(self.numbers)}) + '\n')
+                self.process.stdin.flush()
+            except OSError:
+                raise RunnerEnded('the runner is gone') from None
 
     def end(self):
         if self.process.poll() is None:
@@ -81,13 +96,22 @@ def find(pair, runner, say=print, most=4000):
     """The certificate for this pair. The search gives up after `most` machines."""
     pages = {page['at']: page['words'] for page in pair['pages']}
     words = [at for page in pages.values() for at in page]
-    tried, lock = {'trials': 0, 'void': 0}, threading.Lock()
+    tried, lock = {'trials': 0, 'void': 0}, threading.Condition()
+    quick, open_ones = runner.ready.get('quick'), []
+    at_once = runner.ready['parallel'] + runner.ready.get('waiting', 0)
 
     def trial(asked, base='sick', part='search'):
-        outcome = runner.trial(asked, base, part)
         with lock:
-            tried['trials'] += 1
-            tried['void'] += outcome in ('void', 'died')
+            open_ones.append(1)
+        outcome = 'dropped'
+        try:
+            outcome = runner.trial(asked, base, part)
+        finally:
+            with lock:
+                open_ones.pop()
+                tried['trials'] += outcome != 'dropped'
+                tried['void'] += outcome in ('void', 'died')
+                lock.notify_all()
         return outcome
 
     say(f'{len(pages)} pages and {len(words)} words differ')
@@ -97,7 +121,7 @@ def find(pair, runner, say=print, most=4000):
             known.update((one['at'], (int(one['sick'], 16), int(one['healthy'], 16))) for one in runner.ask({'values': words[n:n + 5000]})['values'])
 
     def count(asked, base, part):
-        with ThreadPoolExecutor(runner.ready['parallel']) as pool:
+        with ThreadPoolExecutor(at_once) as pool:
             return Counter(pool.map(lambda one: trial(one, base, part), asked))
 
     proofs, alone = {}, {}
@@ -108,8 +132,9 @@ def find(pair, runner, say=print, most=4000):
             return proofs[tuple(found)]
         rest = [word for word in words if word not in found]
         others = [random.Random(n).sample(rest, min(len(found), len(rest))) for n in range(TIMES)]
-        proofs[tuple(found)] = {'cure': count([found] * TIMES, 'sick', 'cure'), 'reverse': count([found] * TIMES, 'healthy', 'reverse'),
-                                'random': count(others, 'sick', 'random')}
+        parts = [([found] * TIMES, 'sick', 'cure'), ([found] * TIMES, 'healthy', 'reverse'), (others, 'sick', 'random')]
+        with ThreadPoolExecutor(len(parts) if quick else 1) as pool:     # one part after the other, or all at once
+            proofs[tuple(found)] = {part[2]: seen for part, seen in zip(parts, pool.map(lambda part: count(*part), parts))}
         return proofs[tuple(found)]
 
     def proves(found):
@@ -123,7 +148,10 @@ def find(pair, runner, say=print, most=4000):
                                 'without': [proof_of([word for word in found if word != at])['reverse']['healthy'], TIMES]} for at in found]
         return all(one['cure'][0] == one['without'][0] == TIMES for one in alone[tuple(found)])
 
-    found, holds = search_proved(pages, trial, proves, runner.ready['parallel'], say=say, values=known.get if known else None, most=most, needs_all=needs_all)
+    found, holds = search_proved(pages, trial, proves, at_once, say=say, values=known.get if known else None, most=most, needs_all=needs_all,
+                                  **({'hurry': runner.drop} if quick else {}))
+    with lock:
+        lock.wait_for(lambda: not open_ones)      # with --quick, copies that nobody needs may still be ending: they count too
     certificate = {'version': 1, 'case': pair['case'], 'verdict': 'not-found', 'words': [], **tried,
                    'proof': {'cure': [0, 0], 'reverse': [0, 0], 'random': [0, 0]}, 'notes': []}
     if not found:
@@ -142,3 +170,20 @@ def find(pair, runner, say=print, most=4000):
     if not holds:
         certificate['notes'].append('words that cure were found, but the proof does not hold every time')
     return certificate
+
+
+def find_quickly(healthy, sick, health, case='case', parallel=4, limit=10, most=4000, record=None, waiting=None, say=print):
+    """(certificate, pair) as `splinter find` makes them, in less time: see --quick of mixed/virtax_runner.py and `hurry`
+    of search.py. One runner does both the comparing and the asking."""
+    with tempfile.TemporaryDirectory(dir='/var/tmp') as folder:
+        order = [sys.executable, RUNNER, 'run', '--healthy', healthy, '--sick', sick, '--cache', folder, '--health', health, '--limit', str(limit),
+                 '--parallel', str(parallel), '--quick', '--pair', f'{folder}/pair.json', '--case', case]
+        order += [] if waiting is None else ['--waiting', str(waiting)]
+        order += ['--record', record] if record else []
+        runner = Runner(order)
+        try:
+            with open(f'{folder}/pair.json') as file:
+                pair = json.load(file)
+            return find(pair, runner, say, most), pair
+        finally:
+            runner.end()

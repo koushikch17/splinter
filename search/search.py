@@ -112,12 +112,31 @@ def search_proved(pages, attempt, proves, at_once, say=print, most=4000, further
     return (found, True) if found else (first, False)
 
 
-def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, most=4000):
+def by_number(words, ask):
+    """Looks for the one word of a cure in one round, and not in a round for each half. Copy n takes the words whose
+    number has bit n set. When one word cures, the copies that are healthy spell its number. A copy that died says
+    nothing of its bit, so both are tried. The word is then tried alone: `ask` keeps it when it cures. When it does not,
+    nothing is concluded, and the halves are tried as ever."""
+    bits = (len(words) - 1).bit_length()
+    outcomes = ask([[at for number, at in enumerate(words) if number >> bit & 1] for bit in range(bits)])
+    numbers, unclear = [sum(1 << bit for bit, outcome in enumerate(outcomes) if outcome == 'healthy')], 0
+    for bit, outcome in enumerate(outcomes):
+        if outcome in ('void', 'died') and unclear < 3:
+            unclear += 1
+            numbers += [number | 1 << bit for number in numbers]
+    ask([[words[number]] for number in numbers if number < len(words)])
+
+
+def search(pages, attempt, at_once, together=4, say=print, values=None, first=8, most=4000, hurry=None):
     """The words that cure, or None. `pages` is {address: words}. `attempt(words)` gives healthy, sick, void, or
     died: void, but the machine still answers and only a program is gone. Those are split first, because
     what is wrong in a program is in the memory that the program uses. `values(word)` gives its sick and its
     healthy value; `first` is how many pages the first rounds take together.
-    After `most` machines it gives up. The last third of them is kept for words that lie far apart."""
+    After `most` machines it gives up. The last third of them is kept for words that lie far apart.
+
+    With `hurry` the same groups are tried in the same order, without a stop between the first steps and without
+    waiting for the rest once a group cures. `hurry()` is called then: what was asked before needs no answer any more.
+    The word in that group is looked for with `by_number` first."""
     seen, harmless, until = Counter(), set(), most - most // 3
 
     def try_all(groups):
@@ -137,8 +156,13 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
                     harmless.update(group)
                 elif outcome in split and len(group) > 1:
                     split[outcome].append(group)
+            if cured and hurry:
+                seen['not needed'] += len(waiting)
+                hurry()
+                return cured, split
 
-    with ThreadPoolExecutor(at_once) as pool:
+    pool = ThreadPoolExecutor(at_once)
+    try:
         order = list(pages.values())
         def in_groups(pages, size, shift=0):
             starts = [0, *range(shift or size, len(pages), size)]
@@ -175,6 +199,8 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
                      ('no address in them, other neighbours', in_groups(mixed(neither, 1), first))]
             fewer = [('no address in them, fewer and other neighbours', in_groups(mixed(neither, 2), first // 2))]
             single = [('no address put in, one page at a time', in_groups(new, 1))]
+        if hurry and cheap:
+            cheap = [('; '.join(name for name, _ in cheap), sum((groups for _, groups in cheap), []))]
         split = {'died': [], 'void': []}
         for name, groups in [*cheap, ('all words', in_groups(order, together)), *fewer]:
             cured, more = try_all(groups)
@@ -212,6 +238,11 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
         until = most
         if not cured:
             far_apart(larger_and_larger, stages(order, harmless, values))
+        if hurry and cured and len(cured) > 2:
+            try:
+                by_number(cured, ask)
+            except Limit:
+                pass
         # A half that cures is split again. When neither does alone, the words that are needed are in both.
         while cured and len(cured) > 1:
             middle = len(cured) // 2
@@ -220,6 +251,8 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
                 far_apart(shrink, cured)
                 break
             cured = smaller
+    finally:
+        pool.shutdown(wait=not hurry)
     cured = sorted(cured) if cured else None
     say(f'{seen.total()} machines tried in all: {dict(seen)}{", and it gives up" if not cured and seen.total() >= most else ""}')
     return cured
