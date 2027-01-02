@@ -14,8 +14,8 @@ const code = text => `<code>${text}</code>`;
 
 const STEPS = [{
   name: 'Failure', title: 'Envoy refuses every new connection',
-  text: `<p>${code('connection_limit')} takes one off its counter whenever a connection closes, also when it never counted that connection. Here client A was counted, so the counter stood at 1. Two more connections came while the limit was switched off at runtime, and closed: <b>1 &minus; 2 = &minus;1</b>.</p>
-    <p>The counter is an unsigned 64-bit atomic, so it now reads ${code('0x' + bug.sick)}, or 2<sup>64</sup> &minus; 1. That is over any limit. Both processes still run, and client A still gets answers.</p>`,
+  text: `<p>${code('connection_limit')} takes one off its counter whenever a connection closes, also when it never counted that connection. Here client A was counted, so the counter stood at 1. Two more connections came while the limit was switched off at runtime, and closed: <b class="one">1 &minus; 2 = &minus;1</b>.</p>
+    <p>The counter is an unsigned 64-bit atomic, so it now reads ${code('0x' + bug.sick)}, or <span class="one">2<sup>64</sup> &minus; 1</span>. That is over any limit. Both processes still run, and client A still gets answers.</p>`,
   how: list('The bug is real: <a href="https://github.com/envoyproxy/envoy/issues/50320">Envoy issue 50320</a>. The report says that the listener stays stuck until Envoy is restarted.',
     'A restart cures it, but drops every client connected through Envoy.',
     'The health check opens three new connections and wants an answer on each. That is all Splinter is told about the program. It does not know Envoy, its source or its symbols.'),

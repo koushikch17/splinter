@@ -24,8 +24,24 @@
 <div class="go"><button id="back">Back</button><button class="main" id="next"></button></div>
 <section id="show"></section>
 <details><summary>How it works underneath</summary><div id="how"></div></details>
+<section class="more" aria-labelledby="more">
+  <h2 id="more">Splinter also repairs virtax's own side</h2>
+  <p>This run is part 1. Parts 2 and 3 work in <code>virtax_host</code>, the kernel module that answers the page faults of every machine on the server. They are two separate builds of it for now, so only one of them can be loaded at a time.</p>
+  <div class="parts">
+    <article><h3>Part 2: rebuild a failed page</h3>
+      <p>Machines from one point share pages. The module keeps one XOR page for every 16 shared pages, and a checksum for each. When a page fails, it is rebuilt from the other 15 and the XOR page, compared with its checksum, and mapped again in every machine.</p>
+      <p><strong>193,201 of 193,201</strong> failed pages rebuilt on 9 servers, under load (<a href="https://github.com/koushikch17/splinter/actions/runs/53208684029">run</a>)</p>
+      <p class="note">The failures are simulated: Linux is told that the page failed, and the page is overwritten. Memory that a machine wrote for itself is not covered.</p>
+      <p><a href="https://github.com/koushikch17/splinter/tree/main/module/repair">How it works, and its limits</a></p></article>
+    <article><h3>Part 3: replace the module's code</h3>
+      <p>The code that handles faults is swapped while machines run. New code gets one machine first, and each page it hands out is compared. At the first wrong page the old code comes back by itself.</p>
+      <p><strong>6,006 of 6,006</strong> swaps under a machine in use ended well, and <strong>15 of 15</strong> planted faults in new code were stopped (<a href="https://github.com/koushikch17/splinter/actions/runs/53197645969">run</a>)</p>
+      <p class="note">That run is red as a whole: 94 of its 102 servers passed. What failed was mended and <a href="https://github.com/koushikch17/splinter/actions/runs/53204532576">ran again</a>. Rare faults can slip through: code that was wrong once in 100,000 page faults was kept 6 of 12 times.</p>
+      <p><a href="https://github.com/koushikch17/splinter/tree/main/module/live">How it works, and its limits</a></p></article>
+  </div>
+</section>
 <footer>
-  <p>This is a recording, not a live machine. Every value comes from <a href="https://github.com/koushikch17/splinter/tree/main/judge/records/envoy">the raw records</a> of one run on a GitHub runner, where virtax itself ran in a virtual machine.</p>
+  <p>This is a recording, not a live machine. Every value of the Envoy run comes from <a href="https://github.com/koushikch17/splinter/tree/main/judge/records/envoy">the raw records</a> of that run on a GitHub runner, where virtax itself ran in a virtual machine.</p>
   <p><a href="live.html">Run the method live</a> on a Linux in this browser. <a href="../judge/page/index.html">Choose the words yourself</a> in this recording. <a href="https://github.com/koushikch17/splinter">Source</a>.</p>
 </footer>
 </main>
