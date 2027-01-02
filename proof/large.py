@@ -5,7 +5,8 @@ usage: proof/run.sh proof/large.py --memory 4096 [--change 32] [--parallel 2] [-
 
 1. Redis in the machine is filled with random values until all but 512 MiB is used (an eighth, above 4 GB).
 2. A point while it is healthy. Then a part of the values is written anew (1/128 of the memory), the bug comes, and a second point.
-3. The search, as `splinter find` does it, and the proof. The memories go from virtax to the disk in pieces, not through this program.
+3. The search and the proof, with the runner and the search of `splinter find`. Not `splinter find` itself: it reads both memories
+   whole. Here they go from virtax to the disk in pieces, and the runner is given the files.
 4. `splinter heal`. When it gives up because a machine of this size takes longer than it waits, the same heal with longer waits.
 The last line says everything as JSON, also when it failed: then `stopped` names the step."""
 import argparse
@@ -35,6 +36,7 @@ MIB = 1 << 20
 VALUE = 1048000      # a little less than 1 MiB, so that Redis keeps each value in 1 MiB
 WAIT = 600           # seconds that a step with the whole memory may take here
 LATER = 20
+STOPS = [getattr(signal, name) for name in ('SIGINT', 'SIGTERM', 'SIGHUP') if hasattr(signal, name)]
 # Writes the values whose numbers are in $1, and says how many Redis took. ORDER is "set fill:$n" or "setrange fill:$n 0".
 WRITE = r'''good=0
 for n in $1; do
@@ -201,7 +203,7 @@ class Test:
     def late(self, *_):
         if self.runner:
             self.runner.process.terminate()      # it removes its copies, and every question that waits ends
-        raise Late(f'not done after {self.options.minutes} minutes')
+        raise Late(f'stopped after {(time.monotonic() - started) / 60:.0f} minutes, of {self.options.minutes} it may take')
 
     def run(self):
         folder, machine, points, room = tempfile.mkdtemp(dir='/var/tmp', prefix='large-'), None, [], None
@@ -217,12 +219,15 @@ class Test:
             self.heal(machine)
         finally:
             signal.alarm(0)
+            for sign in STOPS:
+                signal.signal(sign, signal.SIG_IGN)      # the cleaning up is not interrupted
             shutil.rmtree(folder, ignore_errors=True)
             for what, *order in [(end, machine)] * bool(machine) + [(vx, 'point', 'remove', point) for point in points] + [(room.back,)] * bool(room):
                 try:
                     what(*order)
                 except (Failed, OSError, subprocess.SubprocessError) as failed:
                     say(f'cleaning up: {failed}')
+                    self.seen.setdefault('left', []).append(str(failed))
 
     def fill_it(self, machine):
         began = self.at(f'{self.fill} random values of 1 MiB into Redis')
@@ -298,9 +303,10 @@ class Test:
                                   '--health', CHECK, '--limit', '5', '--undo', f'{folder}/undo.json'], stdout=subprocess.PIPE, text=True)
             say('splinter heal:', ran.stdout.strip())
             done = last_json(ran.stdout)
-            self.seen['healed_by'] = 'splinter heal'
+            waits = 'as they are in splinter heal'
             if ran.returncode and health(machine)[0] == 'sick' and not os.path.exists(f'{folder}/undo.json'):
-                self.seen.update(healed_by='splinter heal with longer waits', first_heal=done.get('why', 'failed'))
+                waits = f'longer, {WAIT} s at most, only in this test'
+                self.seen['why_not_as_it_is'] = done.get('why', 'no answer')
                 done = self.slow_heal(machine, f'{folder}/undo.json')
                 say('the same with longer waits:', json.dumps(done))
         self.took('heal_s', began)
@@ -317,7 +323,7 @@ class Test:
             say('ok  ' if good else 'FAIL', what)
             if not good:
                 raise Failed(f'not so: {what}')
-        self.seen['healed'] = True
+        self.seen.update(healed=True, healed_with_waits=waits)
 
     def slow_heal(self, machine, undo):
         """heal/safe_heal.py itself. Only the time it waits for a point and for a copy is longer."""
@@ -349,7 +355,8 @@ def main():
     parser.add_argument('--most', type=int, default=4000, help='machines to try before it gives up')
     parser.add_argument('--minutes', type=int, default=50, help='it stops itself after so many, and says where it was')
     test = Test(parser.parse_args())
-    signal.signal(signal.SIGALRM, test.late)
+    for sign in (signal.SIGALRM, *STOPS):      # so that everything is put back then too
+        signal.signal(sign, test.late)
     signal.alarm(test.options.minutes * 60)
     try:
         test.run()
@@ -358,7 +365,7 @@ def main():
         say(f'FAIL {test.step}: {wrong}')
     test.seen['minutes'] = round((time.monotonic() - started) / 60, 1)
     print('LARGE ' + json.dumps(test.seen), flush=True)
-    return 0 if test.seen['healed'] else 1
+    return 0 if test.seen['healed'] and 'left' not in test.seen else 1
 
 
 if __name__ == '__main__':

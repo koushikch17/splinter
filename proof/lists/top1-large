@@ -1,5 +1,5 @@
 # Envoy's fault in machines of 512 MiB, 2 and 4 GB. Each server makes one pair of points and searches it once.
-at once 5
+at once 3
 1 20 ours proof/large.py --memory 512 --minutes 17
-2 40 ours proof/large.py --memory 2048 --minutes 36
-2 55 ours proof/large.py --memory 4096 --minutes 50
+1 40 ours proof/large.py --memory 2048 --minutes 36
+1 55 ours proof/large.py --memory 4096 --minutes 50

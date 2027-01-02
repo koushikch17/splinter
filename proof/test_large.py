@@ -64,7 +64,7 @@ class Flow(unittest.TestCase):
     def run_test(self, certificate=FOUND, heals=({'healed': True, 'held_us': 1500},), after='healthy'):
         options = mock.Mock(memory=2048, change=None, parallel=2, most=10, minutes=1)
         test, heals, state = large.Test(options), list(heals), ['healthy']
-        removed = self.removed = []
+        removed, room = [], mock.Mock()
 
         def answer(*_, **__):
             done = heals.pop(0)
@@ -80,7 +80,7 @@ class Flow(unittest.TestCase):
                 file.write(name[-1].encode() * 4096)
             return 1.0
         fakes = {
-            'server': lambda *_: {}, 'Room': mock.Mock(), 'make': lambda *_, **__: 'mac', 'write': mock.Mock(), 'vx': vx, 'keep': keep, 'on_disk': os.path.getsize,
+            'server': lambda *_: {}, 'Room': lambda _: room, 'make': lambda *_, **__: 'mac', 'write': mock.Mock(), 'vx': vx, 'keep': keep, 'on_disk': os.path.getsize,
             'end': lambda machine: removed.append(machine), 'digest': lambda *_: ['same'], 'inside': lambda *_, **__: 'MemAvailable: 204800 kB',
             'trigger': lambda _: state.__setitem__(0, 'sick'), 'health': lambda _: (state[0], ''),
             'tool': lambda _, *words: {'get': words[-1].replace('later', 'new') if 'later' in words[-1] else 'kept', 'held': '+PONG'}.get(words[0], ''),
@@ -88,7 +88,7 @@ class Flow(unittest.TestCase):
         }
         slow = mock.patch.object(large.Test, 'slow_heal', lambda *_: large.json.loads(answer().stdout))
         disk = mock.patch.object(large.shutil, 'disk_usage', lambda _: mock.Mock(free=0))
-        alarm = mock.patch.object(large.signal, 'alarm', lambda _: None, create=True)
+        alarm = mock.patch.multiple(large.signal, create=True, alarm=mock.Mock(), signal=mock.Mock())
         make_folder = tempfile.mkdtemp
         place = mock.patch.object(large.tempfile, 'mkdtemp', lambda *given, **named: self.folder if named else make_folder(*given))
         with mock.patch.multiple(large, **fakes), mock.patch.object(large.subprocess, 'run', answer), \
@@ -98,6 +98,7 @@ class Flow(unittest.TestCase):
                 test.run()
             except Failed as failed:
                 test.seen.update(stopped=test.step, why=str(failed))
+        room.back.assert_called_once_with()      # also after a failure
         self.assertIn('mac', removed)
         self.assertEqual(sum(word[:2] == ('point', 'remove') for word in removed), 2)
         self.assertFalse(os.path.exists(self.folder))
@@ -110,12 +111,12 @@ class Flow(unittest.TestCase):
 
     def test_all_good(self):
         seen = self.run_test()
-        self.assertEqual((seen['found'], seen['healed'], seen['healed_by'], seen['held_ms'], seen['machine_ms'], seen['words']), (True, True, 'splinter heal', 1.5, 7, 512))
+        self.assertEqual((seen['found'], seen['healed'], seen['healed_with_waits'], seen['held_ms'], seen['machine_ms'], seen['words']), (True, True, 'as they are in splinter heal', 1.5, 7, 512))
         self.assertNotIn('stopped', seen)
 
     def test_longer_waits_are_told(self):
         seen = self.run_test(heals=({'healed': False, 'why': 'the copy did not start'}, {'healed': True}))
-        self.assertEqual((seen['healed'], seen['healed_by'], seen['first_heal']), (True, 'splinter heal with longer waits', 'the copy did not start'))
+        self.assertEqual((seen['healed'], seen['healed_with_waits'][:6], seen['why_not_as_it_is']), (True, 'longer', 'the copy did not start'))
 
     def test_failures_are_told(self):
         seen = self.run_test(certificate={**FOUND, 'verdict': 'not-found', 'words': []})
