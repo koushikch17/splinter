@@ -6,7 +6,8 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
 
 export class Machine {
   // `files` gives wasm as a WebAssembly.Module, and bios, vga and, for a machine that starts from nothing, linux as ArrayBuffers.
-  constructor(files, hear = () => {}) {
+  constructor(files, hear = () => {}, sent = () => {}) {
+    this.sent = sent;
     this.said = '';
     this.broken = null;
     const options = {
@@ -33,22 +34,32 @@ export class Machine {
   // Sends one line to the door, and gives its answer, or null.
   async ask(line, most = 5000) {
     this.said = '';
+    this.sent(line);
     this.v86.serial0_send(line + '\n');
     const found = await this.until(/<([^<>]*)>\r?\n/, most);
     return found && found[1];
   }
 
+  async run(command) {
+    this.said = '';
+    this.sent(command);
+    this.v86.serial0_send(command + '; echo ready\n');
+    if (!await this.until(/^ready\r?$/m, 20000)) throw Error('Linux does not answer');
+  }
+
   async start(door) {
     if (!await this.until(/[#%$] $/, 120000)) throw Error('Linux did not start');
-    this.said = '';
+    this.v86.serial0_send('stty -echo; PS1=\n');
+    await wait(200);
+    await this.run('dmesg; uname -a');
     // Free memory still holds what starting Linux left there. Zeroes make each copy smaller, and faster to start.
-    this.v86.serial0_send('dd if=/dev/zero of=/tmp/z bs=1M count=16; rm /tmp/z; echo EM""PTY\n');
-    if (!await this.until(/EMPTY/, 20000)) throw Error('Linux does not answer');
-    this.v86.serial0_send('stty -echo; cat > /tmp/door.lua\n');
+    await this.run('dd if=/dev/zero of=/tmp/z bs=1M count=16; rm /tmp/z');
+    this.v86.serial0_send('cat > /tmp/door.lua\n');
     await wait(300);
     for (const line of door.split('\n')) { this.v86.serial0_send(line + '\n'); await wait(4); }
     this.v86.serial0_send('\x04');
     await wait(200);
+    this.sent('exec lua /tmp/door.lua');
     this.v86.serial0_send('exec lua /tmp/door.lua\n');
     for (let left = 20; left; left--) { await wait(200); if (await this.ask('do return', 1000) === 'done') return; }
     throw Error('the door did not start: ' + this.said.slice(-300));
@@ -69,13 +80,13 @@ export class Machine {
   read(at) { return new DataView(this.v86.read_memory(at, 4).slice().buffer).getUint32(0, true); }
   write(words) { for (const [at, value] of words) this.v86.write_memory(new Uint8Array(new Uint32Array([value]).buffer), at); }
 
-  // Healthy when new visitors get in and are let go again. Void when the machine does not answer in a sensible way.
+  // Healthy when new clients are accepted and can close again. Void when the machine does not answer in a sensible way.
   async health(most = 5000) {
     for (let n = 0; n < 3; n++) {
-      const came = await this.ask(`come check${n}`, most);
-      if (came === 'no') return 'sick';
-      if (!/^in \d+$/.test(came || '')) return 'void';
-      if (await this.ask(`go check${n}`, most) !== 'bye') return 'void';
+      const came = await this.ask(`connect check${n}`, most);
+      if (came === 'refused') return 'sick';
+      if (!/^accepted \d+$/.test(came || '')) return 'void';
+      if (await this.ask(`close check${n}`, most) !== 'closed') return 'void';
     }
     return 'healthy';
   }

@@ -21,3 +21,5 @@ kbd { font: inherit; border: 1px solid currentColor; border-radius: 5px; padding
 .line { min-height: 104px; } #why { margin: 5px 0 0; color: #d2d8d3; max-width: 78ch; } #again { flex: none; }
 @media (max-width: 760px) { dl { grid-template-columns: 1fr; gap: 16px; } #intro h1 { margin-bottom: 20px; } .line { min-height: 210px; align-items: flex-start; } .go { margin-top: 24px; } }
 @media (max-height: 720px) and (min-width: 761px) { #intro h1 { margin-bottom: 20px; max-width: none; } .go { margin-top: 24px; } .line { min-height: 88px; } canvas { height: 35vh; } }
+.live { display: inline-block; border: 1px solid #58605b; border-radius: 7px; padding: 12px 22px; font-weight: 650; text-decoration: none; color: #f3f5f2; } .live:hover { border-color: #f3f5f2; } .go span { flex-basis: 100%; }
+.next { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; flex: none; } .next .live { padding: 8px 18px; } @media (max-width: 760px) { .line { flex-direction: column; } .next { justify-content: flex-start; } }

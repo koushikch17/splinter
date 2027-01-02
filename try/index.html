@@ -18,19 +18,19 @@
   <div><dt>What we look for</dt><dd>The word that keeps Envoy stuck. Splinter is not told what the bug is.</dd></div>
   <div><dt>How Splinter finds it</dt><dd>It puts old values back in copies of the machine, and checks which copy lets clients in again.</dd></div>
 </dl>
-<div class="go"><button id="start">Press <kbd>Space</kbd> to watch</button><span>A recorded run, sped up to 15 seconds</span></div>
+<div class="go"><button id="start">Press <kbd>Space</kbd> to watch</button><a class="live" href="live.html">Break a real Linux yourself</a><span>The first is a recorded run, sped up to 15 seconds. The second runs in your browser.</span></div>
 </main>
 <main id="show" hidden>
 <p class="label"><span id="what"></span><button id="back">Back to the intro</button></p>
 <canvas id="wall" role="img" aria-label="Words of the machine's memory. All fade but one, which is wrong, and is then put right."></canvas>
-<div class="line"><div aria-live="polite"><p id="caption"></p><p id="why"></p></div><button id="again">Replay</button></div>
+<div class="line"><div aria-live="polite"><p id="caption"></p><p id="why"></p></div><div class="next"><button id="again">Replay</button><a class="live" href="live.html">Break a real Linux yourself</a></div></div>
 <ul>
   <li><strong>Stuck program</strong><span>Finds the wrong bytes and fixes them.</span><em>10 of 10 servers</em></li>
   <li><strong>Failed memory</strong><span>Rebuilds the lost page.</span><em>193,201 of 193,201 pages, simulated failures</em></li>
   <li><strong>New kernel module code</strong><span>Swaps it under running machines.</span><em>6,006 of 6,006 swaps</em></li>
 </ul>
 </main>
-<footer>Recorded with Envoy on virtax. <a href="run.html">See each step</a> <a href="live.html">Try it live</a></footer>
+<footer>Recorded with Envoy on virtax. <a href="run.html">See each step</a></footer>
 <script type="module" src="index.mjs"></script>
 </body>
 </html>
