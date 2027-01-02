@@ -73,7 +73,7 @@ class Flow(unittest.TestCase):
 
         def vx(*words, **_):
             removed.append(words) if words[1] == 'remove' else None
-            return {'id': 'pnt'}
+            return {'id': words[-1]}
 
         def keep(point, name, target):
             with open(target, 'wb') as file:
@@ -89,8 +89,10 @@ class Flow(unittest.TestCase):
         slow = mock.patch.object(large.Test, 'slow_heal', lambda *_: large.json.loads(answer().stdout))
         disk = mock.patch.object(large.shutil, 'disk_usage', lambda _: mock.Mock(free=0))
         alarm = mock.patch.object(large.signal, 'alarm', lambda _: None, create=True)
+        make_folder = tempfile.mkdtemp
+        place = mock.patch.object(large.tempfile, 'mkdtemp', lambda *given, **named: self.folder if named else make_folder(*given))
         with mock.patch.multiple(large, **fakes), mock.patch.object(large.subprocess, 'run', answer), \
-                mock.patch.object(large.time, 'sleep', lambda _: None), mock.patch.object(large.tempfile, 'mkdtemp', lambda **_: self.folder), slow, disk, alarm:
+                mock.patch.object(large.time, 'sleep', lambda _: None), place, slow, disk, alarm:
             os.makedirs(self.folder, exist_ok=True)
             try:
                 test.run()
