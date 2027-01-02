@@ -1,0 +1,64 @@
+#!/bin/bash
+# What is asked inside the machine:
+#   tool check                whether memcached does all it should, for four new clients at once and for the one that is always
+#                             connected, whether its limit of clients still holds, and whether it runs
+#   tool visit                one new client: the version it is told
+#   tool crowd                clients come and stay until no more are let in
+#   tool pid                  memcached's process id, and when it started
+#   tool peek ADDRESS SIZE    the bytes that memcached has there
+#   tool poke ADDRESS BYTES   writes there, BYTES as 01ff...
+trap '' PIPE      # memcached may close a connection at once
+pids() { for p in /proc/[0-9]*; do IFS= read -r name 2>/dev/null <"$p/comm" && [ "$name" = memcached ] && echo "${p#/proc/}"; done; }
+come() { exec {fd}<>/dev/tcp/127.0.0.1/11211; } 2>/dev/null
+hear() { line=; IFS= read -r -t 2 line <&"$1"; line=${line%$'\r'}; } 2>/dev/null
+visit() { line=; come && { printf 'version\r\n' >&$fd; } 2>/dev/null && hear $fd; }
+wrong() { why="$*"; return 1; }
+# What a client says, and the answers it must get, each exact. $1: the client's own word
+says() {
+    printf -v big '%05000d' $$
+    printf '%s\r\n' "set $1 7 100 ${#1}" "$1" "get $1" "add $1 0 0 1" x "set $1.n 0 0 1" 5 "incr $1.n 3" \
+        "set $1.e 0 -1 1" x "get $1.e" "set $1.b 0 0 5000" "$big" "get $1.b" "delete $1" "get $1" "delete $1.n" "delete $1.b" \
+        'get old' "set $1.t 0 0 2000000"
+}
+hears() {
+    printf '%s\n' STORED "VALUE $1 7 ${#1}" "$1" END NOT_STORED STORED 8 STORED END STORED "VALUE $1.b 0 5000" "$big" END \
+        DELETED END DELETED DELETED 'VALUE old 0 9' from-then END 'SERVER_ERROR object too large for cache'
+}
+works() {
+    local clients=() n want limit=off
+    for n in 1 2 3 4; do
+        come || { wrong 'no connection'; return; }
+        clients+=($fd)
+        { says "check-$$-$n" >&$fd; } 2>/dev/null
+    done
+    for n in 1 2 3 4; do
+        while IFS= read -r want; do
+            hear "${clients[n - 1]}"
+            [ "$line" = "$want" ] || { wrong "client $n: ${line:0:60} and not ${want:0:60}"; return; }
+        done < <(says "check-$$-$n" >/dev/null; hears "check-$$-$n")
+    done
+    exec 5<>/srv/ask 6<>/srv/answer
+    echo "held-$$" >&5
+    until [ "$line" = "held-$$" ]; do hear 6; [ "$line" ] || { wrong 'the connected client gets no answer'; return; }; done
+    for n in {1..60}; do
+        visit
+        [[ $line = VERSION* ]] || { [[ $line = 'ERROR Too many open connections' ]] && limit=on; break; }
+    done
+    why="$n more, limit $limit"
+    [ $limit = on ]
+}
+case $1 in
+check)
+    (
+        good=0
+        works && good=1
+        echo "good $good programs $(pids | grep -c .)/1 ($why)"
+        [ $good = 1 ]
+    ) && for _ in {1..20}; do (visit; [[ $line = VERSION* ]]) && break; sleep 0.1; done ;;      # until memcached has seen them go
+visit) visit; echo "$line" ;;
+crowd) for _ in {1..60}; do visit; [[ $line = VERSION* ]] || break; done; echo "$line"; exec >/dev/null 2>&1; sleep 1000 ;;
+pid) read -r pid < <(pids); read -r stat <"/proc/$pid/stat"; set -- ${stat##*) }; echo "$pid ${20}" ;;
+peek) dd if="/proc/$(pids)/mem" bs="$3" count=1 skip="$2" iflag=skip_bytes 2>/dev/null | od -An -v -tx1 | tr -d ' \n' ;;
+poke) printf "$(sed 's/../\\x&/g' <<<"$3")" | dd of="/proc/$(pids)/mem" bs=$((${#3} / 2)) count=1 seek="$2" oflag=seek_bytes conv=notrunc 2>&1 | tail -1 ;;
+esac
+exit 0

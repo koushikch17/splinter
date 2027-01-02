@@ -1,0 +1,16 @@
+#!/bin/bash
+# The machine's main program: memcached, and one client that stays connected.
+mkfifo /srv/ask /srv/answer      # before anybody can ask
+memcached -u memcache -l 127.0.0.1 -m 64 -c 60 -t 4 &
+until /srv/tool visit | grep -q VERSION; do sleep 0.2; done 2>/dev/null
+(
+    trap '' PIPE
+    exec 3<>/dev/tcp/127.0.0.1/11211 5<>/srv/ask 6<>/srv/answer
+    printf 'set old 0 0 9\r\nfrom-then\r\n' >&3
+    while read -r id <&5; do
+        printf 'set held 0 0 %s\r\n%s\r\nget held\r\n' ${#id} "$id" >&3
+        while IFS= read -r -t 2 line <&3; do [ "${line%$'\r'}" = "$id" ] && { echo "$id" >&6; break; }; done
+    done
+) &
+echo READY
+wait
