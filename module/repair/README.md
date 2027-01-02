@@ -34,7 +34,7 @@ ok   all five machines run on, with their memory right 5 of 5
      Cost              7.7 MiB of spares, 6.3% more
 ```
 
-That was on a rented server that is a virtual machine itself, where nearly all of the time went into unmapping the page. On GitHub's servers a repair takes about 0.1 milliseconds.
+That was on a rented server that is a virtual machine itself, where nearly all of the time went into unmapping the page. On GitHub's servers a repair takes 0.1 to 0.3 milliseconds.
 
 **What is simulated.** No memory is broken. Linux is told that a page failed, through the same function that hears of a real failure. Then:
 
@@ -52,7 +52,7 @@ Pages of every layer that machines share are rebuilt. For every 16 pages there i
 - They take 6.3 % more memory when a layer is full. A thin layer, with its few pages far apart, costs more for each page, as a spare is a whole page even for a group of one.
 - All spares together take at most a sixteenth of the server's memory. `limit_mib` changes that.
 - Every page has a checksum (CRC-32C, 4 bytes). A rebuilt page that does not match is not used: the page is refused and stays lost.
-- A lost page is mapped, copied and handed out to nobody. A machine that asks for it ends. It never reads something wrong, and the others run on.
+- A lost page is mapped, copied and handed out to nobody. A machine that asks for it ends. It does not get the page, and the others run on.
 - A spare that fails is made anew.
 - A second page may be broken that nobody knows of yet. An ordinary read of it in the kernel would stop the whole server. So every page and every spare is read with a copy that gives an error instead (`copy_mc_highpage`), and Linux is told of the page. virtax's own copies for a first write, for putting memory away and for taking a point's pages are made the same way. Two of its reads are not yet: the one that hands a page to a program, and the one that looks whether a page is all zeros.
 - That copy needs a processor with the feature `erms` (`grep -m1 -o erms /proc/cpuinfo`). On another one nothing is protected, and the module says so.
