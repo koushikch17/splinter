@@ -50,8 +50,8 @@ static bool virtax_may_swap(void)
 static void disarm(void)
 {
 	if (armed) {
+		WRITE_ONCE(virtax_minds, false);	/* first: a page that fails once nobody hears of it is treated as stock does */
 		virtax_repair_exit();
-		WRITE_ONCE(virtax_minds, false);
 	}
 	armed = false;
 }
