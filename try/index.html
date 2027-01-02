@@ -12,8 +12,15 @@
 <header><p><b>Splinter</b> repairs a virtax server while its machines run</p><a href="https://github.com/koushikch17/splinter">Code on GitHub</a></header>
 <main id="intro">
 <div class="hero">
+<div class="lead">
 <h1>One wrong word in memory, and nobody can connect.</h1>
-<a class="edge" href="live.html" aria-label="Break a real Linux yourself, live in your browser"><code><b>&gt; connect client24</b><br><i>refused</i><br><b>&gt; count</b><br>4294967292<br><b>&gt; <u></u></b></code><span>Break a real Linux yourself</span></a>
+<div class="go"><button id="start"><span class="keys">Press <kbd>Space</kbd> to watch</span><span class="touch">Watch it</span></button><span>A recorded run, sped up to 15 seconds</span></div>
+</div>
+<a class="window" href="live.html">
+<span class="bar" aria-hidden="true"><span>Linux in a browser tab</span><span>example</span></span>
+<code id="typed" aria-hidden="true"><b>&gt; count</b><span>0</span><span># 4 uncounted clients leave</span><b>&gt; count</b><i>4294967292</i><b>&gt; connect client1</b><i>refused</i><b class="now">&gt; </b></code>
+<strong>Break a real Linux yourself <span class="arrow" aria-hidden="true">&rarr;</span></strong>
+</a>
 </div>
 <dl>
   <div><dt>What happened</dt><dd>Envoy, a network proxy, hit a real bug (<a href="https://github.com/envoyproxy/envoy/issues/50320">issue 50320</a>). It still runs, but lets no new client in.</dd></div>
@@ -21,12 +28,18 @@
   <div><dt>What we look for</dt><dd>The word that keeps Envoy stuck. Nobody tells Splinter what the bug is.</dd></div>
   <div><dt>How Splinter finds it</dt><dd>It puts old values back in copies of the machine, until a copy works again.</dd></div>
 </dl>
-<div class="go"><button id="start"><span class="keys">Press <kbd>Space</kbd> to watch</span><span class="touch">Watch it</span></button><span>A recorded run, sped up to 15 seconds</span></div>
 <p class="proof"><b>Bad code in virtax's kernel module:</b> <span>without Splinter <i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="good"></i><i class="good"></i> 3 of 5 machines got wrong memory,</span> <span>with it <i class="good"></i><i class="good"></i><i class="good"></i><i class="good"></i><i class="good"></i> 0 of 5.</span> <a href="https://github.com/koushikch17/splinter/actions/runs/53250362141">Planted test</a></p>
 </main>
 <main id="show" hidden>
 <p class="label"><span id="what"></span><button id="back">Back to the intro</button></p>
+<div class="stage">
 <canvas id="wall" role="img" aria-label="Words of the machine's memory. All fade but one, which is wrong, and is then put right."></canvas>
+<a class="window" id="more" href="live.html" hidden>
+<span class="bar" aria-hidden="true"><span>Linux in a browser tab</span><span>example</span></span>
+<code aria-hidden="true"><b>&gt; count</b><span>0</span><b>&gt; connect client1</b><em>accepted 1</em><b class="now">&gt; </b></code>
+<strong>Now break a real one yourself <span class="arrow" aria-hidden="true">&rarr;</span></strong>
+</a>
+</div>
 <div class="line"><div aria-live="polite"><p id="caption"></p><p id="why"></p></div><button id="again">Replay</button></div>
 <ul>
   <li><strong>Stuck program</strong><span>Finds the wrong bytes and fixes them.</span><a href="https://github.com/koushikch17/splinter/actions/runs/53213161486">Healed on 10 of 10 servers</a></li>
@@ -34,7 +47,7 @@
   <li><strong>Failed memory</strong><span>Rebuilds the lost page.</span><a href="https://github.com/koushikch17/splinter/actions/runs/53208684029">193,201 of 193,201 simulated failures</a></li>
 </ul>
 </main>
-<footer>Recorded with Envoy on virtax. <a href="run.html">See each step</a> <a href="live.html">Try it live</a></footer>
+<footer>Recorded with Envoy on virtax. <a href="run.html">See each step</a> <span class="narrow"><a href="live.html">Break a real Linux yourself</a> on a computer with about 1 GB of free memory</span></footer>
 <script type="module" src="index.mjs"></script>
 </body>
 </html>

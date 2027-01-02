@@ -2,9 +2,9 @@
 import run from './words.js';
 
 const canvas = document.getElementById('wall'), pen = canvas.getContext('2d'), caption = document.getElementById('caption');
-const intro = document.getElementById('intro'), show = document.getElementById('show');
+const intro = document.getElementById('intro'), show = document.getElementById('show'), more = document.getElementById('more');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, many = value => value.toLocaleString('en');
-const SEARCH = 3800, FOUND = 9000, FIXED = 14000, END = 14800;
+const SEARCH = 3800, FOUND = 9000, FIXED = 14000, INVITE = 15800, END = 16600;
 const ease = part => { const x = Math.min(1, Math.max(0, part)); return x * x * (3 - 2 * x); };
 let wall, start = 0, frame = 0;
 
@@ -41,7 +41,9 @@ function draw(now) {
     write(cell.text, cell.x, cell.y, size, tested ? '#ffc14d' : '#aeb8b1', seen * (1 - grown));
   }
   const home = cells.find(cell => cell.home), well = now >= FIXED, go = (from, to) => from + (to - from) * grown;
-  write(well ? run.healthy : run.sick, go(home.x, wide / 2), go(home.y, high / 2), go(size, big), well ? '#3ddc97' : now > FOUND - 500 ? '#ff6a3d' : '#aeb8b1');
+  const moved = ease((now - INVITE) / 700), free = wide - (more.offsetWidth ? more.offsetWidth + 30 : 0); // what the window leaves
+  const middle = (wide + (free - wide) * moved) / 2, tall = big + (Math.min(big, free / 10.4) - big) * moved;
+  write(well ? run.healthy : run.sick, go(home.x, middle), go(home.y, high / 2), go(size, tall), well ? '#3ddc97' : now > FOUND - 500 ? '#ff6a3d' : '#aeb8b1');
 }
 
 function put(id, text) {
@@ -67,6 +69,7 @@ function tell(now) {
 
 function tick(time) {
   const now = calm ? END : time - start;
+  more.hidden = now < INVITE;
   draw(now);
   tell(now);
   if (now < END) frame = requestAnimationFrame(tick);
@@ -76,6 +79,7 @@ function play() {
   cancelAnimationFrame(frame);
   intro.hidden = true;
   show.hidden = false;
+  more.hidden = true;
   lay();
   scrollTo(0, 0);
   start = performance.now();
@@ -87,6 +91,22 @@ function back() {
   show.hidden = true;
   intro.hidden = false;
   document.getElementById('start').focus();
+}
+
+// Types the example into the window: the commands letter by letter, the answers at once. Each line keeps its place.
+async function type(place) {
+  const wait = time => new Promise(done => setTimeout(done, time));
+  const lines = [...place.children], texts = lines.map(line => line.textContent);
+  for (const line of lines) { line.textContent = ''; line.className = ''; }
+  for (const [n, line] of lines.entries()) {
+    const typed = line.tagName === 'B';
+    lines[n - 1]?.classList.remove('now');
+    line.className = 'now';
+    line.textContent = typed ? '> ' : '';
+    await wait(typed ? 600 : 250);
+    for (let end = 3; typed && end <= texts[n].length; end++) { line.textContent = texts[n].slice(0, end); await wait(75); }
+    line.textContent = texts[n];
+  }
 }
 
 addEventListener('resize', () => {
@@ -106,3 +126,4 @@ document.getElementById('start').onclick = play;
 document.getElementById('back').onclick = back;
 document.getElementById('again').onclick = play;
 document.getElementById('again').hidden = calm;
+if (!calm) type(document.getElementById('typed'));
