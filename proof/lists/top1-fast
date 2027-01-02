@@ -1,0 +1,7 @@
+# Does a stop always end the runner? Each line: SERVERS MINUTES TEST OPTIONS
+# The repaired runner, and its whole test once without --quick.
+6 20 mixed/test_virtax_runner.py --quick --stops 12
+1 20 mixed/test_virtax_runner.py
+# To show the cause: the runner from before the repair, which may be red, and the signal alone, without virtax.
+1 35 mixed/test_virtax_runner.py --quick --stops 12 --runner mixed/runner_before.py
+1 20 mixed/test_signal.py 1000
