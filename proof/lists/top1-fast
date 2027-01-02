@@ -1,0 +1,5 @@
+# The search as it always was and with --quick, on the same pairs of points. Each line: SERVERS MINUTES TEST OPTIONS
+2 30 proof/fast.py --rounds 5 --sets main:4,quick:4,quick:6
+1 30 proof/fast.py --rounds 5 --sets main:4,quick:4:0,quick:4:16
+1 15 mixed/test_virtax_runner.py
+1 15 mixed/test_virtax_runner.py --quick
