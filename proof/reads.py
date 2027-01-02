@@ -54,6 +54,8 @@ def seen(page):
 
 def still_pages(crowd):
     data = subprocess.run(['vx', 'machine', 'exec', crowd.first, '--', 'cat', '/m/still'], stdout=subprocess.PIPE, stdin=subprocess.DEVNULL, timeout=60).stdout
+    for each in crowd.machines:      # each reads them once, so that they are mapped everywhere
+        inside(each, 'cat /m/still >/dev/null', 60)
     places = {data[at:at + PAGE]: at for at in range(0, len(data), PAGE)}
     groups = {}
     for page in crowd.shared(places):
@@ -112,7 +114,9 @@ def run(folder, crowd, times):
 
 
 def plain(crowd):
-    one, two = still_pages(crowd)[1][0][:2]
+    groups = still_pages(crowd)[1]
+    check('there are groups', len(groups) > 0, len(groups))
+    one, two = groups[0][:2]
     swap.write('harm', 3)
     swap.write('hide', two.frame)
     said = len(kernel_says())
