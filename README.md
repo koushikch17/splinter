@@ -315,6 +315,8 @@ Some cures need several words in different places, and none of them cures alone.
 
 The proof afterwards is the same as for one word. When it does not hold, the words are left out and the search goes on with the machines that are left. That was added after a search for nginx's bug took a word that switches the limit off for a cure, and ended there. The proof had refused it.
 
+Two words can also be wrong at once where either healthy one is enough to cure. Then neither breaks a healthy machine alone, and both are left out. So `splinter find` also proves the words that were left out together, up to 16 of them. It takes out every word without which the proof still holds both ways. What is left counts only when each word cures alone every time, and when a healthy machine stays healthy every time that one of them is missing. The certificate then says so. This was tested with made-up memories only, in `search/test_search.py`, and is newer than all results on this page.
+
 `search/test_two_words.py` plants a fault in two files of one machine. Both words must be right again. On new GitHub servers:
 
 | | |
