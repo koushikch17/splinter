@@ -1,0 +1,6 @@
+2 10 stock proof/controls.py gate
+2 10 stock proof/controls.py byte
+2 10 stock proof/controls.py no-repair
+2 10 stock proof/controls.py deaf
+2 10 stock proof/controls.py before
+2 10 stock proof/controls.py build

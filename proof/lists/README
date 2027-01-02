@@ -1,0 +1,6 @@
+One list for each branch join-NAME: proof/lists/NAME. Each line: SERVERS MINUTES PROGRAMS TEST OPTIONS
+SERVERS   how many new servers run it
+MINUTES   the test is stopped after so many
+PROGRAMS  stock: virtax as it is released. ours: its programs have our changes. The kernel module is virtax's own in both
+TEST      a file, run as root with the folder of the built modules in front of its options. A .sh file is run as it is
+A line that starts with # is left out. A push to a branch stops that branch's run before it, and no other.

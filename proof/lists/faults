@@ -1,0 +1,3 @@
+6 20 stock proof/faults.py
+3 20 stock proof/faults.py --old stock
+3 30 stock proof/cost.sh
