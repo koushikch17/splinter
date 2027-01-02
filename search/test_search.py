@@ -229,6 +229,34 @@ def search_quickly():
         check(f'the word is found by its number, {CASES} of {CASES}', True)
 
 
+def near_killers(seed, hurry, flips=False):
+    """How many machines find a cure that lies between pages that kill. `flips`: groups of more than 4 pages that hold the cure die."""
+    chance, tried = random.Random(seed), []
+    pages = {page * 4096: [page * 4096 + 8 * n for n in range(20)] for page in range(1200)}
+    cure = chance.randrange(1200)
+    kills = {page for page in range(1200) if chance.random() < 0.045} | {cure + step for step in (-3, -1, 1, 3) if seed % 2 and chance.random() < 0.5}
+    kills.discard(cure)
+    word = cure * 4096 + 8 * chance.randrange(20)
+
+    def attempt(group):
+        tried.append(1)
+        there = {at // 4096 for at in group}
+        return 'void' if kills & there or flips and cure in there and len(there) > 4 else 'healthy' if word in group else 'sick'
+    right = search(pages, attempt, 1, say=lambda *_: None, values=lambda _: (5, 9), hurry=hurry) == [word]
+    return len(tried) if right else 4000
+
+
+def killers_near(times=40):
+    """The old order against the one with `hurry`, on the same made-up pairs: groups that killed something are split before harmless ones are asked again."""
+    old, quick = ([near_killers(seed, hurry) for seed in range(times)] for hurry in (None, lambda: None))
+    more = [new - was for was, new in zip(old, quick)]
+    check('a cure between pages that kill: always found, both ways', max(old + quick) < 4000, f'at most {max(old)} machines as it always was and {max(quick)} quickly')
+    check('  quickly takes fewer machines in all, and less than half in the worst case', sum(quick) < sum(old) and max(quick) < max(old) / 2, f'{sum(old)} and {sum(quick)} in all')
+    check('  and no pair takes 150 more than it did', max(more) < 150, f'{sum(one > 0 for one in more)} of {times} take more, by {max(more)} at most')
+    flipped = [near_killers(seed, lambda: None, flips=True) for seed in range(times)]
+    check('  also when every group of 8 pages with the cure dies, it is found', max(flipped) < 4000, f'{sorted(flipped)[times // 2]} machines at the median, {max(flipped)} at most')
+
+
 def without_standing_still():
     """virtax_runner.py with --quick, on copies that are made up: the same answers, in less time."""
     import virtax_runner as runner
@@ -261,7 +289,31 @@ def without_standing_still():
             took[kind], seen[kind] = time.monotonic() - begun, sorted((one['id'], one['outcome'], one['why']) for one in answers)
         check('without standing still, every answer is the same', seen[runner.Mixer] == seen[runner.QuickMixer] and len(seen[runner.Mixer]) == 32)
         check('  and they come in less than half the time', took[runner.QuickMixer] < took[runner.Mixer] / 2, f'{took[runner.Mixer]:.1f} s and {took[runner.QuickMixer]:.1f} s')
-        check('  and as many copies as asked for run again after that', mixer.places._value == 2)
+        check('  and as many copies as asked for run again after that', mixer.places.free == 2)
+        # A question that is overtaken again and again holds up the whole search when it has the cure.
+        began, other = [], runner.QuickMixer({'healthy': 'h', 'sick': 's'}, {'healthy': bytes(16000), 'sick': bytes(16000)}, lambda copy, limit: ('sick', ''), options, 'made-up-')
+        starts, line, one_by_one = Made.__init__, iter(range(2000)), threading.Lock()
+
+        def noted(self, point, name, parts, net=None):
+            began.append(parts[0][0] // 8 if parts else 0)
+            starts(self, point, name, parts, net)
+
+        def work():
+            while True:
+                with one_by_one:
+                    number = next(line, None)
+                if number is None:
+                    return
+                other.reply({'id': number, 'base': 'sick', 'take': [[8 * number, 8]]}, lambda _: None)
+        Made.__init__ = noted
+        team = [threading.Thread(target=work) for _ in range(10)]
+        for one in team:
+            one.start()
+        for one in team:
+            one.join()
+        Made.__init__ = starts
+        late = max(place - number for place, number in enumerate(began))
+        check('the questions begin in their order', late <= 20, f'the one overtaken most by {late}')
         begun, answers = time.monotonic(), []
         dead = threading.Thread(target=mixer.reply, args=({'id': 50, 'base': 'sick', 'take': [[8, 8]]}, answers.append))
         dead.start()
@@ -280,6 +332,7 @@ def without_standing_still():
 def main():
     cures_together()
     search_quickly()
+    killers_near()
     without_standing_still()
     for what, asked in (('a word that holds no address', {}), ('a word that holds an address', {'cure_is_address': True}),
                         ('without the values', {'known': False}), ('two words near it hide the cure', {'hiding': 2})):

@@ -16,7 +16,7 @@ the most machines, and comes last.
 When no single place cures, together.py looks for words far apart that only cure together: for a short time before
 each part of the search that takes many machines, and at the end with the machines that are kept for that."""
 import random
-from collections import Counter
+from collections import Counter, deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from splinter_mix import WORD
@@ -112,6 +112,41 @@ def search_proved(pages, attempt, proves, at_once, say=print, most=4000, further
     return (found, True) if found else (first, False)
 
 
+class Line:
+    """Groups that wait for their turn. Of one that killed something, the halves come behind the others, page by page down
+    to one page. The second half waits for the first: when that is harmless, the second is what kills, and is split unasked."""
+    def __init__(self, groups):
+        self.groups, self.second = deque(groups), {}
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if not self.groups:
+            raise StopIteration
+        return self.groups.popleft()
+
+    def told(self, group, outcome):
+        other = self.second.pop(group[0], None)
+        if other and outcome == 'sick':
+            self.split(other)
+        elif other:
+            self.groups.append(other)
+        if outcome in ('void', 'died'):
+            self.split(group)
+
+    def split(self, group):
+        pages = {}
+        for at in group:
+            pages.setdefault(at // 4096, []).append(at)
+        pages = list(pages.values())
+        middle = len(pages) // 2
+        if middle:
+            first, second = sum(pages[:middle], []), sum(pages[middle:], [])
+            self.second[first[0]] = second
+            self.groups.append(first)
+
+
 def by_number(words, ask):
     """Looks for the one word of a cure in one round, and not in a round for each half. Copy n takes the words whose
     number has bit n set. When one word cures, the copies that are healthy spell its number. A copy that died says
@@ -139,8 +174,8 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
     The word in that group is looked for with `by_number` first."""
     seen, harmless, until = Counter(), set(), most - most // 3
 
-    def try_all(groups):
-        """Tries the groups, and stops at the first that cures. Gives it, and those to split."""
+    def try_all(groups, told=lambda group, outcome: None):
+        """Tries the groups, and stops at the first that cures. Gives it, and those to split. `told` hears every outcome."""
         cured, split, waiting, left = None, {'died': [], 'void': []}, {}, iter(groups)
         while True:
             while not cured and seen.total() + len(waiting) < until and len(waiting) < at_once and (group := next(left, None)):
@@ -156,6 +191,7 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
                     harmless.update(group)
                 elif outcome in split and len(group) > 1:
                     split[outcome].append(group)
+                told(group, outcome)
             if cured and hurry:
                 seen['not needed'] += len(waiting)
                 hurry()
@@ -192,7 +228,7 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
                 say('no more machines may be used for this')
             say(f'{"a cure of" if cured else "no cure of"} words far apart: {dict(seen)} so far')
 
-        cheap, fewer, single = [], [], []
+        cheap, fewer, single, cured = [], [], [], None
         if values:
             neither, new = without(lambda sick, healthy: address(sick) or address(healthy)), without(lambda sick, healthy: address(healthy))
             cheap = [('no address in them', in_groups(neither, first)), ('no address put in', in_groups(new, first, first // 2)),
@@ -200,9 +236,16 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
             fewer = [('no address in them, fewer and other neighbours', in_groups(mixed(neither, 2), first // 2))]
             single = [('no address put in, one page at a time', in_groups(new, 1))]
         if hurry and cheap:
+            # What kills does so beside any neighbour, and hides the cure. So the groups that killed something are split at once,
+            # down to single pages, before any group that stayed sick is asked again.
+            line = Line(cheap[0][1])
+            cured, _ = try_all(line, line.told)
+            say(f'{len(cheap[0][1])} groups, {cheap[0][0]}, and the halves of those that killed something: {dict(seen)}')
+            cheap = cheap[1:]
+        if hurry and cheap and not cured:
             cheap = [('; '.join(name for name, _ in cheap), sum((groups for _, groups in cheap), []))]
         split = {'died': [], 'void': []}
-        for name, groups in [*cheap, ('all words', in_groups(order, together)), *fewer]:
+        for name, groups in [] if cured else [*cheap, ('all words', in_groups(order, together)), *fewer]:
             cured, more = try_all(groups)
             if name == 'all words':
                 split = more
