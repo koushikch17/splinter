@@ -6,7 +6,7 @@ On a quick disk that takes a moment, and no other test ever met it. Here the dis
 
 usage: proof/run.sh proof/leaving.py FOLDER [--rounds 2]     (after the attach module and brains.py)
 
-slow      every write comes a second late, memory is put away all the time, the machines run, and pages fail meanwhile
+slow      every write comes three seconds late, memory is put away all the time, the machines run, and pages fail meanwhile
 back      the disk takes nothing, pages fail on their way to it, and the repair is switched off at that moment. That must wait until the
           disk has them, and then virtax's own code answers. In every second round attach.py does all of it
 waitless  the same with a module that leaves the wait out. Somebody must read a wrong byte
@@ -39,7 +39,7 @@ from test_swap import Control, total
 NAME = 'proof-leaving'
 IMAGE, PLACE = f'/var/tmp/{NAME}.img', f'/mnt/{NAME}'
 AWAY = f'{PLACE}/away'
-LATE = 1000           # ms that a write takes in `slow`
+LATE = 3000           # ms that a write takes in `slow`
 NEVER = 600_000       # ms: so late that it only comes when the test lets it
 TIGHT = 8 << 20       # with this limit virtax puts away all that nobody asks for
 brains.ODD['waitless'] = ('c/attach.h', r'^\t\twaits = marked_on_the_way\(\);', '\t\twaits = marked_on_the_way() && false;')
@@ -126,9 +126,9 @@ def failed(frame):
     return name if answer == 0 else f'{name}, Linux said {answer}'
 
 
-def slow(crowd, watch, disk, control, seconds=75, enough=100):
+def slow(crowd, watch, disk, control, seconds=120, enough=100):
     """Somebody had the page a moment ago and now nobody has: virtax asks who still needs it, and puts it away half a second later, or sooner
-    when room is short. Written it is a second after that at the earliest. So until then the page is in its layer or on its way, and it is
+    when room is short. Written it is three seconds after that at the earliest. So until then the page is in its layer or on its way, and it is
     still virtax's."""
     disk.late(LATE)
     control.put_away(AWAY, total(control.held()) // 2)
@@ -145,7 +145,7 @@ def slow(crowd, watch, disk, control, seconds=75, enough=100):
                 seen.pop(number, None)
             elif number in seen and time.monotonic() - seen[number][0] > LATE / 1000 - 0.1:
                 del seen[number]      # it may be written by now, and the page somebody else's
-            elif number in seen and time.monotonic() - seen[number][0] > LATE / 1000 - 0.45 and len(picked) < 8:
+            elif number in seen and time.monotonic() - seen[number][0] > LATE / 2000 and len(picked) < 8:
                 picked.append(number)
         done = []
         for number in picked:
