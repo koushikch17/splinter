@@ -2,7 +2,8 @@
 # Shows on a new server what bad kernel code and a failed page do to five running machines, without Splinter and with it.
 # Usage: sudo setup/try.sh              looks (setup/check.sh), installs virtax as it is released, runs demo/attach.py
 #        sudo setup/try.sh --remove     takes out again what it put in. ENDS every machine on this server
-# For a server you can throw away: our code runs in its kernel. It may be started again at any time and goes on from there.
+# For a server you can throw away: our code runs in its kernel. It may be started again at any time and goes on
+# from there. It refuses when a machine of yours is here by then, or when you have attached Splinter yourself.
 # It ends with 0: done. 3: refused, and nothing is changed. Anything else: it failed, and --remove takes out what is there.
 #
 # All that it does not do as root it does as a user of its own, splinter-try, who may use sudo without a password and whose
@@ -13,14 +14,18 @@ user=splinter-try
 kept=/var/lib/$user
 rights=/etc/sudoers.d/$user
 log=/var/log/$user.log
+lock=/run/$user.lock
 units="virtax-console virtax-control virtax-ingress virtax-worker virtax-storage virtax-unanswered virtax-single-node"
 
 step="the start"
 say() { step=$*; printf '\n== %s\n' "$*"; }
 stop() { trap - ERR; echo "try: $1" >&2; exit "${2:-1}"; }
+# Only before the first change.
+refuse() { rm -f "$lock"; stop "$1" 3; }
 # No step ends without a word: whatever fails and is not dealt with where it stands is named here.
+# A program that ends with 3 does not make it a refusal of ours: something may be changed by then.
 failed() { stop "failed in \"$step\", line $2, with $1: $3
-try: start the same again, or take out what is there: sudo setup/try.sh --remove" "$1"; }
+try: start the same again, or take out what is there: sudo setup/try.sh --remove" "$(($1 == 3 ? 1 : $1))"; }
 trap 'failed $? $LINENO "$BASH_COMMAND"' ERR
 trap 'stop "stopped in \"$step\". Start the same again, or take out what is there: sudo setup/try.sh --remove" 130' INT TERM HUP
 as_user() { (cd "$kept" && sudo -u "$user" -H -- "$@"); }
@@ -29,7 +34,7 @@ with_virtax() { as_user bash -c '. ~/splinter.env && sudo env PATH="$PATH" VIRTA
 
 prepare() {
     if [ ! -e "$kept/before" ]; then
-        mkdir -p "$kept"
+        mkdir -p "$kept"      # remove() knows that this folder without the note means: nothing else was made
         {
             echo "ssh=$(systemctl is-active --quiet ssh.service || systemctl is-active --quiet ssh.socket && echo active || echo off)"
             echo "forward=$(cat /proc/sys/net/ipv4/ip_forward)"
@@ -65,19 +70,24 @@ install_virtax() {
 }
 
 # What a demo that was killed has left. Machines of somebody else are not touched, and then there is no demo.
+# First it looks at all that can make it refuse, and only then it changes something.
 clear_up() {
-    local machines id name
-    if [ -e /sys/module/virtax_attach ]; then
-        python3 "$kept/splinter/module/attach/attach.py" off --lost
-    fi
+    local machines id name of_demo=
     machines=$(with_virtax vx --json machine list | jq -r '.machines[] | "\(.id) \(.name)"')
     while read -r id name; do
         case "$name" in
             "") ;;
-            demo-code* | demo-page*) ;;
-            *) stop "there is a machine of yours here ($name), and the demo may harm it. Remove it first. Nothing was done to it" 3 ;;
+            demo-code* | demo-page*) of_demo=yes ;;
+            *) refuse "there is a machine of yours here ($name), and the demo may harm it. Remove it first. Nothing was changed" ;;
         esac
     done <<<"$machines"
+    if [ -e /sys/module/virtax_attach ]; then
+        # The demo attaches only while its machines are here. Without them, or without its note, somebody else has attached.
+        if [ ! -e "$kept/demo" ] || [ -z "$of_demo" ]; then
+            refuse "Splinter is attached here, and not by this demo. The demo needs it off: sudo ./splinter detach. Nothing was changed"
+        fi
+        python3 "$here/module/attach/attach.py" off --lost
+    fi
     while read -r id name; do
         [ -n "$id" ] || continue
         with_virtax vx machine stop "$id" --force --wait >/dev/null </dev/null || true
@@ -90,12 +100,18 @@ clear_up() {
 
 remove() {
     local unit ssh forward new dumps
-    [ -e "$kept/before" ] || stop "nothing of setup/try.sh is on this server. Nothing was changed" 3
+    if [ ! -e "$kept/before" ]; then
+        [ -e "$kept" ] || refuse "nothing of setup/try.sh is on this server. Nothing was changed"
+        # Killed before the note was there, when nothing else was made yet, or at the very end of --remove, when all else was out.
+        rm -rf --one-file-system "$kept"
+        echo "There was only the folder $kept, from a start or a --remove that was stopped. It is out."
+        return
+    fi
     ssh=$(sed -n 's/^ssh=//p' "$kept/before")
     forward=$(sed -n 's/^forward=//p' "$kept/before")
     if [ -e /sys/module/virtax_attach ]; then
         say "Giving the module back to virtax's own code"
-        python3 "$kept/splinter/module/attach/attach.py" off --lost
+        python3 "$here/module/attach/attach.py" off --lost
     fi
     say "Taking virtax out"
     # From here on virtax is not whole: without these two, the next start puts a new one here.
@@ -131,16 +147,18 @@ remove() {
     [ "$ssh" = active ] || systemctl stop ssh.socket ssh.service 2>/dev/null || true
     say "Taking out the demo and the user $user"
     new=$(dpkg-query -W -f '${Package}\n' | sort -u | comm -13 "$kept/packages" - | tr '\n' ' ')
-    rm -rf /var/tmp/splinter-demo /var/tmp/splinter-demo.log "$log" "$rights"
-    pkill -u "$user" || true
-    for _ in $(seq 50); do pgrep -u "$user" >/dev/null || break; sleep 0.2; done
-    # What virtax's installer leaves in /tmp when it is killed.
-    find /tmp /var/tmp -maxdepth 1 -user "$user" -exec rm -rf {} +
+    rm -rf /var/tmp/splinter-demo /var/tmp/splinter-demo.log "$log" "$rights" "$rights.new"
+    if id "$user" >/dev/null 2>&1; then      # not there when --remove was stopped after this
+        pkill -u "$user" || true
+        for _ in $(seq 50); do pgrep -u "$user" >/dev/null || break; sleep 0.2; done
+        # What virtax's installer leaves in /tmp when it is killed.
+        find /tmp /var/tmp -maxdepth 1 -user "$user" -exec rm -rf {} +
+    fi
     # The demo ends machines on purpose, and Linux keeps a dump of each, with the machine's memory in it. Only those since we came here.
     for dumps in /var/lib/systemd/coredump /var/lib/apport/coredump /var/crash; do
         [ ! -d "$dumps" ] || find "$dumps" -maxdepth 1 -type f -name '*virtax-vmm.*' -newer "$kept/before" -delete
     done
-    userdel "$user"
+    ! id "$user" >/dev/null 2>&1 || userdel "$user"
     rm -rf --one-file-system "$kept"      # last: as long as it is there, --remove can be asked again
     echo "All of it is out."
     [ -z "$new" ] || printf 'Packages of Ubuntu that came with it and stay, as others may use them by now:\n  %s\n' "$new"
@@ -151,17 +169,18 @@ case "${1:-}" in
     *) sed -n '2,6p' "$0" | sed 's/^# //'; exit 2 ;;
 esac
 if [ "$(id -u)" != 0 ]; then stop "this needs root: sudo setup/try.sh ${1:-}" 3; fi
-exec 9>/run/$user.lock
-flock -n 9 || stop "another one is at work" 3
+exec 9>"$lock"
+# The second look: the one before us may have taken the file away since we opened it.
+flock -n 9 && [ "$lock" -ef /proc/self/fd/9 ] || stop "another one is at work. Nothing was changed" 3
 
 if [ "${1:-}" = --remove ]; then
     remove
-    rm -f /run/$user.lock
+    rm -f "$lock"
     exit 0
 fi
 
 say "1 of 3. Can this server do it?"
-"$here/setup/check.sh" || { rm -f /run/$user.lock; exit 3; }
+"$here/setup/check.sh" || refuse "this server cannot do it. Nothing was changed"
 
 say "2 of 3. virtax 0.1.30 as it is released, and nothing of ours in it"
 if [ -e "$kept/installed" ]; then
@@ -176,9 +195,11 @@ fi
 
 say "3 of 3. The same bad code and the same failed page, with Splinter and without it"
 status=0
+touch "$kept/demo"      # as long as this is there, a module that is attached may be the demo's
 as_user "$kept/splinter/proof/run.sh" demo/attach.py || status=$?
+[ -e /sys/module/virtax_attach ] || rm -f "$kept/demo"
 if [ "$status" != 0 ]; then
-    stop "the demo did not go as expected. Every step of it is in /var/tmp/splinter-demo.log" "$status"
+    stop "the demo did not go as expected. Every step of it is in /var/tmp/splinter-demo.log"
 fi
 cat <<V
 

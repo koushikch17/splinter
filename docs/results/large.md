@@ -17,7 +17,7 @@ Each row is a new GitHub server with 4 processors and 15.6 GiB.
 
 A is run [53280778973](https://github.com/koushikch17/splinter/actions/runs/53280778973), red because of its 4 GB job. B is run [53283185916](https://github.com/koushikch17/splinter/actions/runs/53283185916), green.
 
-In each of the seven: one word was found. Its healthy value cured the sick machine 8 of 8 times, its sick value broke a healthy one 8 of 8 times, and other words cured 0 of 8. `splinter heal` healed the running machine with its waits as they are. Then the client that had been connected all along still was, no program had been started again, and all values that fill the machine were as before the heal.
+In each of the seven: one word was found. Its healthy value cured the sick machine 8 of 8 times, its sick value broke a healthy one 8 of 8 times, and other words cured 0 of 8. `splinter heal` healed the running machine with its waits as they are. Then the client that had been connected all along still was, no program had been started again, and in six of the seven all values that fill the machine were as before the heal. The seventh is the machine of 512 MiB: it was not filled, so there was nothing to compare.
 
 **Why the first 4 GB failed:** virtax had no room for the second copy, so no word was tried. Its answer: "worker-0 has given 12.0 GiB (4.0 GiB of it the memory of the points its machines start from) of the 15.6 GiB it may give (15.6 GiB times 1) and the machine needs 4.0 GiB". The test had asked for two copies at once. Since then it works out first how many fit.
 

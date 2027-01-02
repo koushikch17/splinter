@@ -95,11 +95,13 @@ Attach refuses, and changes nothing, when it does not know the module that runs.
 
 ```bash
 git clone https://github.com/koushikch17/splinter && cd splinter
-setup/build.sh                  # builds virtax with our patches: 13 minutes on 8 processors
+setup/build.sh                  # builds virtax with our patches: 15 minutes on 4 processors
 setup/install.sh                # installs it as system services. ENDS every machine on this server
 . ~/splinter.env
-proof/run.sh splinter demo      # the Envoy bug, found, proved and healed in 2 to 5 minutes
+proof/run.sh splinter demo      # the Envoy bug, found, proved and healed. Mostly about a minute, sometimes 6
 ```
+
+All these commands ran [word for word on new GitHub servers](https://github.com/koushikch17/splinter/actions/runs/53281648033), taken from this page.
 
 For your own machine, use `splinter find` and `splinter heal`: [`splinter`](splinter) shows how.
 
@@ -146,11 +148,11 @@ Splinter gets two snapshots of one machine, healthy and sick, and a health check
 
 It healed three bugs that were already known, each with one word of 8 bytes: [Envoy issue 50320](docs/bugs.md#a-real-bug-envoy-issue-50320), [virtax issue 3139](docs/bugs.md#a-second-bug-virtax-issue-3139) in the released 0.1.28, and [nginx's `limit_conn`](docs/bugs.md#a-third-bug-nginxs-limit_conn-after-a-worker-died). This repairs the machine's state, not the bug that caused it. [How the search works](docs/search.md).
 
-**Why not just restart?** If you can afford to lose the open connections and what the program holds in memory, restart it: that is simpler. Splinter keeps both. In our Envoy test a client that ran inside the machine stayed connected, and all 20 values stored after the healthy snapshot were still there. But the machine stays stuck while Splinter searches:
+**Why not just restart?** If you can afford to lose the program's open connections and what it holds in memory, restart it: that is simpler and much faster. Envoy is back in less than a second, and the values in Redis beside it stay. What a restart of Envoy loses is its clients' connections. In our test a client that ran inside the machine stayed connected through the heal. Going back to the healthy snapshot is fast too, but loses all that came after it. And the machine stays stuck while Splinter searches:
 
 | What is wrong | How long it took |
 |---|---|
-| Envoy's bug | 2 to 5 minutes |
+| Envoy's bug | 45 to 58 seconds on eight servers, 6 minutes on one ([1](https://github.com/koushikch17/splinter/actions/runs/53274648403), [2](https://github.com/koushikch17/splinter/actions/runs/53276301380), [3](https://github.com/koushikch17/splinter/actions/runs/53280078741)) |
 | virtax's bug, with the search as it is now | 4 to 9 minutes, in 12 of 12 runs. Before its last change, 35 minutes at most |
 | Two or three wrong words, planted | 6 to 20 minutes. 2 of 14 runs were not done after 40 |
 

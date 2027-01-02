@@ -18,7 +18,9 @@ usage: proof/run.sh proof/restart.py [FOLDER] [--times 3] [--search 18] [--out r
 
 --times   how often each way is measured. The search is done once
 --search  minutes after which the search is stopped
-It fails only when something could not be measured, also when what answered after a restart cannot be shown to be new. A heal that is refused is a result, and is printed as one."""
+It fails when something could not be measured, also when what answered after a restart cannot be shown to be new, and when a heal did not
+end in a healthy machine with all its values and the client's connection. A heal that is refused and then done when asked again counts as
+healed, and its row says so. The old certificate after a restart is no heal that is expected."""
 import argparse
 import json
 import os
@@ -233,11 +235,17 @@ class Test:
         self.standing = {'healthy_point_s': round(took, 2), 'client_waited_ms': round(self.client.longest * 1000)}
         say(f'the healthy point took {took:.2f} s, and the client waited {self.standing["client_waited_ms"]} ms at most meanwhile. A heal and a new machine need it beforehand')
 
-    def fault(self):
-        """New values, and then the bug. Two clients are counted, the one of machine/run and ours: three uncounted ones must go for the count to be below zero."""
+    def fault(self, same_process=False):
+        """New values, and then the bug. With `same_process` a machine that a heal left sick stays so, as a restart would make the certificate useless. Two clients are counted, the one of machine/run and ours: three uncounted ones must go for the count to be below zero."""
         from envoy_machine import health
         self.round += 1
-        if health(self.machine)[0] != 'healthy':      # the way before did not cure it, as the old certificate. Envoy is started again, and that is not counted
+        sick = health(self.machine)[0] == 'sick'
+        if sick and same_process:
+            say('     the bug is still there from the heal before')
+            for n in range(VALUES):
+                self.tool('set', f'later{n}', f'{self.round}-{n}')      # they can be read only when it is healed
+            return self.client.mark()
+        if sick or health(self.machine)[0] != 'healthy':      # the way before did not cure it, as the old certificate. Envoy is started again, and that is not counted
             self.tool('restart')
             if Healthy(self.machine, time.monotonic()).seconds() is None or not self.client.answered(time.monotonic()):
                 raise RuntimeError(f'the machine is {health(self.machine)} before the bug is set off')
@@ -306,7 +314,7 @@ class Test:
         self.healed('search', start, f'{took:.1f} s of it is the search. ')
 
     def again(self):
-        self.fault()
+        self.fault(same_process=True)
         self.healed('certificate', time.monotonic())
 
     def restart_envoy(self):
@@ -419,6 +427,23 @@ def faster(rows):
             yield f'{way}: cured, and the client kept its connection {sum(row["same_connection"] for row in mine)} of {len(mine)} times'
 
 
+def heals(rows, times):
+    """(healed, how many there had to be, what was wrong). A heal that was never asked for, as no word was found, is one that did not heal."""
+    mine, wrong = [row for row in rows if row['way'] in HEALS], []
+    for row in mine:
+        if row['healthy_s'] is None:
+            wrong.append(f'{row["way"]}: not healed')
+        else:
+            if row['kept'] != VALUES:
+                wrong.append(f'{row["way"]}: {row["kept"]} of {VALUES} values after the heal')
+            if not row['same_connection']:
+                wrong.append(f"{row['way']}: the client's connection ended")
+    asked = 1 + times
+    if len(mine) < asked:
+        wrong.append(f'{asked - len(mine)} heals have no result')
+    return sum(row['healthy_s'] is not None for row in mine), asked, wrong
+
+
 def measured(what, ask):
     """What cannot be measured is told, and the rest goes on."""
     try:
@@ -462,13 +487,16 @@ def main():
     rows = test.rows if test else []
     missing.extend(way for way in WAYS if not any(row['way'] == way for row in rows))
     print('\n'.join(['', *table(rows), '', *faster(rows), '']))
-    result = {'rows': rows, 'standing': getattr(test, 'standing', None), 'not measured': missing}
+    healed, asked, wrong = heals(rows, options.times)
+    result = {'rows': rows, 'standing': getattr(test, 'standing', None), 'not measured': missing,
+              'healed': healed, 'heals': asked, 'heals wrong': wrong}
     print(json.dumps(result))
     if options.out:
         with open(options.out, 'w') as file:
             json.dump(result, file, indent=1)
     print(f'restart: not measured: {missing}' if missing else 'restart: all measured')
-    return bool(missing)
+    print(f'restart: healed {healed} of {asked}' + (f'. Wrong: {wrong}' if wrong else ', each with all values and the same connection'))
+    return bool(missing or wrong)
 
 
 if __name__ == '__main__':
