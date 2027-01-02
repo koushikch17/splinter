@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The part of edges.sh that needs virtax: proof/run.sh proof/edges.py make | away | watch. Our code is right here: no fault is planted."""
+"""The part of edges.sh that needs virtax: proof/run.sh proof/edges.py make | there | away | watch. Our code is right here: no fault is planted."""
 import os
 import signal
 import subprocess
@@ -180,6 +180,8 @@ def watch():
 def main():
     if sys.argv[1] == 'make':
         print('a machine of my own:', make(NAME))
+    elif sys.argv[1] == 'there':
+        return 0 if any(each['name'] == NAME for each in vx('machine', 'list')['machines']) else 1
     elif sys.argv[1] == 'away':
         for each in vx('machine', 'list')['machines']:
             if each['name'] == NAME:

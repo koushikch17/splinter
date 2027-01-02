@@ -1,7 +1,8 @@
 #!/bin/bash
 # Shows on a new server what bad kernel code and a failed page do to five running machines, without Splinter and with it.
 # Usage: sudo setup/try.sh              looks (setup/check.sh), installs virtax as it is released, runs demo/attach.py
-#        sudo setup/try.sh --remove     takes out again what it put in. ENDS every machine on this server
+#        sudo setup/try.sh --remove     takes out again what it put in, and virtax with all that is in it. It refuses when a
+#                                       machine or a point of yours is there. With --remove --all it does not look, and DELETES them
 # For a server you can throw away: our code runs in its kernel. It may be started again at any time and goes on
 # from there. It refuses when a machine of yours is here by then, or when you have attached Splinter yourself.
 # It ends with 0: done. 3: refused, and nothing is changed. Anything else: it failed, and --remove takes out what is there.
@@ -69,21 +70,28 @@ install_virtax() {
     touch "$kept/installed"
 }
 
+# The machines or points of virtax, one in a line: its id and its name.
+listed() { with_virtax vx --json "$1" list | jq -r ".${1}s[] | \"\(.id) \(.name)\""; }
+# Whether this is a name that proof/crowd.py gives for demo/attach.py: demo-code and its copies demo-code-0 to -3, the same with page.
+of_demo() { [[ $1 =~ ^demo-(code|page)(-[0-3])?$ ]]; }
+
 # What a demo that was killed has left. Machines of somebody else are not touched, and then there is no demo.
 # First it looks at all that can make it refuse, and only then it changes something.
 clear_up() {
-    local machines id name of_demo=
-    machines=$(with_virtax vx --json machine list | jq -r '.machines[] | "\(.id) \(.name)"')
+    local machines points id name seen=" "
+    machines=$(listed machine)
+    points=$(listed point)
     while read -r id name; do
-        case "$name" in
-            "") ;;
-            demo-code* | demo-page*) of_demo=yes ;;
-            *) refuse "there is a machine of yours here ($name), and the demo may harm it. Remove it first. Nothing was changed" ;;
-        esac
+        [ -n "$id" ] || continue
+        # The demo's: its note is here, and it gives each name once.
+        if [ ! -e "$kept/demo" ] || ! of_demo "$name" || [[ "$seen" == *" $name "* ]]; then
+            refuse "there is a machine here that may be yours ($id, $name), and the demo may harm it. Remove it first. Nothing was changed"
+        fi
+        seen+="$name "
     done <<<"$machines"
     if [ -e /sys/module/virtax_attach ]; then
         # The demo attaches only while its machines are here. Without them, or without its note, somebody else has attached.
-        if [ ! -e "$kept/demo" ] || [ -z "$of_demo" ]; then
+        if [ ! -e "$kept/demo" ] || [ "$seen" = " " ]; then
             refuse "Splinter is attached here, and not by this demo. The demo needs it off: sudo ./splinter detach. Nothing was changed"
         fi
         python3 "$here/module/attach/attach.py" off --lost
@@ -93,9 +101,22 @@ clear_up() {
         with_virtax vx machine stop "$id" --force --wait >/dev/null </dev/null || true
         with_virtax vx machine remove "$id" --disks all >/dev/null </dev/null
     done <<<"$machines"
-    for id in $(with_virtax vx --json point list | jq -r '.points[] | select((.name // "") | startswith("demo-")) | .id'); do
-        with_virtax vx point remove "$id" >/dev/null
-    done
+    # A point does not disturb the demo, and a name does not prove whose it is.
+    while read -r id name; do
+        ! of_demo "$name" || echo "the point $id ($name) stays: it may be yours. Else: vx point remove $id"
+    done <<<"$points"
+}
+
+# Before --remove: virtax goes with all that is in it, so nothing of somebody else may be there.
+nothing_of_others() {
+    local found id name
+    if ! found=$(listed machine && listed point); then
+        refuse "virtax does not say whether machines or points of yours are here. Nothing was changed. To take it out with all that is in it: sudo setup/try.sh --remove --all"
+    fi
+    while read -r id name; do
+        [ -z "$id" ] || of_demo "$name" ||
+            refuse "$id ($name) in virtax may be yours, and would be deleted. Nothing was changed. Remove it first, or take out virtax with all that is in it: sudo setup/try.sh --remove --all"
+    done <<<"$found"
 }
 
 remove() {
@@ -107,6 +128,7 @@ remove() {
         echo "There was only the folder $kept, from a start or a --remove that was stopped. It is out."
         return
     fi
+    [ ! -e "$kept/installed" ] || [ "${1:-}" = --all ] || nothing_of_others
     ssh=$(sed -n 's/^ssh=//p' "$kept/before")
     forward=$(sed -n 's/^forward=//p' "$kept/before")
     if [ -e /sys/module/virtax_attach ]; then
@@ -164,9 +186,9 @@ remove() {
     [ -z "$new" ] || printf 'Packages of Ubuntu that came with it and stay, as others may use them by now:\n  %s\n' "$new"
 }
 
-case "${1:-}" in
-    "" | --remove) ;;
-    *) sed -n '2,6p' "$0" | sed 's/^# //'; exit 2 ;;
+case "$*" in
+    "" | --remove | "--remove --all") ;;
+    *) sed -n '2,8p' "$0" | sed 's/^# //'; exit 2 ;;
 esac
 if [ "$(id -u)" != 0 ]; then stop "this needs root: sudo setup/try.sh ${1:-}" 3; fi
 exec 9>"$lock"
@@ -174,7 +196,7 @@ exec 9>"$lock"
 flock -n 9 && [ "$lock" -ef /proc/self/fd/9 ] || stop "another one is at work. Nothing was changed" 3
 
 if [ "${1:-}" = --remove ]; then
-    remove
+    remove "${2:-}"
     rm -f "$lock"
     exit 0
 fi
@@ -205,5 +227,5 @@ cat <<V
 
 virtax is still here, and none of our code runs in it now. What you can do next:
   sudo setup/try.sh              the same again
-  sudo setup/try.sh --remove     takes all of it out. ENDS every machine on this server
+  sudo setup/try.sh --remove     takes all of it out
 V

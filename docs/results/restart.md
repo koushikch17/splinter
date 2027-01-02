@@ -1,6 +1,6 @@
 # Heal against restart, measured
 
-Why not just restart? For this bug a restart of Envoy is much faster. What only the heal kept is the connection of the client that was there.
+Why not just restart? For this bug a restart of Envoy is much faster. None of the restarts we tried keeps the connection of the client that was there. The heal kept it.
 
 One machine with Envoy in front of Redis gets Envoy's real bug ([issue 50320](../bugs.md#a-real-bug-envoy-issue-50320)) again and again, and each time another way back is taken. The clock starts when the machine is known to be sick, for all ways. Nobody has to notice or decide anything. Two words used below: the *healthy point* is a snapshot of the machine with its memory, taken while all was well. The *certificate* is the file that `splinter find` writes: the wrong word, where it is, and its healthy value. Nine new servers in three runs. The test is [`proof/restart.py`](../../proof/restart.py).
 
@@ -44,6 +44,7 @@ When the clients can connect again and the program keeps nothing in its own memo
 
 ## What this does not show
 
+- **Envoy's own hot restart was not tried.** In this machine it is switched off ([`envoy/machine/run`](../../envoy/machine/run) starts Envoy with `--disable-hot-restart`). It is made to let open connections run out in the old process while a new one takes the new ones. We do not know what it would do with this bug.
 - After a restart the certificate is of no use, as the program's memory is elsewhere. A new search is needed.
 - Envoy holds only connections here, and the values are in Redis. A program that holds its own values loses them in a restart.
 - Redis saves nothing to the disk in this machine. One that does would keep more when the whole machine is started again.

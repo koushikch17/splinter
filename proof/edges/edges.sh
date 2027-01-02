@@ -59,6 +59,14 @@ else
     bad "REFUSED WITH 3 AND CHANGED: attached was '$before', now it is '${after:-not attached}'. The machine lost its protection"
 fi
 [ ! -e /sys/module/virtax_attach ] || "$repo/splinter" detach
+"$repo/setup/try.sh" --remove >"$out/taken" 2>&1
+code=$?
+tail -3 "$out/taken" | sed 's/^/        | /'
+if [ "$code" = 3 ] && [ -d "$kept" ] && [ -e /sys/module/virtax_host ] && with_vx there; then
+    ok "--remove refuses with 3 while a machine of one's own is there, and the machine is still there"
+else
+    bad "--remove ended with $code, and a machine of one's own was there"
+fi
 with_vx away || exit 2
 
 step "4. attach --watch"
