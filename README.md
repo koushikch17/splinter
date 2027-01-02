@@ -68,7 +68,7 @@ All of this ran on new GitHub servers, unless it says "our server". Each number 
 | **Part 2** | | |
 | Shared pages fail while points are taken, machines start and go, layers are merged and memory is put away | 193,201 failures on 9 servers, each rebuilt. Every file was right in every machine afterwards | [53208684029](https://github.com/koushikch17/splinter/actions/runs/53208684029), `test_moments.py` |
 | Seven machines share three layers | 1,800 of 1,800 failed pages rebuilt, and right in each machine that uses them | [53208684029](https://github.com/koushikch17/splinter/actions/runs/53208684029), `test_layers.py` |
-| A page that cannot be rebuilt | It is given to nobody, and a wrong one is never used. The server goes on when a second page cannot be read | [53208684029](https://github.com/koushikch17/splinter/actions/runs/53208684029), `test_refuses.py`, `test_reads.py` |
+| A page that cannot be rebuilt | It is given to nobody, and a page whose checksum doesn't match is never used. The server goes on when a second page cannot be read | [53208684029](https://github.com/koushikch17/splinter/actions/runs/53208684029), `test_refuses.py`, `test_reads.py` |
 | What it costs | 6.3 % more memory for a full layer. A rebuild took 93 to 116 microseconds at the end of the demo | [53208684029](https://github.com/koushikch17/splinter/actions/runs/53208684029), `demo.py` |
 | **Part 3** | | |
 | The code is swapped under a machine in use | 6,006 of 6,006 swaps ended well on 6 servers. No wrong byte, the same machine in the same process | [53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969), `test_swap.py` |
@@ -140,6 +140,7 @@ For all parts:
 
 Part 1:
 
+- `splinter find` and `splinter heal` do not work yet on machines with a network card. virtax refuses a copy whose cards differ from the machine's, and ours has none. We know this from reading virtax's code. `--net` does not keep a copy apart: it puts the copy on that network.
 - A machine that is moving to another server is refused.
 - It needs a point from when the machine was healthy, of the same start of its Linux.
 - Of twelve planted faults three were refused and one was not solved. All three real bugs and all eight healed faults needed one word.
@@ -475,7 +476,7 @@ sudo -E env PATH=$PATH python3 heal/safe_heal.py MACHINE --words order.json --he
 
 Known limits:
 
-- The copy has no network unless you give it one with `--net`, so that it cannot reach anybody. A bug that needs the network may not show in it.
+- The copy has no network unless you give it one with `--net`, so that it cannot reach anybody. With `--net` it is on that network, and can reach who is there. A bug that needs the network may not show in it.
 - When a word has changed since the search, the value written is still the one the search found. The practice shows that it cures. It does not show that it is the exact value the program would have had.
 - If the program was restarted since the search, its memory is elsewhere. The practice then fails and the machine is left alone: search again.
 - The copy is watched for seconds, not for hours.
