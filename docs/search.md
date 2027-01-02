@@ -155,6 +155,7 @@ Known limits:
 - The copy of a machine with a network card gets an empty network of its own, and egress `none`. So it cannot reach the machine's neighbours or the world, and a bug or a health check that needs them does not work in it. `--net` puts it on a network you name. On the real one it talks to the neighbours as if it were the machine.
 - When a word has changed since the search, the value written is still the one the search found. The practice shows that it cures. It does not show that it is the exact value the program would have had.
 - If the program was restarted since the search, its memory is elsewhere. The practice then fails and the machine is left alone: search again.
+- A program that was started with `vx machine exec` has lost its other end in the copy and may end there. When that changes a word before the heal is practised, Splinter refuses and leaves the machine alone. Ask it again: in our test that was needed for 13 of 634 heals ([53271360358](https://github.com/koushikch17/splinter/actions/runs/53271360358)).
 - The copy is watched for seconds, not for hours.
 
 A machine that is moving to another server is refused. That case, and clusters of more than one server, are not tested.
