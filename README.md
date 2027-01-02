@@ -4,7 +4,7 @@
 
 Team V's entry for the virtax holiday hackathon. [Try it in your browser](https://koushikch17.github.io/splinter/try/) · [Run it](#run-it) · [Results](#results) · [How it works](#how-it-works) · [Limits](#limits) · [What is new](#what-is-new)
 
-![The same bad kernel code twice: without the check 3 of 5 machines get wrong bytes, with it 0 of 5. Then the same failed page twice: without the repair 5 of 5 machines end, with it 5 of 5 go on](docs/media/with-and-without.gif)
+![The same bad kernel code twice: without the check 3 of 5 machines get wrong bytes, with it 0 of 5. Then the same failed page twice: without the repair 5 of 5 machines end, with it 5 of 5 go on](docs/media/without-and-with.gif)
 
 *The results of one run on real virtax machines ([53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141)). We planted the bad code and simulated the failed page. [Run it yourself](#run-it).*
 
@@ -23,7 +23,7 @@ $ sudo ./splinter attach
 checking    the running virtax_host was built from the source we know      yes
 checking    pages that failed before we came                               none
 taking over the ways into the module                                       done
-trial       our code answers, and its pages are compared                    kept
+trial       our code answers, and its pages are compared                   kept
             42 pages compared, none was wrong
 repair      spare pages for shared memory                                  on
             1 shared layer, 31269 pages protected
