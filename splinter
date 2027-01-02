@@ -164,7 +164,7 @@ def main():
         command.add_argument('--parallel', type=int, default=4, help='machines at a time')
     take, give = commands.add_parser('attach'), commands.add_parser('detach')
     commands.add_parser('status')
-    take.add_argument('--watch', type=int, default=0, metavar='MINUTES', help='compare each page for so long after the trial: at a wrong one virtax\'s own code comes back by itself. No repair until then')
+    take.add_argument('--watch', type=int, default=0, metavar='MINUTES', help='the new code is on trial for so much longer, with every page it hands out compared. At a wrong one the old code comes back by itself. Failed pages are repaired only after that')
     for command in (take, give):
         command.add_argument('--wait', type=int, default=60, help='seconds that every task of the server may take to change over')
     give.add_argument('--lost', action='store_true', help='also when lost pages are still in memory: virtax lets machines read them')

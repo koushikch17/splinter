@@ -1,6 +1,7 @@
-# The check goes on after the trial. A first run: each mode of proof/watch.py once, and attach as it was.
-at once 4
-1 25 stock proof/watch.py watch
+# A longer trial, attach --watch: rare bad code with it, with nobody there, with the same traffic but nothing compared, and attach as it is by itself.
+at once 10
+4 25 stock proof/watch.py watch
 1 25 stock proof/watch.py alone
-1 25 stock proof/watch.py control
+3 25 stock proof/watch.py control
+1 25 stock proof/watch.py today
 1 30 stock module/attach/test_attach.py

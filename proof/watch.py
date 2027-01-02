@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Does `attach --watch` catch rare bad code that the trial of ten seconds lets through? One mode, one new server.
+"""Does a longer trial, `attach --watch`, catch rare bad code that the trial of ten seconds lets through? One mode, one new server.
 
 The code of our attach module is made wrong in one place: once in 100,000 pages that it looks up for reading it takes the page next
 door. That is the third fault of module/live/test_trial.py, made rare. It is planted, and goes in through attach.py as ours does.
 Five machines compare their memory all the time, and copies of them start, are compared and end. When the first ten seconds
-catch the code already, it is attached again: only code that got through them says something about what comes after.
+catch the code already, it is attached again, eight times at most: only code that got through them says something about what comes after.
+So each result is a chosen case, and says how many were caught before it. When all eight were, there is no valid case, and the test ends with 2.
 
-usage: proof/run.sh proof/watch.py FOLDER watch|alone|control [--minutes 8]     (after ATTACH=1 module/live/build.sh FOLDER)
+A quiet machine asks for few pages. So attach.py takes 64 MiB of a machine out of sight each second while it watches, so that the
+machine asks again. That is part of the result. `watch` and `control` have this same traffic. `alone` and `today` have not: nobody is there to make it, and the
+module allows it only during a trial.
+
+usage: proof/run.sh proof/watch.py FOLDER watch|alone|control|today [--minutes 8]     (after ATTACH=1 module/live/build.sh FOLDER)
 
 watch      with --watch. The old code must come back by itself, and no machine may find a wrong byte. Then the right code is watched
            for two minutes: it must be kept, and the repair must start
 alone      the same, but attach.py is killed once it watches. The module must go back with nobody there
-control    without --watch. The code is kept, and machines must find wrong bytes: else the two others show nothing"""
+control    with --watch and its traffic, but after the first ten seconds the pages are not compared. Machines must find wrong bytes
+today      without --watch, as attach is by itself. The code is kept, and machines must find wrong bytes"""
 import argparse
 import os
 import shutil
@@ -68,10 +74,14 @@ def faults():
         return 0
 
 
+class NoCase(Exception):
+    """The first ten seconds caught the code each time."""
+
+
 class Attach:
     """attach.py at work, and what is seen of the module meanwhile."""
     def __init__(self, *words, **environment):
-        self.words, self.lines, self.began = words, [], time.monotonic()
+        self.words, self.lines, self.began, self.before = words, [], time.monotonic(), 0
         self.tool = subprocess.Popen([sys.executable, attached.TOOL, 'on', *words], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                      env={**os.environ, **environment, 'PYTHONUNBUFFERED': '1'})
         self.reader = threading.Thread(target=self.read, daemon=True)
@@ -93,7 +103,7 @@ class Attach:
 
 
 def got_through(crowd, environment, *words):
-    """Attaches the bad code until it is past the first ten seconds. The one that is, or None."""
+    """Attaches the bad code until it is past the first ten seconds. The one that is; `before`: how many were caught there. None: something else went wrong."""
     for number in range(TRIES):
         attach = Attach(*words, **environment)
         if words:
@@ -102,15 +112,19 @@ def got_through(crowd, environment, *words):
         else:
             through = attach.ended(180) == 0
         if through:
+            attach.before = number
             print(f'     past the first ten seconds at try {number + 1}', flush=True)
             return attach
         attach.ended()
-        if attached.loaded():
-            check('what the first ten seconds catch is taken back', False, parameter('last'))
+        if attached.loaded() or not any('The trial ended with: wrong' in line for line in attach.lines):
+            check('what the first ten seconds catch is a wrong page, and is taken back', False, attach.lines[-3:])
             return None
         print(f'     try {number + 1}: the first ten seconds caught it', flush=True)
-    check('the bad code gets through the first ten seconds', False, f'not in {TRIES} tries')
-    return None
+    raise NoCase(f'the first ten seconds caught it {TRIES} of {TRIES} times')
+
+
+def chosen(attach):
+    return f'(attached {attach.before + 1} times: the first ten seconds caught {attach.before})'
 
 
 def status():
@@ -120,13 +134,13 @@ def status():
 
 
 def went_back(attach, seconds):
-    """Follows the module until virtax's own code answers. Our faults until then, how the trial ended and after how long. None: it did not."""
-    began, last = time.monotonic(), 0
+    """Follows the module until virtax's own code answers. Our faults and the pages compared until then, both since our module was loaded, and the seconds since attach.py began. None: it did not."""
+    began, last, pages = time.monotonic(), 0, 0
     while time.monotonic() - began < seconds:
-        last = max(last, faults())
+        last, pages = max(last, faults()), max(pages, int(parameter('pages_checked') or 0))
         if parameter('brain') == attached.STOCK:
             waited(lambda: parameter('state') in ('idle', ''), 10)
-            return last, time.monotonic() - attach.began
+            return last, pages, time.monotonic() - attach.began
         if not attached.loaded():
             return None
         time.sleep(0.02)
@@ -151,7 +165,7 @@ def watch(crowd, environment, minutes, alone=False):
     attach = got_through(crowd, environment, '--watch', str(minutes))
     if not attach:
         busy.ended()
-        return 'nothing was shown: the code never got past the first ten seconds'
+        return 'it did not come so far'
     if alone:
         attach.tool.send_signal(signal.SIGKILL)
         attach.ended()
@@ -169,9 +183,10 @@ def watch(crowd, environment, minutes, alone=False):
     check('no machine found a wrong byte', not bad, bad[:5])
     if attached.loaded():
         attached.off()
-    count, seconds = found or (0, 0)
-    return (f'{"caught" if wrong else "NOT caught"} after {count} faults and {seconds:.0f} s, old code back by itself: {"yes" if wrong else "no"}, '
-            f'machines that found wrong bytes: {len(bad)}, {busy.copies} copies compared')
+    count, pages, seconds = found or (0, 0, 0)
+    return (f'{"caught" if wrong else "NOT caught"} after {pages} pages compared, {count} faults and {seconds:.0f} s {chosen(attach)}, old code back by itself: {"yes" if wrong else "no"}, '
+            f'machines that found wrong bytes: {len(bad)}, {busy.copies} copies compared. '
+            + ('Faults only from the machines themselves and the copies' if alone else 'attach.py itself made traffic: 64 MiB of a machine out of sight each second'))
 
 
 def right_code(crowd):
@@ -190,38 +205,51 @@ def right_code(crowd):
     check('and no machine noticed', not bad, bad)
 
 
-def control(crowd, environment, minutes):
+def control(crowd, environment, minutes, today=False):
+    """The same code with nobody who compares. today: kept after ten seconds. Else still on trial, with the traffic of the watch."""
     busy = Busy(crowd)
-    attach = got_through(crowd, environment)
+    attach = got_through(crowd, environment, *([] if today else ['--watch', str(minutes)]))
     if not attach:
         busy.ended()
-        return 'nothing was shown: the code never got past the first ten seconds'
+        return 'it did not come so far'
+    if not today:
+        swap.write('check_trial', 'N')
+
     def harm():
         return [f'machine {which}: {count}' for which, count in enumerate(crowd.counts()) if count and count[1]] + busy.bad
-    found = waited(harm, minutes * 60)
+    found = waited(harm, minutes * 60 - 40)      # attach.py is still at work then
     count, seconds = faults(), time.monotonic() - attach.began
-    check('WITHOUT --watch A MACHINE FINDS WRONG BYTES', bool(found), (found or [])[:3])
-    stays = parameter('brain') == attached.BUILT_IN and parameter('state') == 'idle'
+    check('WHEN NOBODY COMPARES A MACHINE FINDS WRONG BYTES', bool(found), (found or [])[:3])
+    stays = parameter('brain') == attached.BUILT_IN and parameter('state') == ('idle' if today else 'trial')
     check('and the bad code goes on answering', stays)
     busy.ended()
-    attached.off()
-    return f'kept after the first ten seconds, {count} faults and {seconds:.0f} s until a machine {"found wrong bytes" if found else "should have found wrong bytes, and none did"}, old code back by itself: {"no" if stays else "yes"}'
+    if today:
+        attached.off()
+    else:
+        attach.tool.send_signal(signal.SIGINT)
+        check('Ctrl-C takes it back', attach.ended() == 3 and not attached.loaded())
+    traffic = 'no traffic from attach.py' if today else 'the same traffic from attach.py as in watch'
+    return f'{"kept after ten seconds" if today else "on trial, not compared"}, {traffic}, {count} faults and {seconds:.0f} s {chosen(attach)} until a machine {"found wrong bytes" if found else "should have found wrong bytes, and none did"}, old code back by itself: {"no" if stays else "yes"}'
 
 
 def main():
     options = argparse.ArgumentParser(usage=__doc__.split('usage: ')[1])
     options.add_argument('folder')
-    options.add_argument('mode', choices=('watch', 'alone', 'control'))
+    options.add_argument('mode', choices=('watch', 'alone', 'control', 'today'))
     options.add_argument('--minutes', type=int, default=8)
     options = options.parse_args()
     environment = bad_module(os.path.abspath(options.folder))
     said, crowd = len(kernel_says()), Crowd()
-    if options.mode == 'control':
-        line = control(crowd, environment, options.minutes)
-    else:
-        line = watch(crowd, environment, options.minutes, options.mode == 'alone')
-        if options.mode == 'watch' and not failures:
-            right_code(crowd)
+    try:
+        if options.mode in ('control', 'today'):
+            line = control(crowd, environment, options.minutes, options.mode == 'today')
+        else:
+            line = watch(crowd, environment, options.minutes, options.mode == 'alone')
+            if options.mode == 'watch' and not failures:
+                right_code(crowd)
+    except NoCase as why:
+        print(f'watch, {options.mode}: NO VALID CASE, {why}. This says nothing about the longer trial')
+        return 2
     bad = trouble(kernel_says()[said:])
     check('Linux reports no trouble', not bad, bad[:5])
     print(f'watch, {options.mode}: {line}')
