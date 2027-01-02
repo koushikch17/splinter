@@ -33,7 +33,7 @@ The rate for run 2 was chosen before it, from the two jobs of run 1 that were ba
 ## What it does not show
 
 - It is a longer trial and no more. When it has ended the code is kept, and the old code does not come back by itself after that. Code that is wrong more seldom can get through it too.
-- During the watch there is no repair: a page that fails then is not rebuilt.
+- During the watch there is no repair: a page that fails then is not rebuilt. `splinter heal` refuses too until the watch has ended, as it does not heal while new code is on trial.
 - A quiet machine asks for few pages; the watch only sees pages that are asked for. attach.py takes 64 MiB of a machine out of sight each second while it watches, so that the machine asks again. So pages come sooner than on a quiet server that is left alone. The control had this same traffic. Plain attach and the servers where attach.py was killed had not, so their times are not to be compared with the others.
 - The copies that start and end all the time made the load heavier still. With them the watch compared about 22,000 to 26,000 pages a second. With the five machines and attach.py's own traffic alone it was about 2,500. On a server like that the same code would take far longer to be caught.
 - The fault is one that we planted, of one kind, at two rates that we chose. Five catches in run 2 are few.
