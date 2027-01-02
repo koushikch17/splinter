@@ -1,0 +1,6 @@
+# The tests of the swap with our module in the place of virtax's, on the joined version before it goes into main.
+at once 4
+1 45 ours module/live/old_tests.sh test_trial.py + test_refuse.py + test_swap.py --swaps 1000 --most 1200 + test_hard.py rare + test_hard.py late
+1 45 ours module/live/old_tests.sh test_update.py + test_hard.py command + test_hard.py bad + test_hard.py press
+1 30 ours module/live/old_tests.sh test_hard.py crash
+1 30 ours module/live/old_tests.sh test_hard.py hang

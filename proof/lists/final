@@ -10,7 +10,3 @@ at once 11
 1 12 stock proof/controls.py switch
 1 12 stock proof/controls.py going
 1 10 stock proof/controls.py gate
-1 45 ours module/live/old_tests.sh test_trial.py + test_refuse.py + test_swap.py --swaps 1000 --most 1200 + test_hard.py rare + test_hard.py late
-1 45 ours module/live/old_tests.sh test_update.py + test_hard.py command + test_hard.py bad + test_hard.py press
-1 30 ours module/live/old_tests.sh test_hard.py crash
-1 30 ours module/live/old_tests.sh test_hard.py hang
