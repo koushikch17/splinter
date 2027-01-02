@@ -22,8 +22,9 @@ SECONDS = 20
 
 
 def faults(process):
-    """Memory faults of all threads of a monitor."""
-    return sum(int(open(f'/proc/{process}/task/{task}/stat').read().rsplit(')', 1)[1].split()[7]) for task in os.listdir(f'/proc/{process}/task'))
+    """Memory faults of a monitor, also those of its threads that have ended."""
+    with open(f'/proc/{process}/stat') as file:
+        return int(file.read().rsplit(')', 1)[1].split()[7])
 
 
 def looks(machine):

@@ -17,6 +17,11 @@ BUILT_IN = 'built-in'
 swap.PLACE = PLACE      # so that swap.py and the tests that use it work on the attach module
 
 
+def symbols(folder):
+    """What code for it is linked against, once it is built there."""
+    return f'{folder}/attach/Module.symvers'
+
+
 class Refused(Exception):
     """The module did not take an order, or did not load."""
 
@@ -102,3 +107,16 @@ def off():
     if said := swap.unload(NAME):
         raise Refused(said)
     return time.monotonic() - began
+
+
+def show():
+    """All that the module says of itself, for the log of a test."""
+    for name in sorted(os.listdir(PLACE)) if loaded() else []:
+        try:
+            print(name, swap.read(name).replace('\n', '\n    '))
+        except OSError:      # one that is only written
+            pass
+
+
+if __name__ == '__main__':
+    show()

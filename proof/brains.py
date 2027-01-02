@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path[1:1] = [os.path.join(ROOT, 'module', 'live'), os.path.join(ROOT, 'module', 'first')]
+import attached  # noqa: E402
 from test_trial import FAULTS  # noqa: E402
 
 
@@ -53,7 +54,7 @@ def build(which, folder, tools, source, make=()):
             _, file, old, new, _ = FAULTS[which]
             change(f'{to}/source/{file}', old, new)
         run(sys.executable, f'{tools}/live/split.py', f'{to}/source', out, 'brain', name, **more)
-    run('make', '-s', '-C', out, f'SYMBOLS={folder}/attach/Module.symvers', *make)
+    run('make', '-s', '-C', out, f'SYMBOLS={attached.symbols(folder)}', *make)
     return f'{out}/{name}.ko'
 
 

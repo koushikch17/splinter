@@ -86,7 +86,7 @@ jobs:
       - if: always()
         run: |
           echo "== the modules"
-          sudo grep -rs . /sys/module/virtax_attach/parameters | sed 's/.*parameters.//' | head -150 || true
+          sudo python3 proof/attached.py || true
           echo "== the worker"
           sudo journalctl -u virtax-worker --no-pager -n 40 || true
           # A test may leave a process that hangs in the kernel for ever. GitHub's own cleanup would look at it and hang too, so it is hidden.
