@@ -1,0 +1,12 @@
+These patches change virtax (https://github.com/boxd-sh/virtax) and stay under
+virtax's own licenses. Which one applies depends on the file that is changed:
+
+- The vx command (cli/) and the API (control/api/): Apache-2.0
+  LICENSES/Apache-2.0.txt
+
+- All other files (worker/vmm/, worker/bin/, control/bin/): PolyForm
+  Noncommercial 1.0.0 with the Virtax Small Company Exception
+  LICENSES/PolyForm-Noncommercial-1.0.0.md
+  LICENSES/LicenseRef-Virtax-Small-Company-Exception.md
+
+Required Notice: Copyright (c) 2026 Azin Tech Operating Company B.V.

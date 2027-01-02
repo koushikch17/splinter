@@ -576,4 +576,10 @@ A machine that is moving to another server is refused. That case, and clusters o
 
 ## Licenses
 
-The files in `virtax/patches` change virtax and stay under virtax's own licenses.
+| What | License |
+|---|---|
+| Our own programs and tests: everything that is not named below | [MIT](LICENSE), Copyright (c) 2026 Team V |
+| Everything in `module/` | [GPL-2.0-only](module/LICENSE), as virtax's kernel module, with which it is built |
+| [`virtax/patches/`](virtax/patches/LICENSE), which changes virtax | virtax's own: [Apache-2.0](virtax/patches/LICENSES/Apache-2.0.txt) for the `vx` command and the API, and [PolyForm Noncommercial 1.0.0](virtax/patches/LICENSES/PolyForm-Noncommercial-1.0.0.md) with the [Virtax Small Company Exception](virtax/patches/LICENSES/LicenseRef-Virtax-Small-Company-Exception.md) for the rest |
+
+Required Notice: Copyright (c) 2026 Azin Tech Operating Company B.V.
