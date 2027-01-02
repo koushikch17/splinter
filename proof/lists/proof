@@ -1,8 +1,7 @@
+# The controls on the commit of the long test.
 at once 8
+2 12 stock proof/controls.py gate
 1 10 stock proof/controls.py byte
-1 10 stock proof/controls.py before
-1 10 stock proof/controls.py deaf
-1 10 stock proof/controls.py no-repair
-1 15 stock demo/attach.py
-2 30 stock proof/cost.sh
+2 15 stock proof/controls.py during
+2 15 stock proof/controls.py going
 1 30 ours proof/attach_heal.py
