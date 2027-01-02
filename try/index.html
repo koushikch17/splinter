@@ -3,44 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Splinter: break this machine</title>
-<meta name="description" content="A real Linux machine runs in this page. Break it, and watch the wrong word being found in its memory and healed without a restart.">
+<title>Splinter: fix a broken server without restarting it</title>
+<meta name="description" content="A real Linux server runs in this page. Break it, and watch the one wrong number in its memory being found and put right, without a restart.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="try.css">
 </head>
 <body>
-<header><p class="brand">Splinter</p><p class="state" id="state" role="status">not started</p></header>
 <main>
-<h1>Break this machine. Then watch it get healed.</h1>
-<p class="lead">A real Linux runs inside this page, with a small program that lets visitors in, a few at a time. You break it. Splinter's method then looks through its memory for the word that keeps it broken, and puts it right while the machine runs.</p>
-<p class="note">This is not virtax. It is Linux in the emulator <a href="https://github.com/copy/v86">v86</a>, and a short version of our search. On virtax we do this with Envoy, nginx and Redis: <a href="https://github.com/koushikch17/splinter">the project</a>, and <a href="../judge/page/index.html">recorded answers of real virtax machines</a>.</p>
-<section id="begin"><button class="main" id="boot">Start the machine</button> <span class="small">loads about 12 MB and needs about 1 GB of memory, best on a computer</span></section>
-<section id="scene" hidden>
-  <div class="door"><div><h2>Visitors</h2><div class="line" id="visitors" aria-hidden="true"></div></div>
-    <dl><dt>let in since the start</dt><dd id="served">0</dd><dt>turned away</dt><dd id="away">0</dd></dl></div>
+<p class="brand">Splinter</p>
+<h1>Fix a broken server without restarting it</h1>
+<p class="small">A real Linux server, live in your browser. Our project does the same on virtax servers.</p>
+<section class="scene" id="scene" aria-label="The server">
+  <div class="walk" id="visitors" aria-hidden="true"></div>
+  <div class="server" id="server"><strong id="sign">Server is off</strong><span id="served">&nbsp;</span></div>
 </section>
-<section id="break" hidden>
-  <h2>1. Break it</h2>
-  <div class="row"><button class="main" data-fault="count">Envoy's mistake: visitors who were never counted leave</button> <button data-fault="limit">Set the limit to 0</button></div>
-  <form id="own"><label for="line">Or change it yourself, in Lua. The program's record is <code>door = {limit = 5, limited = true, open = true, count = 0, served = 0}</code></label>
-  <div class="row"><input id="line" value="door.count = 77" autocomplete="off" spellcheck="false"><button>Run this in the machine</button></div></form>
-  <p id="broke" role="status"></p>
-</section>
-<section id="find" hidden>
-  <h2>2. Find the wrong word</h2>
-  <p id="differ"></p>
-  <button class="main" id="search">Find it</button>
+<section class="step" aria-live="polite">
+  <p class="count" id="number"></p>
+  <h2 id="title">A real server will run inside this page.</h2>
+  <p id="text">You break it, and then watch it get fixed. It takes about a minute.</p>
+  <div class="suspects" id="suspects" hidden><strong id="left"></strong><span>numbers could be the wrong one</span></div>
   <div class="field" id="field" aria-hidden="true"></div>
-  <p class="legend"><i class="sick"></i> copy still broken <i class="healthy"></i> copy got well <i class="void"></i> copy died</p>
-  <p id="progress" role="status"></p>
-</section>
-<section id="heal" hidden>
-  <h2>3. Heal the running machine</h2>
+  <p class="legend" id="legend" hidden><span><i class="sick"></i> test copy still broken</span><span><i class="healthy"></i> test copy works again</span><span><i class="void"></i> test copy crashed</span></p>
   <div id="word"></div>
-  <button class="main" id="write">Write it into the running machine</button>
-  <p id="healed" role="status"></p>
+  <button class="main" id="next">Start the server</button>
+  <p class="small" id="hint">Loads about 12 MB. Works best on a computer.</p>
 </section>
-<section id="again" hidden><button id="reset">Go back to the healthy machine and break it in another way</button></section>
+<details>
+  <summary>Break it in your own way</summary>
+  <p>The server is a small program written in Lua. This is what it remembers:<br><code>door = {limit = 5, limited = true, open = true, count = 0, served = 0}</code></p>
+  <form id="own"><label for="line">Change any of it, for example the number of visitors it thinks are inside:</label>
+  <div class="row"><input id="line" value="door.count = 77" autocomplete="off" spellcheck="false"><button id="run" disabled>Do this to the server</button></div></form>
+</details>
+<details>
+  <summary>What is real here, and what is not</summary>
+  <p>The server is a real Linux machine in the emulator <a href="https://github.com/copy/v86">v86</a>. Each visitor is a real question to it. Each mark in the search is a real copy of the whole machine. The search is not told what you broke, and it does not find every fault.</p>
+  <p>This is not virtax, and the search is a short version of ours. On virtax, Splinter does this with Envoy, nginx and Redis: see <a href="https://github.com/koushikch17/splinter">the project</a> and <a href="../judge/page/index.html">answers recorded from real virtax machines</a>.</p>
+  <p id="facts"></p>
+</details>
 </main>
 <script type="module" src="try.mjs"></script>
 </body>

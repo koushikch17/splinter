@@ -19,6 +19,7 @@ for line in io.lines() do
     local what, rest = line:match("^(%S+) ?(.*)$")
     if what == "come" then return come(rest) elseif what == "go" then return go(rest) end
     if what == "do" then assert(load(rest))() return "done" end
+    if what == "count" then return door.count end
     return "what?"
   end)
   io.write("<", good and tostring(answer) or "error " .. tostring(answer), ">\n")

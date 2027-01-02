@@ -20,27 +20,27 @@ export function pagesOf(at) {
 const halves = words => [words.slice(0, words.length >> 1), words.slice(words.length >> 1)];
 
 // Asks for several groups at once, and gives the first that cures, and those that say nothing because the machine died.
-async function round(groups, trial, atOnce) {
+async function round(groups, trial, atOnce, harmless = () => {}) {
   const died = [];
   let cured = null, next = 0;
   await Promise.all(Array.from({length: atOnce}, async () => {
     while (!cured && next < groups.length) {
       const group = groups[next++], came = await trial(group, 'sick');
       if (came === 'healthy') cured = cured || group;
-      if (came === 'void' && group.length > 1) died.push(group);
+      if (came === 'void' && group.length > 1) died.push(group); else if (came !== 'healthy') harmless(group.length);
     }
   }));
   return {cured, died};
 }
 
+// `say` is told how many words are still suspects.
 export async function search(at, trial, atOnce, most = 600, say = () => {}) {
   const pages = pagesOf(at);
-  let groups = [], count = 0;
+  let groups = [], count = 0, left = at.length;
   const counted = (words, base) => { count++; return trial(words, base); };
   for (let n = 0; n < pages.length; n += 4) groups.push(pages.slice(n, n + 4).flat());
   while (groups.length && count < most) {
-    say(`${groups.length} groups of words`);
-    const {cured, died} = await round(groups, counted, atOnce);
+    const {cured, died} = await round(groups, counted, atOnce, gone => { left -= gone; say(left); });
     if (cured) return shrink(cured, counted, atOnce, say);
     groups = died.flatMap(halves);
   }
@@ -51,7 +51,7 @@ export async function search(at, trial, atOnce, most = 600, say = () => {}) {
 async function shrink(words, trial, atOnce, say) {
   let parts = 2;
   while (words.length > 1) {
-    say(`one group cures: ${words.length} words left`);
+    say(words.length);
     const size = Math.ceil(words.length / parts), cut = [];
     for (let n = 0; n < words.length; n += size) cut.push(words.slice(n, n + size));
     const tries = parts === 2 ? cut : cut.map(part => words.filter(word => !part.includes(word)));
