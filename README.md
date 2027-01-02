@@ -40,7 +40,7 @@ All on real virtax machines, on new GitHub servers.
 |---|---|---|---|
 | Planted bad code in the module, five machines | 3 of 5 get wrong bytes | **0 of 5.** 20 wrong pages refused | [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141) |
 | A shared page fails (simulated), five machines | 5 of 5 end | **5 of 5 go on** | [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141) |
-| Envoy lets nobody in, a real bug | Stuck until a restart, which drops its clients | **Healed on 10 of 10 servers.** Then 1000 of 1000 heals of running machines, each held for 1.1 ms at most | [53213161486](https://github.com/koushikch17/splinter/actions/runs/53213161486) |
+| Envoy, a network proxy, lets nobody in: a real bug | Stuck until a restart. The ones we tried drop its clients; Envoy's own hot restart was not tried | **Healed on 10 of 10 servers.** Then 1000 of 1000 heals of running machines, each held for 1.1 ms at most | [53213161486](https://github.com/koushikch17/splinter/actions/runs/53213161486) |
 
 The 3 of 5 varies. In other tests with the same kind of bad code it was [2 of 5](https://github.com/koushikch17/splinter/actions/runs/53235472238) to [5 of 5](https://github.com/koushikch17/splinter/actions/runs/53240742267). With the check it was 0 of 5 each time. The Envoy row was made with virtax 0.1.28, before the kernel module was part of this code.
 
@@ -49,7 +49,7 @@ The 3 of 5 varies. In other tests with the same kind of bad code it was [2 of 5]
 - 15,215 of 15,215 failed pages were rebuilt. The released module was taken over and given back 60 of 60 times.
 - Machines compared their memory 352,736 times and found 0 wrong bytes.
 - 120 of 120 bad versions were caught, and the old code came back by itself.
-- On the two servers with our patches, Envoy's bug was set off 40 times and healed 40 times: 38 at the first try, 2 when asked again. Both times Splinter had refused and written nothing, as the word had changed in the copy it practises on ([why](docs/proof.md)). A heal held the machine for 25 ms at most.
+- On the two servers with our patches, Envoy's bug was set off 40 times and healed 40 times: 38 at the first try, 2 when asked again. Both times Splinter had refused and written nothing, as the word (8 bytes of memory) had changed in the copy it practises on ([why](docs/proof.md)). A heal held the machine for 25 ms at most.
 - Envoy's clients, one on each server and inside the machine that runs Envoy, got 1,525,869 answers, and none was missing.
 
 **Three such hours before it are red on GitHub.** In none of them did a machine find a wrong byte. In [53245883018](https://github.com/koushikch17/splinter/actions/runs/53245883018) our settings let no bad code in, and the test fails when it catches none. In [53252375767](https://github.com/koushikch17/splinter/actions/runs/53252375767) a refused heal ended the test on one server a few minutes early. Since then the test asks again, three times at most, and counts it. In [53271405773](https://github.com/koushikch17/splinter/actions/runs/53271405773) the test's own last step had a mistake. [Every number, and what was red in these runs](docs/proof.md).
@@ -58,7 +58,7 @@ The 3 of 5 varies. In other tests with the same kind of bad code it was [2 of 5]
 
 - **Speed:** with the repair on, memory faults (a machine asks for a page) are answered at 95.3 % and 93.7 % of the speed of virtax's own module, on [two servers](https://github.com/koushikch17/splinter/actions/runs/53240742267). The slowest of 16 kinds was at 74 %. With every page looked at, as on trial, it is 68 %.
 - **Memory:** 6.3 % more for a full shared layer, [measured](https://github.com/koushikch17/splinter/actions/runs/53208684029) with an earlier version of the repair.
-- **Waiting:** in this hour the longest wait of a client of Envoy was 927 ms with our code and 596 ms with virtax's own, on different servers. In an [earlier hour](https://github.com/koushikch17/splinter/actions/runs/53252375767) it was 961 ms with ours, on a server where virtax's own code took 204 ms at most. We do not know the cause of the long ones. They are rare: [all waits](docs/proof.md#all-of-it-at-once).
+- **Waiting:** in this hour the longest wait of a client of Envoy was 927 ms with our code and 596 ms with virtax's own, on different servers. In an [earlier hour](https://github.com/koushikch17/splinter/actions/runs/53271405773) it was 1010 ms with ours, on a server where virtax's own code took 363 ms at most. We do not know the cause of the long ones. [The longest waits](docs/proof.md#all-of-it-at-once).
 
 ## Run it
 
@@ -149,18 +149,18 @@ Splinter gets two snapshots of one machine, healthy and sick, and a health check
 
 It healed three bugs that were already known, each with one word of 8 bytes: [Envoy issue 50320](docs/bugs.md#a-real-bug-envoy-issue-50320), [virtax issue 3139](docs/bugs.md#a-second-bug-virtax-issue-3139) in the released 0.1.28, and [nginx's `limit_conn`](docs/bugs.md#a-third-bug-nginxs-limit_conn-after-a-worker-died). This repairs the machine's state, not the bug that caused it. [How the search works](docs/search.md).
 
-**Why not just restart?** If you can afford to lose the program's open connections and what it holds in memory, restart it: that is simpler and much faster. Envoy is back in less than a second, and the values in Redis beside it stay. What a restart of Envoy loses is its clients' connections. In our test a client that ran inside the machine stayed connected through the heal. Going back to the healthy snapshot is fast too, but loses all that came after it. And the machine stays stuck while Splinter searches:
+**Why not just restart?** If you can afford to lose the program's open connections and what it holds in memory, restart it: that is simpler and much faster. Envoy is back in less than a second, and the values in Redis beside it stay. What a restart of Envoy lost in our tests is its clients' connections. Its own hot restart was switched off and not tried. In our test a client that ran inside the machine stayed connected through the heal. Going back to the healthy snapshot is fast too, but loses all that came after it. With Splinter, the machine stays stuck until the search ends:
 
 | What is wrong | How long it took |
 |---|---|
-| Envoy's bug | 45 to 58 seconds on eight servers, 6 minutes on one ([1](https://github.com/koushikch17/splinter/actions/runs/53274648403), [2](https://github.com/koushikch17/splinter/actions/runs/53276301380), [3](https://github.com/koushikch17/splinter/actions/runs/53280078741)) |
+| Envoy's bug | 45 to 58 seconds on eight servers, 6 minutes on one ([1](https://github.com/koushikch17/splinter/actions/runs/53274648403), [2](https://github.com/koushikch17/splinter/actions/runs/53276301380), [3](https://github.com/koushikch17/splinter/actions/runs/53280078741)). Run 1 is red, because its test could not measure a restart of the whole machine |
 | virtax's bug, with the search as it is now | 4 to 9 minutes, in 12 of 12 runs. Before its last change, 35 minutes at most |
 | Two or three wrong words, planted | 6 to 20 minutes. 2 of 14 runs were not done after 40 |
 
 ## What it does with virtax
 
 - **The kernel module:** takes over `virtax_host` under its machines, compares pages on trial, rebuilds shared pages, and gives it back.
-- **Snapshots and copies:** each search starts a hundred to several hundred copies of one machine, each with other memory.
+- **Snapshots and copies:** an easy search starts about a hundred copies of one machine, a slow one more than a thousand, each with other memory.
 - **The monitor, the worker, the control node and `vx`:** a new order, `vx machine heal`, goes through all four. It compares up to 64 words in the paused machine, and writes all or none.
 - **The fabric speaker:** a real bug of virtax itself, found and healed.
 
@@ -189,7 +189,7 @@ The main ones. [All of them](docs/limits.md).
 
 **Everything in this repository was made during the hackathon** (21 December 2026 to 2 January 2027). Its first commit is from 30 December 2026. It builds on virtax at the commit in [`virtax/COMMIT`](virtax/COMMIT).
 
-- **Ours:** the kernel code in [`module/`](module), four patches in [`virtax/patches`](virtax/patches), the search, the tests and the browser page.
+- **Ours:** the kernel code in [`module/`](module) (`attach` takes the released module over, `live` swaps and checks its code, `repair` rebuilds pages, and `first` holds the first small tests, which later ones still use), four patches in [`virtax/patches`](virtax/patches), the search, the tests and the browser page.
 - **Not ours:** virtax itself, with its snapshots and copies. Envoy, Redis, nginx and FRR. Linux's live patching. The ideas of delta debugging and RAID. The [report of issue 3139](docs/bugs.md#a-second-bug-virtax-issue-3139).
 - **Done before in other systems:** [Plugsched](https://github.com/aliyun/plugsched) took over the scheduler of a running Linux. [Vmem](https://arxiv.org/abs/2511.09961) and [Taiji](https://arxiv.org/abs/2511.09936) replace a module that looks after the memory of machines. We took no code from them.
 
