@@ -14,6 +14,7 @@ The test is [`proof/outside.py`](../../proof/outside.py). virtax's programs have
 
 - The machine has Envoy in front of Redis, a network card on a virtax network, and a public port made with `vx port`. The client's calls go over the card that virtax was given, through the ingress node and the worker, to the machine's own card.
 - The client opens one connection. It asks the next question 10 ms after each answer while the two points are taken, and 1 ms after each answer from then on.
+- A point is a snapshot of the machine with its memory. Splinter needs one from before the bug and one from after it.
 - Each answer holds the question's number, Redis's own count of the questions, and a mark that tells the machine from its copies.
 - Envoy issue 50320 is set off and `splinter find` looks for the word once. Then the machine is healed, and five times more the bug is set off and healed. Each heal is first tried on a fresh copy.
 

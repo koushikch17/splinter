@@ -1,13 +1,11 @@
-name: top1-start
+name: result-start
 # Tests setup/try.sh and setup/check.sh on new servers that are thrown away.
 on:
-  push:
-    branches: ["top1/start"]
-    paths-ignore: ["**.md"]
+  workflow_dispatch:     # only when somebody starts it
 permissions:
   contents: read
 concurrency:
-  group: top1-start
+  group: result-start
   cancel-in-progress: true
 defaults:
   run:

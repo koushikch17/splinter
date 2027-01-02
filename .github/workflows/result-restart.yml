@@ -1,13 +1,11 @@
-name: top1-restart
-# Heal against restart, measured with the same bug in the same machine, on new servers that are thrown away. What runs is in proof/lists/top1-restart.
+name: result-restart
+# Heal against restart, measured with the same bug in the same machine, on new servers that are thrown away. What runs is in proof/lists/result-restart.
 on:
-  push:
-    branches: ["top1/restart"]
-    paths-ignore: ["**.md"]
+  workflow_dispatch:     # only when somebody starts it
 permissions:
   contents: read
 concurrency:
-  group: top1-restart-${{ github.ref }}
+  group: result-restart-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   list:
@@ -21,7 +19,7 @@ jobs:
       - id: list
         shell: bash     # so that a fault in the list stops the run
         run: |
-          python3 - proof/lists/top1-restart <<'P' | tee -a "$GITHUB_OUTPUT"
+          python3 - proof/lists/result-restart <<'P' | tee -a "$GITHUB_OUTPUT"
           import json, sys
           tests, most = [], 12
           for line in map(str.strip, open(sys.argv[1])):

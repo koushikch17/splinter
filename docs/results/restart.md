@@ -2,14 +2,14 @@
 
 Why not just restart? For this bug a restart of Envoy is much faster. What only the heal kept is the connection of the client that was there.
 
-One machine with Envoy in front of Redis gets Envoy's real bug ([issue 50320](../bugs.md#a-real-bug-envoy-issue-50320)) again and again, and each time another way back is taken. The clock starts when the machine is known to be sick, for all ways. Nobody has to notice or decide anything. Nine new servers in three runs. The test is [`proof/restart.py`](../../proof/restart.py).
+One machine with Envoy in front of Redis gets Envoy's real bug ([issue 50320](../bugs.md#a-real-bug-envoy-issue-50320)) again and again, and each time another way back is taken. The clock starts when the machine is known to be sick, for all ways. Nobody has to notice or decide anything. Two words used below: the *healthy point* is a snapshot of the machine with its memory, taken while all was well. The *certificate* is the file that `splinter find` writes: the wrong word, where it is, and its healthy value. Nine new servers in three runs. The test is [`proof/restart.py`](../../proof/restart.py).
 
 | Way back | Cured | Seconds until healthy | Values kept of 20 | The client's one connection |
 |---|---|---|---|---|
 | Search and heal | 9 of 9 | 45.2, 57.9, 47.4, 51.8, 53.1, **366.3**, 57.3, 45.9, 54.4 | 20 | kept, 9 of 9 |
 | Heal with the certificate that is there, **same process only** | 27 of 27, one only when asked again | 4.2 to 7.6 | 20 | kept, 27 of 27 |
 | Envoy alone started again | 27 of 27 | 0.1 to 0.8 | 20, by design: Redis is another program and was not restarted | ended, 27 of 27 |
-| The same certificate after that restart | 0 of 9, refused | | | kept, the machine was left sick |
+| The same certificate after that restart | 0 of 9, refused | | | kept, 6 of the 6 where we looked. The machine was left sick |
 | A new machine from the healthy point | 27 of 27 | 0.2 to 0.4 | 0 | ended, 27 of 27 |
 | The whole machine stopped and started | 18 of 18 | 1.1 to 1.8 | 0 | ended, 18 of 18 |
 

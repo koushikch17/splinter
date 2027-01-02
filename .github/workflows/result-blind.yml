@@ -1,13 +1,12 @@
-name: top1-blind
-# Takes over virtax's kernel module as it is released, on new servers that are thrown away. What runs is in proof/lists.
+name: result-blind
+# Faults that a seed draws in memcached, on new servers that are thrown away. What runs is in proof/lists/result-blind.
+# The seed is the commit that runs, so another commit draws other faults. docs/results/blind.md tells of the one sealed run.
 on:
-  push:
-    branches: ["top1/blind"]
-    paths-ignore: ["**.md"]
+  workflow_dispatch:     # only when somebody starts it
 permissions:
   contents: read
 concurrency:
-  group: top1-blind-${{ github.ref }}
+  group: result-blind-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   list:
@@ -20,10 +19,8 @@ jobs:
       - uses: actions/checkout@v7
       - id: list
         shell: bash     # so that a fault in the list stops the run
-        env:
-          BRANCH: ${{ github.ref_name }}
         run: |
-          python3 - "proof/lists/top1-blind" <<'P' | tee -a "$GITHUB_OUTPUT"
+          python3 - "proof/lists/result-blind" <<'P' | tee -a "$GITHUB_OUTPUT"
           import json, sys
           tests, most = [], 12
           for line in map(str.strip, open(sys.argv[1])):

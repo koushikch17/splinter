@@ -21,7 +21,7 @@ Run three times on new GitHub servers with 4 processors, three servers each time
 - Refused were: no KVM, a Linux that takes signed modules only, a start without root, Debian in a container, and a server with somebody else's virtax. For the first three, files, packages and modules were compared before and after: the same, line for line.
 - "Nothing left" is a search for virtax's and our names in files, kernel modules, users, network, services, processes and packages.
 
-## For the README
+## The commands
 
 ```bash
 sudo setup/check.sh             # only looks: KVM, Linux, Secure Boot, memory, disk. Changes nothing
@@ -34,7 +34,7 @@ Without a server: fork the repository, open Actions, choose "try" and press "Run
 ## What it does not show
 
 - The bad code is planted and the failed page is simulated.
-- It was tried on GitHub's servers only. Secure Boot was not switched on: the script was shown a Linux that says so.
+- It was tried on GitHub's servers only. They have the older sudo beside sudo-rs, the one that Ubuntu 26.04 brings, and the log does not say which one ran. Secure Boot was not switched on: the script was shown a Linux that says so.
 - The button works only once `try.yml` is on the default branch of the repository or the fork. We have not pressed it.
 - `--remove` leaves the packages that Ubuntu added, and names them.
 - It also leaves the lines in the server's own logs, and dumps of virtax's monitor from before `setup/try.sh` came.
