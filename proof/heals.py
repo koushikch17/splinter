@@ -2,8 +2,10 @@
 """Sets off Envoy's bug and heals it again and again on a busy server, and shows each word that was not what the heal expected.
 
 In the long run one heal of 37 was refused: in the fresh copy the word changed between the point and the heal. This looks for what changes it.
+What we expect: our client holds a connection through `vx machine exec`. In the copy that command has lost its other end. If it ends before the heal,
+Envoy counts one less, so the word must be one lower than expected. With --alone there is no such client, and no heal should be refused.
 
-usage: proof/run.sh proof/heals.py FOLDER [--minutes 25]     (virtax's programs must have our changes)"""
+usage: proof/run.sh proof/heals.py FOLDER [--minutes 25] [--alone]     (virtax's programs must have our changes)"""
 import argparse
 import os
 import subprocess
@@ -38,6 +40,7 @@ def main():
     options = argparse.ArgumentParser(description=__doc__)
     options.add_argument('folder')
     options.add_argument('--minutes', type=float, default=25)
+    options.add_argument('--alone', action='store_true')
     options = options.parse_args()
     safe_heal.subprocess = Shown()
     whole = safe_heal.options_of
@@ -46,6 +49,8 @@ def main():
     busy = [subprocess.Popen(['python3', '-c', 'while True: pass']) for _ in range(os.cpu_count())]
     try:
         check('Splinter finds the word', bool(envoy.search()))
+        if options.alone:
+            check('the client ends', envoy.client.ended(), envoy.client.wrong)
         until = time.monotonic() + options.minutes * 60
         while time.monotonic() < until and not failures:
             began += 1

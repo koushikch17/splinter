@@ -1,3 +1,4 @@
 # What changes the word between the point and the heal: one heal in 37 was refused for it in the long run.
 at once 4
-4 45 ours proof/heals.py
+2 45 ours proof/heals.py
+2 45 ours proof/heals.py --alone
