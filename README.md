@@ -1,14 +1,14 @@
 # Splinter
 
-**Splinter repairs a virtax server while its machines run. It checks before it acts: the pages of new kernel code, the rebuilt memory, the cure.**
+**Splinter repairs a virtax server while its machines keep running.**
 
 Team V's entry for the virtax holiday hackathon. [Try it in your browser](https://koushikch17.github.io/splinter/try/) · [Run it](#run-it) · [Results](#results) · [How it works](#how-it-works) · [Limits](#limits) · [What is new](#what-is-new)
 
-[![A recorded run: Envoy is stuck, Splinter tries copies, finds one wrong word and puts it right](docs/media/recorded-run.gif)](https://koushikch17.github.io/splinter/try/)
+![The same bad kernel code twice: without the check 3 of 5 machines get wrong bytes, with it 0 of 5. Then the same failed page twice: without the repair 5 of 5 machines end, with it 5 of 5 go on](docs/media/with-and-without.gif)
 
-*A recorded run with Envoy on virtax, sped up. In the browser you can watch it again, or break and heal a small Linux machine yourself.*
+*The results of one run on real virtax machines ([53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141)). We planted the bad code and simulated the failed page. [Run it yourself](#run-it).*
 
-Three things that go wrong on a server, and that cost you running machines or their connections:
+Bad code in the kernel module, or one failed page, hits many machines at once. Splinter checks before it acts: each page that new code hands out, each page that it rebuilds, each cure. It handles three things:
 
 | What goes wrong | What Splinter does | What it checks first |
 |---|---|---|
@@ -149,6 +149,10 @@ For every 16 shared pages there is one spare, and each page has a checksum. When
 ### 3. A stuck program is healed
 
 A server can be stuck while all its programs still run. Splinter gets two points (virtax's snapshots with memory) of the same machine, one healthy and one sick, and a health check. It is not told what the bug is.
+
+[![A recorded run: Envoy is stuck, Splinter tries copies, finds one wrong word and puts it right](docs/media/recorded-run.gif)](https://koushikch17.github.io/splinter/try/)
+
+*A recorded run with Envoy on virtax, sped up. [In the browser](https://koushikch17.github.io/splinter/try/) you can watch it again, or break and heal a small Linux machine yourself.*
 
 ```mermaid
 flowchart LR
