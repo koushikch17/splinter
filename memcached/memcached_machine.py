@@ -52,6 +52,8 @@ def make(name, cpus=1):
         vx('machine', 'fs', 'write', machine, '/srv/' + part, '--input', os.path.join(HERE, 'machine', part), '--mode', '755')
     vx('machine', 'fs', 'write', machine, '/srv/go', '--input', '/dev/null')
     if not waited(lambda: health(machine)[0] == 'healthy', 40):
+        print(tool(machine, 'look'))
+        print(subprocess.run(['vx', 'machine', 'logs', machine], capture_output=True, text=True, errors='replace').stdout[-3000:], flush=True)
         raise Failed(f'memcached does not serve: {tool(machine, "check")}')
     time.sleep(2)
     return machine
