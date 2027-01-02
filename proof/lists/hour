@@ -1,0 +1,5 @@
+# The long test, one hour on each of six servers: ten takeovers, memory put away in every second one. Bad code and heals come more often
+# than the test does by itself, as one takeover lasts under five minutes: in the run before (53245883018) neither ever came.
+at once 6
+4 80 stock proof/long.py --minutes 60 --away both --bad 90
+2 90 ours proof/long.py --minutes 60 --away both --bad 90 --heal --every-heal 120
