@@ -162,12 +162,13 @@ DEFINE_STATIC_SRCU(inside);
  */
 extern const char virtax_gate_unsure[];
 bool virtax_gate_same(struct page *page, struct page *other);
-const char *virtax_gate_judge(void *memory, u64 offset, struct page *page, bool write, void *table, u32 bucket, int own);
-int virtax_gate_before(void *memory, u64 offset, void *table, u32 bucket);
-const char *virtax_gate_after(void *memory, u64 offset, int own, struct page *passed);
-void virtax_gate_undo(void *memory, u64 offset, int own);
+const char *virtax_gate_judge(void *memory, u64 offset, struct page *page, bool write, void *table, u32 bucket, int own, void *before);
+int virtax_gate_before(void *memory, u64 offset, void *table, u32 bucket, void **before);
+const char *virtax_gate_after(void *memory, u64 offset, int own, void *before, struct page *passed);
+void virtax_gate_undo(void *memory, u64 offset, int own, void *before);
 bool virtax_gate_nowhere(void *memory, u64 offset);
-bool virtax_gate_lost(void *memory, u64 offset, int own);
+bool virtax_gate_lost(void *memory, u64 offset, int own, void *before);
+bool virtax_gate_blind(struct page *page);
 static void look_now(void);
 
 static const struct seat *tried;	/* the brain on trial, from the order until the swap is over */
@@ -203,6 +204,12 @@ bool virtax_gate_failed(struct page *page)
 	return virtax_page_failed(page);
 }
 
+/* A failed page before the repair is on: machines still get it, as from stock, and nobody reads it here. */
+bool virtax_gate_blind(struct page *page)
+{
+	return PageHWPoison(page) && !virtax_page_failed(page);
+}
+
 /*
  * A fault that is looked at. The locks are the shell's, so it sees when the
  * fault locks its page, and looks at what is there before the brain acts.
@@ -215,6 +222,7 @@ struct look {
 	const struct seat *seat;		/* the brain that answers */
 	void *memory;				/* NULL once the fault's lock is dropped: the memory may be gone */
 	void *table;				/* table and bucket: the lock it holds, or NULL */
+	void *before;				/* the chain of layers when that lock was taken */
 	struct page *passed;			/* the page that was found right */
 	u64 offset;
 	u64 began;
@@ -314,13 +322,15 @@ static bool stopped(const struct seat *seat, const char *why)
 void virtax_gate_locked(struct mutex *table, u32 bucket)
 {
 	struct look *look = look_of(current);
-	int own = look && look->memory ? virtax_gate_before(look->memory, look->offset, table, bucket) : -1;
+	void *before;
+	int own = look && look->memory ? virtax_gate_before(look->memory, look->offset, table, bucket, &before) : -1;
 
 	if (own < 0)
 		return;
 	look->table = table;
 	look->bucket = bucket;
 	look->own = own;
+	look->before = before;
 	look->passed = NULL;
 }
 
@@ -328,10 +338,11 @@ static void look_last(struct look *look)
 {
 	const char *why;
 
-	why = look->memory ? virtax_gate_after(look->memory, look->offset, look->own, look->passed) : NULL;
+	why = look->memory ? virtax_gate_after(look->memory, look->offset, look->own, look->before, look->passed) : NULL;
 	if (why && stopped(look->seat, why))
-		virtax_gate_undo(look->memory, look->offset, look->own);
+		virtax_gate_undo(look->memory, look->offset, look->own, look->before);
 	look->table = NULL;
+	look->before = NULL;
 }
 
 void virtax_gate_unlocking(struct mutex *table, u32 bucket)
@@ -406,14 +417,14 @@ static bool may_map(struct vm_fault *vmf, u64 offset, struct page *page, bool wr
 	if (likely(!look))
 		return true;
 	its = offset == look->offset;		/* else a neighbour */
-	why = look->memory ? virtax_gate_judge(look->memory, offset, page, write, look->table, look->bucket, its ? look->own : -1) :
+	why = look->memory ? virtax_gate_judge(look->memory, offset, page, write, look->table, look->bucket, its ? look->own : -1, look->before) :
 			     "a page after it gave the fault's lock back";
 	atomic64_inc(&pages_checked);
 	if (why == virtax_gate_unsure)
 		atomic64_inc(&pages_unsure);
 	else if (why && stopped(look->seat, why)) {
 		if (its && look->memory && look->table)
-			virtax_gate_undo(look->memory, offset, look->own);
+			virtax_gate_undo(look->memory, offset, look->own, look->before);
 		return false;
 	}
 	if (its)
@@ -428,7 +439,7 @@ static vm_fault_t lost(u64 offset)
 
 	if (!look)
 		return VM_FAULT_HWPOISON;
-	if (look->memory && virtax_gate_lost(look->memory, offset, look->own)) {
+	if (look->memory && virtax_gate_lost(look->memory, offset, look->own, look->before)) {
 		look->lost = true;
 		return VM_FAULT_HWPOISON;
 	}
@@ -1135,7 +1146,7 @@ MODULE_PARM_DESC(faults_timed, "how many faults the gate saw from begin to end")
 module_param_cb(faults_ns, &pages_ops, &faults_ns, 0444);
 MODULE_PARM_DESC(faults_ns, "and how long they took in all");
 module_param_cb(pages_unsure, &pages_ops, &pages_unsure, 0444);
-MODULE_PARM_DESC(pages_unsure, "for how many of them it could not tell");
+MODULE_PARM_DESC(pages_unsure, "for how many of them it could not tell: failed pages while the repair is off");
 module_param_cb(pages_wrong, &pages_ops, &pages_wrong, 0444);
 MODULE_PARM_DESC(pages_wrong, "how many were wrong, with error answers");
 

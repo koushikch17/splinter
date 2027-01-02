@@ -192,8 +192,10 @@ def watch(state, options):
             raise Back('the module went back')
         if slow:
             raise Back(slow)
+        if blind := int(swap.read('pages_unsure')) - unsure:      # failed pages, before the repair is on
+            raise Back(f'the gate could not tell for {blind} pages, and code is only kept when it could for every one')
         if took >= options.seconds and pages >= options.pages:
-            return say(f'{pages} pages in {took:.0f} s, none was wrong. The gate could not tell for {int(swap.read("pages_unsure")) - unsure}')
+            return say(f'{pages} pages in {took:.0f} s, none was wrong')
         if took >= options.most:
             raise Back(f'only {pages} pages in {took:.0f} s, which says too little')
         time.sleep(0.1)

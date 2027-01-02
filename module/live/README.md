@@ -34,7 +34,9 @@ Only the shell can map a page for a machine. For each fault that a brain on tria
 
 An error for an answer counts as wrong too, also "out of memory", unless the machine really has no memory there. So does a wrong new page that is left behind and not mapped.
 
-A page that is found wrong is not mapped. The shell puts the page in the machine's own layer back as it was before the fault, the old brain returns, and the machine's next try goes there. The machine sees a slow memory access. The one exception is under [What it cannot do](#what-it-cannot-do): while a point is taken, the gate sometimes cannot tell.
+A page that is found wrong is not mapped. The shell puts the page in the machine's own layer back as it was before the fault, the old brain returns, and the machine's next try goes there. The machine sees a slow memory access.
+
+A point that is taken meanwhile gives the machine a new top layer, and a merge fewer layers. Both wait for every fault under way before the old list of layers goes. So a fault has the list from when it locked its page or the one that is there now, and the gate looks at both. It does not have to wait for the point, and it does not guess.
 
 ### One machine first
 
@@ -135,13 +137,15 @@ These tests found faults in our own work, and that was their purpose. Each of th
 - An update that was killed in its exam left the exam's memory in the module.
 - Once in 63 updates right code was called slow after half a second, because its first pages came from the disk. In run [53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969) that is the one failure of `press`. Since it was mended, 198 such updates on 18 servers went well.
 
+- While a point was taken, the gate could not tell and let the page pass. In an emulated server with programs for machines, which took points without a break, bad code got a wrong page through in 4 of 80 trials. With long waits built into the point and the fault it was 8 of 55. Now the gate looks at both lists of layers, and it was 0 of 40 and 0 of 55.
+
 In the same run `test_update.py` failed on all 6 servers and `command` on 1. There the tests were wrong: the first still expected bad code to reach one machine, and the exam had stopped it before.
 
 ### More numbers
 
 **The real fix.** In virtax 0.1.27, an order to keep no memory at all makes every machine on the server wait for room that never comes. 0.1.28 refuses such an order. The test brings a running machine to the old code, shows that it stands still, lets it go, and brings it to the new code. Then the same order is refused and the machine runs on.
 
-**False alarms.** With the gate looking at every page and only right brains at work, it looked at 608 million pages in `test_swap.py` and `virtax_tests.sh` and called none wrong. For 0.3 % of them it could not tell.
+**False alarms.** With the gate looking at every page and only right brains at work, it looked at 608 million pages in `test_swap.py` and `virtax_tests.sh` and called none wrong. For 0.3 % of them it could not tell, because a point was taken meanwhile. Since the gate knows both lists of layers it looked at 244 million pages in `virtax_tests.sh` on three servers, called none wrong and could tell for every one (runs [53230025115](https://github.com/koushikch17/splinter/actions/runs/53230025115) and [53236440018](https://github.com/koushikch17/splinter/actions/runs/53236440018)). On two of these three servers the test of free memory named below failed, and on one of them the other one too. With the repair in the module we have not compared that with virtax's own module again.
 
 **What a swap costs.** New calls go to the new brain at once. In `test_swap.py` the old brain was empty after 5 to 17 ms at the median, and after 2.0 s at most. No machine is stopped for that time.
 
@@ -154,7 +158,7 @@ In the same run `test_update.py` failed on all 6 servers and `command` on 1. The
 - It replaces code, not records. A brain that needs other records is refused.
 - The compiler knows where a field is, not what it means. Whoever changes a meaning, the order of the locks or the states of a page must change `VIRTAX_RULES` in `layout.h` by hand.
 - The gate looks at faults. It does not see what a brain does in an order, a merge or while it puts memory away, and it cannot know whether bytes that come back from the disk are right.
-- While a point is taken the gate sometimes cannot tell. It counts such a page as unsure and lets it pass.
+- A failed page is not read. While the repair is off, which is only so before `arm` of the attached module, the gate cannot tell for such a page. It counts it as unsure and lets it pass as virtax does, and `update.py` then does not keep the new code.
 - Undo brings the old code back. It takes back the page that was refused, and nothing else that the new code wrote. Marks that say "this page was written" may stay: then the next point saves a page too many.
 - "One machine first" is about faults. To make room, the new brain may put away pages of other machines too.
 - If the server really runs out of memory during a trial, the new brain is blamed for it and the old one comes back.
@@ -186,6 +190,7 @@ In the same run `test_update.py` failed on all 6 servers and `command` on 1. The
 | `test_fix.py` | The same under a real machine with copies, and a real fix: from the code of virtax 0.1.27 to 0.1.28 while it runs |
 | `cost.py` | How fast memory faults are beside virtax's own module |
 | `test_refuse.py` | Brains that do not fit, and brains that are in use |
+| `old_tests.sh` | Runs several of these, and those of `module/repair`, one after the other on one server, each with the module loaded anew |
 | `virtax_tests.sh` | `hold.py`, then virtax's own tests of its module beside swaps without a break |
 
 The two brains of `test_swap.py` and `virtax_tests.sh` are the same code under two names: there the swap is tested. `test_trial.py` and `test_fix.py` use code that differs.
