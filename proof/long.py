@@ -283,7 +283,7 @@ def judge(lives, crowd, busy, failing, envoy):
     account = {name: count for name, count in lives.account.items() if count}
     check('the module counts the same', account == {name: count for name, count in {'failed': failing.failed, **{name: failing.ends[end] for name, end in failing.ENDS.items()}}.items() if count}, account)
     check('no machine saw anything else in a failed page', not failing.wrong, f'{failing.right} looks right, {failing.own} times a machine had written there; {failing.wrong[:4]}')
-    if options.heal:
+    if lives.options.heal:
         check('Envoy was healed', lives.heals > 0, f'{lives.heals} heals, and {len(envoy.refused)} refused before that: {envoy.refused}')
     check('all bad code was caught', lives.bad == lives.caught > 0, f'{lives.caught} of {lives.bad}')
     # In each life the module also counts the swap from virtax's own code to ours.

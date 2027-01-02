@@ -1,0 +1,3 @@
+# The long test with everything in it in six minutes, its last step too: to find small mistakes before the hour.
+1 30 stock proof/long.py --minutes 6 --lives 2 --away both --bad 30
+1 30 ours proof/long.py --minutes 6 --lives 2 --away both --bad 30 --heal --every-heal 40
