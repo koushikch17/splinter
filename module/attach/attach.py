@@ -3,15 +3,18 @@
 
 usage: sudo attach.py on [--wait SECONDS]    takes over: memory is repaired and the module's code can be replaced
        sudo attach.py off [--wait SECONDS] [--lost]      gives it back to virtax's own code
-       attach.py status                      how things are
+       sudo attach.py status                 how things are
 
-`on` may be asked again at any time: it goes on from where things stand. Ctrl-C while it waits takes everything back."""
+`on` may be asked again at any time: it goes on from where things stand. Ctrl-C while it waits takes everything back.
+It ends with 0: done. 3: refused, and nothing is changed. 1: it failed on the way, and the text says how things are.
+status ends with 0 only when the module is attached and the repair is on."""
 import argparse
 import errno
 import fcntl
 import glob
 import hashlib
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -25,13 +28,19 @@ HOST = '/sys/module/virtax_host'
 LOCK = '/run/virtax_attach.lock'
 KEPT = os.environ.get('VIRTAX_ATTACH_BUILDS', '/var/lib/virtax-attach')       # what was built here, by kernel and build ID
 TRIAL = 10                        # seconds that our code answers and every page is compared
-SPARES = 60                       # seconds to wait for the spares of the memory that is there already
+SPARES, PAUSE = 30, 6             # seconds to wait for spares at most, and without a new layer that has them
 LEAVE = 60                        # seconds that virtax's own code gets to let go of its calls: it does not hear that it should
 SELF_UNDO = 60                    # seconds after which the module itself goes back, when nobody keeps the code
 
 
 class Refused(Exception):
-    """Nothing was changed, or all was taken back."""
+    """It was not done. Nothing is changed, or all was taken back."""
+    code = 3
+
+
+class Failed(Refused):
+    """It was not done, and something of ours is still there."""
+    code = 1
 
 
 def text(path, otherwise=''):
@@ -46,6 +55,10 @@ def read(name):
     return text(f'{PLACE}/parameters/{name}')
 
 
+def number(name):
+    return int(read(name) or 0)
+
+
 def failed_before():
     """Pages of the machines' memory that are marked as failed now. The module looks at all of them."""
     return int((read('failed_before') or '0').split()[0])
@@ -56,8 +69,8 @@ def write(name, value, place=f'{PLACE}/parameters'):
         file.write(str(value))
 
 
-def say(what, answer=''):
-    print(f'{what:<58} {answer}'.rstrip(), flush=True)
+def say(part, what, answer=''):
+    print(f'{part:<12}{what:<62} {answer}'.rstrip(), flush=True)
 
 
 def until(true, seconds):
@@ -65,6 +78,10 @@ def until(true, seconds):
     while not (found := true()) and time.monotonic() < end:
         time.sleep(0.05)
     return found
+
+
+def many(count, what):
+    return f'{count} {what}' + ('' if count == 1 else 's')
 
 
 # What there is.
@@ -76,7 +93,7 @@ def build_id():
 
 
 def machines():
-    """The monitors that run: {process: when it started}."""
+    """The processes that run machines: {process: when it started}. virtax may keep one ready that has no machine yet."""
     found = {}
     for stat in glob.glob('/proc/[0-9]*/stat'):
         name, _, rest = text(stat).rpartition(')')
@@ -85,34 +102,60 @@ def machines():
     return found
 
 
+def say_machines(before):
+    after = machines()
+    same = len(before.items() & after.items())
+    if not before and not after:
+        say('machines', 'none')
+    elif same == len(before) == len(after):
+        say('machines', f'{len(before)} before, {len(after)} now, the same processes')
+    else:
+        say('machines', f'{len(before)} before, {len(after)} now: {same} the same processes, {len(before) - same} ended, {len(after) - same} new')
+
+
 def stands():
     """In one word: off, loaded (the patch is off, the module still there), over (tasks change over to us), back (they change
     back), gone (virtax's module was replaced under us), or else attached."""
-    if not os.path.isdir(PLACE):
+    if not os.path.isdir(f'{PLACE}/parameters'):
         return 'off'
     if read('left') == 'Y':
         return 'gone'
-    if not os.path.isdir(PATCH):
+    if not os.path.isdir(PATCH) or not (enabled := text(f'{PATCH}/enabled')):
         return 'loaded'
     if text(f'{PATCH}/transition') == '1':
-        return 'over' if text(f'{PATCH}/enabled') == '1' else 'back'
-    return 'attached'
+        return 'over' if enabled == '1' else 'back'
+    return 'attached' if enabled == '1' else 'loaded'
 
 
-ROOM = 'waits in virtax for room in memory'
+ROOM, OURS, RUNS = 'waits in virtax for room in memory', 'is inside our code', 'runs'
 
 
-def late(all_tasks=False):
-    """Which tasks have not changed over, and what each does: {(name, what): how many}. Or which of all tasks wait for room."""
+def doing(task):
+    """What a task does, by the innermost of its calls that is virtax's or ours."""
+    stack = text(f'{task}/stack')
+    if 'virtax_away_wait' in stack or 'virtax_brain_wait' in stack:
+        return ROOM
+    inner = next((line for line in stack.splitlines() if '[virtax_' in line), '')
+    return RUNS if not inner else 'is inside virtax' if '[virtax_host]' in inner else OURS
+
+
+def late():
+    """Which tasks have not changed over, and what each does: {(name, what): how many}."""
     wanted, found = text(f'{PATCH}/enabled'), Counter()
     for task in glob.glob('/proc/[0-9]*/task/[0-9]*'):
-        if not all_tasks and text(f'{task}/patch_state', wanted) in (wanted, '-1'):
-            continue
-        stack = text(f'{task}/stack')
-        what = ROOM if 'virtax_away_wait' in stack else 'is inside virtax' if '[virtax_' in stack else 'runs'
-        if what == ROOM or not all_tasks:
-            found[text(f'{task}/comm'), what] += 1
+        if text(f'{task}/patch_state', wanted) not in (wanted, '-1'):
+            found[text(f'{task}/comm'), doing(task)] += 1
     return found
+
+
+def inside():
+    """Which tasks are inside virtax's code or ours."""
+    found = Counter((text(f'{task}/comm'), doing(task)) for task in glob.glob('/proc/[0-9]*/task/[0-9]*'))
+    return Counter({key: count for key, count in found.items() if key[1] != RUNS})
+
+
+def listed(found):
+    return [f'    {count} x {name}, which {what}' for (name, what), count in found.items()]
 
 
 def changed_over(seconds):
@@ -124,13 +167,19 @@ def changed_over(seconds):
             return False
         if past > 5 and not told and (found := late()):
             told = True
-            for (name, what), count in found.items():
-                print(f'    still waiting for {count} x {name}, which {what}', flush=True)
+            print('    still waiting for', *listed(found), sep='\n', flush=True)
         time.sleep(0.05)
     return True
 
 
 # The refusals. All of them come before anything is changed.
+
+def other_patches():
+    try:
+        return sorted(name for name in os.listdir('/sys/kernel/livepatch') if name != NAME)
+    except OSError:
+        return []
+
 
 def check():
     if not os.path.isdir(HOST):
@@ -141,10 +190,10 @@ def check():
         raise Refused('this Linux was built without livepatch')
     if text('/sys/module/module/parameters/sig_enforce') == 'Y' or '[none]' not in text('/sys/kernel/security/lockdown', '[none]'):
         raise Refused('this Linux only loads signed modules (Secure Boot), and ours is not signed')
-    if ' ibt ' in text('/proc/cpuinfo') and 'CONFIG_X86_KERNEL_IBT=y' in text(f'/boot/config-{os.uname().release}'):
-        raise Refused('this Linux uses IBT, with which this was never tried')
-    if other := [name for name in os.listdir('/sys/kernel/livepatch') if name != NAME]:
-        raise Refused(f'another live patch is on ({", ".join(other)}). One that replaces all others would take ours off without a word')
+    if 'CONFIG_X86_KERNEL_IBT=y' in text(f'/boot/config-{os.uname().release}'):
+        raise Refused('this Linux was built with IBT, with which this does not work')
+    if other := other_patches():
+        raise Refused(f'another live patch is on ({", ".join(other)}). One that replaces all others would take ours off')
 
 
 def built():
@@ -157,6 +206,7 @@ def built():
             own.update(file.read())
     to = f'{KEPT}/{os.uname().release}-{runs[:16]}-{own.hexdigest()[:12]}'
     if not os.path.exists(f'{to}/{NAME}.ko'):
+        say('building', 'our module, from the source of virtax on this server')
         ran = subprocess.run(['bash', f'{HERE}/build.sh', to, runs], capture_output=True, text=True)
         if ran.returncode:
             raise Refused((ran.stderr.strip() or ran.stdout.strip() or 'the build failed').splitlines()[-1])
@@ -171,42 +221,89 @@ def take_out(seconds):
     if not changed_over(seconds):
         return False
     until(lambda: not os.path.isdir(PATCH), 30)
+    settle()                # a swap that was under way when somebody took the patch off
     for brain in os.listdir(f'{PLACE}/holders'):
         subprocess.run(['rmmod', brain], capture_output=True)
     ran = None
+
     def gone():             # Linux lets go of the module a moment after the patch
         nonlocal ran
         ran = subprocess.run(['rmmod', NAME], capture_output=True, text=True)
         return ran.returncode == 0
     if not until(gone, 10):
-        raise Refused(f'the patch is off, but the module stays: {ran.stderr.strip()}')
+        raise Failed(f'every call goes to virtax\'s own code again, but our module stays loaded until this server starts anew: {ran.stderr.strip()}.\n'
+                     'That is so when somebody has written to `force`, or when a task never came back from our code')
     return True
+
+
+def hangs(what):
+    """Says who is inside, and what follows from it."""
+    found = inside()
+    lines = [what, *listed(found)]
+    if any(doing == ROOM for _, doing in found):
+        lines.append('Machines wait for memory: the limit for memory is reached and nothing can be put away. Raise the limit, then ask again')
+    if any(doing == OURS for _, doing in found):
+        lines.append('A task that hangs in our code cannot be taken out of it. Machines go on. But until this server starts anew our module '
+                     'cannot be taken out, and virtax cannot unload its own')
+    return '\n'.join(lines)
 
 
 def settle():
     """Waits until no swap is under way. A trial that somebody left alone ends by itself."""
-    if read('state') != 'idle':
-        say('a swap of the code is under way. Waiting for its end')
+    if read('state') not in ('idle', ''):
+        say('waiting', 'a swap of the code is under way. It is undone first')
         if read('state') in ('first', 'trial', 'draining'):
             try:
                 write('undo', 1)
             except OSError:
                 pass
-        if not until(lambda: read('state') == 'idle', SELF_UNDO + 30):
-            raise Refused(f'the swap of the code does not end ({read("state")})')
+        if not until(lambda: read('state') in ('idle', ''), SELF_UNDO + 30):
+            raise Failed(hangs(f'the swap of the code does not end ({read("state")}). Inside are:'))
+
+
+def disarm():
+    if read('arm') != 'Y':
+        return
+    try:
+        write('arm', 0)
+    except OSError as error:
+        if error.errno != errno.EBUSY:
+            raise
+        raise Failed('a failed page is still on its way to virtax\'s put-away file, and the disk does not take it. virtax\'s own code could read '
+                     'something wrong there, so the repair stays on. Look at the disk, then ask again')
 
 
 def to_stock():
     write('first', 0)
     write('trial_ms', 0)
-    if read('arm') == 'Y':
-        write('arm', 0)
+    disarm()
     settle()
     if read('brain') != 'stock':
         write('limit_ms', LEAVE * 1000)
-        write('brain', 'stock')
+        try:
+            write('brain', 'stock')
+        except OSError as error:
+            if error.errno == errno.EAGAIN:
+                return      # not every call comes through us: then the patch goes off at once, and Linux waits for who is inside
+            raise
         if not until(lambda: read('state') == 'idle', LEAVE + 5) or read('brain') != 'stock':
-            raise Refused(f'virtax\'s own code is not back: {read("last")}. Our code goes on answering, without the repair')
+            raise Failed(hangs(f'virtax\'s own code could not come back within {LEAVE} s ({read("last")}). Ours goes on answering, without the repair. Inside are:'))
+
+
+def take_back(why, wait):
+    """After an error on the way in. Gives back what there is to say."""
+    say('going back', 'to virtax\'s own code')
+    lost = failed_before() if stands() == 'attached' else 0
+    try:
+        if stands() == 'attached':
+            to_stock()
+        if not take_out(wait):
+            raise Failed(explain(late(), wait))
+    except (Failed, OSError) as stuck:
+        raise Failed(f'{why}\nIt could not all be taken back: {stuck}\n`off` goes on with it')
+    if lost:
+        why += f'\n{many(lost, "failed page")} went back to virtax\'s own code, which lets machines read them'
+    raise Refused(why)
 
 
 def on(wait):
@@ -217,117 +314,181 @@ def on(wait):
         write('enabled', 1, PATCH)
         here = 'over'
     if here in ('gone', 'loaded'):
-        say('what an earlier attach left', 'is taken out first')
+        say('cleaning up', 'what an earlier attach left')
         if not take_out(wait):
-            raise Refused('an earlier detach has not ended. Ask again later')
+            raise Failed('an earlier detach has not ended. Ask again later')
         here = 'off'
-    if here == 'attached' and read('arm') == 'Y':
-        say('attached already', f'{len(before)} machines; the code is {read("brain")}, the repair is on')
+    if here == 'attached' and read('arm') == 'Y' and read('state') == 'idle':
+        say('attached', 'already, and the repair is on')
+        protected()
         return
-    if here == 'off':
-        file = built()
-        say('the running virtax_host is the source we know', build_id()[:16])
-        ran = subprocess.run(['insmod', file], capture_output=True, text=True)
-        if ran.returncode:
-            raise Refused(f'Linux did not take our module: {ran.stderr.strip()}. See dmesg')
     try:
+        if here == 'off':
+            file = built()
+            say('checking', 'the running virtax_host was built from the source we know', 'yes')
+            ran = subprocess.run(['insmod', file], capture_output=True, text=True)
+            if ran.returncode:
+                raise Refused(f'Linux did not take our module: {ran.stderr.strip()}. See dmesg')
+        if read('brain') == 'stock':
+            failed = failed_before()
+            say('checking', 'pages that failed before we came', failed or 'none')
+            if failed:
+                raise Refused(f'{many(failed, "page")} of the machines\' memory failed before. virtax lets machines read them, our code would end those machines')
         if not changed_over(wait):
             raise Refused(explain(late(), wait))
-        say('every call goes through us, virtax\'s own code answers')
+        if read('whole') != 'Y':
+            raise Refused('Linux does not say of every task that it comes to us: somebody has written to `force`, or has taken the patch off')
+        say('taking over', 'the ways into the module', 'done')
         keep_ours()
         arm()
     except (Refused, KeyboardInterrupt, OSError) as error:
-        say('taking it back')
-        why = str(error) or 'stopped by you'
+        if stands() == 'off':
+            raise error if isinstance(error, Refused) else Refused(str(error) or 'stopped by you')
+        take_back(str(error) or 'stopped by you', wait)
+    say_machines(before)
+
+
+def show_one():
+    """Takes the first 64 MiB of one machine's memory out of sight, as virtax does when it must. Each page comes back through the trial."""
+    for process in machines():
         try:
-            to_stock()
-            if not take_out(wait):
-                raise Refused(explain(late(), wait))
-        except Refused as stuck:
-            raise Refused(f'{why}\nIt could not be taken back yet, so virtax\'s own code answers through us: {stuck}\nNo machine is harmed by that. `off` goes on with it')
-        raise Refused(why)
-    after = machines()
-    say('machines', f'{len(before)} before, {len(after)} now, {len(before.items() & after.items())} the same processes')
+            return write('show', f'{process} 0')
+        except OSError:         # it has no machine yet, or has just ended
+            pass
 
 
 def keep_ours():
     settle()
     if read('brain') != 'stock':
         return
-    if failed := failed_before():
-        raise Refused(f'{failed} pages of the machines\' memory failed before. virtax lets machines read them, our code would end them')
     write('first', 0)
     write('trial_ms', SELF_UNDO * 1000)
     write('limit_ms', LEAVE * 1000)
-    checked, wrong = int(read('pages_checked')), int(read('pages_wrong'))
+    checked, unsure = number('pages_checked'), number('pages_unsure')
     write('brain', 'built-in')
     if not until(lambda: read('state') in ('trial', 'idle'), LEAVE + 5):
-        raise Refused(explain(late(all_tasks=True), LEAVE, 'some calls do not leave virtax\'s own code'))
-    until(lambda: read('state') != 'trial', TRIAL)
-    try:
-        write('confirm', 1)
-    except OSError:
-        until(lambda: read('state') == 'idle', 60)
-        raise Refused(f'our code was not kept: {read("last")}, {read("wrong")}')
+        raise Refused(hangs(f'after {LEAVE} s some calls are still inside virtax\'s own code:'))
+    until(lambda: read('state') != 'trial', TRIAL / 2)
+    if number('pages_checked') == checked:
+        show_one()
+    until(lambda: read('state') != 'trial', TRIAL / 2)
+
+    def kept():
+        try:
+            write('confirm', 1)
+        except OSError as error:            # EAGAIN: a call has been in our code for more than a second
+            return 'no' if error.errno != errno.EAGAIN else ''
+        return 'yes'
+    if until(kept, TRIAL) != 'yes':
+        until(lambda: read('state') == 'idle', SELF_UNDO + 10)
+        raise Refused(f'our code was not kept. The trial ended with: {read("last")}' + (f', {read("wrong")}' if read('last') == 'wrong' else ''))
     write('trial_ms', 0)
-    say('trial: our code answers, every page is compared', f'kept. {int(read("pages_checked")) - checked} pages, {int(read("pages_wrong")) - wrong} wrong')
+    checked, unsure = number('pages_checked') - checked, number('pages_unsure') - unsure
+    say('trial', 'our code answers, every page is compared', 'kept')
+    print('            ' + (f'{many(checked, "page")} compared, none was wrong' + (f'; for {unsure} the look could not tell' if unsure else '') if checked else
+          f'no machine asked for a page in {TRIAL} s, so NOTHING was compared'), flush=True)
 
 
 def arm():
+    """The repair, unless it is on."""
+    if read('arm') == 'Y':
+        return protected()
+    account = told()
     try:
         write('arm', 1)
     except OSError as error:
-        raise Refused(f'the repair did not start: {failed_before()} pages failed meanwhile' if error.errno == errno.EHWPOISON else
+        raise Refused(f'the repair did not start: {many(failed_before(), "page")} failed meanwhile' if error.errno == errno.EHWPOISON else
+                      'the repair did not start: another live patch came meanwhile' if number('others') else
                       f'the repair did not start: {error.strerror}. See dmesg')
     if read('hooked') != '1':
         raise Refused('the repair does not hear of failures: something else has the hook on memory_failure')
-    if not machines():
-        say('repair', 'on. No machine runs yet')
-    elif until(lambda: read('layers') != '0' and read('waiting') == '0', SPARES):
-        say('repair', f'on. {read("layers")} layers, {read("data_pages")} pages are protected')
-    else:
-        say('repair', f'on, but {read("waiting")} layers have no spares after {SPARES} s. {read("layers")} layers, {read("data_pages")} pages are protected')
+    # Spares are made for the layer under the most machines first. New layers may keep coming, so this waits only while it gets better.
+    looks, made, end, pause = number('looks'), number('made'), time.monotonic() + SPARES, time.monotonic() + PAUSE
+    while machines() and time.monotonic() < min(end, pause):
+        if number('looks') > looks and number('layers') and not number('waiting'):
+            break
+        if number('made') != made:
+            made, pause = number('made'), time.monotonic() + PAUSE
+        time.sleep(0.05)
+    marked, now = failed_before(), told()
+    protected()
+    unheard = marked - sum(now[name] - account[name] for name in ('no_spare', 'pages_lost'))
+    if unheard > 0:
+        print(f'            {many(unheard, "page")} failed at the moment when the repair was switched on. They are NOT protected', flush=True)
+
+
+def told():
+    """What became of the failures that the module heard of."""
+    return Counter({name: int(count) for name, _, count in (each.partition('=') for each in read('account').split())})
+
+
+def protected():
+    """What the repair covers now. Said as it is: a layer without spares has no protection."""
+    layers, waiting = number('layers'), number('waiting')
+    say('repair', 'spare pages for shared memory', 'on' if layers else 'on, but none are made yet' if waiting else 'on, but no machine shares memory yet')
+    if layers:
+        print(f'            {many(layers, "shared layer")}, {many(number("data_pages"), "page")} protected', flush=True)
+    if waiting:
+        print(f'            {many(waiting, "shared layer")} without spares yet, NOT protected. They are looked at each second', flush=True)
 
 
 def explain(found, wait, what='not every task has changed over'):
-    lines = [f'after {wait} s {what}:'] + [f'    {count} x {name}, which {what}' for (name, what), count in found.items()]
+    lines = [f'after {wait} s {what}:', *listed(found)]
     if any(what == ROOM for _, what in found):
         lines.append('Machines wait for memory: the limit for memory is reached and nothing can be put away. Raise the limit, then ask again')
+    if any(what == OURS for _, what in found):
+        lines.append('If it hangs there, our module cannot be taken out before this server starts anew. Machines go on')
     return '\n'.join(lines)
 
 
 def off(wait, lost):
     here = stands()
     if here == 'off':
-        say('not attached')
+        say('detached', 'already: nothing of ours is loaded')
         return
     before = machines()
     if here == 'attached':
-        if (failed := failed_before()) and read('arm') == 'Y' and not lost:
-            raise Refused(f'{failed} failed pages are still in the machines\' memory. We give them to nobody, virtax\'s own code would.\n'
+        if read('arm') == 'Y' and not lost and (failed := failed_before()):
+            raise Refused(f'{many(failed, "failed page")} could not be rebuilt and still belong to machines. We give them to nobody, virtax\'s own code would.\n'
                           'End the machines that had them, or say `off --lost`')
         to_stock()
-        say('virtax\'s own code answers, the repair is off')
+        say('giving back', 'virtax\'s own code answers, the repair is off', 'done')
     if not take_out(wait):
-        raise Refused(f'{explain(late(), wait)}\nNothing is harmed: virtax\'s own code answers. `off` again waits on, `on` takes over again')
-    after = machines()
-    say('given back', f'{len(before)} machines before, {len(after)} now, {len(before.items() & after.items())} the same processes')
+        raise Failed(f'{explain(late(), wait)}\nNothing is harmed: virtax\'s own code answers, through us. `off` again waits on, `on` takes over again')
+    say('giving back', 'our module is out of Linux', 'done')
+    say_machines(before)
 
 
 def status():
     here = stands()
-    print({'off': 'not attached', 'loaded': 'half off: `off` takes the rest out', 'over': 'taking over, not every task has changed yet',
-           'back': 'giving back, not every task has changed yet', 'gone': 'virtax loaded another virtax_host, which runs its own code. `off`, then `on`',
-           'attached': 'attached'}[here])
-    if here in ('over', 'back'):
-        for (name, what), count in late().items():
-            print(f'    {count} x {name}, which {what}')
-    if here in ('attached', 'over'):
-        print(f'code     {read("brain")} ({read("state")}), last swap: {read("last")}')
-        print('repair   ' + (f'on: {read("layers")} layers, {read("mended")} pages rebuilt, {read("pages_lost")} lost, {read("waiting")} layers wait'
-                             if read('arm') == 'Y' else 'off'))
-    print(f'machines {len(machines())}')
-    return here not in ('attached',)
+    others = other_patches() if here != 'off' else []
+    whole = here == 'attached' and read('arm') == 'Y' and read('brain') != 'stock'
+    say('attached', {'off': 'no', 'loaded': 'no. The patch is off and our module is still loaded: `off` takes it out', 'over': 'not yet: tasks change over to us',
+                     'back': 'not any more: tasks change back', 'gone': 'no. virtax loaded another virtax_host, which runs its own code: `off`, then `on`',
+                     'attached': 'yes' if whole else 'half way: every call comes through us, and no more. `on` goes on, `off` takes it back'}[here])
+    if here in ('over', 'back') and (found := late()):
+        print(*listed(found), sep='\n')
+    if here == 'attached':
+        brain, state = read('brain'), read('state')
+        say('code', {'stock': 'virtax\'s own', 'built-in': 'ours'}.get(brain, brain) + ('' if state == 'idle' else f' ({state}: a swap is under way)'))
+        if read('arm') == 'Y':
+            protected()
+            account = told()
+            say('failures', f'{account["failed"]} heard of: {account["mended"]} rebuilt, {account["on_the_way"]} were on their way to disk, {account["spares_mended"]} spares made anew')
+            if account['pages_lost'] + account['no_spare'] + account['spares_lost']:
+                print(f'            LOST: {account["pages_lost"]} could not be rebuilt, {account["no_spare"]} had no spare yet, {account["spares_lost"]} spares')
+        else:
+            say('repair', 'off')
+        if read('whole') != 'Y':
+            say('careful', 'Linux does not say of every task that it comes to us. Was something written to `force`?')
+    if others:
+        say('careful', f'another live patch is on: {", ".join(others)}')
+    say('machines', str(len(machines())))
+    return not whole
+
+
+def stop(number, frame):
+    raise KeyboardInterrupt
 
 
 def main():
@@ -336,19 +497,25 @@ def main():
     options.add_argument('--wait', type=int, default=60)
     options.add_argument('--lost', action='store_true')
     options = options.parse_args()
-    if os.geteuid():
-        sys.exit('attach: this needs root')
-    if options.what == 'status':
-        return status()
-    with open(LOCK, 'a+') as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError:
-            sys.exit('attach: another attach is at work')
-        try:
+    try:
+        if os.geteuid():
+            raise Refused('this needs root')
+        if options.what == 'status':
+            return status()
+        for each in (signal.SIGTERM, signal.SIGHUP):        # as Ctrl-C: also when the connection to the server breaks
+            signal.signal(each, stop)
+        with open(LOCK, 'a+') as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                raise Refused('another attach is at work')
             on(options.wait) if options.what == 'on' else off(options.wait, options.lost)
-        except Refused as why:
-            sys.exit(f'attach: refused. {why}')
+    except Refused as why:
+        print(f'attach: {"refused" if why.code == 3 else "failed"}. {why}', file=sys.stderr)
+        return why.code
+    except KeyboardInterrupt:
+        print('attach: stopped. Ask again, or look at status', file=sys.stderr)
+        return 1
     return 0
 
 
