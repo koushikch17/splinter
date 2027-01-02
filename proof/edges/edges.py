@@ -111,6 +111,9 @@ def killed(crowd):
 def half_way(crowd):
     """Ours was kept and the repair is off: so it is when a detach could not end ("Ours goes on answering, without the repair"). Made by hand here."""
     print('\n-- attach --watch when our code was kept before and the repair is off')
+    if ask('on')[0]:                # the part before took it out
+        line(False, 'attach before this part')
+        return
     with open(f'{attached.PLACE}/arm', 'w') as file:
         file.write('0')
     began = time.monotonic()

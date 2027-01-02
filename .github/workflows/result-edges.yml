@@ -21,7 +21,7 @@ jobs:
         run: sudo bash proof/edges/edges.sh "$PWD"
       - if: always()
         run: |
-          sudo tail -50 /var/tmp/splinter-demo.log /var/log/splinter-try.log || true
+          for log in /var/tmp/splinter-demo.log /var/log/splinter-try.log; do sudo tail -n 50 "$log" || true; done
           sudo mount -o remount,hidepid=2 /proc
       - name: Search all of Linux's log for trouble
         if: always()
