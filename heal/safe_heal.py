@@ -21,7 +21,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'mixed'))
 from splinter_mix import WORD, Failed, capture, start_id, vx
-from virtax_runner import TidyCopy, clean_all, judge, load_check, log, stop, trouble, Stopped
+from virtax_runner import NET_HELP, TidyCopy, clean_all, judge, load_check, log, stop, trouble, Stopped
 
 CONFLICT = 4      # how vx ends when a word did not hold what was expected
 MOST_WORDS = 64
@@ -179,7 +179,7 @@ def read_order(path, machine):
 
 
 def tidy(name):
-    """Removes the copies and points of this run. virtax may be away for a moment, so it is asked a few times."""
+    """Removes the copies, their networks and the points of this run. virtax may be away for a moment, so it is asked a few times."""
     for left in reversed(range(TIDY_TIMES)):
         try:
             good = clean_all(name)
@@ -198,7 +198,7 @@ def tidy(name):
 
 def tidy_after_the_dead():
     """Removes what runs of this program that were killed outright left. Their process number is in the names."""
-    listed = [one for what in ('machine', 'disk', 'point') for one in vx(what, 'list')[what + 's']]
+    listed = [one for what in ('machine', 'disk', 'network', 'point') for one in vx(what, 'list')[what + 's']]
     found = [re.match(r'splinter-heal-(\d+)-', one.get('name') or '') for one in listed]
     for name in {match[0] for match in found if match and not os.path.exists(f'/proc/{match[1]}')}:
         log(f'removing what an earlier run left: {name}')
@@ -211,7 +211,7 @@ def options_of(arguments=None):
     parser.add_argument('--words', required=True, help='the words, as vx machine heal takes them')
     parser.add_argument('--health', required=True, help='a Python file with check(copy, limit)')
     parser.add_argument('--undo', help='where to keep what takes the heal back (default: undo-MACHINE.json)')
-    parser.add_argument('--net', help='a net for the copy. Without one it cannot reach anybody')
+    parser.add_argument('--net', help=NET_HELP)
     parser.add_argument('--tries', type=int, default=3)
     parser.add_argument('--limit', type=float, default=10, help='seconds a health check may take')
     parser.add_argument('--watch', type=float, default=3, help='seconds until the second look')

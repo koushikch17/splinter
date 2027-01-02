@@ -204,8 +204,7 @@ sudo -E env PATH=$PATH ./splinter heal MACHINE --health CHECK.py          # prac
 
 **A stuck program**
 
-<!-- network: replace this item when copies have a network of their own -->
-- `splinter find` and `splinter heal` do not work yet on machines with a network card. virtax refuses a copy whose cards differ from the machine's, and ours has none. We know this from reading virtax's code. `--net` does not keep a copy apart: it puts the copy on that network.
+- A machine with a network card is copied with its card, but each copy is alone on an empty network. So the health check must not need a neighbour. What virtax offers on the host itself, such as its name server, still hears the copies. Tried with a planted word on 3 servers ([53231541417](https://github.com/koushikch17/splinter/actions/runs/53231541417)).
 - It needs our patches in virtax, and a point from when the machine was healthy, of the same start of its Linux.
 - A machine that is moving to another server is refused.
 - Of twelve planted faults one was refused and one was not solved. All three real bugs and eight of the ten healed faults needed one word, the other two needed two. Cures of several words were only tried with faults that we planted.
@@ -554,7 +553,7 @@ sudo -E env PATH=$PATH python3 heal/safe_heal.py MACHINE --words order.json --he
 
 Known limits:
 
-- The copy has no network unless you give it one with `--net`, so that it cannot reach anybody. With `--net` it is on that network, and can reach who is there. A bug that needs the network may not show in it.
+- The copy of a machine with a network card gets an empty network of its own, and egress `none`. So it cannot reach the machine's neighbours or the world, and a bug or a health check that needs them does not work in it. `--net` puts it on a network you name. On the real one it talks to the neighbours as if it were the machine.
 - When a word has changed since the search, the value written is still the one the search found. The practice shows that it cures. It does not show that it is the exact value the program would have had.
 - If the program was restarted since the search, its memory is elsewhere. The practice then fails and the machine is left alone: search again.
 - The copy is watched for seconds, not for hours.

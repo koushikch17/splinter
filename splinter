@@ -32,6 +32,16 @@ def say(*words):
     print(f'{time.monotonic() - started:4.0f} s ', *words, flush=True)
 
 
+def run(order):
+    """How a program of ours ended. Ctrl-C reaches it too, and then it removes its copies. subprocess.run would kill it there."""
+    program = subprocess.Popen([sys.executable, *order])
+    try:
+        return program.wait()
+    except KeyboardInterrupt:
+        program.wait()
+        raise
+
+
 def find(healthy, sick, health, case, out, parallel, limit, most=4000, record=None):
     """Writes the certificate. True when the words were found and the proof holds."""
     from find import Runner, RunnerEnded, find as look
@@ -40,7 +50,7 @@ def find(healthy, sick, health, case, out, parallel, limit, most=4000, record=No
     points = ['--healthy', healthy, '--sick', sick]
     with tempfile.TemporaryDirectory(dir='/var/tmp') as folder:
         points += ['--cache', folder]
-        if subprocess.run([sys.executable, RUNNER, 'pair', *points, '--case', case, '--out', f'{folder}/pair.json']).returncode:
+        if run([RUNNER, 'pair', *points, '--case', case, '--out', f'{folder}/pair.json']):
             return False
         with open(f'{folder}/pair.json') as file:
             pair = json.load(file)
@@ -78,7 +88,7 @@ def heal(machine, certificate, health, undo, limit):
         json.dump({'machine': machine, 'words': [{'at': word['at'], 'expect': word['sick'], 'write': word['healthy']} for word in given['words']]}, order)
         order.flush()
         more = ['--undo', undo] if undo else []
-        return subprocess.run([sys.executable, SAFE_HEAL, machine, '--words', order.name, '--health', health, '--limit', str(limit), *more]).returncode == 0
+        return run([SAFE_HEAL, machine, '--words', order.name, '--health', health, '--limit', str(limit), *more]) == 0
 
 
 def demo(parallel):
