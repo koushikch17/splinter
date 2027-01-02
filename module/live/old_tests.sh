@@ -35,5 +35,6 @@ for word in "$@" +; do
     sudo grep -s . $says/{state,last,wrong,swaps,undos,refused,pages_checked,pages_unsure,pages_wrong,account,layers,alive} | sed 's/.*parameters.//' || true
     words=()
 done
-"$here/load.sh" "$to"      # it can be taken out after all that, and loaded again
+# It can be taken out after all that, and loaded again. Not after a crash that a test asked for: what crashed holds it for ever.
+if [ $(($(cat /proc/sys/kernel/tainted) >> 7 & 1)) = 0 ]; then "$here/load.sh" "$to"; else echo "== Linux has crashed in a test: the module is not loaded again"; fi
 [ ${#bad[@]} = 0 ] && echo "old tests: all right" || { printf 'old tests: FAILED %s\n' "${bad[@]}"; exit 1; }
