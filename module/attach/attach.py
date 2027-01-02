@@ -35,6 +35,7 @@ TRIAL = 10                        # seconds that our code answers and the pages 
 SPARES, PAUSE = 30, 6             # seconds to wait for spares at most, and without a new layer that has them
 LEAVE = 60                        # seconds that virtax's own code gets to let go of its calls: it does not hear that it should
 SELF_UNDO = 60                    # seconds after which the module itself goes back, when nobody keeps the code
+KEPT_BEFORE = 'our code was kept before, so nothing is watched: `off` first, then `on --watch`'
 
 
 class Refused(Exception):
@@ -313,6 +314,8 @@ def take_back(why, wait):
 def on(wait, watch=0):
     check()
     here = stands()
+    if watch and here in ('attached', 'over', 'back') and (read('arm') == 'Y' or read('state') == 'idle' and read('brain') != 'stock'):
+        raise Refused(KEPT_BEFORE)
     before = machines()
     if here == 'back':                  # some tasks have left already. They can come back at once
         write('enabled', 1, PATCH)
@@ -325,8 +328,6 @@ def on(wait, watch=0):
     if here == 'attached' and read('arm') == 'Y' and read('state') == 'idle':
         say('attached', 'already, and the repair is on')
         protected()
-        if watch:
-            say('careful', 'our code was kept before, so nothing is watched: `off` first, then `on --watch`')
         return
     try:
         if here == 'off':
@@ -406,6 +407,8 @@ def watch_on(minutes):
 def keep_ours(watch=0):
     settle()
     if read('brain') != 'stock':
+        if watch:                       # a swap between two of ours was under way, and has ended
+            raise Refused(KEPT_BEFORE)
         return
     forget()
     write('first', 0)
@@ -580,7 +583,8 @@ def main():
         if options.what == 'status':
             return status()
         for each in (signal.SIGTERM, signal.SIGHUP):        # as Ctrl-C: also when the connection to the server breaks
-            signal.signal(each, stop)
+            if not (options.watch and each == signal.SIGHUP and signal.getsignal(each) == signal.SIG_IGN):        # nohup, for a watch that outlives the connection
+                signal.signal(each, stop)
         with open(LOCK, 'a+') as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
