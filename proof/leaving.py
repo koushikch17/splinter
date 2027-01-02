@@ -47,6 +47,7 @@ LATE = 3000           # ms that a write takes in `slow`
 WAIT = 10             # s that the repair waits for the disk when it is switched off, as ON_THE_WAY_MS in module/attach/attach.h
 STAYS = 'virtax_attach: the disk does not take a page that failed on its way there. The repair stays on'
 NEVER = 600_000       # ms: so late that it only comes when the test lets it
+TURNS = 5             # at most, until some of our pages are on their way
 TIGHT = 8 << 20       # with this limit virtax puts away all that nobody asks for
 brains.ODD['waitless'] = ('c/attach.h', r'^\t\twaits = marked_on_the_way\(\);', '\t\twaits = marked_on_the_way() && false;')
 
@@ -199,24 +200,34 @@ def fail_leaving(crowd, watch, disk, control, many=64):
     others = [(process, [at for _, at in frames(process, monitors()[process]).values() if at not in ours[process]]) for process in sorted(crowd.monitors)]
     for process in crowd.monitors:
         os.kill(process, signal.SIGSTOP)
-    control.put_away(AWAY, TIGHT)
-    low = waited(lambda: control.held()['in_memory'] < 1 << 20, 15)
-    control.put_away(AWAY)
-    watch.read(range(len(watch.pages)))      # so these are in memory and nearly nothing else is
-    before = watch.frames()
-    held = control.held()
-    disk.late(NEVER)
-    control.put_away(AWAY, TIGHT)
-    time.sleep(1.2)      # virtax's thread asks who needs them, and then waits for the disk with what it has put away by then
-    # Who needs room now makes it: that puts away up to 1024 pages more, and then waits for room as well. It gets it once the limit is gone.
-    for process, places in others:
-        threading.Thread(target=content, args=(process, places[len(places) // 2]), daemon=True).start()
-    time.sleep(0.8)
-    there = [number for number, mapped in enumerate(before) if len(set(mapped)) == 1 and mapped[0]]
-    picked = there[::max(1, len(there) // many)]
-    ends = {number: failed(before[number][0]) for number in picked}
-    told = Counter(ends.values())
-    print(f'     {held["in_memory"] >> 20} MiB in memory (all else away: {bool(low)}), {len(there)} of {len(watch.pages)} pages there, then the disk took nothing. Failed: {dict(told)}', flush=True)
+    told = Counter()
+    for turn in range(TURNS):
+        control.put_away(AWAY, TIGHT)
+        low = waited(lambda: control.held()['in_memory'] < 1 << 20, 15)
+        control.put_away(AWAY)
+        watch.read(range(len(watch.pages)))      # so these are in memory and nearly nothing else is
+        before = watch.frames()
+        held = control.held()
+        disk.late(NEVER)
+        control.put_away(AWAY, TIGHT)
+        time.sleep(1.2)      # virtax's thread asks who needs them, and then waits for the disk with what it has put away by then
+        # Who needs room now makes it: that puts away up to 1024 pages more, and then waits for room as well. It gets it once the limit is gone.
+        for process, places in others:
+            threading.Thread(target=content, args=(process, places[len(places) // 2]), daemon=True).start()
+        time.sleep(0.8)
+        there = [number for number, mapped in enumerate(before) if len(set(mapped)) == 1 and mapped[0]]
+        picked = there[::max(1, len(there) // many)]
+        ends = {number: failed(before[number][0]) for number in picked}
+        told = Counter(ends.values())
+        print(f'     {held["in_memory"] >> 20} MiB in memory (all else away: {bool(low)}), {len(there)} of {len(watch.pages)} pages there, then the disk took nothing. Failed: {dict(told)}', flush=True)
+        if told['on_the_way']:
+            break
+        # virtax goes round all memory and puts away 1024 pages or a few more before it waits for the disk. They were all somebody else's.
+        # Next time it begins where it stopped.
+        if turn + 1 < TURNS:
+            control.put_away(AWAY)
+            disk.late(0)
+            time.sleep(1)
     check('pages failed on their way to a disk that takes nothing', told['on_the_way'] > 0, dict(told))
     check('every other one was rebuilt', set(told) <= {'mended', 'on_the_way'}, dict(told))
     return [number for number, end in ends.items() if end == 'on_the_way']
