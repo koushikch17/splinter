@@ -197,7 +197,7 @@ class Test:
         self.round += 1
         if health(self.machine)[0] != 'healthy':      # the way before did not cure it, as the old certificate. Envoy is started again, and that is not counted
             self.tool('restart')
-            if not Healthy(self.machine, time.monotonic()).seconds() or not self.client.answered(time.monotonic()):
+            if Healthy(self.machine, time.monotonic()).seconds() is None or not self.client.answered(time.monotonic()):
                 raise RuntimeError(f'the machine is {health(self.machine)} before the bug is set off')
         for n in range(VALUES):
             self.tool('set', f'later{n}', f'{self.round}-{n}')
