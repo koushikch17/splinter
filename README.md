@@ -176,6 +176,8 @@ Splinter found and healed three real bugs, and each needed one word of 8 bytes:
 
 This repairs the machine's state, not the bug that caused it. [How the search works](docs/search.md).
 
+**Why not just restart?** If you can afford to lose the open connections and what the program holds in memory, restart it: that is simpler. Splinter keeps both. In our Envoy test a client that ran inside the machine stayed connected, and all 20 values stored after the healthy point were still there. Finding the fix takes minutes, sometimes more than half an hour, and the machine stays stuck until then. The heal itself holds it for some milliseconds.
+
 ## What it does with virtax
 
 - **The kernel module:** takes over `virtax_host` under its machines, checks each page it gives on trial, rebuilds its shared pages, and gives it back.
@@ -198,10 +200,11 @@ These matter most. [All of them](docs/limits.md).
 - Nothing ran on bare metal, and no memory chip was broken. Our servers were virtual machines, and the failures are simulated.
 - x86-64, one server, Secure Boot off. Attach works with virtax 0.1.30 on Ubuntu 26.04.
 - The check compares the pages that new code hands out. It does not see everything that bad code can do: when a machine writes to a page that it already owns, there is nothing to compare with. Code that was wrong once in 100,000 faults was kept 6 of 12 times.
-- New code that hangs or crashes takes the machine with it that met it.
+- New code that hangs or crashes takes the machine with it that met it. The old code comes back by itself during the trial, not later, and what bad code wrote elsewhere stays.
 - Only memory that machines share is rebuilt. Memory that one machine wrote for itself is not.
 - Attach lasts until `detach` or until the server starts again. It does not bring a server to another virtax release for good.
 - A stuck program needs a healthy point, our patches, and a good health check. Of twelve planted faults ten were healed, one was refused and one was not solved.
+- A heal that does not help is taken back, but only if its words still hold what we wrote. If one has changed since, nothing is taken back, and Splinter says so and keeps the undo file. What the program did in between is never undone.
 
 ## What is new
 

@@ -15,7 +15,7 @@ What Splinter does not do, and what we did not test.
 - It lasts until `detach` or until the server starts again. It does not bring a server to another virtax release for good. Detach before you update virtax.
 - It replaces code, not records. New code whose records differ is refused.
 - The check looks at the pages that machines ask for. A page that a machine already owns is not compared when it writes there, as nothing else holds what must be in it. So code that spoils such a page is not seen, nor is everything else that bad code can do. Code that was wrong once in 100,000 faults was kept 6 of 12 times ([53197645969](https://github.com/koushikch17/splinter/actions/runs/53197645969)).
-- Going back brings the old code back. What bad code wrote elsewhere stays.
+- Going back brings the old code back. What bad code wrote elsewhere stays. After the trial the old code does not come back by itself.
 - Code that hangs or crashes takes the machine with it that met it. After code that hangs, our module cannot be taken out before the server starts again.
 - Another live patch that replaces all others takes ours off. Attach is refused while another one is there.
 - Giving back is not instant. Linux waits until each task has left our code.
@@ -35,6 +35,8 @@ What Splinter does not do, and what we did not test.
 - A machine with a network card is copied with its card, but each copy is alone on an empty network. So the health check must not need a neighbour. What virtax offers on the host itself, such as its name server, still hears the copies. Tried with a planted word on 3 servers ([53231541417](https://github.com/koushikch17/splinter/actions/runs/53231541417)).
 - It needs our patches in virtax, and a point from when the machine was healthy, of the same start of its Linux.
 - A machine that is moving to another server is refused.
+- A heal is taken back when the machine is not healthy after it. It is not taken back if one of its words has changed since, or if virtax does not answer. Then the command fails and keeps the undo file, and `vx machine heal MACHINE --words undo.json` tries again. While a word differs, that changes nothing and names the value it found. What is left is to search again, or to restart the program. We have no test for a word that changes after the heal.
+- Taking back changes those words and nothing else. What the program did in between stays. Take a point before the heal if you may want to go back.
 - Of twelve planted faults one was refused and one was not solved. All three real bugs and eight of the ten healed faults needed one word, the other two needed two. Cures of several words were only tried with faults that we planted.
 - The largest machine we tried had 512 MiB of memory and 4 processors.
 - A cure is only as good as the health check. Nobody looks at what the check does not ask. [nginx showed us](bugs.md#a-third-bug-nginxs-limit_conn-after-a-worker-died) twice what that means.
