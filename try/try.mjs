@@ -8,12 +8,13 @@ const $ = id => document.getElementById(id), wait = ms => new Promise(done => se
 const show = (...ids) => ids.forEach(id => { $(id).hidden = false; }), hide = (...ids) => ids.forEach(id => { $(id).hidden = true; });
 const hex = value => '0x' + value.toString(16).padStart(8, '0');
 const many = value => value.toLocaleString('en');
+const took = since => { const seconds = (performance.now() - since) / 1000; return seconds < 10 ? `${seconds.toFixed(1)} seconds` : `${seconds.toFixed(0)} seconds`; };
 const COPIES = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
 // Envoy's mistake: clients that come while the limit is off are not counted, but are taken off the count when they go.
 const ENVOY = ['do door.limited = false', 'connect w', 'connect x', 'connect y', 'connect z', 'do door.limited = true', 'close w', 'close x', 'close y', 'close z'];
 const screen = new Screen($('screen')), machine = more => new Machine({...files, ...more}, letter => screen.hear(letter), line => screen.sent(line));
 let files, live, healthy, sick, lists, found, dots, workers = [], turn = Promise.resolve();
-let walking = false, patience = 5000, visitor = 0, away = 0, started = 0, copies = 0, failure = null, prepared = null, before = '0';
+let walking = false, patience = 5000, visitor = 0, away = 0, started = 0, copies = 0, failure = null, prepared = null, before = '0', trace = [];
 
 // One at a time talks to the running machine.
 const alone = act => { const mine = turn.then(act); turn = mine.catch(() => {}); return mine; };
@@ -168,17 +169,35 @@ async function tryOut() {
   return true;
 }
 
+// What the picture of the search shows, kept so that it can be shown again.
+function draw(what, words) { trace.push([what, words]); paint(what, words); }
+function paint(what, words) {
+  if (what === 'only') dots.only(words); else dots.set(what === 'left' ? words.filter(n => dots.state[n] === 'testing') : words, what);
+  $('left').textContent = many(dots.left);
+}
+
 async function searched(words) {
-  dots.set(words, 'testing');
+  draw('testing', words);
   const {came} = await trial(words, 'sick');
-  dots.set(words.filter(n => dots.state[n] === 'testing'), 'left');
-  $('copies').textContent = `${copies} copies in ${((performance.now() - started) / 1000).toFixed(0)} seconds`;
+  draw('left', words);
+  $('copies').textContent = `${copies} copies in ${took(started)}`;
   return came;
 }
 
-function left(what, words) {
-  if (what === 'cleared') dots.set(words, 'cleared'); else dots.only(words);
-  $('left').textContent = many(dots.left);
+const left = (what, words) => draw(what === 'cleared' ? 'cleared' : 'only', words);
+
+// A fast search is over before anybody has seen it. So the same steps are shown once more, slower, and it says so.
+async function again(real) {
+  let skip = false;
+  step(3, 'Found. The same search, slowed down', `It really took ${real}. Each copy got some of the old values back, and the cure was in the copy that accepted clients again.`, 'Skip', null);
+  $('next').onclick = () => { skip = true; };
+  $('next').disabled = false;
+  dots = new Dots($('dots'), lists.at.length);
+  for (const [what, words] of trace) {
+    if (skip) return;
+    paint(what, words);
+    await wait(Math.min(160, 7000 / trace.length));
+  }
 }
 
 async function look() {
@@ -193,8 +212,10 @@ async function look() {
   if (!await prepared) return step(0, 'The controls failed', 'A copy with nothing changed did not answer as its snapshot should, so a search would prove nothing. This computer may be too slow.', 'Start over', reset);
   started = performance.now();
   copies = 0;
+  trace = [];
   found = await search(lists.at, searched, COPIES, 400, left);
   if (!found) return step(0, 'Not found', 'This short search does not find every fault. Nothing was written into the running Linux.', 'Start over', reset);
+  if (performance.now() - started < 6000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) await again(took(started));
   dots.found(found);
   $('left').textContent = many(found.length);
   $('left-text').textContent = found.length === 1 ? 'word left' : 'words left';
@@ -215,7 +236,7 @@ async function certain() {
     $(base === 'sick' ? 'cures' : 'breaks').append(mark);
     return came;
   }, COPIES);
-  $('facts').textContent = `The last search: ${copies} copies in ${((performance.now() - started) / 1000).toFixed(0)} seconds. Found at ${found.map(n => '0x' + lists.at[n].toString(16)).join(', ')} in the memory of the machine.`;
+  $('facts').textContent = `The last search: ${copies} copies. Found at ${found.map(n => '0x' + lists.at[n].toString(16)).join(', ')} in the memory of the machine.`;
   if (!sure.holds) return step(0, 'Refused: the proof does not hold', `The old value cured ${sure.cures} of ${sure.times} broken copies, and the wrong one broke ${sure.breaks} of ${sure.times} healthy ones. Nothing is written into the running Linux.`, 'Start over', reset);
   const count = await alone(() => live.ask('count')), one = found.length === 1, now = lists.sick[found[0]];
   const limit = one && now > 5 && String(now) === count ? `The server\u2019s count of clients has the same value: ${many(now)}, and its limit is 5. So it thinks it is full.` : 'The old value cured every broken copy, and the wrong one broke every healthy copy.';
