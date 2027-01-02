@@ -2,13 +2,13 @@
 
 `attach --watch MINUTES` lets the new code answer on trial for MINUTES more, with every page it hands out compared. At a wrong page the old code comes back by itself. The repair of failed pages starts only when the watch has ended. Without `--watch` attach is as before: a trial of ten seconds.
 
-The bad code in these tests is planted. In one place our module takes the page next door, once in so many pages that it looks up for reading. Five machines compare their memory all the time, and copies of them start, are compared and end. When the first ten seconds catch the code, it is attached again, up to eight times. So every case below that goes past ten seconds is a chosen one, and the table says how many were caught before. The test is `proof/watch.py`.
+The bad code in these tests is planted. In one place our module takes the page next door, once in so many pages that it looks up for reading. Five machines compare their memory all the time, and copies of them start, are compared and end. When the first ten seconds catch the code, it is attached again, up to eight times. So every case below that goes past ten seconds is a chosen one, and the table says how many were caught before. The test is `proof/watch.py`. It calls `module/attach/attach.py on --watch` directly. `splinter attach --watch` only passes the option on to that, and neither of the two runs below used it.
 
 ## Both runs
 
 New servers with virtax as it is released. Run 1 is [53275450013](https://github.com/koushikch17/splinter/actions/runs/53275450013), commit 44fb3e6. Run 2 is [53282742901](https://github.com/koushikch17/splinter/actions/runs/53282742901), commit 552c856, green on all 10 servers. Seconds are counted from the command `attach`, which needs one or two before the trial begins.
 
-| Run | Wrong once in | Server | Caught in the first ten seconds | Then | Machines or copies with wrong bytes | Old code back by itself |
+| Run | Planted to be wrong once in so many pages | Server | Caught in the first ten seconds | Then | Machines or copies with wrong bytes | Old code back by itself |
 |---|---|---|---|---|---|---|
 | 1 | 100,000 | plain attach | **8 of 8 attaches** | nothing got through, so the job is red | not looked at | yes, 8 times |
 | 1 | 100,000 | `--watch` | 2 of 3 | caught after 14 s, 267,488 faults | none | yes |
@@ -23,12 +23,12 @@ New servers with virtax as it is released. Run 1 is [53275450013](https://github
 | 2 | 1,000,000 | the same control | 0 of 1 | not caught | found by a fresh copy after 246 s, 4,928,517 faults | no |
 | 2 | 1,000,000 | plain attach | 0 of 1 | kept | found by a fresh copy after 399 s, 10,937,706 faults | no |
 
-- **Code that is wrong once in 100,000 pages:** under this load the plain ten seconds are good at it. They caught it 8 of 8 times on the server with plain attach, and 11 of 13 times on all three. The one that the watch caught after 14 s was hardly past the plain ten. Run 1 does not show that a longer trial is needed.
-- **Code that is wrong once in a million:** the plain ten seconds caught it once in ten attaches, over all nine servers of run 2. The watch then caught it 5 of 5 times, and no machine found a wrong byte. That is one kind of planted fault under heavy load, and no more. Where nobody compared, wrong bytes were found 4 of 4 times: once by a machine that had been running all along (a control), and three times by a copy that had just started (two controls and plain attach).
+- **Code planted to be wrong once in 100,000 pages:** under this load the plain ten seconds are good at it. They caught it 8 of 8 times on the server with plain attach, and 11 of 13 times on all three. The one that the watch caught after 14 s was hardly past the plain ten. Run 1 does not show that a longer trial is needed.
+- **Code planted to be wrong once in a million pages:** the plain ten seconds caught it once in ten attaches, over all nine servers of run 2. The watch then caught it 5 of 5 times, and no machine found a wrong byte. That is one kind of planted fault under heavy load, and no more. Where nobody compared, wrong bytes were found 4 of 4 times: once by a machine that had been running all along (a control), and three times by a copy that had just started (two controls and plain attach).
 - **Right code** was watched for two minutes on five servers, one in run 1 and four in run 2. It was kept each time, with 326,208 to 335,211 pages compared and none wrong.
 - **Attach without `--watch`** is as before: `module/attach/test_attach.py` was all good in both runs, 23 times on, 21 times off, 200 of 200 failed pages rebuilt in each.
 
-The rate for run 2 was chosen before it, from the two jobs of run 1 that were back by then, and not changed after it: ten catches in 71 seconds on trial, so ten times as rare should be one in about 71 seconds. It came to six catches in 955 seconds, one in about 160. A page that holds the same bytes as its neighbour is no mistake when the two are mixed up, and pages for writing are not touched, so the code was wrong less often than once in a million faults.
+The rate for run 2 was chosen before it, from the two jobs of run 1 that were back by then, and not changed after it: ten catches in 71 seconds on trial, so ten times as rare should be one in about 71 seconds. It came to six catches in about 995 seconds on trial, one in about 166. That counts all ten attaches: 955 seconds in the six that ended with a catch, and ten in each of the four that did not. The six compared 22.1 million pages, so there was one catch in about 3.7 million. The other four are not in that number: one of them compared 306,318 pages, and for three the test did not print it. A page that holds the same bytes as its neighbour is no mistake when the two are mixed up, and pages for writing are not touched, so the code was wrong less often than it was planted to be.
 
 ## What it does not show
 
