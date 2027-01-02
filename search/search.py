@@ -243,6 +243,7 @@ def search(pages, attempt, at_once, together=4, say=print, values=None, first=8,
                 by_number(cured, ask)
             except Limit:
                 pass
+            say('the word is found by its number' if len(cured) == 1 else 'no word is found by its number: the halves are tried')
         # A half that cures is split again. When neither does alone, the words that are needed are in both.
         while cured and len(cured) > 1:
             middle = len(cured) // 2
