@@ -1,0 +1,34 @@
+name: readme
+# Runs the commands of README.md, section "On virtax", word for word on new servers that are thrown away. They clone main, as a reader does.
+on:
+  push:
+    branches: ["readme-*"]
+permissions:
+  contents: read
+concurrency:
+  group: readme-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        part: [attach, demo]
+    name: README, ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The server
+        run: |
+          echo "kernel $(uname -r), $(nproc) processors, $(free -g | awk '/Mem/ {print $2}') GB of memory, $(df -h --output=avail / | tail -1) free"
+          ls -l /dev/kvm; id; mokutil --sb-state || true
+          echo "packages: $(dpkg-query -Wf '${Package} ')"
+      - run: proof/readme.py ${{ matrix.part }}
+      - if: always()
+        run: |
+          sudo dmesg | grep -E 'BUG|WARNING|Oops|Call Trace|rcu.*stall' || echo "nothing of that kind in Linux's log"
+          df -h --output=used,avail /
+          # As in join.yml: a process that hangs in the kernel would hang GitHub's cleanup too.
+          sudo mount -o remount,hidepid=2 /proc
