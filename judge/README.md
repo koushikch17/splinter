@@ -119,7 +119,7 @@ Then it says what it cannot know.
 A cure is only as good as the health check, so on a server the checker makes the cure again and asks something else:
 
 ```bash
-sudo -E env PATH=$PATH /tmp/recount FOLDER again envoy HEALTHY-POINT SICK-POINT again.json
+sudo env PATH="$PATH" VIRTAX_API="$VIRTAX_API" VIRTAX_API_KEY="$VIRTAX_API_KEY" /tmp/recount FOLDER again envoy HEALTHY-POINT SICK-POINT again.json
 ```
 
 It uses virtax's own `vx` and none of our Python, and writes the words with `vx machine heal`, not by the patch the search uses.

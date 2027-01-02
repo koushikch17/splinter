@@ -7,7 +7,7 @@ Each was found without telling the search what the bug is. How it works: [the se
 Envoy 1.40.0 stands in front of Redis and lets in at most 50 connections. A connection that comes while that limit is switched off is not counted, but is taken off the count when it closes. The count goes below zero, which reads as the largest number there is, and Envoy lets nobody in any more. Both programs still run.
 
 ```bash
-sudo -E env PATH=$PATH python3 envoy/test_envoy.py     # 2 to 5 minutes
+proof/run.sh envoy/test_envoy.py     # 2 to 5 minutes
 ```
 
 The test captures one machine while it is healthy and again once it is sick. The search gets those two points and a health check, and is not told what the bug is. Result on our server ([log](../envoy/results/found-and-healed.txt)):
@@ -36,7 +36,7 @@ What this does not do:
 
 ```bash
 sudo bash speaker/get-speaker.sh
-sudo -E env PATH=$PATH python3 speaker/test_speaker.py     # mostly 4 to 12 minutes, sometimes 35
+proof/run.sh speaker/test_speaker.py     # mostly 4 to 12 minutes, sometimes 35
 ```
 
 One machine holds the speaker of the released 0.1.28, which we did not compile, and a switch (FRR 10.5.0) in a network namespace of its own. The health check makes the switch tell one new route and looks whether the host installs it. The search is the one used for Envoy. This run was made with an earlier order of it ([log](../speaker/results/found-and-healed.txt)):
@@ -59,7 +59,7 @@ By reading the code, that byte fits `checked` in the speaker's `LinkRoutes`. We 
 nginx counts the connections of `limit_conn` in memory that its processes share. A worker that is killed cannot take its connections off the count, so they stay counted although they are gone. The new worker goes on with the old count, and nginx answers 503 to new clients. A reload does not help. This is known: [a message on nginx's mailing list from 2012](https://mailman.nginx.org/pipermail/nginx/2012-April/033371.html) says that the numbers are not lowered when a worker crashes, and that an online upgrade clears them. We know of no ticket for it, and it is still so in nginx 1.29.8.
 
 ```bash
-sudo -E env PATH=$PATH python3 nginx/test_nginx.py     # 2 to 8 minutes, depending on how soon the search finds it
+proof/run.sh nginx/test_nginx.py     # 1.5 to 8 minutes, depending on how soon the search finds it
 ```
 
 The machine runs nginx from its own image with `limit_conn all 50`. One client is connected all the time and comes back when it is cut off. The healthy point is taken with only that client. Then 48 more come, the worker is killed with `kill -9`, and the first client comes back and gets the last place. From then on it is the only one connected, and every other client gets 503. The search is the one used for Envoy, without a change. This run was made with an earlier order of it ([log](../nginx/results/found-and-healed.txt)):
