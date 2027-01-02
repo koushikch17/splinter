@@ -1,0 +1,3 @@
+# A client on the server, outside every machine, holds one connection through the machine's network card while the machine is healed.
+at once 3
+3 25 ours proof/outside.py --heals 6
