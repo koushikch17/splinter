@@ -175,7 +175,7 @@ def during(folder, crowd):
     wrong = crowd.wrong()
     check('the machines go on, in the same processes', not wrong, wrong)
     crowd.end()
-    if failures:
+    if wrong or attached.loaded():
         return
     attached.insmod(f'{folder}/minds/{attached.NAME}.ko')
     attached.patched()
@@ -190,7 +190,7 @@ def going(folder, crowd):
     for number in range(3):
         crowd = crowd or Crowd(f'proof-{number}')
         attached.on()
-        pages, done, over = crowd.shared(crowd.compared()), [], threading.Event()
+        pages, done, over, seldom = crowd.shared(crowd.compared()), [], threading.Event(), threading.Event()
         was = [next(iter(page.contents().values())) for page in pages]
 
         def failing():
@@ -198,10 +198,13 @@ def going(folder, crowd):
                 if over.is_set():
                     break
                 done.append((time.monotonic(), fail(page.frame)))
-                time.sleep(0.003)
+                # Close together while the repair goes off. Not for longer: Linux writes lines for each to a slow console, and that
+                # thread of Linux then takes half a minute to change over.
+                time.sleep(0.03 if seldom.is_set() else 0.003)
         busy, thread = Busy(crowd), threading.Thread(target=failing)
         thread.start()
         time.sleep(1)
+        threading.Timer(1.5, seldom.set).start()
         began = time.monotonic()
         attached.off()
         ended = time.monotonic()
