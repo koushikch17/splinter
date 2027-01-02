@@ -52,15 +52,15 @@ proof/run.sh demo/attach.py     # ENDS its own five machines in the second scene
 
 ```console
 1. BAD CODE goes into virtax's kernel module
-   WITH the check      19 wrong pages refused, and the old code is back by itself     0 of 5 machines got a wrong byte
-   WITHOUT the check   the same bad code goes on answering                            5 of 5 machines GOT WRONG BYTES
+   WITH the check      20 wrong pages refused, and the old code is back by itself     0 of 5 machines got a wrong byte
+   WITHOUT the check   the same bad code goes on answering                            3 of 5 machines GOT WRONG BYTES
 
 2. A PAGE OF MEMORY FAILS that all five machines share
    WITH the repair     the page is rebuilt from the others                            5 of 5 machines go on
    WITHOUT the repair  the page is lost                                               5 of 5 machines END
 ```
 
-(The numbers are from run [53240742267](https://github.com/koushikch17/splinter/actions/runs/53240742267). The words around them were made shorter after it.)
+(From run [53250362141](https://github.com/koushikch17/splinter/actions/runs/53250362141). In the run before it, [53240742267](https://github.com/koushikch17/splinter/actions/runs/53240742267), 5 of 5 machines got wrong bytes without the check.)
 
 1. The same bad code goes in twice. With the check, its first wrong page is refused, the old code is back, and no machine notices. Without the check, machines find wrong bytes.
 2. One shared page fails. With the repair all five machines go on. Without it all five end.
