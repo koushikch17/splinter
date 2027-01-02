@@ -2,7 +2,9 @@
 """Asks the runner real questions on a real virtax: one value is planted, then swapped both ways.
 
 usage: sudo -E env PATH=$PATH python3 test_virtax_runner.py     (after: . ~/splinter.env)
-With --quick the same is asked of a runner with --quick.
+With --quick the same is asked of a runner with --quick. With --stops MINUTES only the last
+part, where the runner is stopped in the middle of work, again and again for so long.
+With --runner FILE another runner is asked, to compare.
 
 A machine prints a text from its memory again and again. It is saved once while the
 text ends in AAAAAAAA (healthy) and once while it ends in BBBBBBBB (sick)."""
@@ -30,6 +32,8 @@ PROGRAM = 'printf "NUMBERS!00000000" > /dev/shm/n; printf "FLAG$(head -c 8 /dev/
 SET = 'printf BBBBBBBB | dd of=/dev/shm/f bs=8 seek=3 conv=notrunc 2>/dev/null; '
 SET += r"printf '\357\315\253\211\147\105\043\001' | dd of=/dev/shm/n bs=8 seek=1 conv=notrunc 2>/dev/null"
 QUICK = ['--quick'] * ('--quick' in sys.argv[1:])
+STOPS = float(sys.argv[sys.argv.index('--stops') + 1]) if '--stops' in sys.argv else 0
+RUNNER = os.path.abspath(sys.argv[sys.argv.index('--runner') + 1]) if '--runner' in sys.argv else f'{HERE}/virtax_runner.py'
 NUMBER = 0x0123456789abcdef
 A, B = '41' * 8, '42' * 8
 failures = []
@@ -48,7 +52,7 @@ class Runner:
 
     def __init__(self, common, *more):
         self.log = tempfile.TemporaryFile('w+')
-        order = [sys.executable, f'{HERE}/virtax_runner.py', 'run', *common, '--health', f'{HERE}/health_planted.py', *QUICK, *more]
+        order = [sys.executable, RUNNER, 'run', *common, '--health', f'{HERE}/health_planted.py', *QUICK, *more]
         self.process = subprocess.Popen(order, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.log, text=True)
         self.begins = f'{NAME}-{self.process.pid}-'
         first = self.process.stdout.readline()
@@ -132,6 +136,12 @@ def test(points, folder, began):
     own = [at for at in text if at % 4096 == 24 and not any(h[at + 8:(at | 4095) + 1])]
     check('the planted word is in the pair', len(own) == 1)
     word = own[0]
+    if STOPS:
+        until, rounds = time.monotonic() + STOPS * 60, 0
+        while time.monotonic() < until:
+            stops(common, word)
+            rounds += 1
+        return check('the runner was stopped again and again', rounds > 0, f'{rounds} times by each of SIGINT, SIGTERM and SIGKILL')
     held = {at // 4096 for at in text}
     others = random.Random(3).sample([at for at in words if at // 4096 not in held], TIMES)
 
@@ -233,6 +243,20 @@ def broken(points, memories, began):
     check('a machine that crashed and started again healthy is void, not cured', (outcome, why) == ('void', 'its Linux crashed and started again'), (outcome, why))
 
 
+def threads(process):
+    """Where Linux says each thread of a process is, and which signals it has not taken yet."""
+    rows = []
+    for thread in sorted(os.listdir(f'/proc/{process}/task'), key=int):
+        try:
+            with open(f'/proc/{process}/task/{thread}/status') as status, open(f'/proc/{process}/task/{thread}/syscall') as call:
+                facts = dict(line.split(':', 1) for line in status)
+                rows.append(f'{thread} {facts["State"].strip()}, system call {" ".join(call.read().split()[:2])}, signals '
+                            + ', '.join(f'{name} {facts[name].strip()}' for name in ('SigPnd', 'ShdPnd', 'SigBlk', 'SigIgn')))
+        except OSError:
+            pass        # it just ended
+    return rows
+
+
 def stops(common, word):
     """The speed at 2, 4 and 6 at a time, each time with another way to be stopped in the middle of work."""
     for parallel, sign in ((2, signal.SIGINT), (4, signal.SIGTERM), (6, signal.SIGKILL)):
@@ -249,7 +273,14 @@ def stops(common, word):
         running = waited(lambda: len(ours('machine', [runner.begins])), 5) or 0
         used.update(runner.disks())
         runner.process.send_signal(sign)
-        runner.process.wait(60)
+        try:
+            runner.process.wait(60)
+        except subprocess.TimeoutExpired:
+            check(f'{sign.name}: the runner ends within 60 s', False, f'{running} were running, {len(left())} are left')
+            print(*threads(runner.process.pid), sep='\n', flush=True)
+            runner.process.kill()       # the next runner cleans up
+            runner.process.wait(60)
+            continue
         if sign != signal.SIGKILL:
             check(f'{sign.name} in the middle of work leaves nothing', running and not left(), f'{running} were running')
     # Nobody can clean up at a SIGKILL. The next runner does, and this one also has its points the wrong way round.

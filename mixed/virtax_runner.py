@@ -13,6 +13,7 @@ import mmap
 import os
 import queue
 import re
+import select
 import signal
 import subprocess
 import sys
@@ -35,6 +36,47 @@ SILENT = 1.0              # with --quick: after so many seconds without an answe
 
 class Stopped(BaseException):
     """Someone asked this program to stop."""
+
+
+class Asked:
+    """Whether someone did. While `quiet`, that is only noted here, and the program looks at it where it can end well:
+    an exception out of nowhere could leave the lock of a queue taken for ever."""
+    stop = quiet = False
+
+
+def lines_until_stopped():
+    """The lines of stdin. Raises Stopped when someone asks for that.
+
+    Linux may hand a signal to any thread that is just coming out of the start of a program, where Python holds signals
+    back. A read in the main thread then goes on as if none had come, and that is for ever when no question comes. So
+    a signal also writes into a pipe, and that wakes the main thread whichever thread the signal went to."""
+    wake, woken = os.pipe()
+    os.set_blocking(wake, False)
+    os.set_blocking(woken, False)
+    before, stdin, rest = signal.set_wakeup_fd(woken, warn_on_full_buffer=False), sys.stdin.fileno(), []
+    try:
+        while not Asked.stop:
+            ready = select.select([stdin, wake], [], [])[0]
+            if wake in ready:
+                os.read(wake, 512)
+            if stdin in ready and not Asked.stop:
+                given = os.read(stdin, 1 << 16)
+                rest.append(given)
+                if given and b'\n' not in given:
+                    continue
+                *lines, last = b''.join(rest).split(b'\n')
+                rest = [last]
+                for line in lines if given else [last]:
+                    if Asked.stop:
+                        break
+                    yield line
+                if not given:
+                    return
+        raise Stopped
+    finally:
+        signal.set_wakeup_fd(before)
+        os.close(wake)
+        os.close(woken)
 
 
 def log(*words):
@@ -475,12 +517,21 @@ def run(options, begins):
             except Exception as error:
                 answer({'id': question.get('id'), 'outcome': 'void', 'why': f'runner: {error!r}'[:200], 'ms': 0})
 
+    def drain():
+        """What nobody has started is not started any more."""
+        try:
+            while True:
+                questions.get_nowait()
+        except queue.Empty:
+            pass
+
     team = [threading.Thread(target=work, daemon=True) for _ in range(options.parallel + options.waiting)]
-    for worker in team:
-        worker.start()
+    Asked.quiet = True         # from here on copies are made by others, and each of them is waited for
     try:
+        for worker in team:
+            worker.start()
         answer({'ready': True, 'parallel': options.parallel, 'values': True, **({'quick': True, 'waiting': options.waiting} if options.quick else {})})
-        for line in sys.stdin.buffer:
+        for line in lines_until_stopped():
             if not line.strip():
                 continue
             try:
@@ -495,16 +546,23 @@ def run(options, begins):
                 mixer.drop(question['drop'])       # nobody waits for the answers up to this one
             else:
                 questions.put(question)
-    except Stopped:
-        while not questions.empty():  # what nobody has started is not started any more
-            questions.get_nowait()
-        raise
     finally:
-        for _ in team:
-            questions.put(None)
-        for worker in team:
-            worker.join()
+        drained = False
+        while True:
+            if Asked.stop and not drained:
+                drain()
+                drained = True
+            for _ in team:
+                questions.put(None)
+            for worker in team:
+                while worker.ident and worker.is_alive() and drained == Asked.stop:
+                    worker.join(0.2)
+            if drained == Asked.stop:      # otherwise the stop came while the last questions were answered
+                break
         options.tidy = options.quick and not mixer.untidy
+        Asked.quiet = False
+    if Asked.stop:
+        raise Stopped
 
 
 def write_words(folder, memories):
@@ -534,7 +592,9 @@ def controls(mixer, parallel):
 def stop(*_):
     for sign in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
         signal.signal(sign, signal.SIG_IGN)      # the cleaning up is not interrupted
-    raise Stopped
+    Asked.stop = True
+    if not Asked.quiet:
+        raise Stopped
 
 
 def main():

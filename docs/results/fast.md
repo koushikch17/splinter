@@ -107,6 +107,14 @@ So it goes in, off by default.
 - Of 23,147 questions asked in both ways, 70 were void only with `--quick` and 66 only as it always was. None was sick in one and healthy in the other.
 - The pair of run 1 with 113.5 against 293.1 and 232.6 seconds stays as it is written there. It was one pair, made with the earlier order. A group that cures in one way and not in the other did not come again in runs 2 and 3, so its cause is still not known.
 
+## A stop that did not end the runner
+
+In run 53290216488 the test of the runner with `--quick` was red: 60 s after a SIGTERM the runner had not ended. In run 53280723653 the same test was green.
+
+What fits: Linux gives a signal to one thread of a program. If that is not the main thread, Python only notes it, and the main thread goes on waiting for the next question, which never comes. With real pipes and a made-up virtax, a signal that was noted without waking the main thread left the old runner there, 5 of 5 times, once of them without `--quick`: the reading of questions was the same in both. That log does not show which thread got the signal, so this is not proved for that run.
+
+Now a signal also writes into a pipe that the main thread waits for, and a stop is looked at between questions. In the same made-up setting the runner ended in 80 of 80 stops, 20 of them without `--quick`, and left no machine, disk or file. `mixed/test_signal.py` tries the signal alone on Linux, and `mixed/test_virtax_runner.py --stops MINUTES` stops the runner on virtax again and again. Neither has run yet.
+
 ## Known limits
 - Up to three times as many copies exist at once: those at work, and two silent ones for each.
 - With `--quick`, Ctrl-C or another stop while the two memories are read waits until both are read. Without it the runner stops at once, as before.
