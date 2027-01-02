@@ -1,0 +1,16 @@
+# The joined version before it goes into main: each part once more, on one commit.
+at once 11
+1 25 stock proof/long.py --minutes 12 --lives 4 --bad 90 --away both
+1 30 ours proof/long.py --minutes 12 --lives 2 --bad 90 --heal --away both
+2 30 stock module/attach/test_attach.py
+1 30 ours proof/attach_heal.py
+1 15 stock demo/attach.py
+1 15 stock proof/leaving.py
+1 12 stock proof/controls.py during
+1 12 stock proof/controls.py switch
+1 12 stock proof/controls.py going
+1 10 stock proof/controls.py gate
+1 45 ours module/live/old_tests.sh test_trial.py + test_refuse.py + test_swap.py --swaps 1000 --most 1200 + test_hard.py rare + test_hard.py late
+1 45 ours module/live/old_tests.sh test_update.py + test_hard.py command + test_hard.py bad + test_hard.py press
+1 30 ours module/live/old_tests.sh test_hard.py crash
+1 30 ours module/live/old_tests.sh test_hard.py hang
